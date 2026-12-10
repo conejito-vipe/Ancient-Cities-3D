@@ -25,3 +25,8 @@ Celsus-Bibliothek, Großes Theater, Hadrianstempel, Trajansbrunnen, Arkadiane mi
 
 ### Neu erzeugen
 Die Skripte erwarten `bpy` (`pip install bpy`) und die Pfade am Skriptanfang (`DATA`, `JSON`, `KIT`). Reihenfolge: `build_stufe_a.py build <Ordner>` → `build_stufe_b.py build <Ordner>` → `build_stufe_c.py build <Ordner>`; Renderings mit `render` statt `build`.
+
+## Stand (Etappe 5/6)
+- `ephesos/modell/ephesos_stufe_e.blend|glb`: aktuelles Gesamtmodell (Detailbauten, Säulenstraßen, angenommene Stadtmauer).
+- `ephesos/viewer/`: Web-Viewer (three.js) mit Rundgang in 1./3. Person; `index.template.html` + `views.json` + `model.b64.txt` (gzip+base64 der GLB).
+- Stadtmauer-Verlauf ist **angenommen** (Kammlinien des synthetischen Geländes), nicht belegt.
