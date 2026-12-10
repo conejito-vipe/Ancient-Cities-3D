@@ -174,20 +174,26 @@ const cat = { baum: [], haus: [], dach: [], mauer: [] };
 const catOf = n => /^Baum/.test(n) ? "baum" : /^Haus\d/.test(n) ? "haus" : /Dach/.test(n) ? "dach" : /^Stadtmauer/.test(n) ? "mauer" : null;
 const COLORS = [[/marble/i, 0xe9e2d3], [/stone/i, 0xd8d2c5], [/blue/i, 0x8d969e]];
 // ---- Triplanare Texturen (Modell hat keine UVs)
-const TEX = { marble: [3.2, 0.9], stone: [2.6, 0.9], brick: [1.2, 1], tile: [1.6, 1], plaster: [3, 0.8], paving: [4, 1], terrain: [18, 0.85] };
+const TEX = { marble: [3.2, 0.9], stone: [2.6, 0.9], brick: [1.2, 1], tile: [1.6, 1], plaster: [3, 0.8], paving: [4, 1], terrain: [18, 0.85], boden: [2.2, 0.9] };
 const texU = { value: 1 }, texLoader = new THREE.TextureLoader(), texCache = {};
 function texFor(kind) {
   if (!texCache[kind]) { const t = texLoader.load("tex_" + kind + ".jpg"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.encoding = THREE.LinearEncoding; texCache[kind] = t; }
   return texCache[kind];
 }
+const nCache = {};
+function nFor(kind) {
+  if (!nCache[kind]) { const t = texLoader.load("tex_" + kind + "_n.jpg"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; nCache[kind] = t; }
+  return nCache[kind];
+}
 function kindOf(n) {
+  if (/^boden_/.test(n)) return "boden";
   if (/Gelaende|Umland/i.test(n)) return "terrain"; if (/Strasse/i.test(n)) return "paving"; if (/terra/i.test(n)) return "tile"; if (/brick/i.test(n)) return "brick";
   if (/plaster/i.test(n)) return "plaster"; if (/marble|blue/i.test(n)) return "marble"; if (/stone|^Mat_/i.test(n)) return "stone"; return null;
 }
 function applyTex(m, kind) {
   const [sc, st] = TEX[kind], tex = texFor(kind);
   m.onBeforeCompile = sh => {
-    sh.uniforms.tpTex = { value: tex }; sh.uniforms.tpS = { value: 1 / sc }; sh.uniforms.tpK = { value: st }; sh.uniforms.tpOn = texU;
+    sh.uniforms.tpTex = { value: tex }; sh.uniforms.tpN = { value: nFor(kind) }; sh.uniforms.tpNK = { value: 0.9 }; sh.uniforms.tpS = { value: 1 / sc }; sh.uniforms.tpK = { value: st }; sh.uniforms.tpOn = texU;
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN;")
       .replace("#include <begin_vertex>", `#include <begin_vertex>
       vec4 wp4 = vec4(transformed, 1.0); vec3 on_ = objectNormal;
@@ -195,16 +201,31 @@ function applyTex(m, kind) {
       wp4 = instanceMatrix * wp4; on_ = mat3(instanceMatrix) * on_;
       #endif
       wp4 = modelMatrix * wp4; vWP = wp4.xyz; vWN = normalize(mat3(modelMatrix) * on_);`);
-    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN; uniform sampler2D tpTex; uniform float tpS, tpK, tpOn;")
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN; uniform sampler2D tpTex, tpN; uniform float tpS, tpK, tpNK, tpOn;")
       .replace("#include <map_fragment>", `#include <map_fragment>
       { vec3 bw = pow(abs(vWN), vec3(4.0)); bw /= (bw.x + bw.y + bw.z + 1e-4);
         vec3 tc = texture2D(tpTex, vWP.zy * tpS).rgb * bw.x + texture2D(tpTex, vWP.xz * tpS).rgb * bw.y + texture2D(tpTex, vWP.xy * tpS).rgb * bw.z;
-        diffuseColor.rgb *= mix(vec3(1.0), tc, tpK * tpOn); }`);
+        diffuseColor.rgb *= mix(vec3(1.0), tc, tpK * tpOn); }`)
+      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+      { vec3 bwn = pow(abs(vWN), vec3(4.0)); bwn /= (bwn.x + bwn.y + bwn.z + 1e-4);
+        vec3 nx = texture2D(tpN, vWP.zy * tpS).xyz * 2.0 - 1.0;
+        vec3 ny = texture2D(tpN, vWP.xz * tpS).xyz * 2.0 - 1.0;
+        vec3 nz = texture2D(tpN, vWP.xy * tpS).xyz * 2.0 - 1.0;
+        nx = vec3(nx.xy + vWN.zy, abs(nx.z) * vWN.x);
+        ny = vec3(ny.xy + vWN.xz, abs(ny.z) * vWN.y);
+        nz = vec3(nz.xy + vWN.xy, abs(nz.z) * vWN.z);
+        vec3 wn = normalize(nx.zyx * bwn.x + ny.xzy * bwn.y + nz.xyz * bwn.z);
+        wn = normalize(mix(vWN, wn, tpNK * tpOn));
+        normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz); }`);
   };
   m.customProgramCacheKey = () => "tp"; m.needsUpdate = true;
 }
 function prepare(root) {
   root.updateMatrixWorld(true); const meshes = []; root.traverse(o => { if (o.isMesh) meshes.push(o); });
+  const bodenMats = new Map();
+  meshes.forEach(m => { if (/Boden/i.test(m.name) && !/Strasse/i.test(m.material.name)) {
+    if (!bodenMats.has(m.material)) { const c = m.material.clone(); c.name = "boden_" + m.material.name; bodenMats.set(m.material, c); }
+    m.material = bodenMats.get(m.material); } });
   const mats = new Set(); meshes.forEach(m => mats.add(m.material));
   mats.forEach(m => {
     const n = m.name || ""; for (const [re, c] of COLORS) if (re.test(n)) { m.color.setHex(c); break; }
