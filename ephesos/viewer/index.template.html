@@ -81,6 +81,7 @@ body.walk.touch #pad,body.walk.touch #jump{display:block}
       <label class="row"><input type="checkbox" id="tHouses" checked> Wohnhäuser (schematisch)</label>
       <label class="row"><input type="checkbox" id="tRoof" checked> Dächer</label>
       <label class="row"><input type="checkbox" id="tMauer" checked> Stadtmauer (angenommen)</label>
+      <label class="row"><input type="checkbox" id="tTex" checked> Texturen</label>
       <label class="row"><input type="checkbox" id="tShadow"> Schatten</label>
       <label class="sl">Sonne: Richtung <span id="vAz"></span><input type="range" id="sAz" min="0" max="360" value="235"></label>
       <label class="sl">Sonne: Höhe <span id="vEl"></span><input type="range" id="sEl" min="5" max="80" value="42"></label>
@@ -172,6 +173,36 @@ function stepFlight(now) {
 const cat = { baum: [], haus: [], dach: [], mauer: [] };
 const catOf = n => /^Baum/.test(n) ? "baum" : /^Haus\d/.test(n) ? "haus" : /Dach/.test(n) ? "dach" : /^Stadtmauer/.test(n) ? "mauer" : null;
 const COLORS = [[/marble/i, 0xe9e2d3], [/stone/i, 0xd8d2c5], [/blue/i, 0x8d969e]];
+// ---- Triplanare Texturen (Modell hat keine UVs)
+const TEX = { marble: [3.2, 0.9], stone: [2.6, 0.9], brick: [1.2, 1], tile: [1.6, 1], plaster: [3, 0.8], paving: [4, 1], terrain: [18, 0.85] };
+const texU = { value: 1 }, texLoader = new THREE.TextureLoader(), texCache = {};
+function texFor(kind) {
+  if (!texCache[kind]) { const t = texLoader.load("tex_" + kind + ".jpg"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.encoding = THREE.LinearEncoding; texCache[kind] = t; }
+  return texCache[kind];
+}
+function kindOf(n) {
+  if (/Gelaende|Umland/i.test(n)) return "terrain"; if (/Strasse/i.test(n)) return "paving"; if (/terra/i.test(n)) return "tile"; if (/brick/i.test(n)) return "brick";
+  if (/plaster/i.test(n)) return "plaster"; if (/marble|blue/i.test(n)) return "marble"; if (/stone|^Mat_/i.test(n)) return "stone"; return null;
+}
+function applyTex(m, kind) {
+  const [sc, st] = TEX[kind], tex = texFor(kind);
+  m.onBeforeCompile = sh => {
+    sh.uniforms.tpTex = { value: tex }; sh.uniforms.tpS = { value: 1 / sc }; sh.uniforms.tpK = { value: st }; sh.uniforms.tpOn = texU;
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN;")
+      .replace("#include <begin_vertex>", `#include <begin_vertex>
+      vec4 wp4 = vec4(transformed, 1.0); vec3 on_ = objectNormal;
+      #ifdef USE_INSTANCING
+      wp4 = instanceMatrix * wp4; on_ = mat3(instanceMatrix) * on_;
+      #endif
+      wp4 = modelMatrix * wp4; vWP = wp4.xyz; vWN = normalize(mat3(modelMatrix) * on_);`);
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN; uniform sampler2D tpTex; uniform float tpS, tpK, tpOn;")
+      .replace("#include <map_fragment>", `#include <map_fragment>
+      { vec3 bw = pow(abs(vWN), vec3(4.0)); bw /= (bw.x + bw.y + bw.z + 1e-4);
+        vec3 tc = texture2D(tpTex, vWP.zy * tpS).rgb * bw.x + texture2D(tpTex, vWP.xz * tpS).rgb * bw.y + texture2D(tpTex, vWP.xy * tpS).rgb * bw.z;
+        diffuseColor.rgb *= mix(vec3(1.0), tc, tpK * tpOn); }`);
+  };
+  m.customProgramCacheKey = () => "tp"; m.needsUpdate = true;
+}
 function prepare(root) {
   root.updateMatrixWorld(true); const meshes = []; root.traverse(o => { if (o.isMesh) meshes.push(o); });
   const mats = new Set(); meshes.forEach(m => mats.add(m.material));
@@ -179,7 +210,7 @@ function prepare(root) {
     const n = m.name || ""; for (const [re, c] of COLORS) if (re.test(n)) { m.color.setHex(c); break; }
     if (/Gelaende|Umland/i.test(n)) { if (/Gelaende/i.test(n)) m.color.setHex(0xffffff); m.roughness = 1; }
     if (/Wasser/i.test(n)) { m.color.setHex(0x1b6676); m.roughness = 0.08; m.metalness = 0.15; }
-    m.metalness = /gold|Wasser/i.test(n) ? m.metalness : 0; m.needsUpdate = true;
+    m.metalness = /gold|Wasser/i.test(n) ? m.metalness : 0; m.needsUpdate = true; const kd = kindOf(n); if (kd && !/Wasser|Zypresse|Olive|Pinie/i.test(n)) applyTex(m, kd);
   });
   const groups = new Map();
   for (const m of meshes) { const key = (catOf(m.name) || "x") + "|" + m.geometry.uuid + "|" + m.material.uuid; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(m); }
@@ -362,6 +393,7 @@ $("tTrees").onchange = e => cat.baum.forEach(o => o.visible = e.target.checked);
 $("tHouses").onchange = e => { cat.haus.forEach(o => o.visible = e.target.checked); if (walk.on) refreshSolids(); };
 $("tRoof").onchange = e => { cat.dach.forEach(o => o.visible = e.target.checked); if (walk.on) refreshSolids(); };
 $("tMauer").onchange = e => { cat.mauer.forEach(o => o.visible = e.target.checked); if (walk.on) refreshSolids(); };
+$("tTex").onchange = e => { texU.value = e.target.checked ? 1 : 0; };
 $("tShadow").onchange = e => { sun.castShadow = e.target.checked; };
 $("sAz").oninput = setSun; $("sEl").oninput = setSun;
 controls.addEventListener("change", () => { if (!flight) updateShadow(); });

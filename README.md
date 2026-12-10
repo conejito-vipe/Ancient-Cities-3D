@@ -30,3 +30,5 @@ Die Skripte erwarten `bpy` (`pip install bpy`) und die Pfade am Skriptanfang (`D
 - `ephesos/modell/ephesos_stufe_e.blend|glb`: aktuelles Gesamtmodell (Detailbauten, Säulenstraßen, angenommene Stadtmauer).
 - `ephesos/viewer/`: Web-Viewer (three.js) mit Rundgang in 1./3. Person; `index.template.html` + `views.json` + `model.b64.txt` (gzip+base64 der GLB).
 - Stadtmauer-Verlauf ist **angenommen** (Kammlinien des synthetischen Geländes), nicht belegt.
+
+- Texturen: prozedural erzeugt (nahtlos, 512 px), im Viewer triplanar projiziert (Schalter "Texturen"). Quellen für echte CC0-Fotos siehe Projektdokument "ephesos-texturquellen".
