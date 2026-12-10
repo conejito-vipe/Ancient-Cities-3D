@@ -53,8 +53,8 @@ body.walk.touch #pad,body.walk.touch #jump{display:block}
  body.walk #views{display:none}
  #ui{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto}
  #title{grid-column:1;grid-row:1}
- #side{grid-column:1;grid-row:2;justify-self:stretch;flex-direction:row;align-items:flex-start}
- #side details{flex:1}
+ #side{grid-column:1;grid-row:2;justify-self:stretch;flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+ #side details{flex:1 1 140px;min-width:0}
  #views{grid-column:1;grid-row:4;align-self:end;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px;max-height:none}
  #views h2{display:none}
  #views button{width:auto;white-space:nowrap;border:1px solid var(--line);flex:none}
@@ -103,7 +103,7 @@ body.walk.touch #pad,body.walk.touch #jump{display:block}
 const VIEWS = __VIEWS__;
 const LIST = [
   ["Übersicht", [["Stadtkern", "Stadtkern"], ["Gesamtstadt", "Gesamtstadt"], ["Hafen", "Hafen und Arkadiane"]]],
-  ["Monumente", [["Celsus", "Celsus-Bibliothek"], ["TheaterCavea", "Großes Theater, Cavea"], ["TheaterBuehne", "Großes Theater, Bühne"],
+  ["Monumente", [["Celsus", "Celsus-Bibliothek"], ["CelsusInnen", "Celsus-Bibliothek, Innenraum"], ["TheaterCavea", "Großes Theater, Cavea"], ["TheaterBuehne", "Großes Theater, Bühne"],
     ["Hadrian", "Hadrianstempel"], ["Trajan", "Trajansbrunnen"], ["Arkadiane", "Arkadiane"], ["Domitian", "Domitianstempel"],
     ["Hafenthermen", "Hafenthermen"], ["Odeon", "Odeon"], ["OdeonInnen", "Odeon, Innenraum"], ["Tetragonos", "Tetragonos-Agora"], ["Hanghaus", "Hanghäuser"]]],
   ["Weitere Bauten", [["Stadion", "Stadion"], ["Vedius", "Vediusgymnasium"], ["Ostgymnasium", "Ostgymnasium"], ["Staatsagora", "Staatsagora"], ["BasilikaStoa", "Basilika Stoa"],
@@ -171,7 +171,7 @@ function stepFlight(now) {
 
 // ---- Laden
 const cat = { baum: [], haus: [], dach: [], mauer: [] };
-const catOf = n => /^Baum/.test(n) ? "baum" : /^Haus\d/.test(n) ? "haus" : /Dach/.test(n) ? "dach" : /^Stadtmauer/.test(n) ? "mauer" : null;
+const catOf = n => /^Baum/.test(n) ? "baum" : /^Haus[_\d]/.test(n) ? "haus" : /Dach/.test(n) ? "dach" : /^Stadtmauer/.test(n) ? "mauer" : null;
 const COLORS = [[/marble/i, 0xe9e2d3], [/stone/i, 0xd8d2c5], [/blue/i, 0x8d969e]];
 // ---- Triplanare Texturen (Modell hat keine UVs)
 const TEX = { marble: [3.2, 0.9], stone: [2.6, 0.9], brick: [1.2, 1], tile: [1.6, 1], plaster: [3, 0.8], paving: [4, 1], terrain: [18, 0.85], boden: [2.2, 0.9] };
@@ -179,6 +179,11 @@ const texU = { value: 1 }, texLoader = new THREE.TextureLoader(), texCache = {};
 function texFor(kind) {
   if (!texCache[kind]) { const t = texLoader.load("tex_" + kind + ".jpg"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.encoding = THREE.LinearEncoding; texCache[kind] = t; }
   return texCache[kind];
+}
+const rCache = {};
+function rFor(kind) {
+  if (!rCache[kind]) { const t = texLoader.load("tex_" + kind + "_r.jpg"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; rCache[kind] = t; }
+  return rCache[kind];
 }
 const nCache = {};
 function nFor(kind) {
@@ -193,7 +198,7 @@ function kindOf(n) {
 function applyTex(m, kind) {
   const [sc, st] = TEX[kind], tex = texFor(kind);
   m.onBeforeCompile = sh => {
-    sh.uniforms.tpTex = { value: tex }; sh.uniforms.tpN = { value: nFor(kind) }; sh.uniforms.tpNK = { value: 0.9 }; sh.uniforms.tpS = { value: 1 / sc }; sh.uniforms.tpK = { value: st }; sh.uniforms.tpOn = texU;
+    sh.uniforms.tpTex = { value: tex }; sh.uniforms.tpN = { value: nFor(kind) }; sh.uniforms.tpR = { value: rFor(kind) }; sh.uniforms.tpNK = { value: 0.9 }; sh.uniforms.tpS = { value: 1 / sc }; sh.uniforms.tpK = { value: st }; sh.uniforms.tpOn = texU;
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN;")
       .replace("#include <begin_vertex>", `#include <begin_vertex>
       vec4 wp4 = vec4(transformed, 1.0); vec3 on_ = objectNormal;
@@ -201,7 +206,7 @@ function applyTex(m, kind) {
       wp4 = instanceMatrix * wp4; on_ = mat3(instanceMatrix) * on_;
       #endif
       wp4 = modelMatrix * wp4; vWP = wp4.xyz; vWN = normalize(mat3(modelMatrix) * on_);`);
-    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN; uniform sampler2D tpTex, tpN; uniform float tpS, tpK, tpNK, tpOn;")
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN; uniform sampler2D tpTex, tpN, tpR; uniform float tpS, tpK, tpNK, tpOn;")
       .replace("#include <map_fragment>", `#include <map_fragment>
       { vec3 bw = pow(abs(vWN), vec3(4.0)); bw /= (bw.x + bw.y + bw.z + 1e-4);
         vec3 tc = texture2D(tpTex, vWP.zy * tpS).rgb * bw.x + texture2D(tpTex, vWP.xz * tpS).rgb * bw.y + texture2D(tpTex, vWP.xy * tpS).rgb * bw.z;
@@ -216,7 +221,11 @@ function applyTex(m, kind) {
         nz = vec3(nz.xy + vWN.xy, abs(nz.z) * vWN.z);
         vec3 wn = normalize(nx.zyx * bwn.x + ny.xzy * bwn.y + nz.xyz * bwn.z);
         wn = normalize(mix(vWN, wn, tpNK * tpOn));
-        normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz); }`);
+        normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz); }`)
+      .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
+      { vec3 bwr = pow(abs(vWN), vec3(4.0)); bwr /= (bwr.x + bwr.y + bwr.z + 1e-4);
+        float rs = texture2D(tpR, vWP.zy * tpS).r * bwr.x + texture2D(tpR, vWP.xz * tpS).r * bwr.y + texture2D(tpR, vWP.xy * tpS).r * bwr.z;
+        roughnessFactor = clamp(roughnessFactor * mix(1.0, rs * 1.6, tpOn), 0.04, 1.0); }`);
   };
   m.customProgramCacheKey = () => "tp"; m.needsUpdate = true;
 }
@@ -382,11 +391,15 @@ function stepWalk(dt) {
   jumpReq = false;
   walk.phase += walk.speed * dt * 2.4; const sw = Math.sin(walk.phase) * 0.75 * Math.min(1, walk.speed / 4);
   avatar.legL.rotation.x = sw; avatar.legR.rotation.x = -sw; avatar.armL.rotation.x = -sw * 0.8; avatar.armR.rotation.x = sw * 0.8;
-  avatar.position.copy(p); avatar.rotation.y = walk.face;
+  const bob = Math.abs(Math.sin(walk.phase)) * 0.045 * Math.min(1, walk.speed / 4);
+  avatar.position.set(p.x, p.y + bob, p.z); avatar.rotation.y = walk.face; avatar.rotation.z = Math.sin(walk.phase) * 0.03 * Math.min(1, walk.speed / 4);
   const cp = Math.cos(walk.pitch), dx = -sy * cp, dy = Math.sin(walk.pitch), dz = -cy * cp;
   if (walk.third) {
     const hx = p.x, hy = p.y + 1.5, hz = p.z; let cx = hx - dx * walk.dist, cyy = hy - dy * walk.dist, cz = hz - dz * walk.dist; const th = terrainH(cx, cz); if (th === th) cyy = Math.max(cyy, th + 0.5);
-    camera.position.set(cx, cyy, cz); camera.lookAt(hx, hy, hz);
+    const from = new THREE.Vector3(hx, hy, hz), to = new THREE.Vector3(cx, cyy, cz), dir = to.clone().sub(from), dist = dir.length(); dir.normalize();
+    rc.set(from, dir); rc.far = dist; const hit = rc.intersectObjects(solids, false)[0];
+    if (hit && hit.distance < dist) to.copy(from).addScaledVector(dir, Math.max(0.5, hit.distance - 0.3));
+    camera.position.copy(to); camera.lookAt(hx, hy, hz);
   } else { camera.position.set(p.x, p.y + EYE, p.z); camera.rotation.set(walk.pitch, walk.yaw, 0, "YXZ"); }
   controls.target.set(p.x, p.y + 1, p.z); updateShadow();
 }
