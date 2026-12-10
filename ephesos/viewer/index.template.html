@@ -79,13 +79,14 @@ body.walk.touch #pad,body.walk.touch #jump{display:block}
     <details class="panel" open><summary>Anzeige</summary><div>
       <label class="row"><input type="checkbox" id="tTrees" checked> Bäume</label>
       <label class="row"><input type="checkbox" id="tHouses" checked> Wohnhäuser (schematisch)</label>
+      <label class="row"><input type="checkbox" id="tRoof" checked> Dächer</label>
       <label class="row"><input type="checkbox" id="tShadow"> Schatten</label>
       <label class="sl">Sonne: Richtung <span id="vAz"></span><input type="range" id="sAz" min="0" max="360" value="235"></label>
       <label class="sl">Sonne: Höhe <span id="vEl"></span><input type="range" id="sEl" min="5" max="80" value="42"></label>
     </div></details>
     <details class="panel"><summary>Hinweise zum Modell</summary><div>
-      <p class="note"><b>Rekonstruktion nach Maßangaben</b>, kein Bauplan. 10 Monumente sind im Detail modelliert, die übrigen als Volumen.</p>
-      <p class="note">Das Gelände ist ein synthetisches 10-m-Raster. Die Stadtmauer fehlt, weil ihr Verlauf nicht bekannt ist. Wohnhäuser sind Platzhalter. Materialien sind vereinfacht.</p>
+      <p class="note"><b>Rekonstruktion nach Maßangaben</b>, kein Bauplan. Rund 30 Monumente sind im Detail modelliert; Wohnhäuser sind Platzhalter.</p>
+      <p class="note">Das Gelände ist ein synthetisches 10-m-Raster. Die Stadtmauer fehlt, weil ihr Verlauf nicht bekannt ist. Materialien sind vereinfacht.</p>
     </div></details>
   </div>
   <div id="hint" class="panel">Ziehen: drehen · Scrollen / Pinch: zoomen · Rechtsklick / zwei Finger: verschieben</div>
@@ -102,7 +103,10 @@ const LIST = [
   ["Übersicht", [["Stadtkern", "Stadtkern"], ["Gesamtstadt", "Gesamtstadt"], ["Hafen", "Hafen und Arkadiane"]]],
   ["Monumente", [["Celsus", "Celsus-Bibliothek"], ["TheaterCavea", "Großes Theater, Cavea"], ["TheaterBuehne", "Großes Theater, Bühne"],
     ["Hadrian", "Hadrianstempel"], ["Trajan", "Trajansbrunnen"], ["Arkadiane", "Arkadiane"], ["Domitian", "Domitianstempel"],
-    ["Hafenthermen", "Hafenthermen"], ["Odeon", "Odeon"], ["Tetragonos", "Tetragonos-Agora"], ["Hanghaus", "Hanghäuser"]]]
+    ["Hafenthermen", "Hafenthermen"], ["Odeon", "Odeon"], ["OdeonInnen", "Odeon, Innenraum"], ["Tetragonos", "Tetragonos-Agora"], ["Hanghaus", "Hanghäuser"]]],
+  ["Weitere Bauten", [["Stadion", "Stadion"], ["Vedius", "Vediusgymnasium"], ["Ostgymnasium", "Ostgymnasium"], ["Staatsagora", "Staatsagora"], ["BasilikaStoa", "Basilika Stoa"],
+    ["Scholastikia", "Scholastikia-Thermen"], ["VariusBad", "Varius-Bad"], ["Prytaneion", "Prytaneion"], ["Memmius", "Memmiusbau"], ["Pollio", "Pollio-Brunnen"],
+    ["Marienkirche", "Marienkirche"], ["Mazeus", "Tor des Mazeus"], ["Heraklestor", "Heraklestor"], ["Magnesisches", "Magnesisches Tor"], ["Hafentor", "Hafentor"]]]
 ];
 // Blockout-Körper, die nahe Ansichten verdecken würden
 const HIDE = { Celsus: ["EP_11_L", "EP_11_R", "EP_12"], Hadrian: ["EP_11_L", "EP_11_R", "EP_12", "EP_14"], Trajan: ["EP_11_L", "EP_11_R", "EP_12", "EP_14"], Hanghaus: ["EP_14", "EP_11_L", "EP_11_R", "EP_13", "EP_15"] };
@@ -164,8 +168,8 @@ function stepFlight(now) {
 }
 
 // ---- Laden
-const cat = { baum: [], haus: [] };
-const catOf = n => /^Baum/.test(n) ? "baum" : /^Haus\d/.test(n) ? "haus" : null;
+const cat = { baum: [], haus: [], dach: [] };
+const catOf = n => /^Baum/.test(n) ? "baum" : /^Haus\d/.test(n) ? "haus" : /Dach/.test(n) ? "dach" : null;
 const COLORS = [[/marble/i, 0xe9e2d3], [/stone/i, 0xd8d2c5], [/blue/i, 0x8d969e]];
 function prepare(root) {
   root.updateMatrixWorld(true); const meshes = []; root.traverse(o => { if (o.isMesh) meshes.push(o); });
@@ -355,6 +359,7 @@ $("bWalk").onclick = startWalk; $("bExit").onclick = endWalk; $("bPers").onclick
 
 $("tTrees").onchange = e => cat.baum.forEach(o => o.visible = e.target.checked);
 $("tHouses").onchange = e => { cat.haus.forEach(o => o.visible = e.target.checked); if (walk.on) refreshSolids(); };
+$("tRoof").onchange = e => { cat.dach.forEach(o => o.visible = e.target.checked); if (walk.on) refreshSolids(); };
 $("tShadow").onchange = e => { sun.castShadow = e.target.checked; };
 $("sAz").oninput = setSun; $("sEl").oninput = setSun;
 controls.addEventListener("change", () => { if (!flight) updateShadow(); });
