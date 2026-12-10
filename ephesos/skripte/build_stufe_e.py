@@ -1,7 +1,7 @@
 import bpy, bmesh, math, json, sys, os
 import numpy as np
 from mathutils import Vector, Matrix
-OUT = sys.argv[-1]; SP = "/tmp/claude-0/s/259415687159/scratchpad/"
+OUT = sys.argv[-1]; SP = os.path.dirname(os.path.abspath(__file__)) + os.sep
 bpy.ops.wm.open_mainfile(filepath=os.path.join(OUT, "ephesos_stufe_d.blend")); sc = bpy.context.scene
 exec(compile(open(SP + "kit_b.py").read(), "kit", "exec"))
 for k in list(MAT):
@@ -9,7 +9,7 @@ for k in list(MAT):
     if old is not None and old is not new: MAT[k] = old; bpy.data.materials.remove(new)
 src = open(SP + "build_stufe_c.py").read(); exec(compile(src[src.index("def resample"):src.index("# ------------------------------------------------ Domitianstempel")], "hc", "exec"))
 srb = open(SP + "build_stufe_b.py").read(); exec(compile(srb[srb.index("def sweep"):srb.index("c5 = C(")], "hb", "exec"))
-Z = np.loadtxt(SP + "v6/ephesus_10m_dem.asc", skiprows=6)
+Z = np.loadtxt(SP + "../daten/ephesus_10m_dem.asc", skiprows=6)
 def h(x, y): return float(Z[int(np.clip(round((1350 - y) / 10), 0, Z.shape[0] - 1)), int(np.clip(round((x + 800) / 10), 0, Z.shape[1] - 1))])
 cx, cy = 100.0, -50.0; angs = np.arange(0, 360, 4); rad = np.full(len(angs), np.nan)
 for i, a in enumerate(angs):

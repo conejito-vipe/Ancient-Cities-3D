@@ -4,7 +4,7 @@ from mathutils import Vector, Matrix
 
 MODE, OUT = sys.argv[-2], sys.argv[-1]
 SRC = os.path.join(OUT, "ephesos_stufe_a.blend"); DST = os.path.join(OUT, "ephesos_stufe_b.blend")
-JSON = "/tmp/claude-0/s/259415687159/scratchpad/v6/ephesus_alles_komplett_v5.json"
+JSON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "daten", "ephesus_alles_komplett_v5.json")
 
 # ============================================================ RENDER
 if MODE == "render":

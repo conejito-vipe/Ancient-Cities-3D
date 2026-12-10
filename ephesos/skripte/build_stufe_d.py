@@ -3,10 +3,10 @@ import numpy as np
 from mathutils import Vector, Matrix
 
 OUT = sys.argv[-1]
-SP = "/tmp/claude-0/s/259415687159/scratchpad/"
+SP = os.path.dirname(os.path.abspath(__file__)) + os.sep
 SRC = os.path.join(OUT, "ephesos_stufe_c.blend"); DST = os.path.join(OUT, "ephesos_stufe_d.blend")
 bpy.ops.wm.open_mainfile(filepath=SRC); sc = bpy.context.scene
-J = json.load(open(SP + "v6/ephesus_alles_komplett_v5.json"))["ephesus_3d_master"]; S = {s["id"]: s for s in J["structures"]}
+J = json.load(open(SP + "../daten/ephesus_alles_komplett_v5.json"))["ephesus_3d_master"]; S = {s["id"]: s for s in J["structures"]}
 ROADS = {r["id"]: np.array([[p["x"], p["y"], p["z"]] for p in r["waypoints_local"]]) for r in J["road_axes"]}
 exec(compile(open(SP + "kit_b.py").read(), "kit", "exec"))
 mk("plaster", (0.87, 0.80, 0.69), 0.8)

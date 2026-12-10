@@ -4,7 +4,7 @@ from mathutils import Vector
 
 MODE = sys.argv[-2]          # build | render
 OUT = sys.argv[-1]           # Ausgabeordner
-DATA = "/tmp/claude-0/s/259415687159/scratchpad/v6"
+DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "daten")
 BLEND = os.path.join(OUT, "ephesos_stufe_a.blend")
 
 # ------------------------------------------------------------------ Render
