@@ -43,7 +43,23 @@ def interior_group(name):
 
 # ---------- Celsus ----------
 # Hauptsaal: x ±8.35, y ±5.45, z 17.0 bis 26.5; Tür an der Ostseite (+x), 3 m breit, 6 m hoch
-cut_building("Celsus", (0, 0, 21.75, 16.7, 10.9, 9.5), (11.5, 0, 19.5, 6.0, 3.0, 5.0))
+def cut_street_gap():
+    """Durchgang in der Kuretenstraßen-Bebauung vor der Celsus-Bibliothek (x 9 bis 17, y ±3, z ab 16). Säulen bleiben."""
+    import re
+    X0, X1, Y0, Y1, Z0 = 9.0, 17.0, -3.0, 3.0, 16.0
+    targets = [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith("Kuretenstrasse_") and not re.match(r"Kuretenstrasse_s\d", o.name)]
+    n = 0
+    for o in targets:
+        if o.data.users > 1: o.data = o.data.copy()
+        bm = bmesh.new(); bm.from_mesh(o.data)
+        inside = lambda p: X0 <= p.x <= X1 and Y0 <= p.y <= Y1 and p.z >= Z0
+        faces = [f for f in bm.faces if inside(o.matrix_world @ f.calc_center_median())]
+        if faces:
+            bmesh.ops.delete(bm, geom=faces, context="FACES"); n += 1
+        bm.to_mesh(o.data); bm.free(); o.data.update()
+    print(f"Gasse: {n} von {len(targets)} Teilen geöffnet")
+cut_street_gap()
+cut_building("Celsus", (0, 0, 21.75, 16.7, 10.9, 9.5), (9.0, 0, 20.4, 3.0, 5.0, 8.0))   # Portal in der Fassade x 7.5 bis 10.5, z 16.4 bis 24.4
 
 C_c = interior_group("Innenraum_Celsus")
 B = newB()
@@ -63,8 +79,11 @@ emit("Celsus_Innen", B, holder("Celsus_Innen_Halter", 0, 0, 0, 0, C_c), C_c)
 # Zuschauerraum: Innenmaß ca. 32 x 38 m, Boden 52,6 m, Decke bis 64 m; Eingang an der Südseite (-y)
 cut_building("Odeon", (430.2, -255.3, 58.3, 32.0, 38.0, 11.4), (430.2, -255.3 - 19.0, 54.5, 6.0, 4.0, 5.0))
 
-# Mittelgang durch die Sitzreihen (3 m breit), vom Eingang bis zur Bühne
-cut_building("Odeon", (430.2, -255.3, 56.0, 3.0, 40.0, 6.0), (0.0, 0.0, -500.0, 0.1, 0.1, 0.1))
+# Zentraler Raum: Sitzmasse im Inneren entfernen, nur die Randbereiche bleiben
+cut_building("Odeon", (430.2, -255.3, 58.5, 26.0, 34.0, 11.0), (0.0, 0.0, -500.0, 0.1, 0.1, 0.1))
+
+# Mittelgang durch die Sitzreihen (8 m breit, bis 60 m Höhe), vom Eingang bis zur Bühne
+cut_building("Odeon", (430.2, -255.3, 56.5, 8.0, 40.0, 7.0), (0.0, 0.0, -500.0, 0.1, 0.1, 0.1))
 
 C_o = interior_group("Innenraum_Odeon")
 B = newB()
@@ -72,6 +91,15 @@ cube(B["stone"], 430.2, -255.3, 52.7, 32.0, 38.0, 0.25)          # Boden (Stein)
 for i in range(6):                                              # Sitzstufen in Halbkreis-Annäherung
     r = 14.0 + i * 2.6
     cube(B["stone"], 430.2, -255.3 + 4.0 + i * 0.7, 52.7 + 0.2 + i * 0.45, 26.0 - i * 1.5, 1.6, 0.5)
+CX, CY = 430.2, -241.3                                           # Mitte der Bühne
+for i in range(5):                                              # fünf Sitzreihen, Radius wächst, Höhe steigt
+    r = 9.0 + 2.2 * i; z0 = 52.9 + 0.5 * i
+    for k in range(int(r * 1.6)):
+        a = math.radians(200 + 140 * (k + 0.5) / int(r * 1.6))  # Süd-Halbkreis (Zuschauer blicken nach Norden)
+        x, y = CX + r * math.cos(a), CY + r * math.sin(a)
+        if abs(x - 430.2) < 4.0: continue                         # Mittelgang frei lassen
+        cube(B["stone"], x, y, z0 + 0.25, 1.5, 1.5, 0.5)
+cube(B["marble"], CX, CY, 52.9 + 0.6, 16.0, 4.0, 1.2)              # Bühnenpodest
 for x in (-9.0, 9.0):                                            # Bühnenstützen
     cyl(B["marble"], 430.2 + x, -255.3 + 14.0, 52.9 + 3.25, 0.4, 0.4, 6.5, 14)
 emit("Odeon_Innen", B, holder("Odeon_Innen_Halter", 0, 0, 0, 0, C_o), C_o)
