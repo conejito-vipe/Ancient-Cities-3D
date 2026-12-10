@@ -1,0 +1,32 @@
+{
+  "description": "Lokales 10m-Geländemodell (Approximation/Synthese auf Basis der dokumentierten Geländepunkte & Höhenlagen von Ephesos)",
+  "note": "Kein offizielles SRTM/Copernicus-Original-Raster (da externer Download in dieser Umgebung nicht erfolgt), sondern ein direkt nutzbares 10m-Raster (.asc + 16-bit .png) mit Hafenbecken-Vertiefung, Panayirdag, Bülbüldag und Oberstadt-Terrasse.",
+  "grid_shape_ny_nx": [
+    231,
+    301
+  ],
+  "step_m": 10.0,
+  "x_range_m": [
+    -800.0,
+    2200.0
+  ],
+  "y_range_m": [
+    -950.0,
+    1350.0
+  ],
+  "elevation_range_m": [
+    1.08,
+    356.96
+  ],
+  "blender_displacement_settings": {
+    "plane_size_x_m": 3000.0,
+    "plane_size_y_m": 2300.0,
+    "plane_center_xy_m": [
+      700.0,
+      200.0
+    ],
+    "displace_mid_level": 0.0,
+    "displace_strength_m": 355.88,
+    "base_z_offset_m": 1.08
+  }
+}
