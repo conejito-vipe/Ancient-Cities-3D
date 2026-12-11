@@ -63,6 +63,9 @@ body.walk.touch #pad,body.walk.touch #jump{display:block}
  #hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){#bar i{transition:none}}
+#scale{position:fixed;left:14px;bottom:46px;color:#e9e2d3;font:500 12px/1.3 Inter,system-ui,sans-serif;pointer-events:none;text-shadow:0 1px 3px #000;z-index:6}
+#scale .bar{height:7px;border:2px solid #e9e2d3;border-top:0;box-sizing:border-box;margin-bottom:3px;box-shadow:0 1px 3px #000}
+body.walk #scale{display:none}
 </style>
 
 <canvas id="stage" tabindex="0" aria-label="3D-Modell der Stadt Ephesos"></canvas>
@@ -98,6 +101,7 @@ body.walk.touch #pad,body.walk.touch #jump{display:block}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<div id="scale"><div class="bar" id="scBar"></div><span id="scTxt"></span></div>
 <script>
 const VIEWS = {"Gesamtstadt": {"p": [-900.0, 950.0, 1100.0], "t": [-0.3, 222.4, 145.5]}, "Stadtkern": {"p": [-420.0, 230.0, 120.0], "t": [225.5, 26.4, -58.7]}, "Hafen": {"p": [-900.0, 260.0, 150.0], "t": [-289.7, 76.9, -139.9]}, "Celsus": {"p": [36.4, 22.7, 1.9], "t": [0.5, 22.2, -0.7]}, "TheaterCavea": {"p": [207.7, 76.0, -278.6], "t": [138.4, 21.4, -231.4]}, "TheaterBuehne": {"p": [138.7, 18.5, -230.4], "t": [109.2, 23.1, -227.8]}, "Hadrian": {"p": [102.8, 27.0, 71.8], "t": [118.4, 29.1, 63.1]}, "Trajan": {"p": [187.5, 37.2, 142.3], "t": [201.5, 38.2, 137.0]}, "Arkadiane": {"p": [-66.5, 24.0, -258.4], "t": [-216.4, 13.9, -254.4]}, "Domitian": {"p": [315.9, 62.0, 332.0], "t": [260.6, 55.7, 309.6]}, "Hafenthermen": {"p": [-151.1, 97.0, -294.1], "t": [-294.5, 19.7, -410.1]}, "Odeon": {"p": [457.7, 68.0, 272.8], "t": [426.8, 54.7, 251.2]}, "Tetragonos": {"p": [29.3, 98.0, -246.4], "t": [-28.3, 22.1, -105.6]}, "Hanghaus": {"p": [147.3, 66.0, 46.2], "t": [80.7, 31.9, 74.5]}, "OdeonInnen": {"p": [430.8, 53.7, 258.7], "t": [428.3, 58.5, 244.5]}, "Stadion": {"p": [8.4, 143.8, -416.9], "t": [171.2, 21.4, -649.3]}, "Vedius": {"p": [215.3, 96.2, -605.9], "t": [311.7, 23.4, -743.7]}, "Ostgymnasium": {"p": [624.6, 120.6, 533.4], "t": [706.8, 58.4, 416.2]}, "Staatsagora": {"p": [298.5, 141.1, 507.1], "t": [412.7, 53.0, 344.1]}, "BasilikaStoa": {"p": [307.2, 141.0, 451.6], "t": [421.4, 54.9, 288.6]}, "Scholastikia": {"p": [119.1, 63.2, -23.3], "t": [131.7, 31.4, 47.7]}, "VariusBad": {"p": [473.8, 85.5, 229.2], "t": [526.8, 56.9, 266.4]}, "Prytaneion": {"p": [311.6, 92.4, 197.8], "t": [377.5, 56.4, 244.2]}, "Mazeus": {"p": [33.3, 37.6, 12.2], "t": [14.9, 21.7, -14.4]}, "Heraklestor": {"p": [247.5, 63.2, 200.0], "t": [269.5, 47.1, 207.6]}, "Magnesisches": {"p": [716.7, 83.8, 498.3], "t": [768.2, 59.4, 482.8]}, "Hafentor": {"p": [-476.5, 28.8, -280.4], "t": [-504.9, 9.9, -252.0]}, "Memmius": {"p": [294.2, 63.4, 212.3], "t": [298.5, 51.4, 236.4]}, "Pollio": {"p": [333.9, 72.0, 301.3], "t": [304.7, 51.5, 280.8]}, "Marienkirche": {"p": [-274.2, 78.2, -457.8], "t": [-184.4, 13.4, -577.2]}, "Stadtmauer": {"p": [-162.4, 396.2, 773.8], "t": [-186.2, 362.2, 839.6]}, "CelsusInnen": {"p": [5.5, 19.5, -1.8], "t": [-8.0, 19.5, -1.8]}};
 const LIST = [
@@ -180,18 +184,22 @@ const COLORS = [[/marble/i, 0xe9e2d3], [/stone/i, 0xd8d2c5], [/blue/i, 0x8d969e]
 // ---- Triplanare Texturen (Modell hat keine UVs)
 const TEX = { marble: [3.2, 0.9], stone: [2.6, 0.9], brick: [1.2, 1], tile: [1.6, 1], plaster: [3, 0.8], paving: [4, 1], terrain: [18, 0.55], boden: [2.2, 0.9] };
 const texU = { value: 1 }, texLoader = new THREE.TextureLoader(), texCache = {};
+function loadTex(url, fill) {
+  const t = texLoader.load(url, undefined, undefined, () => { const c = document.createElement("canvas"); c.width = c.height = 2; const x = c.getContext("2d"); x.fillStyle = fill; x.fillRect(0, 0, 2, 2); t.image = c; t.needsUpdate = true; });
+  return t;
+}
 function texFor(kind) {
-  if (!texCache[kind]) { const t = texLoader.load("tex_" + kind + ".jpg"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.encoding = THREE.LinearEncoding; texCache[kind] = t; }
+  if (!texCache[kind]) { const t = loadTex("tex/tex_" + kind + ".jpg", "#ffffff"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.encoding = THREE.LinearEncoding; texCache[kind] = t; }
   return texCache[kind];
 }
 const rCache = {};
 function rFor(kind) {
-  if (!rCache[kind]) { const t = texLoader.load("tex_" + kind + "_r.jpg"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; rCache[kind] = t; }
+  if (!rCache[kind]) { const t = loadTex("tex/tex_" + kind + "_r.jpg", "#ffffff"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; rCache[kind] = t; }
   return rCache[kind];
 }
 const nCache = {};
 function nFor(kind) {
-  if (!nCache[kind]) { const t = texLoader.load("tex_" + kind + "_n.jpg"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; nCache[kind] = t; }
+  if (!nCache[kind]) { const t = loadTex("tex/tex_" + kind + "_n.jpg", "#8080ff"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; nCache[kind] = t; }
   return nCache[kind];
 }
 function kindOf(n) {
@@ -422,7 +430,7 @@ canvas.addEventListener("wheel", e => {
   if (walk.on) { walk.dist = THREE.MathUtils.clamp(walk.dist * (1 + Math.sign(e.deltaY) * 0.1), 2, 14); return; }
   const rc = canvas.getBoundingClientRect(); _zm.set(((e.clientX - rc.left) / rc.width) * 2 - 1, -((e.clientY - rc.top) / rc.height) * 2 + 1);
   _zr.setFromCamera(_zm, camera);
-  let P = null; const hits = _zr.intersectObjects(zoomTargets(), false);
+  let P = null; _zr.far = 900; const hits = _zr.intersectObjects(zoomTargets(), false);
   if (hits.length) P = hits[0].point; else P = _zr.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -controls.target.y), _zp);
   if (!P) return;
   let t = -Math.sign(e.deltaY) * 0.18;                       // > 0: auf den Punkt zu, < 0: weg
@@ -432,7 +440,14 @@ canvas.addEventListener("wheel", e => {
   if (np.distanceTo(nt) > controls.maxDistance) return;
   camera.position.copy(np); controls.target.copy(nt); keepAbove(); updateShadow();
 }, { passive: false });
-function zoomTargets() { const a = terr.slice(); for (const o of solids) a.push(o); return a; }
+const NICE = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000], scBar = $("scBar"), scTxt = $("scTxt");
+function updateScale() {
+  const d = camera.position.distanceTo(controls.target), mpp = 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / innerHeight;
+  let L = NICE[0]; for (const n of NICE) if (n / mpp <= 170) L = n;
+  scBar.style.width = Math.max(20, L / mpp) + "px";
+  scTxt.textContent = (L >= 1000 ? L / 1000 + " km" : L + " m") + " · Abstand zum Ziel " + (d < 10 ? d.toFixed(1) : Math.round(d)) + " m";
+}
+function zoomTargets() { const a = terr.slice(); for (const o of solids) if (!o.isInstancedMesh) a.push(o); return a; }
 function keepAbove() {
   const tt = terrainH(controls.target.x, controls.target.z);
   if (tt === tt) { const lim = Math.max(tt, WATER) + 0.3; if (controls.target.y < lim) { const d = lim - controls.target.y; controls.target.y += d; camera.position.y += d; } }
@@ -458,6 +473,6 @@ controls.addEventListener("change", () => { if (!flight) updateShadow(); });
 addEventListener("hashchange", () => { const k = location.hash.slice(1); if (VIEWS[k] && k !== current) goTo(k); });
 $("loader").hidden = false; setSun();
 let lastT = 0;
-(function loop(now) { requestAnimationFrame(loop); now = now || 0; const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; stepFlight(now); if (walk.on) stepWalk(dt); else if (controls.enabled) { controls.update(); keepAbove(); const dd = camera.position.distanceTo(controls.target), nn = dd < 15 ? 0.08 : dd < 120 ? 0.4 : 1.2; if (camera.near !== nn) { camera.near = nn; camera.updateProjectionMatrix(); } } renderer.render(scene, camera); })();
+(function loop(now) { requestAnimationFrame(loop); now = now || 0; const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; stepFlight(now); if (walk.on) stepWalk(dt); else if (controls.enabled) { controls.update(); keepAbove(); const dd = camera.position.distanceTo(controls.target), nn = dd < 15 ? 0.08 : dd < 120 ? 0.4 : 1.2; if (camera.near !== nn) { camera.near = nn; camera.updateProjectionMatrix(); } } if (!walk.on) updateScale(); renderer.render(scene, camera); })();
 load();
 </script>
