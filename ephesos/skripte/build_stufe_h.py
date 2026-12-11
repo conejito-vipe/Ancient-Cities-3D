@@ -90,7 +90,10 @@ B = newB()
 cube(B["stone"], 430.2, -255.3, 52.7, 32.0, 38.0, 0.25)          # Boden (Stein)
 for i in range(6):                                              # Sitzstufen in Halbkreis-Annäherung
     r = 14.0 + i * 2.6
-    cube(B["stone"], 430.2, -255.3 + 4.0 + i * 0.7, 52.7 + 0.2 + i * 0.45, 26.0 - i * 1.5, 1.6, 0.5)
+    w = 26.0 - i * 1.5                                          # Stufenbreite; der Mittelgang (8 m) bleibt frei
+    yy, zz = -255.3 + 4.0 + i * 0.7, 52.7 + 0.2 + i * 0.45
+    for side in (-1, 1):
+        cube(B["stone"], 430.2 + side * (4.0 + (w - 8.0) / 4.0), yy, zz, (w - 8.0) / 2.0, 1.6, 0.5)
 CX, CY = 430.2, -241.3                                           # Mitte der Bühne
 for i in range(5):                                              # fünf Sitzreihen, Radius wächst, Höhe steigt
     r = 9.0 + 2.2 * i; z0 = 52.9 + 0.5 * i
