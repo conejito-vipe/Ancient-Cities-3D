@@ -124,7 +124,7 @@ const controls = new THREE.OrbitControls(camera, canvas);
 controls.enableZoom = false; controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 4; controls.maxDistance = 4200; controls.maxPolarAngle = Math.PI / 2 - 0.02;
 scene.add(new THREE.HemisphereLight(0xcfe0ee, 0x8c8672, 0.85));
 const sun = new THREE.DirectionalLight(0xfff1de, 2.3); scene.add(sun, sun.target); sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.4;
+sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.8;
 let sunVec = new THREE.Vector3();
 
 function setSun() {
@@ -133,7 +133,7 @@ function setSun() {
   updateShadow();
 }
 function updateShadow() {
-  const d = camera.position.distanceTo(controls.target), s = walk.on ? 90 : THREE.MathUtils.clamp(d * 0.9, 40, 1300), c = sun.shadow.camera;
+  const d = camera.position.distanceTo(controls.target), s = walk.on ? 90 : THREE.MathUtils.clamp(d * 0.6, 40, 260), c = sun.shadow.camera;
   sun.target.position.copy(controls.target); sun.position.copy(controls.target).addScaledVector(sunVec, s * 3 + 300);
   c.left = -s; c.right = s; c.top = s; c.bottom = -s; c.near = 1; c.far = s * 8 + 700; c.updateProjectionMatrix();
 }
