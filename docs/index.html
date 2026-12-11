@@ -1,0 +1,439 @@
+<title>Ephesos 3D</title>
+<meta name="claude:search" content="Interaktiver 3D-Viewer der antiken Stadt Ephesos in der römischen Kaiserzeit. Man dreht und zoomt das Modell, springt zu Monumenten wie Celsus-Bibliothek, Großem Theater und Arkadiane und schaltet Bäume, Häuser, Schatten und Sonnenstand um. Dunkles Blau-Grau als Rahmen, helles Stadtmodell in Marmorfarben. Ähnlich einem Archäologie-Modellviewer auf Basis von glTF.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: Vollbild-Szene, links Ansichtenliste (schmal: unten als Leiste), oben links Titel, rechts oben Optionen */
+:root{--bg:#dfe6ea;--fg:#16262d;--muted:#52666f;--accent:#17697a;--accent-fg:#ffffff;--panel:rgba(247,249,250,.9);--line:rgba(22,38,45,.16);--ok:#17697a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1f;--fg:#e4eef1;--muted:#97aab2;--accent:#62bccb;--accent-fg:#0b1519;--panel:rgba(16,27,32,.88);--line:rgba(228,238,241,.18);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a1f;--fg:#e4eef1;--muted:#97aab2;--accent:#62bccb;--accent-fg:#0b1519;--panel:rgba(16,27,32,.88);--line:rgba(228,238,241,.18);color-scheme:dark}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+canvas#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#ui{position:fixed;inset:0;pointer-events:none;padding-block:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,260px) 1fr minmax(0,260px);grid-template-rows:auto 1fr auto;gap:12px}
+#ui>*{pointer-events:auto;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#title{grid-column:1/3;grid-row:1;align-self:start;justify-self:start;padding:10px 14px;pointer-events:none}
+#title h1{margin:0;font:600 22px/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:.01em}
+#title p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+#views{grid-column:1;grid-row:2;align-self:start;max-height:100%;overflow-y:auto;padding:8px}
+#views h2{margin:8px 8px 4px;font:600 11px/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+#views button{display:block;width:100%;text-align:left;font:inherit;color:var(--fg);background:none;border:0;border-radius:7px;padding:7px 9px;cursor:pointer}
+#views button:hover{background:var(--line)}
+#views button[aria-current="true"]{background:var(--accent);color:var(--accent-fg);font-weight:500}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#side{grid-column:3;grid-row:1/3;align-self:start;justify-self:end;width:100%;display:flex;flex-direction:column;gap:10px}
+details.panel{padding:0}
+details.panel>summary{cursor:pointer;list-style:none;padding:9px 12px;font-weight:500;display:flex;justify-content:space-between}
+details.panel>summary::after{content:"+";color:var(--muted)}
+details.panel[open]>summary::after{content:"–"}
+details.panel>div{padding:2px 12px 12px;display:grid;gap:9px}
+label.row{display:flex;align-items:center;gap:9px;cursor:pointer}
+label.sl{display:grid;gap:3px;color:var(--muted);font-size:12.5px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+.note{font-size:12.5px;color:var(--muted);margin:0}
+.note b{color:var(--fg);font-weight:500}
+#hint{grid-column:1/4;grid-row:3;align-self:end;justify-self:center;color:var(--muted);font-size:12px;padding:5px 12px;border-radius:99px;pointer-events:none}
+#loader{position:fixed;inset:0;z-index:20;display:grid;place-content:center;gap:12px;background:var(--bg);text-align:center;padding:24px}
+#loader h2{margin:0;font:600 26px "Space Grotesk",Inter,sans-serif}
+#bar{width:min(320px,70vw);height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:0 auto}
+#bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
+#loader p{margin:0;color:var(--muted);font-size:13px}
+.btn{font:inherit;font-weight:500;border:0;border-radius:8px;padding:9px 12px;background:var(--accent);color:var(--accent-fg);cursor:pointer;width:100%}
+.btn.sec{background:none;color:var(--fg);border:1px solid var(--line)}
+#walkp{display:none;gap:8px}
+body.walk #walkp{display:grid}body.walk #orbitp{display:none}
+#pad{position:fixed;left:max(20px,env(safe-area-inset-left,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));width:128px;height:128px;border-radius:50%;border:2px solid var(--line);background:var(--panel);display:none;touch-action:none;z-index:5}
+#pad i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--accent);opacity:.85;pointer-events:none}
+#jump{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));width:68px;height:68px;border-radius:50%;border:2px solid var(--line);background:var(--panel);color:var(--fg);font:600 13px Inter,sans-serif;display:none;touch-action:none;z-index:5}
+body.walk.touch #pad,body.walk.touch #jump{display:block}
+@media (max-width:760px){
+ body.walk #views{display:none}
+ #ui{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto}
+ #title{grid-column:1;grid-row:1}
+ #side{grid-column:1;grid-row:2;justify-self:stretch;flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+ #side details{flex:1 1 140px;min-width:0}
+ #views{grid-column:1;grid-row:4;align-self:end;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px;max-height:none}
+ #views h2{display:none}
+ #views button{width:auto;white-space:nowrap;border:1px solid var(--line);flex:none}
+ #hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){#bar i{transition:none}}
+</style>
+
+<canvas id="stage" tabindex="0" aria-label="3D-Modell der Stadt Ephesos"></canvas>
+<div id="ui">
+  <div id="title" class="panel"><h1>Ephesos</h1><p>Römische Kaiserzeit, ca. 130–160 n. Chr.</p></div>
+  <nav id="views" class="panel" aria-label="Ansichten"></nav>
+  <div id="side">
+    <div class="panel" style="padding:10px">
+      <div id="orbitp"><button class="btn" id="bWalk" type="button">Rundgang starten</button></div>
+      <div id="walkp">
+        <button class="btn sec" id="bPers" type="button">Ansicht: 3. Person</button>
+        <button class="btn sec" id="bExit" type="button">Rundgang beenden</button>
+        <p class="note">WASD / Pfeile: gehen · Shift: rennen · Leertaste: springen · Ziehen: umsehen · Mausrad: Abstand · V: Perspektive. Ein Klick auf eine Ansicht links setzt dich dorthin.</p>
+      </div>
+    </div>
+    <details class="panel" open><summary>Anzeige</summary><div>
+      <label class="row"><input type="checkbox" id="tTrees" checked> Bäume</label>
+      <label class="row"><input type="checkbox" id="tHouses" checked> Wohnhäuser (schematisch)</label>
+      <label class="row"><input type="checkbox" id="tRoof" checked> Dächer</label>
+      <label class="row"><input type="checkbox" id="tMauer" checked> Stadtmauer (angenommen)</label>
+      <label class="row"><input type="checkbox" id="tTex" checked> Texturen</label>
+      <label class="row"><input type="checkbox" id="tShadow"> Schatten</label>
+      <label class="sl">Sonne: Richtung <span id="vAz"></span><input type="range" id="sAz" min="0" max="360" value="235"></label>
+      <label class="sl">Sonne: Höhe <span id="vEl"></span><input type="range" id="sEl" min="5" max="80" value="42"></label>
+    </div></details>
+    <details class="panel"><summary>Hinweise zum Modell</summary><div>
+      <p class="note"><b>Rekonstruktion nach Maßangaben</b>, kein Bauplan. Rund 30 Monumente sind im Detail modelliert; Wohnhäuser sind Platzhalter.</p>
+      <p class="note">Das Gelände ist ein synthetisches 10-m-Raster. Der Verlauf der Stadtmauer ist angenommen (Kammlinien des Geländes), nicht belegt. Materialien sind vereinfacht.</p>
+    </div></details>
+  </div>
+  <div id="hint" class="panel">Ziehen: drehen · Scrollen / Pinch: zoomen · Rechtsklick / zwei Finger: verschieben</div>
+</div>
+<div id="pad" aria-hidden="true"><i></i></div><button id="jump" type="button" aria-label="Springen">Sprung</button>
+<div id="loader"><h2>Ephesos</h2><div id="bar"><i></i></div><p id="lmsg">Modell wird geladen …</p></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const VIEWS = {"Gesamtstadt": {"p": [-900.0, 950.0, 1100.0], "t": [-0.3, 222.4, 145.5]}, "Stadtkern": {"p": [-420.0, 230.0, 120.0], "t": [225.5, 26.4, -58.7]}, "Hafen": {"p": [-900.0, 260.0, 150.0], "t": [-289.7, 76.9, -139.9]}, "Celsus": {"p": [36.4, 22.7, 1.9], "t": [0.5, 22.2, -0.7]}, "TheaterCavea": {"p": [207.7, 76.0, -278.6], "t": [138.4, 21.4, -231.4]}, "TheaterBuehne": {"p": [138.7, 18.5, -230.4], "t": [109.2, 23.1, -227.8]}, "Hadrian": {"p": [102.8, 27.0, 71.8], "t": [118.4, 29.1, 63.1]}, "Trajan": {"p": [187.5, 37.2, 142.3], "t": [201.5, 38.2, 137.0]}, "Arkadiane": {"p": [-66.5, 24.0, -258.4], "t": [-216.4, 13.9, -254.4]}, "Domitian": {"p": [315.9, 62.0, 332.0], "t": [260.6, 55.7, 309.6]}, "Hafenthermen": {"p": [-151.1, 97.0, -294.1], "t": [-294.5, 19.7, -410.1]}, "Odeon": {"p": [457.7, 68.0, 272.8], "t": [426.8, 54.7, 251.2]}, "Tetragonos": {"p": [29.3, 98.0, -246.4], "t": [-28.3, 22.1, -105.6]}, "Hanghaus": {"p": [147.3, 66.0, 46.2], "t": [80.7, 31.9, 74.5]}, "OdeonInnen": {"p": [430.8, 53.7, 258.7], "t": [428.3, 58.5, 244.5]}, "Stadion": {"p": [8.4, 143.8, -416.9], "t": [171.2, 21.4, -649.3]}, "Vedius": {"p": [215.3, 96.2, -605.9], "t": [311.7, 23.4, -743.7]}, "Ostgymnasium": {"p": [624.6, 120.6, 533.4], "t": [706.8, 58.4, 416.2]}, "Staatsagora": {"p": [298.5, 141.1, 507.1], "t": [412.7, 53.0, 344.1]}, "BasilikaStoa": {"p": [307.2, 141.0, 451.6], "t": [421.4, 54.9, 288.6]}, "Scholastikia": {"p": [119.1, 63.2, -23.3], "t": [131.7, 31.4, 47.7]}, "VariusBad": {"p": [473.8, 85.5, 229.2], "t": [526.8, 56.9, 266.4]}, "Prytaneion": {"p": [311.6, 92.4, 197.8], "t": [377.5, 56.4, 244.2]}, "Mazeus": {"p": [33.3, 37.6, 12.2], "t": [14.9, 21.7, -14.4]}, "Heraklestor": {"p": [247.5, 63.2, 200.0], "t": [269.5, 47.1, 207.6]}, "Magnesisches": {"p": [716.7, 83.8, 498.3], "t": [768.2, 59.4, 482.8]}, "Hafentor": {"p": [-476.5, 28.8, -280.4], "t": [-504.9, 9.9, -252.0]}, "Memmius": {"p": [294.2, 63.4, 212.3], "t": [298.5, 51.4, 236.4]}, "Pollio": {"p": [333.9, 72.0, 301.3], "t": [304.7, 51.5, 280.8]}, "Marienkirche": {"p": [-274.2, 78.2, -457.8], "t": [-184.4, 13.4, -577.2]}, "Stadtmauer": {"p": [-162.4, 396.2, 773.8], "t": [-186.2, 362.2, 839.6]}, "CelsusInnen": {"p": [5.5, 19.5, -1.8], "t": [-8.0, 19.5, -1.8]}};
+const LIST = [
+  ["Übersicht", [["Stadtkern", "Stadtkern"], ["Gesamtstadt", "Gesamtstadt"], ["Hafen", "Hafen und Arkadiane"]]],
+  ["Monumente", [["Celsus", "Celsus-Bibliothek"], ["CelsusInnen", "Celsus-Bibliothek, Innenraum"], ["TheaterCavea", "Großes Theater, Cavea"], ["TheaterBuehne", "Großes Theater, Bühne"],
+    ["Hadrian", "Hadrianstempel"], ["Trajan", "Trajansbrunnen"], ["Arkadiane", "Arkadiane"], ["Domitian", "Domitianstempel"],
+    ["Hafenthermen", "Hafenthermen"], ["Odeon", "Odeon"], ["OdeonInnen", "Odeon, Innenraum"], ["Tetragonos", "Tetragonos-Agora"], ["Hanghaus", "Hanghäuser"]]],
+  ["Weitere Bauten", [["Stadion", "Stadion"], ["Vedius", "Vediusgymnasium"], ["Ostgymnasium", "Ostgymnasium"], ["Staatsagora", "Staatsagora"], ["BasilikaStoa", "Basilika Stoa"],
+    ["Scholastikia", "Scholastikia-Thermen"], ["VariusBad", "Varius-Bad"], ["Prytaneion", "Prytaneion"], ["Memmius", "Memmiusbau"], ["Pollio", "Pollio-Brunnen"],
+    ["Marienkirche", "Marienkirche"], ["Mazeus", "Tor des Mazeus"], ["Heraklestor", "Heraklestor"], ["Magnesisches", "Magnesisches Tor"], ["Hafentor", "Hafentor"], ["Stadtmauer", "Stadtmauer (angenommen)"]]]
+];
+// Blockout-Körper, die nahe Ansichten verdecken würden
+const HIDE = { Celsus: ["EP_11_L", "EP_11_R", "EP_12"], Hadrian: ["EP_11_L", "EP_11_R", "EP_12", "EP_14"], Trajan: ["EP_11_L", "EP_11_R", "EP_12", "EP_14"], Hanghaus: ["EP_14", "EP_11_L", "EP_11_R", "EP_13", "EP_15"] };
+
+const $ = id => document.getElementById(id);
+const canvas = $("stage");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.95;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(); const SKY = new THREE.Color(0xbcd2e2); scene.background = SKY; scene.fog = new THREE.FogExp2(0xc9d9e4, 0.00016);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.4, 14000);
+const controls = new THREE.OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 4; controls.maxDistance = 4200; controls.maxPolarAngle = Math.PI / 2 - 0.02;
+scene.add(new THREE.HemisphereLight(0xcfe0ee, 0x8c8672, 0.85));
+const sun = new THREE.DirectionalLight(0xfff1de, 2.3); scene.add(sun, sun.target);
+sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.4;
+let sunVec = new THREE.Vector3();
+
+function setSun() {
+  const az = THREE.MathUtils.degToRad(+$("sAz").value), el = THREE.MathUtils.degToRad(+$("sEl").value);
+  sunVec.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
+  $("vAz").textContent = $("sAz").value + "°"; $("vEl").textContent = $("sEl").value + "°"; updateShadow();
+}
+function updateShadow() {
+  const d = camera.position.distanceTo(controls.target), s = walk.on ? 90 : THREE.MathUtils.clamp(d * 0.9, 40, 1300), c = sun.shadow.camera;
+  sun.target.position.copy(controls.target); sun.position.copy(controls.target).addScaledVector(sunVec, s * 3 + 300);
+  c.left = -s; c.right = s; c.top = s; c.bottom = -s; c.near = 1; c.far = s * 8 + 700; c.updateProjectionMatrix();
+}
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+
+// ---- Ansichten
+const btns = {}; let current = null, flight = null, hidden = [];
+const nav = $("views");
+for (const [grp, items] of LIST) {
+  const h = document.createElement("h2"); h.textContent = grp; nav.appendChild(h);
+  for (const [key, label] of items) {
+    const b = document.createElement("button"); b.textContent = label; b.type = "button"; b.onclick = () => goTo(key); nav.appendChild(b); btns[key] = b;
+  }
+}
+function goTo(key, instant) {
+  const v = VIEWS[key]; if (!v) return;
+  if (walk.on) { spawnFrom(v); return; }
+  Object.entries(btns).forEach(([k, b]) => b.setAttribute("aria-current", k === key ? "true" : "false"));
+  hidden.forEach(o => o.visible = true); hidden = [];
+  for (const n of HIDE[key] || []) { const o = scene.getObjectByName(n); if (o) { o.visible = false; hidden.push(o); } }
+  current = key; location.hash = key;
+  const to = { p: new THREE.Vector3(...v.p), t: new THREE.Vector3(...v.t) };
+  if (instant || matchMedia("(prefers-reduced-motion: reduce)").matches) { camera.position.copy(to.p); controls.target.copy(to.t); controls.update(); updateShadow(); return; }
+  flight = { t0: performance.now(), dur: 1500, p0: camera.position.clone(), t0v: controls.target.clone(), to };
+  controls.enabled = false;
+}
+function stepFlight(now) {
+  if (!flight) return; let k = Math.min((now - flight.t0) / flight.dur, 1); const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  camera.position.lerpVectors(flight.p0, flight.to.p, e); controls.target.lerpVectors(flight.t0v, flight.to.t, e);
+  if (k >= 1) { flight = null; controls.enabled = true; }
+  updateShadow();
+}
+
+// ---- Laden
+const cat = { baum: [], haus: [], dach: [], mauer: [] };
+const catOf = n => /^Baum/.test(n) ? "baum" : /^Haus[_\d]/.test(n) ? "haus" : /Dach/.test(n) ? "dach" : /^Stadtmauer/.test(n) ? "mauer" : null;
+const COLORS = [[/marble/i, 0xe9e2d3], [/stone/i, 0xd8d2c5], [/blue/i, 0x8d969e]];
+// ---- Triplanare Texturen (Modell hat keine UVs)
+const TEX = { marble: [3.2, 0.9], stone: [2.6, 0.9], brick: [1.2, 1], tile: [1.6, 1], plaster: [3, 0.8], paving: [4, 1], terrain: [18, 0.85], boden: [2.2, 0.9] };
+const texU = { value: 1 }, texLoader = new THREE.TextureLoader(), texCache = {};
+function texFor(kind) {
+  if (!texCache[kind]) { const t = texLoader.load("tex_" + kind + ".jpg"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.encoding = THREE.LinearEncoding; texCache[kind] = t; }
+  return texCache[kind];
+}
+const rCache = {};
+function rFor(kind) {
+  if (!rCache[kind]) { const t = texLoader.load("tex_" + kind + "_r.jpg"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; rCache[kind] = t; }
+  return rCache[kind];
+}
+const nCache = {};
+function nFor(kind) {
+  if (!nCache[kind]) { const t = texLoader.load("tex_" + kind + "_n.jpg"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; nCache[kind] = t; }
+  return nCache[kind];
+}
+function kindOf(n) {
+  if (/^boden_/.test(n)) return "boden";
+  if (/Gelaende|Umland/i.test(n)) return "terrain"; if (/Strasse/i.test(n)) return "paving"; if (/terra/i.test(n)) return "tile"; if (/brick/i.test(n)) return "brick";
+  if (/plaster/i.test(n)) return "plaster"; if (/marble|blue/i.test(n)) return "marble"; if (/stone|^Mat_/i.test(n)) return "stone"; return null;
+}
+function applyTex(m, kind) {
+  const [sc, st] = TEX[kind], tex = texFor(kind);
+  m.onBeforeCompile = sh => {
+    sh.uniforms.tpTex = { value: tex }; sh.uniforms.tpN = { value: nFor(kind) }; sh.uniforms.tpR = { value: rFor(kind) }; sh.uniforms.tpNK = { value: 0.9 }; sh.uniforms.tpS = { value: 1 / sc }; sh.uniforms.tpK = { value: st }; sh.uniforms.tpOn = texU;
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN;")
+      .replace("#include <begin_vertex>", `#include <begin_vertex>
+      vec4 wp4 = vec4(transformed, 1.0); vec3 on_ = objectNormal;
+      #ifdef USE_INSTANCING
+      wp4 = instanceMatrix * wp4; on_ = mat3(instanceMatrix) * on_;
+      #endif
+      wp4 = modelMatrix * wp4; vWP = wp4.xyz; vWN = normalize(mat3(modelMatrix) * on_);`);
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN; uniform sampler2D tpTex, tpN, tpR; uniform float tpS, tpK, tpNK, tpOn;")
+      .replace("#include <map_fragment>", `#include <map_fragment>
+      { vec3 bw = pow(abs(vWN), vec3(4.0)); bw /= (bw.x + bw.y + bw.z + 1e-4);
+        vec3 tc = texture2D(tpTex, vWP.zy * tpS).rgb * bw.x + texture2D(tpTex, vWP.xz * tpS).rgb * bw.y + texture2D(tpTex, vWP.xy * tpS).rgb * bw.z;
+        diffuseColor.rgb *= mix(vec3(1.0), tc, tpK * tpOn); }`)
+      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+      { vec3 bwn = pow(abs(vWN), vec3(4.0)); bwn /= (bwn.x + bwn.y + bwn.z + 1e-4);
+        vec3 nx = texture2D(tpN, vWP.zy * tpS).xyz * 2.0 - 1.0;
+        vec3 ny = texture2D(tpN, vWP.xz * tpS).xyz * 2.0 - 1.0;
+        vec3 nz = texture2D(tpN, vWP.xy * tpS).xyz * 2.0 - 1.0;
+        nx = vec3(nx.xy + vWN.zy, abs(nx.z) * vWN.x);
+        ny = vec3(ny.xy + vWN.xz, abs(ny.z) * vWN.y);
+        nz = vec3(nz.xy + vWN.xy, abs(nz.z) * vWN.z);
+        vec3 wn = normalize(nx.zyx * bwn.x + ny.xzy * bwn.y + nz.xyz * bwn.z);
+        wn = normalize(mix(vWN, wn, tpNK * tpOn));
+        normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz); }`)
+      .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
+      { vec3 bwr = pow(abs(vWN), vec3(4.0)); bwr /= (bwr.x + bwr.y + bwr.z + 1e-4);
+        float rs = texture2D(tpR, vWP.zy * tpS).r * bwr.x + texture2D(tpR, vWP.xz * tpS).r * bwr.y + texture2D(tpR, vWP.xy * tpS).r * bwr.z;
+        roughnessFactor = clamp(roughnessFactor * mix(1.0, rs * 1.6, tpOn), 0.04, 1.0); }`);
+  };
+  m.customProgramCacheKey = () => "tp"; m.needsUpdate = true;
+}
+function prepare(root) {
+  root.updateMatrixWorld(true); const meshes = []; root.traverse(o => { if (o.isMesh) meshes.push(o); });
+  const bodenMats = new Map();
+  meshes.forEach(m => { if (/Boden/i.test(m.name) && !/Strasse/i.test(m.material.name)) {
+    if (!bodenMats.has(m.material)) { const c = m.material.clone(); c.name = "boden_" + m.material.name; bodenMats.set(m.material, c); }
+    m.material = bodenMats.get(m.material); } });
+  const mats = new Set(); meshes.forEach(m => mats.add(m.material));
+  mats.forEach(m => {
+    const n = m.name || ""; for (const [re, c] of COLORS) if (re.test(n)) { m.color.setHex(c); break; }
+    if (/Gelaende|Umland/i.test(n)) { if (/Gelaende/i.test(n)) m.color.setHex(0xffffff); m.roughness = 1; }
+    if (/Wasser/i.test(n)) { m.color.setHex(0x1b6676); m.roughness = 0.08; m.metalness = 0.15; }
+    m.metalness = /gold|Wasser/i.test(n) ? m.metalness : 0; m.needsUpdate = true; const kd = kindOf(n); if (kd && !/Wasser|Zypresse|Olive|Pinie/i.test(n)) applyTex(m, kd);
+  });
+  const groups = new Map();
+  for (const m of meshes) { const key = (catOf(m.name) || "x") + "|" + m.geometry.uuid + "|" + m.material.uuid; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(m); }
+  let inst = 0;
+  for (const arr of groups.values()) {
+    const c = catOf(arr[0].name);
+    if (arr.length < 6) { arr.forEach(m => { m.castShadow = m.receiveShadow = true; if (c) cat[c].push(m); }); continue; }
+    const im = new THREE.InstancedMesh(arr[0].geometry, arr[0].material, arr.length);
+    arr.forEach((m, i) => { im.setMatrixAt(i, m.matrixWorld); m.parent.remove(m); });
+    im.name = arr[0].name; im.instanceMatrix.needsUpdate = true; im.frustumCulled = false; im.castShadow = im.receiveShadow = true; scene.add(im); inst++;
+    if (c) cat[c].push(im);
+  }
+  return { meshes: meshes.length, inst };
+}
+async function load() {
+  let buf;
+  try {
+    const res = await fetch("model.b64.txt"); if (!res.ok) throw new Error(res.status);
+    const total = +res.headers.get("Content-Length") || 4270104;
+    const rd = res.body.getReader(), dec = new TextDecoder(), parts = []; let got = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(dec.decode(value, { stream: true })); got += value.length;
+      $("bar").firstElementChild.style.width = Math.min(90, got / total * 90) + "%"; $("lmsg").textContent = "Modell wird geladen: " + (got / 1048576).toFixed(1) + " MB"; }
+    $("lmsg").textContent = "Modell wird entpackt …";
+    const bin = atob(parts.join("")), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    buf = await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  } catch (e) { console.error(e); $("lmsg").textContent = "Das Modell konnte nicht geladen werden."; return; }
+  $("lmsg").textContent = "Szene wird aufgebaut …"; await new Promise(r => setTimeout(r, 30));
+  new THREE.GLTFLoader().parse(buf, "", gltf => {
+    scene.add(gltf.scene); prepare(gltf.scene); setSun();
+    const start = (location.hash || "").slice(1); goTo(VIEWS[start] ? start : "Stadtkern", true);
+    $("bar").firstElementChild.style.width = "100%"; $("loader").hidden = true;
+  }, err => { $("lmsg").textContent = "Das Modell ist beschädigt oder nicht lesbar."; console.error(err); });
+}
+
+
+// ---- Rundgang (Avatar, 1./3. Person)
+const walk = { on: false, third: true, pos: new THREE.Vector3(), vy: 0, yaw: 0, pitch: -0.15, dist: 4.5, face: 0, speed: 0, phase: 0, grounded: true };
+const keys = {}, joy = { x: 0, y: 0 }; let jumpReq = false, hf = null, terr = [], solids = [];
+const GRID = 2, STEP = 0.6, EYE = 1.65, WATER = 2.4;
+const rc = new THREE.Raycaster(), DOWN = new THREE.Vector3(0, -1, 0), _o = new THREE.Vector3(), _d = new THREE.Vector3();
+const avatar = (() => {
+  const g = new THREE.Group(), M = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
+  const skin = M(0xc79a78), tunic = M(0xe4d9bf), trim = M(0x8a2f2a), hair = M(0x2f2118), sandal = M(0x5a3a22);
+  const add = (geo, mat, x, y, z, p) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; (p || g).add(m); return m; };
+  add(new THREE.CylinderGeometry(0.2, 0.27, 0.85, 12), tunic, 0, 0.98, 0);
+  add(new THREE.CylinderGeometry(0.205, 0.205, 0.07, 12), trim, 0, 1.12, 0);
+  add(new THREE.SphereGeometry(0.115, 14, 10), skin, 0, 1.53, 0);
+  add(new THREE.SphereGeometry(0.12, 14, 8, 0, 6.283, 0, 1.3), hair, 0, 1.55, 0.01);
+  add(new THREE.BoxGeometry(0.03, 0.05, 0.05), skin, 0, 1.51, -0.12);
+  const limb = (x, y, len, r, mat, tip) => { const p = new THREE.Group(); p.position.set(x, y, 0); g.add(p); add(new THREE.CylinderGeometry(r, r * 0.85, len, 8), mat, 0, -len / 2, 0, p); if (tip) add(new THREE.BoxGeometry(0.13, 0.05, 0.22), tip, 0, -len, -0.03, p); return p; };
+  g.legL = limb(-0.09, 0.6, 0.6, 0.07, skin, sandal); g.legR = limb(0.09, 0.6, 0.6, 0.07, skin, sandal);
+  g.armL = limb(-0.27, 1.36, 0.55, 0.05, skin); g.armR = limb(0.27, 1.36, 0.55, 0.05, skin);
+  g.visible = false; scene.add(g); return g;
+})();
+const isVis = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+function setup() {
+  terr = []; scene.traverse(o => { if (o.isMesh && /Gelaende|Terrain/i.test(o.name + " " + ((o.material && o.material.name) || ""))) terr.push(o); });
+  if (!terr.length) { let best = null; scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && (!best || o.geometry.attributes.position.count > best.geometry.attributes.position.count)) best = o; }); terr = [best]; }
+  buildHF(); refreshSolids();
+}
+function buildHF() {
+  let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; const tris = [];
+  for (const m of terr) { m.updateMatrixWorld(true); const e = m.matrixWorld.elements, p = m.geometry.attributes.position, ix = m.geometry.index, n = p.count, W = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); W[i * 3] = e[0] * x + e[4] * y + e[8] * z + e[12]; W[i * 3 + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; W[i * 3 + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
+      x0 = Math.min(x0, W[i * 3]); x1 = Math.max(x1, W[i * 3]); z0 = Math.min(z0, W[i * 3 + 2]); z1 = Math.max(z1, W[i * 3 + 2]); }
+    tris.push([W, ix ? ix.array : null, ix ? ix.count : n]); }
+  const w = Math.ceil((x1 - x0) / GRID) + 1, h = Math.ceil((z1 - z0) / GRID) + 1, data = new Float32Array(w * h).fill(NaN);
+  for (const [W, I, cnt] of tris) for (let t = 0; t < cnt; t += 3) {
+    const a = (I ? I[t] : t) * 3, b = (I ? I[t + 1] : t + 1) * 3, c = (I ? I[t + 2] : t + 2) * 3;
+    const ax = W[a], az = W[a + 2], bx = W[b], bz = W[b + 2], cx = W[c], cz = W[c + 2];
+    const den = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (Math.abs(den) < 1e-9) continue;
+    const i0 = Math.max(0, Math.ceil((Math.min(ax, bx, cx) - x0) / GRID)), i1 = Math.min(w - 1, Math.floor((Math.max(ax, bx, cx) - x0) / GRID));
+    const j0 = Math.max(0, Math.ceil((Math.min(az, bz, cz) - z0) / GRID)), j1 = Math.min(h - 1, Math.floor((Math.max(az, bz, cz) - z0) / GRID));
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const px = x0 + i * GRID, pz = z0 + j * GRID, l1 = ((bz - cz) * (px - cx) + (cx - bx) * (pz - cz)) / den, l2 = ((cz - az) * (px - cx) + (ax - cx) * (pz - cz)) / den, l3 = 1 - l1 - l2;
+      if (l1 >= -1e-4 && l2 >= -1e-4 && l3 >= -1e-4) data[j * w + i] = l1 * W[a + 1] + l2 * W[b + 1] + l3 * W[c + 1];
+    } }
+  hf = { x0, z0, w, h, data };
+}
+function terrainH(x, z) {
+  if (!hf) return NaN; const fx = (x - hf.x0) / GRID, fz = (z - hf.z0) / GRID, i = Math.floor(fx), j = Math.floor(fz); if (i < 0 || j < 0 || i >= hf.w - 1 || j >= hf.h - 1) return NaN;
+  const u = fx - i, v = fz - j, d = hf.data, k = j * hf.w + i, a = d[k], b = d[k + 1], c = d[k + hf.w], e = d[k + hf.w + 1];
+  if (a !== a || b !== b || c !== c || e !== e) return a === a ? a : b === b ? b : c === c ? c : e;
+  return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + e * u) * v;
+}
+function refreshSolids() {
+  solids = []; scene.traverse(o => { if (!o.isMesh || o === avatar || terr.includes(o) || !isVis(o)) return; const n = (o.material && o.material.name) || "";
+    if (/Gelaende|Umland|Wasser/i.test(n) || catOf(o.name) === "baum" || o.parent === avatar || (o.parent && o.parent.parent === avatar)) return; solids.push(o); });
+}
+function groundAt(x, z, y) {
+  const g = terrainH(x, z); if (g !== g) return NaN;
+  const far = STEP + Math.max(0.5, y - g + 0.5);
+  rc.set(_o.set(x, y + STEP, z), DOWN); rc.far = Math.min(far, 80); const hit = rc.intersectObjects(solids, false)[0];
+  return hit ? Math.max(g, hit.point.y) : g;
+}
+function blocked(dx, dz, len) {
+  _d.set(dx, 0, dz).normalize();
+  for (const h of [0.45, 1.35]) { rc.set(_o.set(walk.pos.x, walk.pos.y + h, walk.pos.z), _d); rc.far = 0.38 + len; if (rc.intersectObjects(solids, false).length) return true; }
+  return false;
+}
+function spawnFrom(v) {
+  const p = new THREE.Vector3(...v.p), t = new THREE.Vector3(...v.t);
+  let s = p.distanceTo(t) < 150 ? p : t;
+  if (!(terrainH(s.x, s.z) > WATER + 0.3)) s = new THREE.Vector3(...VIEWS.Celsus.p);
+  walk.pos.set(s.x, terrainH(s.x, s.z), s.z); walk.pos.y = Math.max(walk.pos.y, groundAt(s.x, s.z, walk.pos.y + 3) || 0); walk.vy = 0;
+  const f = t.clone().sub(p); walk.yaw = Math.atan2(-f.x, -f.z); walk.face = walk.yaw; walk.pitch = -0.12;
+}
+function startWalk() {
+  hidden.forEach(o => o.visible = true); hidden = []; flight = null;
+  if (!hf) { $("lmsg").textContent = "Gelände wird vorbereitet …"; $("loader").hidden = false; }
+  setTimeout(() => {
+    if (!hf) setup(); else refreshSolids();
+    walk.on = true; document.body.classList.add("walk"); controls.enabled = false;
+    camera.fov = 70; camera.near = 0.25; camera.updateProjectionMatrix(); camera.rotation.order = "YXZ";
+    spawnFrom(current && VIEWS[current] ? { p: camera.position.toArray(), t: controls.target.toArray() } : VIEWS.Celsus);
+    Object.values(btns).forEach(b => b.setAttribute("aria-current", "false"));
+    avatar.visible = walk.third; $("hint").textContent = "WASD gehen · Shift rennen · Leertaste springen · Ziehen umsehen · V Perspektive"; $("loader").hidden = true; canvas.focus();
+  }, 30);
+}
+function endWalk() {
+  walk.on = false; document.body.classList.remove("walk"); avatar.visible = false; camera.fov = 45; camera.near = 0.4; camera.updateProjectionMatrix();
+  controls.target.set(walk.pos.x, walk.pos.y + 1, walk.pos.z); camera.position.set(walk.pos.x + Math.sin(walk.yaw) * 40, walk.pos.y + 28, walk.pos.z + Math.cos(walk.yaw) * 40);
+  controls.enabled = true; controls.update(); updateShadow(); $("hint").textContent = "Ziehen: drehen · Scrollen / Pinch: zoomen · Rechtsklick / zwei Finger: verschieben";
+}
+function setPers(third) { walk.third = third; avatar.visible = walk.on && third; $("bPers").textContent = "Ansicht: " + (third ? "3. Person" : "1. Person"); }
+function stepWalk(dt) {
+  const run = keys.ShiftLeft || keys.ShiftRight, spd = run ? 9 : 4;
+  let ix = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + joy.x, iy = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - joy.y;
+  const mag = Math.hypot(ix, iy); if (mag > 1) { ix /= mag; iy /= mag; }
+  const sy = Math.sin(walk.yaw), cy = Math.cos(walk.yaw);
+  let mx = -sy * iy + cy * ix, mz = -cy * iy - sy * ix, sp = Math.hypot(mx, mz) * spd * (joy.x || joy.y ? 1 : 1);
+  const p = walk.pos, old = p.y;
+  if (sp > 0.01) {
+    const len = sp * dt, ox = p.x, oz = p.z, tx = mx * dt * spd, tz = mz * dt * spd;
+    const tryMove = (dx, dz) => { if (!dx && !dz) return; const nx = p.x + dx, nz = p.z + dz; if (blocked(dx, dz, Math.hypot(dx, dz))) return;
+      const th = terrainH(nx, nz), th0 = terrainH(p.x, p.z); if (th !== th || th < WATER && th < th0) return; if ((th - th0) / Math.hypot(dx, dz) > 1.3 && th > p.y + 0.3) return;
+      const g = groundAt(nx, nz, p.y); if (g !== g || g > p.y + STEP + 0.05) return; p.x = nx; p.z = nz; };
+    tryMove(tx, tz); if (p.x === ox && p.z === oz) { tryMove(tx, 0); tryMove(0, tz); }
+    walk.speed = Math.hypot(p.x - ox, p.z - oz) / dt;
+    if (walk.third && walk.speed > 0.3) { const a = Math.atan2(-mx, -mz); let d = a - walk.face; d = Math.atan2(Math.sin(d), Math.cos(d)); walk.face += d * Math.min(1, dt * 12); }
+  } else walk.speed = 0;
+  const g = groundAt(p.x, p.z, p.y);
+  if (g === g) {
+    if (walk.grounded && jumpReq) { walk.vy = 6; walk.grounded = false; }
+    if (walk.grounded) { p.y += (g - p.y) * Math.min(1, dt * (g > p.y ? 25 : 14)); if (p.y - g > 0.8) walk.grounded = false; if (Math.abs(p.y - g) < 0.02) p.y = g; }
+    else { walk.vy -= 18 * dt; p.y += walk.vy * dt; if (p.y <= g && walk.vy <= 0) { p.y = g; walk.vy = 0; walk.grounded = true; } }
+  }
+  jumpReq = false;
+  walk.phase += walk.speed * dt * 2.4; const sw = Math.sin(walk.phase) * 0.75 * Math.min(1, walk.speed / 4);
+  avatar.legL.rotation.x = sw; avatar.legR.rotation.x = -sw; avatar.armL.rotation.x = -sw * 0.8; avatar.armR.rotation.x = sw * 0.8;
+  const bob = Math.abs(Math.sin(walk.phase)) * 0.045 * Math.min(1, walk.speed / 4);
+  avatar.position.set(p.x, p.y + bob, p.z); avatar.rotation.y = walk.face; avatar.rotation.z = Math.sin(walk.phase) * 0.03 * Math.min(1, walk.speed / 4);
+  const cp = Math.cos(walk.pitch), dx = -sy * cp, dy = Math.sin(walk.pitch), dz = -cy * cp;
+  if (walk.third) {
+    const hx = p.x, hy = p.y + 1.5, hz = p.z; let cx = hx - dx * walk.dist, cyy = hy - dy * walk.dist, cz = hz - dz * walk.dist; const th = terrainH(cx, cz); if (th === th) cyy = Math.max(cyy, th + 0.5);
+    const from = new THREE.Vector3(hx, hy, hz), to = new THREE.Vector3(cx, cyy, cz), dir = to.clone().sub(from), dist = dir.length(); dir.normalize();
+    rc.set(from, dir); rc.far = dist; const hit = rc.intersectObjects(solids, false)[0];
+    if (hit && hit.distance < dist) to.copy(from).addScaledVector(dir, Math.max(0.5, hit.distance - 0.3));
+    camera.position.copy(to); camera.lookAt(hx, hy, hz);
+  } else { camera.position.set(p.x, p.y + EYE, p.z); camera.rotation.set(walk.pitch, walk.yaw, 0, "YXZ"); }
+  controls.target.set(p.x, p.y + 1, p.z); updateShadow();
+}
+// Eingaben
+addEventListener("keydown", e => { if (!walk.on) return; keys[e.code] = true; if (e.code === "Space") jumpReq = true; if (e.code === "KeyV") setPers(!walk.third); if (e.code === "Escape") endWalk();
+  if (/^(Space|Arrow)/.test(e.code) && !/INPUT/.test(e.target.tagName)) e.preventDefault(); });
+addEventListener("keyup", e => { keys[e.code] = false; });
+addEventListener("blur", () => { for (const k in keys) keys[k] = false; });
+let look = null;
+canvas.addEventListener("pointerdown", e => { if (!walk.on) return; look = { id: e.pointerId, x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); canvas.focus(); });
+canvas.addEventListener("pointermove", e => { if (!walk.on || !look || e.pointerId !== look.id) return; walk.yaw -= (e.clientX - look.x) * 0.005; walk.pitch = THREE.MathUtils.clamp(walk.pitch - (e.clientY - look.y) * 0.004, -1.3, 1.3); look.x = e.clientX; look.y = e.clientY; });
+const endLook = e => { if (look && e.pointerId === look.id) look = null; }; canvas.addEventListener("pointerup", endLook); canvas.addEventListener("pointercancel", endLook);
+canvas.addEventListener("wheel", e => { if (!walk.on) return; e.preventDefault(); walk.dist = THREE.MathUtils.clamp(walk.dist * (1 + Math.sign(e.deltaY) * 0.1), 2, 14); }, { passive: false });
+const pad = $("pad"); let padId = null;
+function padMove(e) { const r = pad.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, m = Math.min(1, Math.hypot(x, y) / 50), a = Math.atan2(y, x);
+  joy.x = Math.cos(a) * m; joy.y = Math.sin(a) * m; pad.firstElementChild.style.transform = `translate(${joy.x * 40}px,${joy.y * 40}px)`; }
+pad.addEventListener("pointerdown", e => { padId = e.pointerId; pad.setPointerCapture(e.pointerId); padMove(e); e.stopPropagation(); });
+pad.addEventListener("pointermove", e => { if (e.pointerId === padId) padMove(e); });
+const padEnd = e => { if (e.pointerId === padId) { padId = null; joy.x = joy.y = 0; pad.firstElementChild.style.transform = ""; } }; pad.addEventListener("pointerup", padEnd); pad.addEventListener("pointercancel", padEnd);
+$("jump").addEventListener("pointerdown", e => { jumpReq = true; e.preventDefault(); });
+if (matchMedia("(pointer:coarse)").matches) document.body.classList.add("touch");
+$("bWalk").onclick = startWalk; $("bExit").onclick = endWalk; $("bPers").onclick = e => { setPers(!walk.third); canvas.focus(); };
+
+$("tTrees").onchange = e => cat.baum.forEach(o => o.visible = e.target.checked);
+$("tHouses").onchange = e => { cat.haus.forEach(o => o.visible = e.target.checked); if (walk.on) refreshSolids(); };
+$("tRoof").onchange = e => { cat.dach.forEach(o => o.visible = e.target.checked); if (walk.on) refreshSolids(); };
+$("tMauer").onchange = e => { cat.mauer.forEach(o => o.visible = e.target.checked); if (walk.on) refreshSolids(); };
+$("tTex").onchange = e => { texU.value = e.target.checked ? 1 : 0; };
+$("tShadow").onchange = e => { sun.castShadow = e.target.checked; };
+$("sAz").oninput = setSun; $("sEl").oninput = setSun;
+controls.addEventListener("change", () => { if (!flight) updateShadow(); });
+addEventListener("hashchange", () => { const k = location.hash.slice(1); if (VIEWS[k] && k !== current) goTo(k); });
+$("loader").hidden = false; setSun();
+let lastT = 0;
+(function loop(now) { requestAnimationFrame(loop); now = now || 0; const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; stepFlight(now); if (walk.on) stepWalk(dt); else if (controls.enabled) controls.update(); renderer.render(scene, camera); })();
+load();
+</script>
