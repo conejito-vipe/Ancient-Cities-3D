@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Ephesos 3D</title>
 <meta name="claude:search" content="Interaktiver 3D-Viewer der antiken Stadt Ephesos in der römischen Kaiserzeit. Man dreht und zoomt das Modell, springt zu Monumenten wie Celsus-Bibliothek, Großem Theater und Arkadiane und schaltet Bäume, Häuser, Schatten und Sonnenstand um. Dunkles Blau-Grau als Rahmen, helles Stadtmodell in Marmorfarben. Ähnlich einem Archäologie-Modellviewer auf Basis von glTF.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -107,6 +108,7 @@ body.walk #geo{bottom:46px}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Sky.js"></script>
 <div id="geo"><div id="geoTxt"></div><button id="geoCopy" type="button">Position kopieren</button></div>
 <canvas id="mini" width="340" height="340"></canvas>
 <div id="scale"><div class="bar" id="scBar"></div><span id="scTxt"></span></div>
@@ -130,19 +132,28 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPrefere
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-const scene = new THREE.Scene(); const SKY = new THREE.Color(0xbcd2e2); scene.background = SKY; scene.fog = new THREE.FogExp2(0xc9d9e4, 0.00016);
+const scene = new THREE.Scene(); const SKY = new THREE.Color(0xbcd2e2); scene.background = null; scene.fog = new THREE.FogExp2(0xc9d9e4, 0.00016);
 const camera = new THREE.PerspectiveCamera(45, 1, 0.4, 14000);
 const controls = new THREE.OrbitControls(camera, canvas);
 controls.enableZoom = false; controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 0.02; controls.maxDistance = 4200; controls.maxPolarAngle = Math.PI / 2 - 0.02;
-scene.add(new THREE.HemisphereLight(0xcfe0ee, 0x8c8672, 1.1));
+scene.add(new THREE.HemisphereLight(0xcfe0ee, 0x8c8672, 0.8));
 const sun = new THREE.DirectionalLight(0xfff1de, 2.3); scene.add(sun, sun.target); sun.castShadow = true;
 sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.8;
 let sunVec = new THREE.Vector3();
 
+// ---- Himmel (prozeduraler Preetham-Himmel) + daraus abgeleitetes Umgebungslicht
+const skyMesh = new THREE.Sky(); skyMesh.scale.setScalar(12000); scene.add(skyMesh);
+const ENV_K = 0.3;
+let skyBuilt = false;
+function buildSky() {
+  if (skyBuilt) return; skyBuilt = true;
+  const u = skyMesh.material.uniforms; u.turbidity.value = 1.2; u.rayleigh.value = 3.5; u.mieCoefficient.value = 0.004; u.mieDirectionalG.value = 0.8; u.sunPosition.value.copy(sunVec);
+  try { const sc = new THREE.Scene(), sk = skyMesh.clone(); sk.material = skyMesh.material; sc.add(sk); const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(sc, 0, 1, 30000).texture; pm.dispose(); } catch (err) { console.warn("Umgebungslicht nicht verfügbar", err); }
+}
 function setSun() {
   const az = THREE.MathUtils.degToRad(180), el = THREE.MathUtils.degToRad(70);   // Sonne fest: Mittag (12 Uhr), hoch im Süden
   sunVec.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
-  updateShadow();
+  updateShadow(); buildSky();
 }
 function updateShadow() {
   const d = camera.position.distanceTo(controls.target), s = walk.on ? 90 : THREE.MathUtils.clamp(d * 0.6, 40, 260), c = sun.shadow.camera;
@@ -190,7 +201,7 @@ const cat = { baum: [], haus: [], dach: [], mauer: [] };
 const catOf = n => /^Baum/.test(n) ? "baum" : /^Haus[_\d]/.test(n) ? "haus" : /Dach/.test(n) ? "dach" : /^Stadtmauer/.test(n) ? "mauer" : null;
 const COLORS = [[/marble/i, 0xe9e2d3], [/stone/i, 0xd8d2c5], [/blue/i, 0x8d969e]];
 // ---- Triplanare Texturen (Modell hat keine UVs)
-const TEX = { marble: [3.2, 0.9], stone: [2.6, 0.9], brick: [1.2, 1], tile: [1.6, 1], plaster: [3, 0.8], paving: [4, 1], terrain: [18, 0.55], boden: [2.2, 0.9] };
+const TEX = { marble: [2.2, 1], stone: [2.0, 1], brick: [1.0, 1], tile: [1.4, 1], plaster: [2.5, 0.95], paving: [2.2, 1], terrain: [7, 1], boden: [2.0, 1] };   // [Kachelgröße in m, Stärke] (ambientCG, CC0)
 const texU = { value: 1 }, texLoader = new THREE.TextureLoader(), texCache = {};
 function loadTex(url, fill) {
   const t = texLoader.load(url, undefined, undefined, () => { const c = document.createElement("canvas"); c.width = c.height = 2; const x = c.getContext("2d"); x.fillStyle = fill; x.fillRect(0, 0, 2, 2); t.image = c; t.needsUpdate = true; });
@@ -230,7 +241,7 @@ function applyTex(m, kind) {
       .replace("#include <map_fragment>", `#include <map_fragment>
       { vec3 bw = pow(abs(vWN), vec3(4.0)); bw /= (bw.x + bw.y + bw.z + 1e-4);
         vec3 tc = texture2D(tpTex, vWP.zy * tpS).rgb * bw.x + texture2D(tpTex, vWP.xz * tpS).rgb * bw.y + texture2D(tpTex, vWP.xy * tpS).rgb * bw.z;
-        diffuseColor.rgb *= mix(vec3(1.0), tc, tpK * tpOn); }`)
+        tc = pow(tc, vec3(2.2)); diffuseColor.rgb *= mix(vec3(1.0), tc, tpK * tpOn); }`)
       .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
       { vec3 bwn = pow(abs(vWN), vec3(4.0)); bwn /= (bwn.x + bwn.y + bwn.z + 1e-4);
         vec3 nx = texture2D(tpN, vWP.zy * tpS).xyz * 2.0 - 1.0;
@@ -258,9 +269,9 @@ function prepare(root) {
   const mats = new Set(); meshes.forEach(m => mats.add(m.material));
   mats.forEach(m => {
     const n = m.name || ""; for (const [re, c] of COLORS) if (re.test(n)) { m.color.setHex(c); break; }
-    if (/Gelaende|Umland/i.test(n)) { if (/Gelaende/i.test(n)) m.color.setHex(0xffffff); m.roughness = 1; }
+    if (/Gelaende|Umland/i.test(n)) { if (/Gelaende/i.test(n)) m.color.setHex(0xcfd0b4); m.roughness = 1; }
     if (/Wasser/i.test(n)) { m.color.setHex(0x1b6676); m.roughness = 0.08; m.metalness = 0.15; }
-    m.metalness = /gold|Wasser/i.test(n) ? m.metalness : 0; m.needsUpdate = true; const kd = kindOf(n); if (kd && !/Wasser|Zypresse|Olive|Pinie/i.test(n)) applyTex(m, kd);
+    m.envMapIntensity = ENV_K; m.metalness = /gold|Wasser/i.test(n) ? m.metalness : 0; m.needsUpdate = true; const kd = kindOf(n); if (kd && /^(tile|brick|paving|boden|plaster)$/.test(kd)) m.color.setHex(0xffffff); if (kd && !/Wasser|Zypresse|Olive|Pinie/i.test(n)) applyTex(m, kd);
   });
   const groups = new Map();
   for (const m of meshes) { const key = (catOf(m.name) || "x") + "|" + m.geometry.uuid + "|" + m.material.uuid; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(m); }
@@ -289,7 +300,7 @@ async function load() {
   } catch (e) { console.error(e); $("lmsg").textContent = "Das Modell konnte nicht geladen werden."; return; }
   $("lmsg").textContent = "Szene wird aufgebaut …"; await new Promise(r => setTimeout(r, 30));
   new THREE.GLTFLoader().parse(buf, "", gltf => {
-    scene.add(gltf.scene); prepare(gltf.scene); setSun();
+    scene.add(gltf.scene); prepare(gltf.scene); setSun(); setup();
     const start = (location.hash || "").slice(1); goTo(VIEWS[start] ? start : "Stadtkern", true);
     $("bar").firstElementChild.style.width = "100%"; $("loader").hidden = true;
   }, err => { $("lmsg").textContent = "Das Modell ist beschädigt oder nicht lesbar."; console.error(err); });
@@ -520,6 +531,6 @@ controls.addEventListener("change", () => { if (!flight) updateShadow(); });
 addEventListener("hashchange", () => { const k = location.hash.slice(1); if (VIEWS[k] && k !== current) goTo(k); });
 $("loader").hidden = false; setSun();
 let lastT = 0;
-(function loop(now) { requestAnimationFrame(loop); now = now || 0; const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; stepFlight(now); if (walk.on) stepWalk(dt); else if (controls.enabled) { controls.update(); keepAbove(); const dd = camera.position.distanceTo(controls.target), nn = dd < 1.5 ? 0.01 : dd < 15 ? 0.05 : dd < 120 ? 0.4 : 1.2; if (camera.near !== nn) { camera.near = nn; camera.updateProjectionMatrix(); } } if (!walk.on) updateScale(); updateGeo(); renderer.render(scene, camera); })();
+(function loop(now) { requestAnimationFrame(loop); now = now || 0; const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; stepFlight(now); if (walk.on) stepWalk(dt); else if (controls.enabled) { controls.update(); keepAbove(); const dd = camera.position.distanceTo(controls.target), nn = dd < 1.5 ? 0.01 : dd < 15 ? 0.05 : dd < 120 ? 0.4 : 1.2; if (camera.near !== nn) { camera.near = nn; camera.updateProjectionMatrix(); } } if (!walk.on) updateScale(); updateGeo(); skyMesh.position.copy(camera.position); renderer.render(scene, camera); })();
 load();
 </script>
