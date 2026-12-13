@@ -7,7 +7,7 @@ for o in list(bpy.data.objects):
     if o.name.startswith("Mazeus_Kolonnade") or o.name.startswith("Mazeus_Anschluss"): bpy.data.objects.remove(o, do_unlink=True)
 V=lambda a:Vector(a)
 Wl=[V(p) for p in [(17.9,-1.7),(22.8,5.0),(23.7,8.6),(24.6,12.6)]]   # Wandlinie (Innenkante)
-Cl=[V(p) for p in [(15.8,-5.2),(20.6,3.0),(22.2,8.4),(20.3,13.2)]]   # Gebaelk-/Saeulenlinie
+Cl=[V(p) for p in [(15.8,-5.2),(19.2,5.8),(19.5,9.0),(20.3,13.2)]]   # Gebaelk-/Saeulenlinie
 WT=[24.1,23.8,23.4,23.1]            # Wandoberkante
 FL=[17.0,16.8,16.6,16.4]            # Boden
 Wo=[]
