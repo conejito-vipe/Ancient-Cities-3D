@@ -26,6 +26,13 @@ button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(-
 @media (max-width:640px){#title{max-width:calc(100vw - 24px)}#opts{top:auto;bottom:62px;right:12px}}
 #motiv { position: fixed; left: 16px; bottom: 16px; max-width: min(90vw, 420px); }
 #opts .hint { font-size: 12px; opacity: .8; margin: 6px 0 0; }
+@media (max-width:640px){
+  #views{left:8px;right:8px;bottom:8px;transform:none;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  #views button{font-size:13px;padding:6px 4px}
+  #opts{top:auto;bottom:178px;left:8px;right:8px;font-size:12.5px}
+  #motiv{bottom:178px;left:8px;right:8px;max-width:none;font-size:13px}
+  #title p{font-size:12px}
+}
 </style>
 </head>
 <body>
