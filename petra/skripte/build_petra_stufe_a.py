@@ -353,6 +353,50 @@ def add_cliffs():
     cliff_block("PET_Felsrahmen_Theater", 300.0, 430.0, -520.0, -452.0, 55.0, 7)
 
 
+def add_reliefs():
+    """Stufe B, Reliefs und Gliederung. Belegt sind: Nischen und Fassadengliederung an Petra-Felsfassaden (Fotos),
+    korinthische Ordnung (Khazneh, Qasr al-Bint), Fresken-Nischen an der Bühnenrückwand (Lonely Planet),
+    Pilaster und Giebel an den Königsgräbern (Madain). Die Anordnung im Einzelnen ist Schätzung (Konfidenz C).
+    """
+    rl = Mesh()
+    # Khazneh: Gesims und Nischen rechts/links der Tholos
+    x, y, az = 682.21, -699.3, 315
+    b = ground(x, y)
+    for u in (-9.0, 9.0):
+        p, q = rot(u, -3.2, az)
+        rl.box(x + p, y + q, b + 26.0, 2.0, 0.8, 4.0, az)           # Nische (vertieft dargestellt)
+    p, q = rot(0, -3.4, az)
+    rl.box(x + p, y + q, b + 20.8, 24.9, 0.6, 0.6, az)               # Fries-Gesims
+    # Ad-Deir: Gesimse und Nischen seitlich des Portals
+    x, y, az = -1143.41, 888.0, 135
+    b = ground(x, y)
+    for u in (-16.0, 16.0):
+        p, q = rot(u, -3.2, az)
+        rl.box(x + p, y + q, b + 20.0, 3.0, 0.8, 5.0, az)           # Nische
+    p, q = rot(0, -3.4, az)
+    rl.box(x + p, y + q, b + 38.0, 47.0, 0.6, 0.8, az)               # Gesims unter Tholos
+    # Qasr al-Bint: Gebälkfries und Eckpilaster
+    x, y, az = -249.82, 77.7, 0
+    b = ground(x, y)
+    rl.box(x, y - 16.2, b + 19.3, 26.0, 0.6, 0.8, 0)                 # Fries
+    for cx in (-13.0, 13.0):
+        for cy in (-13.0, 13.0):
+            rl.box(x + cx, y + cy, b + 3.0, 1.0, 1.0, 19.0, 0)     # Eckpilaster
+    # Königsgräber: Pilaster-Fries und Giebel (je Fassade eine Giebel-Platte)
+    x0, y0, az = 393.95, 111.0, 270
+    for off, w, h in [(0.0, 49.0, 46.0), (-60.0, 26.0, 16.5), (40.0, 27.55, 28.0), (80.0, 25.0, 25.0)]:
+        p, q = rot(off, -6.3, az)
+        bb = ground(x0 + p, y0 + q)
+        rl.box(x0 + p, y0 + q, bb + h, w * 0.7, 1.0, 1.4, az)        # Giebel-Platte
+    # Theater: drei Fresken-Nischen an der Bühnenrückwand (Lonely Planet: frescoed niches)
+    x, y, az = 365.12, -410.7, 330
+    b = ground(x, y)
+    for off in (-7.0, 0.0, 7.0):
+        pp, qq = rot(off, 9.2, az)
+        rl.box(x + pp, y + qq, b + 6.0, 2.6, 0.5, 3.0, az)          # Nische
+    rl.build("PET_Reliefs_Gliederung", "putz")
+
+
 # ------------------------------------------------------------ Szene
 def clear():
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -564,6 +608,7 @@ if __name__ == "__main__":
         clear()
         build_scene()
         add_details()
+        add_reliefs()
         add_cliffs()
         add_lights()
         add_cams()
