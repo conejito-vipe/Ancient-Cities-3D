@@ -1,0 +1,82 @@
+{
+ "marmor_trajanssaeule_roh": [
+  208.0,
+  207.0,
+  197.0
+ ],
+ "granit_pantheon_roh": [
+  149.0,
+  135.0,
+  109.0
+ ],
+ "granit_pantheon_grauwelt": [
+  127.53317293104809,
+  134.0487359431555,
+  132.1884890570823
+ ],
+ "travertin_kolosseum_grauwelt": [
+  181.06905561312752,
+  148.51825299765196,
+  124.99184265609176
+ ],
+ "tint": {
+  "MAT_TRAVERTINE_ROMAN": {
+   "ziel_srgb": [
+    181,
+    149,
+    125
+   ],
+   "textur_mittel_srgb": [
+    165,
+    153,
+    130
+   ],
+   "faktor_linear": [
+    1.223,
+    0.939,
+    0.92
+   ]
+  },
+  "MAT_MARBLE_WHITE_CARRARA": {
+   "ziel_srgb": [
+    208,
+    207,
+    197
+   ],
+   "textur_mittel_srgb": [
+    224,
+    221,
+    215
+   ],
+   "textur": "ambientCG Marble001 (vorher Marble006, Mittel 25/25/25, verworfen)",
+   "faktor_linear": [
+    0.85,
+    0.86,
+    0.82
+   ]
+  },
+  "MAT_MARBLE_COLORED_IMPERIAL": {
+   "ziel_srgb": [
+    128,
+    134,
+    132
+   ],
+   "textur_mittel_srgb": [
+    173,
+    173,
+    182
+   ],
+   "faktor_linear": [
+    0.512,
+    0.57,
+    0.493
+   ]
+  }
+ },
+ "quellen": {
+  "travertin": "Wikimedia Commons, Datei „Colosseo 2020.jpg“ (Messung vom 17.12.2026, Grauwelt-korrigiert)",
+  "carrara": "Wikimedia Commons, Datei „Trajan column (Rome) September 2015-1.jpg“, sonnige Schaftflächen, ohne Korrektur",
+  "granit": "Wikimedia Commons, Datei „Pantheon Rome exterior 2015.JPG“, Säulenschäfte der Vorhalle, Grauwelt über die Fassade",
+  "hinweis": "Fotos nur zur Farbmessung genutzt, nicht im Repo und nicht verbreitet; Lizenzseiten wegen Drosselung (429) nicht abgerufen. Werte sind Richtwerte: Licht, Verwitterung und Kamera verfälschen die Farbe."
+ }
+}

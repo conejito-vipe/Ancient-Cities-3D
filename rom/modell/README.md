@@ -34,3 +34,8 @@ Bekannte Punkte im Blockout:
 - Palatin: Aula Regia als offener Schnitt (Wände 2 m, Boden, zwei Säulenreihen zu je 6, Höhe 14 m, RW).
 - Trajansthermen: Außenwand 4 m, Innenhalle mit Säulenraster 30 m (9 × 11 Säulen, Höhe 10 m, RW). Gesamthöhe weiter nicht belegt.
 - Viewer-Gelände-Textur: ambientCG Ground037 (CC0), nur im Viewer; das Blender-Modell behält MAT_BASALT_SELCIO_PAVEMENT.
+
+## Stufe D (Dächer und Farben)
+- Dächer als Annahme (`_RW`): Satteldach über Basilica Ulpia (First 9 m über Traufe in 20 m) und Aula Regia (First 6 m). Im Viewer abschaltbar, in den Innenansichten ausgeblendet.
+- Palatin: Palastblock in vier Flügel um einen Hof geteilt (Annahme), damit die Aula Regia nicht im Volumen verschwindet.
+- Farben: Farbfaktoren aus Fotoproben (siehe `daten/recherche/04_materialien.md`). Carrara-Textur von Marble006 (fast schwarz) auf Marble001 umgestellt.

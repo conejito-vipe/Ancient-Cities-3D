@@ -15,7 +15,7 @@ OUT = os.path.normpath(os.path.join(HERE, "..", "modell", "textures"))
 SETS = {
     "MAT_TRAVERTINE_ROMAN": "Travertine001",
     "MAT_BRICK_OPUS_LATERICIUM": "Bricks060",
-    "MAT_MARBLE_WHITE_CARRARA": "Marble006",
+    "MAT_MARBLE_WHITE_CARRARA": "Marble001",   # hell; Marble006 war fast schwarz (Mittel 25/25/25)
     "MAT_MARBLE_COLORED_IMPERIAL": "Marble012",
     "MAT_BASALT_SELCIO_PAVEMENT": "PavingStones141",
     "MAT_PLASTER_ROMAN": "Plaster001",

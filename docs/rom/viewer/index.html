@@ -131,10 +131,10 @@ body.walk #geo{bottom:46px}
 <canvas id="mini" width="340" height="340"></canvas>
 <div id="scale"><div class="bar" id="scBar"></div><span id="scTxt"></span></div>
 <script>
-const VIEWS = {"Gesamtstadt": {"p": [-1300, 1500, 1300], "t": [200, 0, -200]}, "Circus": {"p": [-200, 162.05, 1210], "t": [33, 17.05, 710]}, "Trajansforum": {"p": [-290, 102.0, -166], "t": [-91, 32.0, -396]}, "Palatin": {"p": [-18, 141.12, 527], "t": [182, 66.12, 377]}, "Titusbogen": {"p": [265, 43.08, 260], "t": [265, 26.07, 200]}, "Trajansthermen": {"p": [610, 209.35, 370], "t": [910, 14.35, 70]}, "KolosseumArena": {"p": [537, 22.38, 255], "t": [602, 34.38, 250]}, "PantheonInnen": {"p": [-696.08, 16.7, -663.1], "t": [-696.08, 40.0, -683.1]}, "PalatinInnen": {"p": [167.31, 53.94, 377.4], "t": [192.31, 61.94, 377.4]}, "ThermenInnen": {"p": [790, 17.06, 70], "t": [850, 23.06, 70]}, "BasilicaInnen": {"p": [-141, 26.89, -460], "t": [-51, 34.89, -458]}, "Forum": {"p": [220.0, 52.0, 80.0], "t": [-40.0, 22.0, -20.0]}, "Kolosseum": {"p": [420.0, 38.0, 390.0], "t": [575.0, 32.0, 255.0]}, "Pantheon": {"p": [-560.0, 32.0, -520.0], "t": [-696.0, 24.0, -677.0]}};
+const VIEWS = {"Gesamtstadt": {"p": [-1300, 1500, 1300], "t": [200, 0, -200]}, "Circus": {"p": [-200, 162.05, 1210], "t": [33, 17.05, 710]}, "Trajansforum": {"p": [-290, 102.0, -166], "t": [-91, 32.0, -396]}, "Palatin": {"p": [-18, 141.12, 527], "t": [182, 66.12, 377]}, "Titusbogen": {"p": [265, 43.08, 260], "t": [265, 26.07, 200]}, "Trajansthermen": {"p": [610, 209.35, 370], "t": [910, 14.35, 70]}, "KolosseumArena": {"p": [537, 22.38, 255], "t": [602, 34.38, 250]}, "PantheonInnen": {"p": [-696.08, 16.7, -663.1], "t": [-696.08, 40.0, -683.1]}, "PalatinInnen": {"p": [167.31, 53.89, 377.4], "t": [192.31, 61.89, 377.4]}, "ThermenInnen": {"p": [790, 17.06, 70], "t": [850, 23.06, 70]}, "BasilicaInnen": {"p": [-141, 26.89, -460], "t": [-51, 34.89, -458]}, "Forum": {"p": [220.0, 52.0, 80.0], "t": [-40.0, 22.0, -20.0]}, "Kolosseum": {"p": [420.0, 38.0, 390.0], "t": [575.0, 32.0, 255.0]}, "Pantheon": {"p": [-560.0, 32.0, -520.0], "t": [-696.0, 24.0, -677.0]}};
 const LIST = [["Übersicht", [["Gesamtstadt", "Gesamtstadt"], ["Forum", "Forum Romanum"], ["Circus", "Circus Maximus"]]], ["Monumente", [["Kolosseum", "Kolosseum"], ["KolosseumArena", "Kolosseum, Arena"], ["Pantheon", "Pantheon"], ["PantheonInnen", "Pantheon, Innenraum"], ["Trajansforum", "Trajansforum"], ["BasilicaInnen", "Basilica Ulpia, Innenraum"]]], ["Weitere Bauten", [["Palatin", "Palatin"], ["PalatinInnen", "Palatin, Aula Regia (innen)"], ["Titusbogen", "Titusbogen"], ["Trajansthermen", "Trajansthermen"], ["ThermenInnen", "Trajansthermen, Innenhalle"]]]];
 // Blockout-Körper, die nahe Ansichten verdecken würden
-const HIDE = {};
+const HIDE = {"BasilicaInnen": ["Basilica_Dach_RW"], "PalatinInnen": ["AulaRegia_Dach_RW"]};
 
 const $ = id => document.getElementById(id);
 
@@ -142,7 +142,7 @@ const $ = id => document.getElementById(id);
 const TX = {
   de: { sub: "Römische Kaiserzeit, ca. 100–150 n. Chr.", infoAria: "Hinweise zum Modell", canvasAria: "3D-Modell der Stadt Rom", viewsAria: "Ansichten", jumpAria: "Springen", jump: "Sprung",
     info1: "<b>Rekonstruktion nach Maßangaben aus der Projektdatei</b>, kein Bauplan. Acht Wahrzeichen sind als Volumen mit Details modelliert; Innenräume gibt es für Pantheon, Kolosseum-Arena, Basilica Ulpia, Aula Regia und die Thermen-Innenhalle. Wohnhäuser fehlen.",
-    info2: "Das Gelände beruht auf einem Stützpunkt-Modell (Copernicus GLO-30 ist ein Oberflächenmodell mit Gebäuden und dient nur als Vergleich). Innenräume und unbelegte Maße sind Richtwerte und im Objektnamen mit _RW markiert. Texturen von ambientCG (CC0).",
+    info2: "Das Gelände beruht auf einem Stützpunkt-Modell (Copernicus GLO-30 ist ein Oberflächenmodell mit Gebäuden und dient nur als Vergleich). Innenräume, Dächer von Basilica Ulpia und Aula Regia sowie unbelegte Maße sind Richtwerte und im Objektnamen mit _RW markiert; die Dächer lassen sich abschalten. Texturen von ambientCG (CC0), Farben nach Fotoproben angepasst.",
     info3: "Quellen: Recherche-Paket v5 im Projekt (Maße mit Quellen, Unsicherheiten markiert). Details: <a href='../#sources'>Quellenübersicht</a>.",
     walkStart: "Rundgang starten", walkEnd: "Rundgang beenden", pers3: "Ansicht: 3. Person", pers1: "Ansicht: 1. Person",
     walkNote: "WASD / Pfeile: gehen · Shift: rennen · Leertaste: springen · Ziehen: umsehen · Mausrad: Abstand · V: Perspektive. Ein Klick auf eine Ansicht links setzt dich dorthin.",
@@ -152,7 +152,7 @@ const TX = {
     cam: "Kamera", tgt: "Ziel", look: "Blick", east: "Ost", north: "Nord", height: "Höhe", tilt: "Neigung", copy: "Position kopieren", copied: "Kopiert", pos: "Position:", dirs: ["N", "NO", "O", "SO", "S", "SW", "W", "NW"] },
   en: { sub: "Roman Imperial period, c. AD 100–150", infoAria: "Notes on the model", canvasAria: "3D model of the city of Rome", viewsAria: "Views", jumpAria: "Jump", jump: "Jump",
     info1: "<b>Reconstruction from measurements in the project file</b>, not a building plan. Eight landmarks are modelled as volumes with details; interiors exist for the Pantheon, the Colosseum arena, the Basilica Ulpia, the Aula Regia and the baths' interior hall. Houses are missing.",
-    info2: "The terrain rests on a control-point model (Copernicus GLO-30 is a surface model with buildings and serves only as a comparison). Interiors and unsourced dimensions are estimates, marked _RW in the object names. Textures from ambientCG (CC0).",
+    info2: "The terrain rests on a control-point model (Copernicus GLO-30 is a surface model with buildings and serves only as a comparison). Interiors, the roofs of the Basilica Ulpia and the Aula Regia and unsourced dimensions are estimates, marked _RW in the object names; the roofs can be switched off. Textures from ambientCG (CC0), colours adjusted from photo samples.",
     info3: "Sources: research package v5 in the project (dimensions with sources, uncertainties marked). Details: <a href='../#sources'>source overview</a>.",
     walkStart: "Start walk-through", walkEnd: "End walk-through", pers3: "View: 3rd person", pers1: "View: 1st person",
     walkNote: "WASD / arrows: walk · Shift: run · Space: jump · Drag: look around · Mouse wheel: distance · V: perspective. Clicking a view on the left places you there.",
@@ -252,7 +252,8 @@ const cat = { baum: [], haus: [], dach: [], mauer: [] };
 const catOf = n => /^Baum/.test(n) ? "baum" : /^Haus[_\d]/.test(n) ? "haus" : /Dach/.test(n) ? "dach" : /^Stadtmauer/.test(n) ? "mauer" : null;
 const COLORS = [[/marble/i, 0xe9e2d3], [/stone/i, 0xd8d2c5], [/blue/i, 0x8d969e]];
 // ---- Triplanare Texturen (Modell hat keine UVs)
-const TEX = { marble: [2.2, 1], stone: [2.0, 1], brick: [1.0, 1], tile: [1.4, 1], plaster: [2.5, 0.95], paving: [2.2, 1], terrain: [7, 1], boden: [2.0, 1] };   // [Kachelgröße in m, Stärke] (ambientCG, CC0)
+const TEX = { marble: [2.2, 1], stone: [2.0, 1], brick: [1.0, 1], tile: [1.4, 1], plaster: [2.5, 0.95], paving: [2.2, 1], terrain: [7, 1], boden: [2.0, 1], granite: [2.0, 1] };   // [Kachelgröße in m, Stärke] (ambientCG, CC0)
+const TINT = { stone: [1.10, 0.97, 0.96], marble: [0.93, 0.94, 0.92], granite: [0.74, 0.77, 0.73] };   // Farbfaktoren aus Fotoproben (Richtwerte)
 const texU = { value: 1 }, texLoader = new THREE.TextureLoader(), texCache = {};
 function loadTex(url, fill) {
   const t = texLoader.load(url, undefined, undefined, () => { const c = document.createElement("canvas"); c.width = c.height = 2; const x = c.getContext("2d"); x.fillStyle = fill; x.fillRect(0, 0, 2, 2); t.image = c; t.needsUpdate = true; });
@@ -278,6 +279,7 @@ function kindOf(n) {
   if (/basalt|pavement|Strasse|ROAD_/i.test(n)) return "paving";
   if (/brick|lateric|lehm/i.test(n)) return "brick";
   if (/plaster|putz/i.test(n)) return "plaster";
+  if (/COLORED|granit/i.test(n)) return "granite";
   if (/marble|marmor/i.test(n)) return "marble";
   if (/travert|stone|kalk/i.test(n)) return "stone";
   return null;
@@ -327,7 +329,7 @@ function prepare(root) {
     const n = m.name || ""; for (const [re, c] of COLORS) if (re.test(n)) { m.color.setHex(c); break; }
     if (/Gelaende|Umland/i.test(n)) { if (/Gelaende/i.test(n)) m.color.setHex(0xcfd0b4); m.roughness = 1; }
     if (/Wasser/i.test(n)) { m.color.setHex(0x1b6676); m.roughness = 0.08; m.metalness = 0.15; }
-    m.envMapIntensity = ENV_K; m.metalness = /gold|Wasser|WATER/i.test(n) ? m.metalness : 0; m.needsUpdate = true; const kd = kindOf(n + " " + ((m.material && m.material.name) || "")); if (kd && /^(tile|brick|paving|boden|plaster)$/.test(kd)) m.color.setHex(0xffffff); if (kd && !/Wasser|Zypresse|Olive|Pinie/i.test(n)) applyTex(m, kd);
+    m.envMapIntensity = ENV_K; m.metalness = /gold|Wasser|WATER/i.test(n) ? m.metalness : 0; m.needsUpdate = true; const kd = kindOf(n + " " + ((m.material && m.material.name) || "")); if (kd && /^(tile|brick|paving|boden|plaster)$/.test(kd)) m.color.setHex(0xffffff); if (kd && TINT[kd]) m.color.setRGB(...TINT[kd]); if (kd && !/Wasser|Zypresse|Olive|Pinie/i.test(n)) applyTex(m, kd);
   });
   const groups = new Map();
   for (const m of meshes) { const key = (catOf(m.name) || "x") + "|" + m.geometry.uuid + "|" + m.material.uuid; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(m); }

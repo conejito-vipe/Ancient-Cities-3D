@@ -57,6 +57,19 @@ def fz_min(cx, cy, wx, wy):
 TEX_DIR = os.path.join(OUT, "textures")
 
 
+# Farbfaktoren (linear, multipliziert mit der Farbtextur) aus Fotoproben; Richtwerte
+# Travertin: Kolosseum (Grauwelt-korrigiert), Carrara: Trajanssäule, Buntmarmor/Granit: Pantheon-Vorhalle
+TINT = {
+    "MAT_TRAVERTINE_ROMAN": (1.22, 0.94, 0.92),
+    "MAT_MARBLE_WHITE_CARRARA": (0.85, 0.86, 0.82),
+    "MAT_MARBLE_COLORED_IMPERIAL": (0.51, 0.57, 0.49),
+}
+
+
+def _sock(sockets, ident):
+    return next(x for x in sockets if x.identifier == ident)
+
+
 def material(mid):
     """Material mit CC0-Textur (ambientCG, 512 px), falls vorhanden; sonst Richtwert-Farbe."""
     m = bpy.data.materials.new(mid)
@@ -78,7 +91,16 @@ def material(mid):
         tn = nt.nodes.new("ShaderNodeTexImage")
         tn.image = img
         nt.links.new(mapping.outputs["Vector"], tn.inputs["Vector"])
-        nt.links.new(tn.outputs["Color"], bsdf.inputs[sock])
+        if key == "color" and mid in TINT:
+            mix = nt.nodes.new("ShaderNodeMix")
+            mix.data_type = "RGBA"
+            mix.blend_type = "MULTIPLY"
+            _sock(mix.inputs, "Factor_Float").default_value = 1.0
+            _sock(mix.inputs, "B_Color").default_value = (*TINT[mid], 1.0)
+            nt.links.new(tn.outputs["Color"], _sock(mix.inputs, "A_Color"))
+            nt.links.new(_sock(mix.outputs, "Result_Color"), bsdf.inputs[sock])
+        else:
+            nt.links.new(tn.outputs["Color"], bsdf.inputs[sock])
     nimg = bpy.data.images.load(os.path.join(TEX_DIR, f"{mid}_normal.jpg"))
     nimg.colorspace_settings.name = "Non-Color"
     ntex = nt.nodes.new("ShaderNodeTexImage")
@@ -252,7 +274,12 @@ stadium("Circus_Maximus", x, y, fz_min(x, y, 621, 118), 621.0, 118.0, 20.0, 28.0
 
 # Palatin: Palastkomplex 210 × 160 m, Höhe 24 m (aus JSON, nicht belegt)
 x, y = local("ROM_06")
-box("Palatin_Palaeste", x, y, fz(x, y, 210, 160), 210.0, 160.0, 24.0, "MAT_BRICK_OPUS_LATERICIUM")
+zp = fz(x, y, 210, 160)
+HX, HY = 22.0, 18.0   # halber Hof um die Aula Regia (40 × 32 m plus 2 m Rand), Annahme
+box("Palatin_Palaeste_N", x, y + (80 + HY) / 2, zp, 210.0, 80 - HY, 24.0, "MAT_BRICK_OPUS_LATERICIUM")
+box("Palatin_Palaeste_S", x, y - (80 + HY) / 2, zp, 210.0, 80 - HY, 24.0, "MAT_BRICK_OPUS_LATERICIUM")
+box("Palatin_Palaeste_W", x - (105 + HX) / 2, y, zp, 105 - HX, 2 * HY, 24.0, "MAT_BRICK_OPUS_LATERICIUM")
+box("Palatin_Palaeste_O", x + (105 + HX) / 2, y, zp, 105 - HX, 2 * HY, 24.0, "MAT_BRICK_OPUS_LATERICIUM")
 
 # Titusbogen: 13,5 m breit, 4,75 m tief, 15,4 m hoch, Bogen 5,36 × 8,3 m
 x, y = local("ROM_07")
@@ -365,7 +392,7 @@ for k in range(24):
 
 # Palatin: Aula Regia 40 × 32 m, Höhe 20 m (RW) als Volumen im Palastkomplex
 x, y = local("ROM_06")
-pz = fz(x, y, 40, 32)
+pz = fz(x, y, 210, 160)   # Boden auf Höhe des Palastes (gleiche Basis wie die Flügel)
 PT = 2.0   # Aula Regia: Wände 2 m, Boden, zwei Säulenreihen (RW)
 box("AulaRegia_Wand_N_RW", x, y + 16 - PT / 2, pz, 40.0, PT, 20.0, "MAT_PLASTER_ROMAN")
 box("AulaRegia_Wand_S_RW", x, y - 16 + PT / 2, pz, 40.0, PT, 20.0, "MAT_PLASTER_ROMAN")
@@ -437,6 +464,20 @@ tz = fz(x, y, 330, 340)
 for ix in range(-4, 5):
     for iy in range(-5, 6):
         cyl(f"Trajansthermen_Saeule_{ix:+d}_{iy:+d}_RW", x + ix * 30.0, y + iy * 30.0, tz + 0.3, 1.2, 10.0, "MAT_MARBLE_WHITE_CARRARA", n=8)
+
+# Dächer: Satteldach als Prisma, First in x-Richtung (Neigung und Höhe Annahme, RW)
+def gable(name, cx, cy, z, lx, ly, rise, mid):
+    hx, hy = lx / 2, ly / 2
+    v = [(cx - hx, cy - hy, z), (cx + hx, cy - hy, z), (cx + hx, cy + hy, z), (cx - hx, cy + hy, z),
+         (cx - hx, cy, z + rise), (cx + hx, cy, z + rise)]
+    f = [(0, 3, 2, 1), (0, 1, 5, 4), (2, 3, 4, 5), (0, 4, 3), (1, 2, 5)]
+    return mesh_obj(name, v, f, mid)
+
+
+x, y = local("ROM_04")
+gable("Basilica_Dach_RW", x, y + 92, fz(x, y + 92, 117, 55) + 20.0, 119.0, 57.0, 9.0, "MAT_BRICK_OPUS_LATERICIUM")
+x, y = local("ROM_06")
+gable("AulaRegia_Dach_RW", x, y, fz(x, y, 210, 160) + 20.0, 42.0, 34.0, 6.0, "MAT_BRICK_OPUS_LATERICIUM")
 
 # Normalen einheitlich nach außen (Innenflächen ausgenommen, ihre Richtung ist gesetzt)
 import bmesh

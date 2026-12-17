@@ -21,3 +21,16 @@ Die Hex- und RGB-Werte der sieben JSON-Materialien sind in keiner Quelle belegt.
 ## Vegetation (Literaturhinweise, nicht vollständig geprüft)
 - Pinus pinea und Zypressen in römischen Gärten: Literatur vorhanden, z. B. Bartoli et al. 2024, Plants 13/77 (Villa Montalto) https://mdpi.com/2223-7747/13/1/77 (Inhalt nicht gelesen; Konfidenz mittel-niedrig).
 - Quercus ilex und Laurus nobilis: nicht geprüft.
+
+## Farbmessung, zweite Runde (17.12.2026)
+Messwerte und Faktoren: `04_farbmessung.json`. Alle Werte sind Richtwerte (Licht, Verwitterung, Kamera).
+
+| Material | Fotoquelle (Wikimedia Commons) | Ziel sRGB | Textur | Faktor linear |
+|---|---|---|---|---|
+| Travertin | Colosseo 2020.jpg (Grauwelt) | 181 / 149 / 125 | Travertine001 (165 / 153 / 130) | 1,22 / 0,94 / 0,92 |
+| Carrara-Marmor | Trajan column (Rome) September 2015-1.jpg | 208 / 207 / 197 | Marble001 (224 / 221 / 215) | 0,85 / 0,86 / 0,82 |
+| Buntmarmor/Granit (Pantheon-Säulen) | Pantheon Rome exterior 2015.JPG (Grauwelt Fassade) | 128 / 134 / 132 | Marble012 (173 / 173 / 182) | 0,51 / 0,57 / 0,49 |
+
+- Fehler behoben: Die Carrara-Textur `Marble006` war fast schwarz (Mittel 25 / 25 / 25). Ersetzt durch `Marble001`.
+- Ziegel, Putz und Basalt: keine passenden Fotos gemessen, Werte unverändert.
+- Im Viewer gelten Faktoren im sRGB-Verhältnis (Travertin 1,10 / 0,97 / 0,96; Marmor 0,93 / 0,94 / 0,92; Granit 0,74 / 0,77 / 0,73), weil die Vorlage Texturen ohne sRGB-Umrechnung lädt.

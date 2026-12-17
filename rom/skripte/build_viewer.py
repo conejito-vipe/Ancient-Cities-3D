@@ -32,6 +32,7 @@ TEX_MAP = {
     "stone": "MAT_TRAVERTINE_ROMAN",
     "brick": "MAT_BRICK_OPUS_LATERICIUM",
     "marble": "MAT_MARBLE_WHITE_CARRARA",
+    "granite": "MAT_MARBLE_COLORED_IMPERIAL",
     "paving": "MAT_BASALT_SELCIO_PAVEMENT",
     "plaster": "MAT_PLASTER_ROMAN",
     "terrain": "GELAENDE_GROUND",   # CC0, ambientCG Ground037; nur im Viewer
@@ -76,7 +77,7 @@ def views_local():
         "Trajansthermen": ((610, -370, hz(910, -70) + 200), (910, -70, hz(910, -70) + 5)),
         "KolosseumArena": ((572 - 35, -255, fz(572, -255, 87, 55) + 2), (602, -250, fz(572, -255, 87, 55) + 14)),
         "PantheonInnen": ((-696.08, 663.1, hz(-696, 677) + 1.7), (-696.08, 683.1, hz(-696, 677) + 25)),
-        "PalatinInnen": ((182.31 - 15, -377.4, fz(182.31, -377.4, 40, 32) + 2), (182.31 + 10, -377.4, fz(182.31, -377.4, 40, 32) + 10)),
+        "PalatinInnen": ((182.31 - 15, -377.4, fz(182.31, -377.4, 210, 160) + 2), (182.31 + 10, -377.4, fz(182.31, -377.4, 210, 160) + 10)),
         "ThermenInnen": ((910 - 120, -70, fz(910, -70, 330, 340) + 2), (910 - 60, -70, fz(910, -70, 330, 340) + 8)),
         "BasilicaInnen": ((-141, 460, fz(-91, 458, 117, 55) + 2), (-51, 458, fz(-91, 458, 117, 55) + 10)),
     }
@@ -93,6 +94,9 @@ def to3(p):
 def views_json():
     return {k: {"p": to3(p), "t": to3(t)} for k, (p, t) in views_local().items()}
 
+
+# In Innenansichten ausgeblendete Dächer (Dächer sind Annahmen; Schalter „Dächer“ im Viewer)
+HIDE = {"BasilicaInnen": ["Basilica_Dach_RW"], "PalatinInnen": ["AulaRegia_Dach_RW"]}
 
 LIST = [
     ["Übersicht", [["Gesamtstadt", "Gesamtstadt"], ["Forum", "Forum Romanum"], ["Circus", "Circus Maximus"]]],
@@ -115,12 +119,12 @@ EN_LIST = {
 
 INFO_DE = [
     "<b>Rekonstruktion nach Maßangaben aus der Projektdatei</b>, kein Bauplan. Acht Wahrzeichen sind als Volumen mit Details modelliert; Innenräume gibt es für Pantheon, Kolosseum-Arena, Basilica Ulpia, Aula Regia und die Thermen-Innenhalle. Wohnhäuser fehlen.",
-    "Das Gelände beruht auf einem Stützpunkt-Modell (Copernicus GLO-30 ist ein Oberflächenmodell mit Gebäuden und dient nur als Vergleich). Innenräume und unbelegte Maße sind Richtwerte und im Objektnamen mit _RW markiert. Texturen von ambientCG (CC0).",
+    "Das Gelände beruht auf einem Stützpunkt-Modell (Copernicus GLO-30 ist ein Oberflächenmodell mit Gebäuden und dient nur als Vergleich). Innenräume, Dächer von Basilica Ulpia und Aula Regia sowie unbelegte Maße sind Richtwerte und im Objektnamen mit _RW markiert; die Dächer lassen sich abschalten. Texturen von ambientCG (CC0), Farben nach Fotoproben angepasst.",
     "Quellen: Recherche-Paket v5 im Projekt (Maße mit Quellen, Unsicherheiten markiert). Details: <a href='../#sources'>Quellenübersicht</a>.",
 ]
 INFO_EN = [
     "<b>Reconstruction from measurements in the project file</b>, not a building plan. Eight landmarks are modelled as volumes with details; interiors exist for the Pantheon, the Colosseum arena, the Basilica Ulpia, the Aula Regia and the baths' interior hall. Houses are missing.",
-    "The terrain rests on a control-point model (Copernicus GLO-30 is a surface model with buildings and serves only as a comparison). Interiors and unsourced dimensions are estimates, marked _RW in the object names. Textures from ambientCG (CC0).",
+    "The terrain rests on a control-point model (Copernicus GLO-30 is a surface model with buildings and serves only as a comparison). Interiors, the roofs of the Basilica Ulpia and the Aula Regia and unsourced dimensions are estimates, marked _RW in the object names; the roofs can be switched off. Textures from ambientCG (CC0), colours adjusted from photo samples.",
     "Sources: research package v5 in the project (dimensions with sources, uncertainties marked). Details: <a href='../#sources'>source overview</a>.",
 ]
 
@@ -154,6 +158,7 @@ KIND_OF = '''function kindOf(n) {
   if (/basalt|pavement|Strasse|ROAD_/i.test(n)) return "paving";
   if (/brick|lateric|lehm/i.test(n)) return "brick";
   if (/plaster|putz/i.test(n)) return "plaster";
+  if (/COLORED|granit/i.test(n)) return "granite";
   if (/marble|marmor/i.test(n)) return "marble";
   if (/travert|stone|kalk/i.test(n)) return "stone";
   return null;
@@ -172,7 +177,7 @@ def build_html():
                      '<div class="trow"><a href="../" aria-label="Zurück zur Übersicht" title="Zurück zur Übersicht" style="font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap;margin-right:10px">← Übersicht</a><div><h1>Rom</h1>')
     t = replace_regex_once(t, r"const VIEWS = __VIEWS__;", "const VIEWS = " + json.dumps(views_json(), ensure_ascii=False) + ";")
     t = replace_regex_once(t, r"const LIST = \[.*?\n\];", "const LIST = " + json.dumps(LIST, ensure_ascii=False) + ";")
-    t = replace_regex_once(t, r"const HIDE = \{.*?\};", "const HIDE = {};")
+    t = replace_regex_once(t, r"const HIDE = \{.*?\};", "const HIDE = " + json.dumps(HIDE) + ";")
     t = replace_regex_once(t, r"const EN_LIST = \{.*?\};", "const EN_LIST = " + json.dumps(EN_LIST, ensure_ascii=False) + ";")
 
     t = replace_nth_lines(t, "info1:", [INFO_DE[0], INFO_EN[0]])
@@ -189,10 +194,13 @@ def build_html():
 
     # Materialarten aus Objekt- und Materialnamen (siehe KIND_OF)
     t = replace_regex_once(t, r"const TEX = \{.*?\};[^\n]*",
-                           "const TEX = { marble: [2.2, 1], stone: [2.0, 1], brick: [1.0, 1], tile: [1.4, 1], plaster: [2.5, 0.95], paving: [2.2, 1], terrain: [7, 1], boden: [2.0, 1] };   // [Kachelgröße in m, Stärke] (ambientCG, CC0)")
+                           "const TEX = { marble: [2.2, 1], stone: [2.0, 1], brick: [1.0, 1], tile: [1.4, 1], plaster: [2.5, 0.95], paving: [2.2, 1], terrain: [7, 1], boden: [2.0, 1], granite: [2.0, 1] };   // [Kachelgröße in m, Stärke] (ambientCG, CC0)\n"
+                           "const TINT = { stone: [1.10, 0.97, 0.96], marble: [0.93, 0.94, 0.92], granite: [0.74, 0.77, 0.73] };   // Farbfaktoren aus Fotoproben (Richtwerte)")
     t = replace_regex_once(t, r"function kindOf\(n\) \{.*?\n\}", KIND_OF)
     t = replace_once(t, "const kd = kindOf(n);",
                      'const kd = kindOf(n + " " + ((m.material && m.material.name) || ""));')
+    t = replace_once(t, "if (kd && !/Wasser|Zypresse|Olive|Pinie/i.test(n)) applyTex(m, kd);",
+                     "if (kd && TINT[kd]) m.color.setRGB(...TINT[kd]); if (kd && !/Wasser|Zypresse|Olive|Pinie/i.test(n)) applyTex(m, kd);")
     # Wasser: Tiber trägt MAT_TIBER_WATER
     t = t.replace("/Gelaende|Umland|Wasser/i", "/Gelaende|Umland|Wasser|WATER/i")
     t = t.replace("/gold|Wasser/i", "/gold|Wasser|WATER/i")
