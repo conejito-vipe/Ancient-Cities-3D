@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petra 3D</title>
+<meta name="description" content="Interaktiver 3D-Viewer der antiken Stadt Petra (Nabatäer, römische Kaiserzeit). Rekonstruktion auf Basis des Copernicus-Geländes und der Projektdaten.">
+<style>
+:root{--bg:#f4efe6;--fg:#2a2420;--muted:#6f6358;--panel:#fffaf2;--line:#e4dccd;--accent:#b85d43;--accent-fg:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1c1815;--fg:#eee6da;--muted:#a79a8a;--panel:#272019;--line:#3a3129;--accent:#d27a5c;--accent-fg:#1c1815}}
+:root[data-theme="dark"]{--bg:#1c1815;--fg:#eee6da;--muted:#a79a8a;--panel:#272019;--line:#3a3129;--accent:#d27a5c;--accent-fg:#1c1815}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
+#title{position:fixed;top:12px;left:12px;right:12px;max-width:420px;padding:12px 14px;z-index:2}
+h1{margin:0;font-size:20px;font-weight:600}
+.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+.note{margin:8px 0 0;color:var(--muted);font-size:12px}
+#views{position:fixed;left:12px;bottom:12px;width:min(300px,calc(100% - 24px));max-height:46vh;overflow-y:auto;padding:8px;z-index:2}
+#views h2{margin:6px 8px 4px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+#views button{display:block;width:100%;text-align:left;font:inherit;color:var(--fg);background:none;border:0;border-radius:8px;padding:8px 10px;cursor:pointer}
+#views button:hover{background:var(--line)}
+#views button[aria-current="true"]{background:var(--accent);color:var(--accent-fg);font-weight:500}
+#tools{position:fixed;right:12px;bottom:12px;display:flex;gap:6px;z-index:2;flex-wrap:wrap;justify-content:flex-end}
+#tools button{font:500 13px/1 system-ui,sans-serif;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 12px;cursor:pointer}
+#tools button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+#loader{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--bg);z-index:5}
+#loader.done{display:none}
+#bar{width:min(320px,70vw);height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+#lmsg{color:var(--muted);font-size:13px;margin:0}
+#infoBox{margin-top:8px}
+#infoBox[hidden]{display:none}
+@media (max-width:600px){#views{max-height:34vh}#tools{right:auto;left:12px;bottom:calc(34vh + 20px)}}
+</style>
+</head>
+<body>
+<canvas id="stage" tabindex="0" aria-label="3D-Modell der Stadt Petra"></canvas>
+
+<div id="title" class="panel">
+  <h1>Petra</h1>
+  <p class="sub">Nabatäische Stadt, römische Kaiserzeit (Zeitschnitt offen)</p>
+  <div id="infoBox" hidden>
+    <p class="note">Rekonstruktion, keine Vermessung. Gelände: Copernicus-DEM 30 m, auf 10 m umgerechnet (Oberflächenmodell). Maße der Bauten sind teils belegt, teils Platzhalter; Details im Projektordner <code>petra/daten/</code>.</p>
+    <p class="note">Innenräume, Reliefs und Gräber sind Platzhalter, keine Befunde.</p>
+  </div>
+  <button id="bInfo" type="button" aria-expanded="false" style="margin-top:6px;font:500 12px system-ui;background:none;border:0;color:var(--accent);cursor:pointer;padding:0">Hinweise</button>
+</div>
+
+<nav id="views" class="panel" aria-label="Ansichten"></nav>
+
+<div id="tools">
+  <button id="bSun" type="button" aria-pressed="false">Mittag</button>
+  <button id="bLang" type="button">EN</button>
+  <button id="bReset" type="button">Übersicht</button>
+</div>
+
+<div id="loader"><h2 style="margin:0;font-size:18px">Petra</h2><div id="bar"><i></i></div><p id="lmsg">Lade Modell …</p></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const VIEWS = __VIEWS__;
+const $ = id => document.getElementById(id);
+const canvas = $("stage");
+let lang = "de";
+const T = {
+  de: { loading: "Lade Modell", unpack: "Entpacke Modell", build: "Baue Szene", failed: "Laden fehlgeschlagen", info: "Hinweise", overview: "Übersicht", sunNoon: "Mittag", sunMorning: "Morgen", sunEvening: "Abend", views: "Ansichten" },
+  en: { loading: "Loading model", unpack: "Unpacking model", build: "Building scene", failed: "Loading failed", info: "Notes", overview: "Overview", sunNoon: "Noon", sunMorning: "Morning", sunEvening: "Evening", views: "Views" }
+};
+const L = k => T[lang][k];
+
+// Renderer, Szene, Kamera
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xd9d2c4);
+scene.fog = new THREE.Fog(0xd9d2c4, 1400, 3600);
+const camera = new THREE.PerspectiveCamera(42, 1, 1, 6000);
+const controls = new THREE.OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.49;
+const hemi = new THREE.HemisphereLight(0xfff4e0, 0x6b5a48, 0.9);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xffe6c4, 2.2);
+scene.add(sun);
+scene.add(sun.target);
+
+// Sonnenstand (Tabelle sonnenstand.csv, 22.09.2026): Azimut 103,6 Grad, Elevation 22,4 Grad (Morgen); Mittag 58,7 / 165,1; Abend 22,7 / 256,0
+const SUN = { morning: [103.6, 22.4], noon: [165.1, 58.7], evening: [256.0, 22.7] };
+let sunMode = "noon";
+function setSun(mode) {
+  sunMode = mode;
+  const [az, el] = SUN[mode];
+  const a = az * Math.PI / 180, e = el * Math.PI / 180;
+  // glTF Y-up: x = Ost, y = Hoch, z = -Nord
+  const d = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e));
+  sun.position.copy(d.multiplyScalar(2500));
+  sun.intensity = 0.6 + 1.8 * Math.sin(e);
+}
+function localToThree(p) { return new THREE.Vector3(p[0], p[2], -p[1]); }
+
+// Ansichten
+let current = null;
+function goTo(key, instant) {
+  const v = VIEWS[key]; if (!v) return;
+  current = key;
+  const p = localToThree(v.p), t = localToThree(v.t);
+  if (instant) { camera.position.copy(p); controls.target.copy(t); }
+  else { tween(p, t); }
+  document.querySelectorAll("#views button").forEach(b => b.setAttribute("aria-current", b.dataset.key === key ? "true" : "false"));
+  history.replaceState(null, "", "#" + key);
+}
+let tw = null;
+function tween(p, t) {
+  const p0 = camera.position.clone(), t0 = controls.target.clone(), t1 = Date.now();
+  tw = () => {
+    const k = Math.min(1, (Date.now() - t1) / 900), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    camera.position.lerpVectors(p0, p, e); controls.target.lerpVectors(t0, t, e);
+    if (k >= 1) tw = null;
+  };
+}
+function buildViews() {
+  const nav = $("views"); nav.innerHTML = "";
+  const h = document.createElement("h2"); h.textContent = L("views"); nav.appendChild(h);
+  for (const [key, v] of Object.entries(VIEWS)) {
+    const b = document.createElement("button"); b.type = "button"; b.dataset.key = key;
+    b.textContent = v[lang] || v.de;
+    b.addEventListener("click", () => goTo(key));
+    nav.appendChild(b);
+  }
+}
+
+// Modell laden (gzip + base64, wie bei Ephesos)
+async function load() {
+  let buf;
+  try {
+    const res = await fetch("model.b64.txt"); if (!res.ok) throw new Error(res.status);
+    const total = +res.headers.get("Content-Length") || 0;
+    const rd = res.body.getReader(), dec = new TextDecoder(), parts = []; let got = 0;
+    for (;;) {
+      const { done, value } = await rd.read(); if (done) break;
+      parts.push(dec.decode(value, { stream: true })); got += value.length;
+      $("bar").firstElementChild.style.width = (total ? Math.min(90, got / total * 90) : 50) + "%";
+      $("lmsg").textContent = L("loading") + " … " + (got / 1048576).toFixed(1) + " MB";
+    }
+    $("lmsg").textContent = L("unpack");
+    const bin = atob(parts.join("")), u8 = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    buf = await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  } catch (e) { console.error(e); $("lmsg").textContent = L("failed"); return; }
+  $("lmsg").textContent = L("build");
+  await new Promise(r => setTimeout(r, 30));
+  new THREE.GLTFLoader().parse(buf, "", gltf => {
+    scene.add(gltf.scene);
+    gltf.scene.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; } });
+    setSun(sunMode);
+    const start = (location.hash || "").slice(1);
+    goTo(VIEWS[start] ? start : "Gesamtstadt", true);
+    $("loader").classList.add("done");
+  }, err => { console.error(err); $("lmsg").textContent = L("failed"); });
+}
+
+// Oberfläche
+function applyLang() {
+  document.documentElement.lang = lang;
+  $("bInfo").textContent = L("info");
+  $("bReset").textContent = L("overview");
+  $("bSun").textContent = sunMode === "noon" ? L("sunNoon") : sunMode === "morning" ? L("sunMorning") : L("sunEvening");
+  $("bLang").textContent = lang === "de" ? "EN" : "DE";
+  buildViews();
+  if (current) goTo(current, true);
+}
+$("bLang").addEventListener("click", () => { lang = lang === "de" ? "en" : "de"; applyLang(); });
+$("bSun").addEventListener("click", () => {
+  const next = sunMode === "noon" ? "morning" : sunMode === "morning" ? "evening" : "noon";
+  setSun(next); applyLang();
+  $("bSun").setAttribute("aria-pressed", next !== "noon" ? "true" : "false");
+});
+$("bReset").addEventListener("click", () => goTo("Gesamtstadt"));
+$("bInfo").addEventListener("click", () => {
+  const b = $("infoBox"); b.hidden = !b.hidden; $("bInfo").setAttribute("aria-expanded", String(!b.hidden));
+});
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+addEventListener("resize", resize); resize();
+addEventListener("hashchange", () => { const k = location.hash.slice(1); if (VIEWS[k] && k !== current) goTo(k); });
+function loop() {
+  requestAnimationFrame(loop);
+  if (tw) tw();
+  controls.update();
+  renderer.render(scene, camera);
+}
+buildViews(); applyLang(); loop(); load();
+</script>
+</body>
+</html>

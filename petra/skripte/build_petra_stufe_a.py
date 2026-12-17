@@ -208,6 +208,102 @@ def setup_materials():
         MATS[key] = make_mat(f"PET_{key}", tex)
 
 
+# ------------------------------------------------------------ Stufe B: Details
+DARK = None
+
+
+def dark_mat():
+    global DARK
+    if DARK is None:
+        DARK = bpy.data.materials.new("PET_Innen")
+        DARK.use_nodes = True
+        bsdf = DARK.node_tree.nodes["Principled BSDF"]
+        bsdf.inputs["Base Color"].default_value = (0.05, 0.035, 0.03, 1.0)
+        bsdf.inputs["Roughness"].default_value = 0.95
+    return DARK
+
+
+def add_details():
+    """Stufe B. Innenräume sind Platzhalter (keine belegten Maße), Reliefs sind Gliederungen, keine Bildhauerei."""
+    # Eingangsnischen (dunkel) an Khazneh, Ad-Deir, Qasr al-Bint, Königsgräber
+    dk = Mesh()
+    x, y, az = 682.21, -699.3, 315
+    b = ground(x, y); p, q = rot(0, -3.1, az)
+    dk.box(x + p, y + q, b, 6.0, 0.4, 9.0, az)                    # Khazneh-Portal (Platzhalter)
+    x, y, az = -1143.41, 888.0, 135
+    b = ground(x, y); p, q = rot(0, -3.1, az)
+    dk.box(x + p, y + q, b, 7.0, 0.4, 9.0, az)                    # Ad-Deir-Portal
+    x, y, az = -249.82, 77.7, 0
+    b = ground(x, y)
+    dk.box(x, y - 8.0, b + 3.0, 7.0, 0.4, 9.0, az)                # Qasr-Cella-Eingang
+    for nm, off in [("palast", 0.0), ("urne", -60.0), ("korinth", 40.0), ("seide", 80.0)]:
+        pp, qq = rot(off, -6.1, 270)
+        bb = ground(393.95 + pp, 111.0 + qq)
+        dk.box(393.95 + pp, 111.0 + qq, bb, 4.0, 0.3, 6.0, 270)    # Grabeingang (Platzhalter)
+    dk.build("PET_Eingaenge", "putz").data.materials[0] = dark_mat()
+
+    # Theater: drei Auftrittsöffnungen an der Bühnenrückwand (Lonely Planet), Säulen davor
+    x, y, az = 365.12, -410.7, 330
+    b = ground(x, y)
+    th = Mesh()
+    for k, off in enumerate([-7.0, 0.0, 7.0]):
+        pp, qq = rot(off, 8.9, az)
+        th.box(x + pp, y + qq, b + 1.2, 2.2, 0.4, 3.4, az)           # Öffnung
+    for k in range(4):
+        pp, qq = rot(-9.5 + k * 6.3, 7.8, az)
+        th.cyl(x + pp, y + qq, b + 1.2, 0.35, 10.5, n=10)            # Bühnensäulen (Platzhalter)
+    th.build("PET_Theater_Buehne", "putz")
+
+    # Qasr al-Bint: Kapitelle und Stuckband
+    x, y, az = -249.82, 77.7, 0
+    b = ground(x, y)
+    qc = Mesh()
+    for i in range(4):
+        pp = -9.0 + i * 6.0
+        qc.box(x + pp, y - 14.0, b + 16.7, 2.0, 2.0, 0.6, 0)         # Kapitell (Korinthisch vereinfacht)
+    qc.box(x, y, b + 22.3, 26.6, 26.6, 0.5, 0)                       # Stuckband
+    qc.build("PET_Qasr_Detail", "putz")
+
+    # Hadrianstor (Temenos-Tor), dreibogig, Platzhalter-Lage am Ende der Straße (Madain: ca. 130 n. Chr.)
+    x, y = -215.0, 80.0
+    b = ground(x, y)
+    g = Mesh()
+    for yy in (-9.0, 9.0):
+        g.box(x, y + yy, b, 4.0, 4.0, 13.0, 0)                       # Pfeiler
+    g.box(x, y, b + 11.0, 4.0, 22.0, 2.5, 0)                        # Gebälk
+    for yy in (-6.0, 0.0, 6.0):
+        g.box(x, y + yy, b, 2.4, 3.0, 8.0, 0)                        # Bögen (vereinfacht)
+    g.build("PET_Temenos_Tor", "pflaster")
+
+    # Säulenkapitelle der Kolonnadenstraße (verknüpfte Kopien)
+    cap = Mesh(); cap.box(0, 0, 0, 1.4, 1.4, 0.7, 0)
+    cm = bpy.data.meshes.new("KapitellMesh"); cm.from_pydata(cap.v, [], cap.f); cm.update()
+    auto_uv(cm, 0.25); cm.materials.append(MATS["putz"])
+    for ob in list(bpy.data.objects):
+        if ob.name.startswith("Saeule_"):
+            o = bpy.data.objects.new("K_" + ob.name, cm)
+            o.location = (ob.location.x, ob.location.y, ob.location.z + 8.0)
+            bpy.context.collection.objects.link(o)
+
+    # Vegetation: Wacholder und Feigen in Felsspalten, sparsam an Steilhängen (Quelle: Petra National Trust)
+    rng = np.random.default_rng(3)
+    vg = Mesh(); vg.cyl(0, 0, 0, 1.3, 2.2, n=8, cone=True)          # Platzhalter-Busch
+    vm = bpy.data.meshes.new("BuschMesh"); vm.from_pydata(vg.v, [], vg.f); vm.update()
+    auto_uv(vm, 0.25); vm.materials.append(MATS["gelaende"])
+    count = 0
+    while count < 160:
+        x, y = rng.uniform(-900, 900), rng.uniform(-900, 900)
+        gx = ground(x + 5, y) - ground(x - 5, y)
+        gy = ground(x, y + 5) - ground(x, y - 5)
+        slope = math.hypot(gx, gy) / 10.0
+        if slope < 0.35:
+            continue
+        o = bpy.data.objects.new(f"Busch_{count}", vm)
+        o.location = (x, y, ground(x, y) - 0.2)
+        o.scale = (1.0 + rng.random(), 1.0 + rng.random(), 0.8 + rng.random() * 0.6)
+        bpy.context.collection.objects.link(o)
+        count += 1
+
 # ------------------------------------------------------------ Szene
 def clear():
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -377,6 +473,7 @@ def render_all():
     sc.cycles.samples = int(os.environ.get("SAMPLES", 32))
     sc.cycles.use_denoising = True
     sc.render.resolution_x, sc.render.resolution_y = 1600, 900
+    prefix = os.environ.get("PREFIX", "petra_stufe_b")
     sc.view_settings.exposure = -0.5
     presets = [("CAM_01_KHAZNEH", (22.4, 103.6), "khazneh"),
                ("CAM_02_THEATER_KOLONNADE", (58.7, 165.1), "kolonnade"),
@@ -387,7 +484,7 @@ def render_all():
             continue
         sc.camera = bpy.data.objects[cam]
         point_sun(az, el)
-        sc.render.filepath = os.path.join(REN, f"petra_stufe_a_{tag}.png")
+        sc.render.filepath = os.path.join(REN, f"{prefix}_{tag}.png")
         bpy.ops.render.render(write_still=True)
         print("gerendert", sc.render.filepath)
 
@@ -408,7 +505,18 @@ if __name__ == "__main__":
         add_cams()
         point_sun(103.6, 22.4)
         export()
+    elif MODE == "build_b":
+        clear()
+        build_scene()
+        add_details()
+        add_lights()
+        add_cams()
+        point_sun(103.6, 22.4)
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(MOD, "petra_stufe_b.blend"))
+        bpy.ops.export_scene.gltf(filepath=os.path.join(MOD, "petra_stufe_b.glb"), export_format="GLB",
+                                  export_apply=True, use_selection=False)
+        print("exportiert: modell/petra_stufe_b.glb")
     elif MODE == "render":
-        bpy.ops.wm.open_mainfile(filepath=os.path.join(MOD, "petra_stufe_a.blend"))
+        bpy.ops.wm.open_mainfile(filepath=os.path.join(MOD, os.environ.get("BLEND", "petra_stufe_b.blend")))
         os.makedirs(REN, exist_ok=True)
         render_all()
