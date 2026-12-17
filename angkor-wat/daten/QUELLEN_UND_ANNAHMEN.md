@@ -51,11 +51,12 @@
 
 Die Texturen liegen als 512-px-Dateien in `modell/tex/`. Das Skript `prepare_textures.py` lädt die Originale neu und speichert den Zwischenstand unter `daten/texturen/_cache/` (nicht im Repo).
 
-## Stufe D: Innenräume (Annahmen, keine Quelle)
-Die Datei enthält keine Innenmaße. Die folgenden Maße sind frei gewählt und nicht belegt:
-- Äußere Galerie als begehbarer Gang: Außenwand 1,5 m, Gang 13 m breit, Innenwand 1,5 m, Durchgänge 4 m in der Mitte jeder Seite, Säulen im Gang alle 4,5 m (0,8 m stark).
-- Dach der Galerie (Gruppe `Dach_`, im Viewer ausblendbar).
-- Zelle im Hauptgeschoss des Heiligtums: Innenraum 20 x 20 m, Wände 2 m, Tür 2,5 m breit und 3,5 m hoch an der Westseite, Decke `Decke_Zelle` (im Viewer ausblendbar).
+## Stufe D: Innenräume (seit 17.12.2026 nach Glaize 1944, Rest Annahme)
+- Galerie (Querschnitt, von außen nach innen): Seitenschiff mit Säulen 0,7 m (ANNAHME 2 m breit, 4 m hoch), Hauptsäulen 0,9 m alle 3 m (ANNAHME), Gang 2,45 m (Glaize), Reliefwand 2 m stark (ANNAHME), Wandhöhe 9 m (ANNAHME; die Datei nennt 14 m Galeriehöhe, das passt nicht zu einem 2,45 m breiten Gang). Durchgang 4 m an der Achse jeder Seite.
+- Reliefs: 2 m hoch (Glaize), Unterkante 1 m über dem Boden (ANNAHME), auf der Gangseite der Reliefwand.
+- Eckpavillons SW und NW: kreuzförmig (Glaize); Maße ANNAHME (Arme 8 m breit, 10 m ab Mitte, Wände 1 m, Höhe 8 m, Türen 2,5 x 3,5 m, Turm bis 16 m). Platten nach Glaize-Lage; Höhe 4–6 m ANNAHME.
+- An den Westecken stehen die Pavillons, an den Ostecken bleiben die Ecktürme (14 m, ANNAHME).
+- Zelle im Hauptgeschoss: lichte Weite 5 m (Glaize: höchstens 5 m), Außenmaß 24 m wie bisher, daher Wände 9,5 m (ANNAHME). Tür 2,5 x 3,5 m im Westen (ANNAHME). Decke `Decke_Zelle` im Viewer ausblendbar.
 
 ## Korrektur
 Stufen B und C hatten drei Türme des Westgopura mit absoluten statt relativen Koordinaten. Sie standen über dem Heiligtum. Behoben in den Stufen B, C und D.
@@ -90,16 +91,16 @@ Stufen B und C hatten drei Türme des Westgopura mit absoluten statt relativen K
 - Eckpavillons (Stufe D, `Eckpavillon_SW`, `Eckpavillon_NW`): Die Nummern S.01–S.12 und N.01–N.12 stammen aus Roveda 1999 und sind als Platten mit Motivnamen im Modell. ANNAHME: Grundfläche 20 x 20 m, Höhe Galerie + 6 m, Lage an den westlichen Galerieecken; Verteilung je 6 Platten auf Westseite und Außenseite. Roveda nennt die Wand je Platte, nicht die Fläche; die Zuordnung zu den Flächen ist nicht belegt.
 - Galeriewände: Die Motive stehen an den Wänden (siehe oben), die Flügelgrenze in der Wandmitte ist Annahme.
 
-## Quellenrecherche 17.12.2026 (noch nicht im Modell umgesetzt)
+## Quellenrecherche 17.12.2026 (Glaize-Maße im Modell umgesetzt, Szenenfotos noch nicht)
 
 ### Glaize 1944 (Maße und Lage der Pavillon-Reliefs)
 Quelle: Maurice Glaize, *Les monuments du groupe d'Angkor* (1944), englische Online-Fassung: https://www.theangkorguide.com/text/part-two/angkorwat-to-angkorthom/angkorwat.htm. Urheberrecht am Text besteht (Glaize † 1964); nur Fakten übernommen.
-- Reliefgalerie (3. Umfassung): 187 x 215 m. Gang 2,45 m breit, mit Gewölbe; glatte Innenwand mit den Reliefs, außen Säulen, davor ein Seitenschiff mit Halbgewölbe auf Säulen. → Das Modell hat 13 m Gangbreite (Annahme) und ist damit zu breit.
-- Reliefs: 2 m hoch auf der Rückwand der Galerie, über 1.000 m² ohne die Eckpavillons. → Das Modell hat 8 m hohe Platten und ist damit zu hoch.
+- Reliefgalerie (3. Umfassung): 187 x 215 m. Gang 2,45 m breit, mit Gewölbe; glatte Innenwand mit den Reliefs, außen Säulen, davor ein Seitenschiff mit Halbgewölbe auf Säulen. → umgesetzt (vorher 13 m).
+- Reliefs: 2 m hoch auf der Rückwand der Galerie, über 1.000 m² ohne die Eckpavillons. → umgesetzt (vorher 8 m).
 - Einzellängen: Südgalerie, historische Prozession 90 m; Südgalerie, Ostteil (Himmel und Höllen) 60 m; Ostgalerie, Südteil (Milchozean) fast 50 m.
-- Zentralheiligtum: Kammer der Gottheit höchstens 5 m breit. → Das Modell hat 16 m lichte Weite (Annahme), also zu groß.
+- Zentralheiligtum: Kammer der Gottheit höchstens 5 m breit. → umgesetzt (vorher 20 m).
 - Hauptturm 42 m hoch, 62 m über dem Damm. Galerie der 2. Umfassung 100 x 115 m, 2,45 m breit.
-- Eckpavillons: kreuzförmiger Grundriss mit vier Armen, sich kreuzenden Schiffen und Treppen; Reliefs über den vier Türen und an den Wänden der Arme (meist über den Öffnungen). → Das Modell hat einen 20 x 20 m Block; die Kreuzform fehlt.
+- Eckpavillons: kreuzförmiger Grundriss mit vier Armen, sich kreuzenden Schiffen und Treppen; Reliefs über den vier Türen und an den Wänden der Arme (meist über den Öffnungen). → umgesetzt (vorher Block 20 x 20 m).
 - Lage der Pavillon-Reliefs (Glaize-Nummern, andere Zählung als Roveda):
   - SW: 1 über Nordtür (Rama tötet Marica); 2 Nordarm, Ostwand (Govardhana); 3 Nordarm, Westwand (Milchozean); 4 Westarm, Nordwand (Ravana als Chamäleon); 5 über Westtür (Krishna mit dem Mörser); 6 Westarm, Südwand (Ravana schüttelt den Kailasa); 7 Südarm, Westwand (Shiva und Kama); 8 über Südtür (Pralamba, Feuer); 9 Südarm, Ostwand (Valin und Sugriva); 10 Ostarm, Südwand (nicht bestimmt); 11 über Osttür (Opfer für Indra); 12 Ostarm, Nordwand (Wasserfest Dvaravati).
   - NW: 1 über Osttür (Rama und Sugriva); 2 Ostarm, Nordwand (Vishnu auf Ananta); 3 Ostarm, Südwand (Maniparvata); 4 Nordarm, Ostwand (Gespräch im Palast); 5 über Nordtür (Viradha); 6 Nordarm, Westwand (Feuerprobe Sitas); 7 Westarm, Nordwand (Pushpaka); 8 über Westtür (Vibhishana); 9 „Ostarm, Südwand“ laut Text (Sita und Hanuman; doppelt belegt, wohl Westarm); 10 Südarm, Ostwand (nicht bestimmt); 11 über Südtür (Kabandha); 12 „Südarm, Ostwand“ laut Text (Svayamvara; doppelt belegt, wohl Westwand).

@@ -184,7 +184,8 @@ b2 = bounds(s["local_x_m"], s["local_y_m"], s["length_m"], s["width_m"], s["azim
 gm = mat_of("MAT_SANDSTONE_ANGKOR_GREY")
 # Galerie: hohl, siehe Innenräume (Stufe D)
 # ANNAHME: vier Ecktürme, 14 m breit, 6 m über Galeriehöhe
-for i, (px, py) in enumerate([(b2[0], b2[2]), (b2[1], b2[2]), (b2[0], b2[3]), (b2[1], b2[3])]):
+# Westecken: kreuzförmige Eckpavillons (siehe unten, Glaize 1944), daher nur zwei Ecktürme im Osten.
+for i, (px, py) in enumerate([(b2[1], b2[2]), (b2[1], b2[3])]):
     box(f"Galerie_Eckturm{i}", px - 7, px + 7, py - 7, py + 7, GROUND, GROUND + s["height_m"] + 6, gm)
 
 # ------------------------------------------------------------------ Zentralheiligtum (AW_01)
@@ -276,17 +277,40 @@ def inst(name, me, loc, scale, coll=None, rot=0.0):
     o = bpy.data.objects.new(name, me); o.location = loc; o.scale = scale; o.rotation_euler[2] = rot
     (coll or COL["Bauwerke"]).objects.link(o); return o
 
-# Galerie: Säulen-Arkade außen (1,5 m vor der Wand), alle 4,5 m. ANNAHME: Säulenmaß 0,9 m, Höhe 11 m.
+# Galerie nach Glaize 1944: glatte Innenwand mit Reliefs, Gang 2,45 m, außen eine Säulenreihe,
+# davor ein Seitenschiff mit Halbgewölbe auf Säulen. Abstände d von der Außenkante b2 nach innen:
+# Seitenschiff-Säulen d=0,6; Hauptsäulen d=2,6; Gang d=3,05..5,5 (2,45 m); Reliefwand d=5,5..7,5.
+# ANNAHME: Seitenschiff 2 m breit, Säulen 0,9 m und alle 3 m, Höhen (Seitenschiff 4 m, Gang 9 m),
+# Wanddicke 2 m. Die Datei nennt 14 m Galeriehöhe; das Modell bleibt darunter (siehe Quellen-Notiz).
+GAL = dict(aisle=0.6, pillar=2.6, nave0=3.05, nave1=5.5, wall1=7.5, h_aisle=4.0, h_nave=9.0)
+def gal_range(side):
+    """Längsbereich je Seite: Westecken 15 m frei (Pavillons), Ostecken 7,5 m (Ecktürme)."""
+    if side in ("N", "S"): return b2[0] + 15.0, b2[1] - 7.5
+    if side == "W": return b2[2] + 15.0, b2[3] - 15.0
+    return b2[2] + 7.5, b2[3] - 7.5
+def gal_axis(side):
+    return (b2[0] + b2[1]) / 2 if side in ("N", "S") else (b2[2] + b2[3]) / 2
+def gal_box(name, side, a0, a1, d0, d1, z0, z1, mat):
+    """Box entlang einer Galerieseite: a längs, d von der Außenkante nach innen."""
+    if side == "N": box(name, a0, a1, b2[3] - d1, b2[3] - d0, z0, z1, mat)
+    elif side == "S": box(name, a0, a1, b2[2] + d0, b2[2] + d1, z0, z1, mat)
+    elif side == "E": box(name, b2[1] - d1, b2[1] - d0, a0, a1, z0, z1, mat)
+    else: box(name, b2[0] + d0, b2[0] + d1, a0, a1, z0, z1, mat)
 col_m = linked_mesh("Galerie_Saeule", "cube", gm)
-gb = b2
-for x in np.arange(gb[0] + 4, gb[1] - 3, 4.5):
-    inst("Gal_S_N", col_m, (x, gb[3] + 1.5, GROUND + 5.5), (0.9, 0.9, 11))
-    inst("Gal_S_S", col_m, (x, gb[2] - 1.5, GROUND + 5.5), (0.9, 0.9, 11))
-for y in np.arange(gb[2] + 4, gb[3] - 3, 4.5):
-    inst("Gal_S_W", col_m, (gb[0] - 1.5, y, GROUND + 5.5), (0.9, 0.9, 11))
-    inst("Gal_S_E", col_m, (gb[1] + 1.5, y, GROUND + 5.5), (0.9, 0.9, 11))
-# Dachring der Galerie mit Überstand 2 m
-ring("Dach_Galerie", (gb[0] - 2, gb[1] + 2, gb[2] - 2, gb[3] + 2), 2.5, GROUND + S["AW_02"]["height_m"], GROUND + S["AW_02"]["height_m"] + 0.8, gm)
+def gal_pt(side, a, d):
+    return {"N": (a, b2[3] - d), "S": (a, b2[2] + d), "E": (b2[1] - d, a), "W": (b2[0] + d, a)}[side]
+for side in ("N", "S", "E", "W"):
+    lo, hi = gal_range(side); ax = gal_axis(side)
+    for a in np.arange(lo + 1.5, hi - 0.5, 3.0):
+        x, y = gal_pt(side, a, GAL["pillar"]); inst(f"Gal_S_{side}", col_m, (x, y, GROUND + GAL["h_nave"] / 2 - 1.5), (0.9, 0.9, GAL["h_nave"] - 3))
+        x, y = gal_pt(side, a, GAL["aisle"]); inst(f"Gal_SS_{side}", col_m, (x, y, GROUND + GAL["h_aisle"] / 2), (0.7, 0.7, GAL["h_aisle"]))
+    # Reliefwand mit Durchgang 4 m an der Achse (Gopura)
+    gal_box(f"Galerie_Wand_{side}a", side, lo, ax - 2, GAL["nave1"], GAL["wall1"], GROUND, GROUND + GAL["h_nave"], gm)
+    gal_box(f"Galerie_Wand_{side}b", side, ax + 2, hi, GAL["nave1"], GAL["wall1"], GROUND, GROUND + GAL["h_nave"], gm)
+    # Architrav über den Hauptsäulen, Gangdach, Seitenschiffdach (Dach_ = ausblendbar)
+    gal_box(f"Galerie_Architrav_{side}", side, lo, hi, GAL["pillar"] - 0.45, GAL["nave0"], GROUND + GAL["h_nave"] - 3, GROUND + GAL["h_nave"], gm)
+    gal_box(f"Dach_Galerie_{side}", side, lo, hi, GAL["pillar"] - 0.45, GAL["wall1"], GROUND + GAL["h_nave"], GROUND + GAL["h_nave"] + 0.8, gm)
+    gal_box(f"Dach_Seitenschiff_{side}", side, lo, hi, 0.15, GAL["pillar"] - 0.45, GROUND + GAL["h_aisle"], GROUND + GAL["h_aisle"] + 0.6, gm)
 
 # Zentralheiligtum: Treppen 70° an allen vier Seiten, Gesimse, Lotusknospen
 RISE = 0.45                                   # ANNAHME: Stufenhöhe
@@ -324,63 +348,74 @@ for x in np.arange(mx0 + 8, b3[0] - 6, 3.0):
     inst("Naga_S", nag_m, (x, -6.2, GROUND + 0.3 + 0.55), (2.5, 0.4, 1.1))
 
 # ------------------------------------------------------------------ Details Stufe C (Reliefs, Nischen, Abdeckungen)
-# Reliefs: Platten an der Außengalerie mit einem Foto eines Reliefs (Stufe D). Das Foto ist eine Textur auf
-# Platten, keine Nachbildung der Abfolge der Friese; die Platten sind Annahmen. Platten 0,4 m vor der Wand, 8 m hoch, Lücken bei den Säulen.
-relief_m = pbr("RELIEF_FOTO", "relieffoto", 2.5, normal_strength=1.0)   # Foto-Relief, CC BY 2.0 (siehe daten/relief_foto/)
-rp = S["AW_02"]["height_m"]
-# Motive je Galeriewand-Hälfte nach Roveda 1999, Abschnitt 4.2 (Quelle, siehe daten/QUELLEN_UND_ANNAHMEN.md).
-# Die Quelle nennt Himmelsrichtungen; das Modell hat dieselben Richtungen (N = +y, W = -x, Front nach Westen).
-# Das Foto wird auf alle Platten gelegt; der Name zeigt, welches Motiv nach der Quelle dorthin gehört.
+# Reliefs nach Glaize 1944: 2 m hoch auf der Rückwand der Galerie (Gangseite der Reliefwand).
+# ANNAHME: Unterkante 1,0 m über dem Boden, Platten 0,15 m stark, je 4,5 m lang (fortlaufend).
+# Foto-Textur (CC BY 2.0, siehe daten/relief_foto/); Motive je Wandhälfte nach Roveda 1999, Abschnitt 4.2.
+relief_m = pbr("RELIEF_FOTO", "relieffoto", 2.0, normal_strength=1.0)
 MOTIV = {
     ("W", "S"): "Kurukshetra", ("W", "N"): "Lanka",
     ("S", "W"): "Prozession", ("S", "E"): "Himmel_Hoelle",
     ("E", "S"): "Milchozean", ("E", "N"): "Vishnu_Asura",
     ("N", "E"): "Bana", ("N", "W"): "Deva_Asura",
 }
-cx_g = (b2[0] + b2[1]) / 2
-cy_g = (b2[2] + b2[3]) / 2
-for side, (ax, ay, horiz) in {"N": (0, 1, True), "S": (0, -1, True), "E": (1, 0, False), "W": (-1, 0, False)}.items():
-    lo, hi = (b2[0] + 6, b2[1] - 6) if horiz else (b2[2] + 6, b2[3] - 6)
-    wall = (b2[3] if side == "N" else b2[2] if side == "S" else b2[1] if side == "E" else b2[0])
-    t = 0.0
-    for a in np.arange(lo, hi, 4.5):
-        seg = (a, min(a + 3.5, hi))
-        # Flügel: Hälfte der Wand, die zur Quelle gehört (Mitte = Achse der Galerie)
-        half = ("E" if a >= cx_g else "W") if side in ("N", "S") else ("N" if a >= cy_g else "S")
-        motiv = MOTIV[(side, half)]
-        if horiz:
-            y0, y1 = (wall, wall + 0.4) if side == "N" else (wall - 0.4, wall)
-            box(f"Relief_{side}_{half}_{motiv}_{t:.0f}", seg[0], seg[1], y0, y1, GROUND + 3, GROUND + 11, relief_m)
-        else:
-            x0, x1 = (wall, wall + 0.4) if side == "E" else (wall - 0.4, wall)
-            box(f"Relief_{side}_{half}_{motiv}_{t:.0f}", x0, x1, seg[0], seg[1], GROUND + 3, GROUND + 11, relief_m)
-        t += 1
+RZ0, RZ1 = GROUND + 1.0, GROUND + 3.0
+for side in ("N", "S", "E", "W"):
+    lo, hi = gal_range(side); ax = gal_axis(side); t = 0
+    for seg0, seg1 in ((lo, ax - 2), (ax + 2, hi)):
+        for a in np.arange(seg0, seg1 - 0.01, 4.5):
+            a1 = min(a + 4.5, seg1)
+            half = ("E" if a >= ax else "W") if side in ("N", "S") else ("N" if a >= ax else "S")
+            motiv = MOTIV[(side, half)]
+            gal_box(f"Relief_{side}_{half}_{motiv}_{t}", side, a, a1, GAL["nave1"] - 0.15, GAL["nave1"], RZ0, RZ1, relief_m)
+            t += 1
 
-# ------------------------------------------------------------------ Eckpavillons West (Roveda 1999, Nummern S.01–S.12 und N.01–N.12)
-# ANNAHME: 20 x 20 m Grundfläche, Höhe wie Galerie + 6 m, je an die westliche Ecke der Galerie gesetzt.
-# Roveda nennt die Platten mit Nummer, nicht die Wand. ANNAHME: je 6 Platten auf der Westseite und 6 auf der Außenseite.
-PAV_PANELS = {
-    "SW": [("S01", "Milchozean"), ("S02", "Krishna_Govardhana"), ("S03", "Rama_Marica"), ("S04", "Shiva_Pinienwald"),
-           ("S05", "Ravana_Kailasa"), ("S06", "Krishna_Knabe_Moerser"), ("S07", "Shiva_Kama"), ("S08", "Tod_Valin"),
-           ("S09", "Pralamba_Feuer"), ("S10", "Dvaravati_Wasserfest"), ("S11", "Shiva_Parvati"), ("S12", "Krishna_Opfer_Indra")],
-    "NW": [("N01", "Vishnu_Abstieg"), ("N02", "Krishna_Manipavarata"), ("N03", "Rama_Sugriva"), ("N04", "Akrura_Vision"),
-           ("N05", "Sita_Feuerprobe"), ("N06", "Viradha"), ("N07", "Rama_Pushpaka"), ("N08", "Sita_Hanuman"),
-           ("N09", "Rama_Vibhishana"), ("N10", "Sita_Svayamvara"), ("N11", "Krishna_Gopis"), ("N12", "Rama_Kabandha")],
+# ------------------------------------------------------------------ Eckpavillons West (Glaize 1944)
+# Glaize: kreuzförmiger Grundriss mit vier Armen, sich kreuzenden Schiffen, Türen an den Armenden; Reliefs über
+# den vier Türen und an den Wänden der Arme. Lage der 12 Platten je Pavillon nach Glaize (Nummern G01–G12).
+# ANNAHME: Mitte auf der Gangachse der beiden Galerien (d = 4,3 m), Arme 8 m breit, 10 m ab Mitte, Wände 1 m,
+# Türen 2,5 x 3,5 m, Wandhöhe 8 m, Turm 6 x 6 m bis 16 m. Platten an Seitenwänden 4 m lang, über Türen 5 m.
+# Zwei NW-Platten sind im Text doppelt belegt (G09 und G12); ihre Lage ist hier angenommen (siehe Quellen-Notiz).
+PAV = {
+    "SW": [("G01", "Rama_Marica", "N", None), ("G02", "Krishna_Govardhana", "N", "E"), ("G03", "Milchozean", "N", "W"),
+           ("G04", "Ravana_Chamaeleon", "W", "N"), ("G05", "Krishna_Knabe_Moerser", "W", None), ("G06", "Ravana_Kailasa", "W", "S"),
+           ("G07", "Shiva_Kama", "S", "W"), ("G08", "Pralamba_Feuer", "S", None), ("G09", "Tod_Valin", "S", "E"),
+           ("G10", "Unbestimmt", "E", "S"), ("G11", "Krishna_Opfer_Indra", "E", None), ("G12", "Dvaravati_Wasserfest", "E", "N")],
+    "NW": [("G01", "Rama_Sugriva", "E", None), ("G02", "Vishnu_Ananta", "E", "N"), ("G03", "Krishna_Manipavarata", "E", "S"),
+           ("G04", "Palastgespraech", "N", "E"), ("G05", "Viradha", "N", None), ("G06", "Sita_Feuerprobe", "N", "W"),
+           ("G07", "Rama_Pushpaka", "W", "N"), ("G08", "Rama_Vibhishana", "W", None), ("G09", "Sita_Hanuman", "W", "S"),
+           ("G10", "Unbestimmt", "S", "E"), ("G11", "Rama_Kabandha", "S", None), ("G12", "Sita_Svayamvara", "S", "W")],
 }
-for pk, (px, py, dy) in {"SW": (b2[0], b2[2], 1), "NW": (b2[0], b2[3], -1)}.items():
-    x0, x1 = px - 20, px
-    ya, yb = sorted((py, py + dy * 20))
-    box(f"Eckpavillon_{pk}", x0, x1, ya, yb, GROUND, GROUND + S["AW_02"]["height_m"] + 6, gm)
-    panels = PAV_PANELS[pk]
-    # Westseite: Platten S.01–S.06 bzw. N.01–N.06 entlang der Länge
-    for k, (nr, motiv) in enumerate(panels[:6]):
-        a = ya + 1.0 + k * 3.2
-        box(f"Relief_P{pk}_P_{motiv}_{nr}", x0 - 0.4, x0, a, a + 2.8, GROUND + 3, GROUND + 11, relief_m)
-    # Außenseite (Stirnseite am Galerie-Ende): Platten S.07–S.12 bzw. N.07–N.12
-    yf0, yf1 = (py - 0.4, py) if dy > 0 else (py, py + 0.4)
-    for k, (nr, motiv) in enumerate(panels[6:]):
-        a = x0 + 1.0 + k * 3.2
-        box(f"Relief_P{pk}_P_{motiv}_{nr}", a, a + 2.8, yf0, yf1, GROUND + 3, GROUND + 11, relief_m)
+DIRV = {"N": (0, 1), "S": (0, -1), "E": (1, 0), "W": (-1, 0)}
+PW, PL, PT, PH = 4.0, 10.0, 1.0, 8.0          # halbe Armbreite, Armlänge ab Mitte, Wanddicke, Wandhöhe
+DOOR = 1.25
+def rbox(name, c, u0, u1, v0, v1, z0, z1, mat, arm):
+    """Box in Arm-Koordinaten: u entlang des Arms (ab Mitte), v quer (positiv = links der Armrichtung)."""
+    dx, dy = DIRV[arm]; lx, ly = -dy, dx
+    xs = [c[0] + dx * u + lx * v for u in (u0, u1) for v in (v0, v1)]
+    ys = [c[1] + dy * u + ly * v for u in (u0, u1) for v in (v0, v1)]
+    box(name, min(xs), max(xs), min(ys), max(ys), z0, z1, mat)
+def side_v(arm, wall):
+    """Querlage v der Innenfläche einer Seitenwand (wall = Himmelsrichtung der Wand)."""
+    dx, dy = DIRV[arm]; lx, ly = -dy, dx; wx, wy = DIRV[wall]
+    return (PW - PT) if (lx * wx + ly * wy) > 0 else -(PW - PT)
+for pk, (px, py) in {"SW": (b2[0] + 4.3, b2[2] + 4.3), "NW": (b2[0] + 4.3, b2[3] - 4.3)}.items():
+    c = (px, py)
+    for arm in ("N", "S", "E", "W"):
+        rbox(f"Eckpavillon_{pk}_{arm}_L", c, PW - PT, PL, PW - PT, PW, GROUND, GROUND + PH, gm, arm)
+        rbox(f"Eckpavillon_{pk}_{arm}_R", c, PW - PT, PL, -PW, -(PW - PT), GROUND, GROUND + PH, gm, arm)
+        rbox(f"Eckpavillon_{pk}_{arm}_Ea", c, PL - PT, PL, DOOR, PW - PT, GROUND, GROUND + PH, gm, arm)
+        rbox(f"Eckpavillon_{pk}_{arm}_Eb", c, PL - PT, PL, -(PW - PT), -DOOR, GROUND, GROUND + PH, gm, arm)
+        rbox(f"Eckpavillon_{pk}_{arm}_Sturz", c, PL - PT, PL, -DOOR, DOOR, GROUND + 3.5, GROUND + PH, gm, arm)
+        rbox(f"Dach_Eckpavillon_{pk}_{arm}", c, PW - PT, PL, -PW, PW, GROUND + PH, GROUND + PH + 0.8, gm, arm)
+    box(f"Dach_Eckpavillon_{pk}_Mitte", px - PW, px + PW, py - PW, py + PW, GROUND + PH, GROUND + PH + 0.8, gm)
+    box(f"Eckpavillon_{pk}_Turm", px - 3, px + 3, py - 3, py + 3, GROUND + PH + 0.8, GROUND + 16, gm)
+    for nr, motiv, arm, wall in PAV[pk]:
+        name = f"Relief_P{pk}_P_{motiv}_{nr}"
+        if wall is None:      # über der Tür, Innenseite der Stirnwand
+            rbox(name, c, PL - PT - 0.15, PL - PT, -2.5, 2.5, GROUND + 4.0, GROUND + 6.0, relief_m, arm)
+        else:                 # Innenseite der Seitenwand, über der Öffnung (ANNAHME: Höhe 4–6 m)
+            v = side_v(arm, wall); v0, v1 = (v - 0.15, v) if v > 0 else (v, v + 0.15)
+            rbox(name, c, PW + 0.5, PW + 4.5, v0, v1, GROUND + 4.0, GROUND + 6.0, relief_m, arm)
 
 # Nischen mit Devatas an den Geschossen des Hauptturms (Frame 1,6 m breit, Figur 0,6 x 0,6 x 2,0 m).
 # ANNAHME: je Geschoss eine Nische pro Seite, Maße aus der Datei (Devata 1,2 bis 2,5 m).
@@ -400,26 +435,10 @@ for tier, (half, z0) in enumerate([(12, e), (8, e + 0.45 * H)]):
 ring("Umfassung_Abdeckung", b6, 6.0, GROUND + S["AW_06"]["height_m"], GROUND + S["AW_06"]["height_m"] + 0.6, mat_of("MAT_SANDSTONE_ANGKOR_GREY"), COL["Bauwerke"])
 
 # ------------------------------------------------------------------ Details Stufe D (Innenräume)
-# Äußere Galerie als begehbarer Gang: Außenwand 1,5 m, Gang 13 m, Innenwand 1,5 m, Durchgänge 4 m in der Mitte.
-# Säulen im Gang alle 4,5 m. ANNAHME: alle Maße frei gewählt (keine Quelle).
-gal_out = b2
-gal_in = (b2[0] + 16.5, b2[1] - 16.5, b2[2] + 16.5, b2[3] - 16.5)
-wall_gap("Galerie_Aussen", gal_out, 1.5, GROUND, GROUND + S["AW_02"]["height_m"], gm)
-wall_gap("Galerie_Innen", gal_in, 1.5, GROUND, GROUND + S["AW_02"]["height_m"], gm)
-gcx = (gal_out[0] + gal_out[1]) / 2; gcy = (gal_out[2] + gal_out[3]) / 2
-gcol = linked_mesh("Gang_Saeule", "cube", gm)
-for x in np.arange(gal_out[0] + 12, gal_out[1] - 8, 4.5):
-    if abs(x - gcx) > 3:
-        inst("Gang_S_N", gcol, (x, gal_out[2] + 9, GROUND + 6.5), (0.8, 0.8, S["AW_02"]["height_m"] - 1))
-        inst("Gang_S_S", gcol, (x, gal_out[3] - 9, GROUND + 6.5), (0.8, 0.8, S["AW_02"]["height_m"] - 1))
-for y in np.arange(gal_out[2] + 12, gal_out[3] - 8, 4.5):
-    if abs(y - gcy) > 3:
-        inst("Gang_S_W", gcol, (gal_out[0] + 9, y, GROUND + 6.5), (0.8, 0.8, S["AW_02"]["height_m"] - 1))
-        inst("Gang_S_E", gcol, (gal_out[1] - 9, y, GROUND + 6.5), (0.8, 0.8, S["AW_02"]["height_m"] - 1))
-
-# Zentralheiligtum: Zelle im Hauptgeschoss (Innenraum 20 x 20 m, Außenmaß 24 m), Tür nach Westen.
-# ANNAHME: Zellengröße und Türhöhe frei gewählt. Die Decke ist Teil der Dach_-Gruppe (ausblendbar).
-cella("Zelle", cx, cy, 12, e, e + 0.45 * H, 2.0, 3.5, tm)
+# Galeriegang: siehe Galerie-Querschnitt oben (Glaize 1944, Gang 2,45 m).
+# Zentralheiligtum: Glaize nennt für die Kammer der Gottheit höchstens 5 m Breite. Außenmaß bleibt 24 m,
+# daher Wände 9,5 m stark (ANNAHME). Tür nach Westen 2,5 x 3,5 m (ANNAHME).
+cella("Zelle", cx, cy, 12, e, e + 0.45 * H, 9.5, 3.5, tm)
 
 # ------------------------------------------------------------------ Licht, Welt, Kameras
 sun = bpy.data.lights.new("Sonne", "SUN"); sun.energy = 4.0; sun.angle = math.radians(0.8)

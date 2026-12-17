@@ -39,7 +39,7 @@ button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(-
 <canvas id="stage" aria-label="3D-Modell Angkor Wat, Stufe D"></canvas>
 <div id="title" class="panel">
   <h1>Angkor Wat · Stufe D</h1>
-  <p>Stufe D: Übersicht mit Innenräumen (Gang der Galerie, Zelle des Heiligtums). Innenmaße sind Annahmen. Rekonstruktion auf Basis der Projektdaten, keine Vermessung. Annahmen: <a href="../daten/QUELLEN_UND_ANNAHMEN.md">Quellen &amp; Annahmen</a>.</p>
+  <p>Stufe D: Übersicht mit Innenräumen (Gang der Galerie, Zelle des Heiligtums). Gang 2,45 m, Reliefs 2 m hoch, Kammer 5 m und kreuzförmige Eckpavillons nach Glaize (1944); weitere Innenmaße sind Annahmen. Rekonstruktion auf Basis der Projektdaten, keine Vermessung. Annahmen: <a href="../daten/QUELLEN_UND_ANNAHMEN.md">Quellen &amp; Annahmen</a>.</p>
   <p>Reconstruction from project data, not a survey.</p>
   <p>Relieffoto / relief photo: Allie Caulfield, <a href="https://commons.wikimedia.org/wiki/File:Angkor_Wat_reliefs_(Sept2009j).jpg">Wikimedia Commons</a>, CC BY 2.0.</p>
 </div>
@@ -113,9 +113,13 @@ const MOTIV_LABEL = {
   Sita_Svayamvara: "Sitas Svayamvara / Svayamvara of Sita",
   Krishna_Gopis: "Krishna und die Gopis / Krishna and the gopis",
   Rama_Kabandha: "Rama tötet Kabandha / Rama kills Kabandha",
+  Ravana_Chamaeleon: "Ravana als Chamäleon im Palast Indras / Ravana as a chameleon",
+  Vishnu_Ananta: "Vishnu ruht auf Ananta / Vishnu reclining on Ananta",
+  Palastgespraech: "Gespräch im Palast / Conversation in a palace",
+  Unbestimmt: "nicht bestimmte Szene (Glaize) / unidentified scene",
 };
 const WAND = { N: "Nordwand / north wall", S: "Südwand / south wall", E: "Ostwand / east wall", W: "Westwand / west wall",
-  PSW: "Eckpavillon SW / SW corner pavilion (Roveda S.01–S.12)", PNW: "Eckpavillon NW / NW corner pavilion (Roveda N.01–N.12)" };
+  PSW: "Eckpavillon SW / SW corner pavilion (Lage nach Glaize)", PNW: "Eckpavillon NW / NW corner pavilion (Lage nach Glaize)" };
 function resize() {
   const w = innerWidth, h = innerHeight;
   renderer.setSize(w, h, false);

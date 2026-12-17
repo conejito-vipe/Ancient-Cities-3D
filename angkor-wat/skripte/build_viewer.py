@@ -19,8 +19,9 @@ cams = {c["id"]: c for c in J["camera_presets"]}
 VIEWS = {
     "Gesamt": {"label": "Gesamt / Overview", "p": gl([-420, -340, 210]), "t": gl([20, 0, 78])},
     "Zentrum": {"label": "Zentrum / Sanctuary", "p": gl([-200, -170, 96]), "t": gl([0, 0, 92])},
-    "Innen Galerie": {"label": "Innen: Galeriegang / Gallery", "p": gl([-30, -84.5, 68.0]), "t": gl([-150, -84.5, 68.0])},
-    "Innen Zelle": {"label": "Innen: Zelle / Cella", "p": gl([-8.5, 0.0, 80.2]), "t": gl([10.0, 0.0, 80.2])},
+    "Innen Galerie": {"label": "Innen: Galeriegang / Gallery", "p": gl([-30, -89.2, 66.7]), "t": gl([-120, -89.2, 66.7])},
+    "Innen Zelle": {"label": "Innen: Zelle / Cella", "p": gl([-4.0, 0.0, 79.7]), "t": gl([25.0, 0.0, 79.7])},   # Ziel >= 20 m (OrbitControls minDistance)
+    "Innen Pavillon": {"label": "Innen: Eckpavillon SW / Corner pavilion", "p": gl([-135.7, -96.0, 66.7]), "t": gl([-135.7, -70.0, 69.5])},
     "Westdamm": {"label": "Westdamm / Causeway", "p": gl(cams["CAM_AW_02_MOAT_CAUSEWAY_APPROACH"]["location_local"]),
                  "t": gl(cams["CAM_AW_02_MOAT_CAUSEWAY_APPROACH"]["target_local"])},
 }
