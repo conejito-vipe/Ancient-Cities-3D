@@ -148,6 +148,27 @@ def decal(name, cx, cy, z0, w, d, h, material):
         uv.data[lp.index].uv = ((v.x - (cx - w / 2)) / w, (v.z - z0) / h)
     return ob
 
+
+def merge_objects():
+    """Für den Browser: Meshes je Bauwerk (CAR_xx bzw. erstes Namensglied), Material und Dach/kein Dach zusammenfassen.
+    Dach-Objekte behalten "Dach" im Namen (Dächer-Schalter im Viewer, Innenkameras)."""
+    import bpy
+    groups = {}
+    for ob in list(C_K.objects):
+        if ob.type != "MESH" or not ob.data.materials:
+            continue
+        pre = "_".join(ob.name.split("_")[:2]) if ob.name.startswith("CAR_") else ob.name.split("_")[0]
+        key = (pre, ob.data.materials[0].name, "Dach" in ob.name)
+        groups.setdefault(key, []).append(ob)
+    n0 = len(C_K.objects)
+    for (pre, mn, dach), obs in groups.items():
+        if len(obs) < 2:
+            continue
+        with bpy.context.temp_override(active_object=obs[0], object=obs[0], selected_objects=obs, selected_editable_objects=obs):
+            bpy.ops.object.join()
+        obs[0].name = ("Stadtmauer_" if pre == "CAR_06" else "") + f"{pre}_{mn}" + ("_Dach" if dach else "")   # Mauer-Schalter im Viewer
+    print("zusammengefasst:", n0, "->", len(C_K.objects))
+
 def segment(name, p, q, width, thick, material):
     L = math.hypot(q[0] - p[0], q[1] - p[1])
     ang = math.degrees(math.atan2(q[1] - p[1], q[0] - p[0]))

@@ -143,7 +143,7 @@ for k in range(18):                                                        # Sä
     for side in (-1, 1):
         cyl(f"CAR_03_Aussensaeule_{k}_{side}", *th.w(side * (W / 2 + 3), -Lt / 2 + 5 + k * 10), z0, 0.6, 12, MARB, 12)
 for k in range(4):
-    cyl(f"CAR_03_Granit_{k}", *th.w(-30 + 20 * k, -Lt / 2 - 6), z0, 0.7, 14, GRAN, 16)
+    cyl(f"CAR_03_Granit_{k}", *th.w(-30 + 20 * k, -Lt / 2 - 6), z0, 0.7, 15.0, GRAN, 16)                 # Höhe 15 m wie die stehende Säule (Konfidenz C)
 box("CAR_03_Vorplatz_Mosaik", *th.w(0, -Lt / 2 - 22), z0 + 0.05, 40, 30, 0.2, 0, MOSAIC)
 print("CAR_03: Hülle, Raumfolge (Apodyterium bis Caldarium), Bodenmosaike, Frigidarium-Becken, Säulen")
 
@@ -263,6 +263,17 @@ for cid, loc, tgt, lens, interior in CAMS:
     cd = bpy.data.cameras.new(cid); cd.lens = lens; cd.clip_end = 8000
     co = bpy.data.objects.new(cid, cd); co.location = loc; L.C_K.objects.link(co)
     co.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+# Ansichten für den Browser-Viewer (Blender-Koordinaten, z oben): Kameras oben plus Hafen, Tempeleingang, Tophet-Stele
+o = bpy.data.objects["CAR_05_Stele_Tanit_0"]; bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+sx, sy, sz = sum(v.x for v in bb) / 8, sum(v.y for v in bb) / 8, min(v.z for v in bb)
+hx, hy = S["CAR_02"]["local_x_m"], S["CAR_02"]["local_y_m"]
+dx0, dy0 = tf.w(0, -39); dx1, dy1 = tf.w(0, -25)
+VIEWS = [(cid, loc, tgt) for cid, loc, tgt, lens, inn in CAMS] + [
+    ("HAFEN", [hx + 260, hy - 260, 130], [hx, hy, 0]),
+    ("TEMPELTUER", [dx0, dy0, top + 2.5], [dx1, dy1, top + 2.0]),
+    ("STELE", [sx, sy - 2.2, sz + 1.0], [sx, sy, sz + 0.5])]
+with open(os.path.join(L.ROOT, "modell", "ansichten_stufe_c.json"), "w") as fh:
+    json.dump([{"id": i, "p": [round(float(v), 2) for v in p], "t": [round(float(v), 2) for v in t]} for i, p, t in VIEWS], fh, indent=1)
 
 scn = bpy.context.scene
 scn.camera = bpy.data.objects["CAM_CAR_03_OVERVIEW_CITY_SEA"]
@@ -270,11 +281,12 @@ scn.view_settings.view_transform = "AgX"
 scn.render.engine = "CYCLES"; scn.cycles.device = "CPU"
 
 # ------------------------------------------------------------------ Ausgabe
+L.merge_objects()
 if MODE == "build":
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "karthago_stufe_c.blend"))
     bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, "karthago_stufe_c.glb"), export_format="GLB",
-                              export_apply=False, export_yup=True, export_image_format="AUTO")
+                              export_apply=False, export_yup=True, export_image_format="JPEG", export_image_quality=85)
     print("fertig:", OUT, "Objekte:", len(bpy.data.objects))
 elif MODE == "render":
     os.makedirs(OUT, exist_ok=True)

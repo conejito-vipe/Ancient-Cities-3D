@@ -1,63 +1,67 @@
 {
-  "status": "wip",
-  "kind": "city",
-  "name": [
-    "Carthage",
-    "Karthago"
+ "status": "live",
+ "kind": "city",
+ "name": [
+  "Carthage",
+  "Karthago"
+ ],
+ "period": [
+  "Punic and Roman periods",
+  "Punische und römische Zeit"
+ ],
+ "summary": [
+  "Carthage, stage C: walkable 3D model on Copernicus terrain with the Byrsa and the Eshmun temple, the circular military harbour (radius 160 m, 30 + 140 shipsheds), the Antonine Baths with interiors, theatre, Tophet with relief stelae from the Louvre, and the residential quarter.",
+  "Karthago, Stufe C: begehbares 3D-Modell auf Copernicus-Gelände mit Byrsa und Eshmun-Tempel, dem kreisrunden Kriegshafen (Radius 160 m, 30 + 140 Schiffshäuser), den Antoninus-Thermen mit Innenräumen, Theater, Tophet mit Reliefstelen aus dem Louvre und Wohnviertel."
+ ],
+ "structures": [
+  [
+   "CAR_01",
+   "Byrsa citadel (Eshmun temple, forum)",
+   "Byrsa-Zitadelle (Eshmun-Tempel, Forum)"
   ],
-  "period": [
-    "Punic and Roman periods",
-    "Punische und römische Zeit"
+  [
+   "CAR_02",
+   "Punic harbours (Cothon)",
+   "Punische Häfen (Cothon)"
   ],
-  "summary": [
-    "Carthage with the Byrsa hill, the circular Punic harbour and Roman baths and theatre.",
-    "Karthago mit dem Byrsa-Hügel, dem kreisrunden punischen Hafen sowie römischen Thermen und Theater."
+  [
+   "CAR_03",
+   "Antonine Baths",
+   "Antoninus-Pius-Thermen"
   ],
-  "structures": [
-    [
-      "CAR_01",
-      "Byrsa citadel (Eshmun temple, forum)",
-      "Byrsa-Zitadelle (Eshmun-Tempel, Forum)"
-    ],
-    [
-      "CAR_02",
-      "Punic harbours (Cothon)",
-      "Punische Häfen (Cothon)"
-    ],
-    [
-      "CAR_03",
-      "Antonine Baths",
-      "Antoninus-Pius-Thermen"
-    ],
-    [
-      "CAR_04",
-      "Theatre and amphitheatre",
-      "Theater und Amphitheater"
-    ],
-    [
-      "CAR_05",
-      "Tophet and residential quarter",
-      "Tophet und Wohnviertel"
-    ],
-    [
-      "CAR_06",
-      "City wall, streets, La Malga cisterns",
-      "Stadtmauer, Straßen, Zisternen von La Malga"
-    ]
+  [
+   "CAR_04",
+   "Theatre and amphitheatre",
+   "Theater und Amphitheater"
   ],
-  "notes": [
-    [
-      "Terrain: real Copernicus GLO-30 DSM (30 m, resampled to 16 m). Only the Thermae dimensions are sourced (Wikipedia, confidence C); all other dimensions are unverified.",
-      "Gelände: echtes Copernicus-GLO-30-DSM (30 m, auf 16 m umgerechnet). Nur die Thermenmaße sind belegt (Wikipedia, Konfidenz C); alle übrigen Maße sind unbestätigt."
-    ],
-    [
-      "Only two street axes in the data; the wall is a rectangle, the Cothon ring (radius 150 m) and the 200 m street grid are assumptions. La Malga cisterns are not modelled.",
-      "Nur zwei Straßenachsen in den Daten; die Mauer ist ein Rechteck, der Cothon-Ring (Radius 150 m) und das 200-m-Straßenraster sind Annahmen. Die Zisternen von La Malga sind nicht modelliert."
-    ],
-    [
-      "The theatre location and the Byrsa height (58 m vs. 62 m in the file) need checking.",
-      "Lage des Theaters und Höhe des Byrsa-Hügels (58 m bzw. 62 m in der Datei) sind zu prüfen."
-    ]
+  [
+   "CAR_05",
+   "Tophet and residential quarter",
+   "Tophet und Wohnviertel"
   ],
-  "viewer": true
+  [
+   "CAR_06",
+   "City wall, streets, La Malga cisterns",
+   "Stadtmauer, Straßen, Zisternen von La Malga"
+  ]
+ ],
+ "notes": [
+  [
+   "Sourced (confidence B/C): Baths 200 × 120 m, 29 m; Cothon radius 160 m, depth 3.7 m, 30 + 140 shipsheds, quay blocks 2.30 × 0.75 m (Ennabli 1992, Goiran et al. 2025, Fantar 1993, Lancel 2000). Terrain: Copernicus DEM GLO-30 (© DLR e.V. 2020 and © Airbus 2020). Sources: karthago/daten/README.md.",
+   "Belegt (Konfidenz B/C): Thermen 200 × 120 m, 29 m; Cothon Radius 160 m, Tiefe 3,7 m, 30 + 140 Schiffshäuser, Kaiquader 2,30 × 0,75 m (Ennabli 1992, Goiran u. a. 2025, Fantar 1993, Lancel 2000). Gelände: Copernicus DEM GLO-30 (© DLR e.V. 2020 und © Airbus 2020). Quellen: karthago/daten/README.md."
+  ],
+  [
+   "Images: stelae Louvre AO 23538 and AO 23981, photos by Shonagon (CC0); stone texture from a photo by Carole Raddato (CC BY-SA 4.0). Other textures are procedural.",
+   "Bilder: Stelen Louvre AO 23538 und AO 23981, Fotos Shonagon (CC0); Steintextur nach einem Foto von Carole Raddato (CC BY-SA 4.0). Übrige Texturen prozedural."
+  ],
+  [
+   "Assumptions: wall course, 200 m street grid, island radius, shipshed size, interiors and furniture, relief placement and size. Open: Byrsa height (58 or 62 m), theatre position, Baths position (Wikipedia places them about 300 m further east).",
+   "Annahmen: Mauerverlauf, 200-m-Straßenraster, Inselradius, Größe der Schiffshäuser, Innenräume und Möbel, Lage und Größe der Reliefs. Offen: Byrsa-Höhe (58 oder 62 m), Lage des Theaters, Lage der Thermen (Wikipedia: etwa 300 m weiter östlich)."
+  ],
+  [
+   "<a href=\"viewer/\">Open the 3D viewer</a>. <a href=\"../\">Back to all cities</a>.",
+   "<a href=\"viewer/\">3D-Viewer öffnen</a>. <a href=\"../\">Zurück zur Übersicht</a>."
+  ]
+ ],
+ "viewer": true
 }

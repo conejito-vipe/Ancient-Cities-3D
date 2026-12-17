@@ -18,6 +18,8 @@ canvas#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #title{grid-column:1/3;grid-row:1;align-self:start;justify-self:start;padding:10px 14px;max-width:min(420px,100%)}
 #title .trow{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#bBack{font-size:13px;white-space:nowrap;color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:6px;padding:4px 8px;opacity:.85}
+#bBack:hover,#bBack:focus-visible{opacity:1}
 #bInfo{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);background:none;color:var(--muted);font:italic 600 15px Georgia,serif;cursor:pointer;padding:0;line-height:1}
 #bInfo[aria-expanded="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 #title{position:relative}
@@ -99,7 +101,7 @@ body.walk #geo{bottom:46px}
 
 <canvas id="stage" tabindex="0" data-i18n-aria="canvasAria" aria-label="3D-Modell der Stadt Karthago"></canvas>
 <div id="ui">
-  <div id="title" class="panel"><div class="trow"><div><h1>Karthago</h1><p data-i18n="sub"></p></div><button id="bInfo" type="button" data-i18n-aria="infoAria" aria-label="Hinweise zum Modell" aria-expanded="false">i</button></div><div id="infoBox" hidden><p class="note" data-i18n="info1"></p><p class="note" data-i18n="info2"></p><p class="note" data-i18n="info3"></p></div></div>
+  <div id="title" class="panel"><div class="trow"><a id="bBack" href="../../" title="Overview / Übersicht" aria-label="Overview / Übersicht">← Übersicht</a><div><h1>Karthago</h1><p data-i18n="sub"></p></div><button id="bInfo" type="button" data-i18n-aria="infoAria" aria-label="Hinweise zum Modell" aria-expanded="false">i</button></div><div id="infoBox" hidden><p class="note" data-i18n="info1"></p><p class="note" data-i18n="info2"></p><p class="note" data-i18n="info3"></p></div></div>
   <nav id="views" class="panel" data-i18n-aria="viewsAria" aria-label="Ansichten"></nav>
   <div id="side">
     <div class="panel" style="padding:10px">
@@ -133,7 +135,9 @@ body.walk #geo{bottom:46px}
 <script>
 const VIEWS = __VIEWS__;
 const LIST = [
-  ["Ansichten", [["Gesamtstadt", "Gesamtstadt"], ["CAMCAR01BYRSATOHARBORS", "Byrsa → Häfen"], ["CAMCAR02THERMAEANDCOAST", "Thermen & Küste"]]]
+  ["Übersicht", [["Gesamtstadt", "Gesamtstadt und Meer"], ["Byrsa", "Byrsa und Häfen"]]],
+  ["Bauwerke", [["Hafen", "Kriegshafen (Cothon)"], ["Thermen", "Thermen und Küste"], ["Tempel", "Eshmun-Tempel, Eingang mit Stelen"], ["Stele", "Tophet, Stele AO 23538"]]],
+  ["Innenräume", [["ThermenInnen", "Thermen, innen"], ["TempelInnen", "Eshmun-Tempel, Cella"], ["Hofhaus", "Hofhaus im Wohnviertel"]]]
 ];
 // Blockout-Körper, die nahe Ansichten verdecken würden
 const HIDE = {};
@@ -142,20 +146,20 @@ const $ = id => document.getElementById(id);
 
 // ---- Sprache (de/en); Umschalter kommt aus dem gemeinsamen Seiten-Schalter
 const TX = {
-  de: { sub: "Punische und römische Zeit", infoAria: "Hinweise zum Modell", canvasAria: "3D-Modell der Stadt Karthago", viewsAria: "Ansichten", jumpAria: "Springen", jump: "Sprung",
-    info1: "<b>Reconstruction from measured data</b>, not a building plan. The model is an interim stage; not all buildings are finished.",
-    info2: "The terrain is an approximation. Materials are simplified.",
-    info3: "Textures from ambientCG (CC0). Details: <a href=\"../../#sources\">source overview</a>.",
+  de: { sub: "Punische und römische Zeit, Stufe C", infoAria: "Hinweise zum Modell", canvasAria: "3D-Modell der Stadt Karthago", viewsAria: "Ansichten", jumpAria: "Springen", jump: "Sprung",
+    info1: "<b>Rekonstruktion nach Maßangaben</b>, kein Bauplan. Belegt sind u. a. die Thermenmaße und der Kriegshafen (Radius, Tiefe, 30 + 140 Schiffshäuser, Kaiquader); vieles andere ist Annahme.",
+    info2: "Gelände: Copernicus DEM GLO-30 (© DLR e.V. 2020 und © Airbus 2020). Innenräume, Möbel und Detailpositionen sind typologisch.",
+    info3: "Stelenbilder: Louvre AO 23538 und AO 23981, Fotos Shonagon (CC0). Steintextur: Foto Carole Raddato (CC BY-SA 4.0). Übrige Texturen prozedural. Details: <a href=\"../#sources\">Quellen</a>.",
     walkStart: "Rundgang starten", walkEnd: "Rundgang beenden", pers3: "Ansicht: 3. Person", pers1: "Ansicht: 1. Person",
     walkNote: "WASD / Pfeile: gehen · Shift: rennen · Leertaste: springen · Ziehen: umsehen · Mausrad: Abstand · V: Perspektive. Ein Klick auf eine Ansicht links setzt dich dorthin.",
     display: "Anzeige", tTrees: "Bäume", tHouses: "Wohnhäuser (nicht modelliert)", tRoof: "Dächer", tMauer: "Stadtmauer (nicht modelliert)", tTex: "Texturen",
     hintOrbit: "Ziehen: drehen · Scrollen / Pinch: zoomen · Rechtsklick / zwei Finger: verschieben", hintWalk: "WASD gehen · Shift rennen · Leertaste springen · Ziehen umsehen · V Perspektive",
     places: "Orte", loading: "Modell wird geladen", unpack: "Modell wird entpackt …", build: "Szene wird aufgebaut …", terrain: "Gelände wird vorbereitet …", failed: "Das Modell konnte nicht geladen werden.", broken: "Das Modell ist beschädigt oder nicht lesbar.",
     cam: "Kamera", tgt: "Ziel", look: "Blick", east: "Ost", north: "Nord", height: "Höhe", tilt: "Neigung", copy: "Position kopieren", copied: "Kopiert", pos: "Position:", dirs: ["N", "NO", "O", "SO", "S", "SW", "W", "NW"] },
-  en: { sub: "Ancient Carthage, c. AD 140 (stage B)", infoAria: "Notes on the model", canvasAria: "3D model of the city of Carthage", viewsAria: "Views", jumpAria: "Jump", jump: "Jump",
-    info1: "<b>Reconstruction from measured data</b>, not a building plan. Eight buildings are modelled in simplified form, the Parthenon with polychromy; residential buildings are missing.",
-    info2: "The terrain is an approximation from height points (not a DEM). Dimensions come from dataset v5 and are not yet checked against excavation evidence. Time slice still open.",
-    info3: "Sources: project dataset v5, textures from ambientCG (CC0). Details: <a href=\"../#sources\">source overview</a>.",
+  en: { sub: "Punic and Roman periods, stage C", infoAria: "Notes on the model", canvasAria: "3D model of the city of Carthage", viewsAria: "Views", jumpAria: "Jump", jump: "Jump",
+    info1: "<b>Reconstruction from measured data</b>, not a building plan. Sourced: the Baths dimensions and the military harbour (radius, depth, 30 + 140 shipsheds, quay blocks); much else is assumed.",
+    info2: "Terrain: Copernicus DEM GLO-30 (© DLR e.V. 2020 and © Airbus 2020). Interiors, furniture and detail positions are typological.",
+    info3: "Stele images: Louvre AO 23538 and AO 23981, photos by Shonagon (CC0). Stone texture: photo by Carole Raddato (CC BY-SA 4.0). Other textures procedural. Details: <a href=\"../#sources\">sources</a>.",
     walkStart: "Start walk-through", walkEnd: "End walk-through", pers3: "View: 3rd person", pers1: "View: 1st person",
     walkNote: "WASD / arrows: walk · Shift: run · Space: jump · Drag: look around · Mouse wheel: distance · V: perspective. Clicking a view on the left places you there.",
     display: "Display", tTrees: "Trees", tHouses: "Houses (not modelled)", tRoof: "Roofs", tMauer: "City wall (not modelled)", tTex: "Textures",
@@ -163,7 +167,7 @@ const TX = {
     places: "Places", loading: "Loading model", unpack: "Unpacking model …", build: "Building scene …", terrain: "Preparing terrain …", failed: "The model could not be loaded.", broken: "The model is damaged or unreadable.",
     cam: "Camera", tgt: "Target", look: "Heading", east: "East", north: "North", height: "Height", tilt: "Tilt", copy: "Copy position", copied: "Copied", pos: "Position:", dirs: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] }
 };
-const EN_LIST = { "Ansichten": "Views", "Gesamtstadt": "Whole site", "CAMCAR01BYRSATOHARBORS": "Byrsa → Häfen", "CAMCAR02THERMAEANDCOAST": "Thermen & Küste" };
+const EN_LIST = { "Übersicht": "Overview", "Bauwerke": "Structures", "Innenräume": "Interiors", "Gesamtstadt": "Whole city and sea", "Byrsa": "Byrsa and harbours", "Hafen": "Military harbour (Cothon)", "Thermen": "Baths and coast", "Tempel": "Temple of Eshmun, entrance with stelae", "Stele": "Tophet, stele AO 23538", "ThermenInnen": "Baths, interior", "TempelInnen": "Temple of Eshmun, cella", "Hofhaus": "Courtyard house" };
 let LANG = document.documentElement.getAttribute("data-lang") === "de" ? "de" : "en";
 const L = k => TX[LANG][k];
 let lmsgFn = () => "", hintKey = "hintOrbit", persThird = true, navLabels = [], navGroups = [];
@@ -254,7 +258,7 @@ function stepFlight(now) {
 // ---- Laden
 const cat = { baum: [], haus: [], dach: [], mauer: [] };
 const catOf = n => /^Baum/.test(n) ? "baum" : /^Haus[_\d]/.test(n) ? "haus" : /Dach/.test(n) ? "dach" : /^Stadtmauer/.test(n) ? "mauer" : null;
-const COLORS = [[/marble/i, 0xe9e2d3], [/stone/i, 0xd8d2c5], [/blue/i, 0x8d969e]];
+const COLORS = [];   // Karthago: Farben und Texturen kommen aus dem Modell
 // ---- Triplanare Texturen (Modell hat keine UVs)
 const TEX = { marble: [2.2, 1], stone: [2.0, 1], brick: [1.0, 1], tile: [1.4, 1], plaster: [2.5, 0.95], paving: [2.2, 1], terrain: [7, 1], boden: [2.0, 1] };   // [Kachelgröße in m, Stärke] (ambientCG, CC0)
 const texU = { value: 1 }, texLoader = new THREE.TextureLoader(), texCache = {};
@@ -277,6 +281,7 @@ function nFor(kind) {
   return nCache[kind];
 }
 function kindOf(n) {
+  return null;   // Karthago: eigene UV-Texturen im Modell, keine triplanaren ambientCG-Texturen
   if (/^boden_/.test(n)) return "boden";
   if (/Gelaende|Umland/i.test(n)) return "terrain"; if (/Strasse/i.test(n)) return "paving"; if (/terra/i.test(n)) return "tile"; if (/brick/i.test(n)) return "brick";
   if (/plaster/i.test(n)) return "plaster"; if (/marble|blue/i.test(n)) return "marble"; if (/stone|^Mat_/i.test(n)) return "stone"; return null;

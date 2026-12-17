@@ -36,6 +36,9 @@ Terrain: real Copernicus GLO-30 (DSM) since 17.12.2026, all stages rebuilt. Not 
 - Cothon: island radius, shipshed size and quay height are assumptions; radius, depth, shipshed count and block size are sourced (see `daten/README.md`)
 - 200 m street grid: assumption, not sourced
 
+## Viewer
+Published on the site (status live since 17.12.2026). Stage C model with merged meshes (about 50 objects, JPEG textures), 9 views, coordinate HUD, minimap and back link. Build: `python3 -I skripte/build_viewer.py` after `build_stufe_c.py build modell`.
+
 ## Rebuild
     python3 -I skripte/make_photo_textures.py    # stele texture from a CC BY-SA 4.0 photo (daten/bilder/LIZENZEN.md)
     python3 skripte/make_textures.py

@@ -213,8 +213,8 @@ for k in range(18):                                                   # Säulenr
     for side in (-1, 1):
         cyl(f"CAR_03_Saeule_{k}_{side}", cx + side * (s["width_m"] / 2 + 3), cy - s["length_m"] / 2 + 5 + k * 10,
             z0, 0.6, 12, MARB, 12)
-for k in range(4):                                                    # Granit-Monolithe am Eingang
-    cyl(f"CAR_03_Granit_{k}", cx + 75 + 4 * k, cy - 92, z0, 0.7, 14, GRAN, 16)
+for k in range(4):                                                    # Granit-Monolithe, 15 m wie die stehende Säule (Raddato/WHE, Konfidenz C)
+    cyl(f"CAR_03_Granit_{k}", cx + 75 + 4 * k, cy - 92, z0, 0.7, 15.0, GRAN, 16)
 box("CAR_03_Vorplatz_Mosaik", cx, cy - 135, z0 + 0.05, 40, 30, 0.2, 0, mat("MOSAIC"))
 print("CAR_03: Säulenreihen, Granitmonolithe, Mosaikplatte (Position angenommen)")
 

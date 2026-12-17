@@ -44,3 +44,12 @@ Not usable:
 - Penn Museum, SFSU DIVA plans: no licence (checked earlier).
 
 Still missing: a close-up of a Carthage stele or inscription under CC BY / CC BY-SA / CC0; a plan with an open licence. Wikimedia Commons could not be reached from this session.
+
+## Positions and heights checked on 17.12.2026 (not applied)
+| Item | Data set | Found | Source | Note |
+|---|---|---|---|---|
+| Antonine Baths position | 36.8548 N, 10.3318 E (local 757 / 189 m) | 36.854321 N, 10.335104 E (local about 1052 / 135 m) | Wikipedia "Baths of Antoninus" (coordinates) | About 300 m further east, on the coast. Not moved: the coast in the terrain data must be checked first. |
+| Antonine Baths height | 26 m (model now 29 m) | 40 m | Wikipedia "Baths of Antoninus" (infobox) | Contradicts the research package (> 29 m vault). Kept 29 m. |
+| Byrsa height | 58 m or 62 m | not stated | Wikipedia "Byrsa" | Copernicus DSM gives about 48 m at the JSON point. Still open. |
+| Theatre position | 36.8538 N, 10.3175 E | not checked | Pleiades and the French Wikipedia page could not be read from this session | Open. |
+| Louvre stelae AO 23538, AO 23981: dimensions | – | not found | Louvre collection records not found by search | Comparable Tophet stelae in the Louvre: AO 23364 is 20 × 14 × 7.4 cm, AO 28203 is 9.5 × 8.3 × 4 cm. The relief panels in the model are therefore enlarged (temple 1.4 × 2.7 m, Tophet 0.5 × 1.0 m). |
