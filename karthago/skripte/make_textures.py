@@ -138,7 +138,29 @@ def mosaic(rng):
     save("mosaic", col, h, np.where(gap, 0.9, 0.35), 2.5)
 
 
+def fresco(rng):
+    """Punisch-römische Wandmalerei: Sockel (Eisenoxidrot), Felder (Ocker/Ägyptischblau), Scheinmarmor, Fries."""
+    y, x = np.mgrid[0:N, 0:N]
+    n = fbm(rng, 8, 4)
+    plaster = np.array([0.93, 0.90, 0.85]) * 255
+    col = np.repeat(plaster[None, None, :], N, 0).repeat(N, 1) * (0.96 + 0.05 * n[..., None])
+    dado = y >= 430                                             # Sockel unten
+    col[dado] = np.array([0.65, 0.23, 0.17]) * 255 * (0.9 + 0.15 * n[dado][:, None])
+    band = (y >= 415) & (y < 430)
+    col[band] = np.array([0.82, 0.62, 0.22]) * 255
+    px = (x // 128) % 2                                         # Felder: abwechselnd Blau und Ocker
+    field = (y >= 60) & (y < 410) & (x % 128 > 8) & (x % 128 < 120)
+    col[field & (px == 0)] = np.array([0.14, 0.35, 0.62]) * 255 * (0.92 + 0.12 * n[field & (px == 0)][:, None])
+    col[field & (px == 1)] = np.array([0.82, 0.62, 0.22]) * 255 * (0.92 + 0.12 * n[field & (px == 1)][:, None])
+    frieze = (y >= 20) & (y < 60)                               # Mäanderband oben
+    zig = ((x // 16) % 2 == 0) & (np.abs(((y - 20) % 40) - 20) < ((x % 16) + 2))
+    col[frieze] = plaster
+    col[frieze & zig] = np.array([0.12, 0.12, 0.14]) * 255
+    h = 0.15 * n + 0.1 * (field.astype(float)) + 0.1 * (dado.astype(float))
+    save("fresco", col, h, 0.6 + 0.1 * n, 1.2)
+
+
 if __name__ == "__main__":
     rng = np.random.default_rng(42)
-    for f in (sandstone, marble, granite, paving, plaster, terrain, mosaic):
+    for f in (sandstone, marble, granite, paving, plaster, terrain, mosaic, fresco):
         f(rng)

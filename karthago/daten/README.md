@@ -14,3 +14,6 @@
 
 ## Assumptions in Stage B (not from the data set)
 Listed in `README.md`. Briefly: detail positions, street grid, trees and tree species.
+
+## Assumptions in Stage C (not from the data set)
+Interior floor plans (Thermae sequence, courtyard houses, temple cella, kiosk, shipshed doors) are typological.

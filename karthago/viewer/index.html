@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Karthago 3D (Stufe B)</title>
+<title>Karthago 3D (Stufe C)</title>
 <style>
 :root{--bg:#dfe6ea;--fg:#16262d;--muted:#52666f;--accent:#17697a;--accent-fg:#fff;--panel:rgba(247,249,250,.92);--line:rgba(22,38,45,.16)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1f;--fg:#e4eef1;--muted:#97aab2;--accent:#62bccb;--accent-fg:#0b1519;--panel:rgba(16,27,32,.9);--line:rgba(228,238,241,.18)}}
@@ -36,12 +36,13 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <div id="scene"></div>
 <div id="status" class="panel">Modell wird geladen …</div>
 <div id="title" class="panel">
-  <h1>Karthago · Stufe B (Details)</h1>
-  <p>Gelände-Platzhalter, Texturen und Details. Keine belegten Maße, Details teils angenommen.</p>
+  <h1>Karthago · Stufe C (Innenräume)</h1>
+  <p>Gelände-Platzhalter, Texturen, Innenräume (Typologie). Dächer ausblenden zeigt die Räume. Keine belegten Maße.</p>
 </div>
 <div id="views" class="panel" role="group" aria-label="Ansichten"></div>
 <div id="opts" class="panel" role="group" aria-label="Optionen">
   <button id="btn-sun" aria-pressed="true">Sonne</button>
+  <button id="btn-roof" aria-pressed="true">Dächer</button>
   <button id="btn-rot" aria-pressed="false">Automatisch drehen</button>
 </div>
 <div id="note" class="panel">Ziehen: drehen · Rad / Pinch: zoomen · Rechtsziehen: verschieben</div>
@@ -116,12 +117,20 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   document.getElementById("btn-sun").addEventListener("click", function () {
     sun.visible = !sun.visible; this.setAttribute("aria-pressed", String(sun.visible));
   });
+  var roofBtn = document.getElementById("btn-roof");
+  roofBtn.addEventListener("click", function () {
+    var show = this.getAttribute("aria-pressed") !== "true";
+    this.setAttribute("aria-pressed", String(show));
+    if (modelRoot) modelRoot.traverse(function (o) { if (o.name && o.name.indexOf("Dach") >= 0) o.visible = show; });
+  });
   var rot = document.getElementById("btn-rot");
   rot.addEventListener("click", function () {
     controls.autoRotate = !controls.autoRotate; this.setAttribute("aria-pressed", String(controls.autoRotate));
   });
 
-  new THREE.GLTFLoader().load("../modell/karthago_stufe_b.glb", function (gltf) {
+  var modelRoot = null;
+  new THREE.GLTFLoader().load("../modell/karthago_stufe_c.glb", function (gltf) {
+    modelRoot = gltf.scene;
     scene.add(gltf.scene);
     gltf.scene.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     status.remove();
