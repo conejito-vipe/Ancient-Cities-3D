@@ -1,6 +1,8 @@
 # Athens (Athen)
 
-Status: in progress (planning stage, no 3D model yet).
+Status: in progress. Stage A (Gelände-Näherung, Akropolis, Unterstadt, Straßen als vereinfachte Volumen) gebaut; Viewer und Texturen folgen.
+
+Stage A build: `python3 athen/skripte/build_stufe_a.py build`, previews: `... render`.
 
 All development of this city's model lives in this folder and is edited only here:
 

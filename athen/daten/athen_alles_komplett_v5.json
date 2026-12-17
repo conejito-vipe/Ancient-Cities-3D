@@ -1,0 +1,804 @@
+{
+  "meta": {
+    "title": "Antikes Athen (Klassik & Kaiserzeit, ca. 430 v. Chr. – 140 n. Chr.) – 3D-Stadtmodell & Gesamtdatensatz (Ephesos-Standard)",
+    "epoch_focus": "Klassik & Kaiserzeit, ca. 430 v. Chr. – 140 n. Chr.",
+    "generated_date": "2026-12-05",
+    "description": "Vollständiger 3D-Datensatz für Antikes Athen im Aufbau-Standard des Ephesos-Pakets (inkl. Fresken/Wandfassungen, Bauart, Mosaiken, Baustoffen, Gelände-Details, 10m-DEM-Metadaten, Praxis-Notizen und Prio-1–5-Quellen)."
+  },
+  "ephesus_3d_master": {
+    "project": "Antikes Athen 3D-Stadtmodell Vollkompendium v3 (Bauwerke, Innen-/Detailmaße, Straßenachsen, PBR-Materialien, Licht & Kameras)",
+    "coordinate_system": {
+      "geographic": "WGS84 (EPSG:4326)",
+      "local_metric_origin": {
+        "name": "Akropolis / Parthenon-Zentrum",
+        "lat": 37.9715,
+        "lon": 23.7267,
+        "elevation_m": 150.0,
+        "x_axis": "Ost (+X) / West (-X) in Metern",
+        "y_axis": "Nord (+Y) / Süd (-Y) in Metern",
+        "z_axis": "Höhe über Meeresspiegel (m ü. NN)"
+      }
+    },
+    "terrain_peaks": [
+      {
+        "name": "Akropolis-Felsplateau",
+        "lat": 37.9715,
+        "lon": 23.7267,
+        "peak_elevation_m": 156.0,
+        "local_x_m": 0.0,
+        "local_y_m": 0.0
+      },
+      {
+        "name": "Areopag",
+        "lat": 37.9724,
+        "lon": 23.7235,
+        "peak_elevation_m": 115.0,
+        "local_x_m": -280.82,
+        "local_y_m": 99.9
+      },
+      {
+        "name": "Pnyx / Philopappos-Hügel (Museion)",
+        "lat": 37.9685,
+        "lon": 23.7205,
+        "peak_elevation_m": 147.0,
+        "local_x_m": -544.08,
+        "local_y_m": -333.0
+      },
+      {
+        "name": "Lykabettus (außerhalb Kernstadt im Nordosten)",
+        "lat": 37.9819,
+        "lon": 23.7434,
+        "peak_elevation_m": 277.0,
+        "local_x_m": 1465.52,
+        "local_y_m": 1154.4
+      }
+    ],
+    "structures": [
+      {
+        "id": "ATH_01",
+        "name": "Parthenon (Akropolis)",
+        "zone": "Akropolis-Plateau",
+        "category": "Sakralbau / Peripteros",
+        "lat": 37.9715,
+        "lon": 23.7267,
+        "elevation_m": 155.0,
+        "length_m": 69.5,
+        "width_m": 30.9,
+        "height_m": 13.7,
+        "azimuth_deg": 100,
+        "material_primary": "MAT_MARBLE_PENTELIC",
+        "material_accent": "MAT_TERRACOTTA_ROOF",
+        "architectural_order": "Dorisch (Außenperipteros 8 x 17 Säulen) mit Ionischem Fries in der Cella-Halle",
+        "shape": "Dreistufiger Stylobat (69.5 x 30.9 m), oktastiler dorischer Peripteros (8 an den Fronten, 17 an den Langseiten), Naos und Opisthodom",
+        "details": "Kurvatur an Stylobat und Gebälk; Entasis der Säulen; Sattel- bzw. Walmdach mit Marmor- und Terrakottaziegeln.",
+        "local_x_m": 0.0,
+        "local_y_m": 0.0
+      },
+      {
+        "id": "ATH_02",
+        "name": "Propyläen (Westzugang der Akropolis)",
+        "zone": "Akropolis Westrampe",
+        "category": "Monumentaltor",
+        "lat": 37.9717,
+        "lon": 23.7256,
+        "elevation_m": 152.0,
+        "length_m": 47.0,
+        "width_m": 26.0,
+        "height_m": 13.0,
+        "azimuth_deg": 255,
+        "material_primary": "MAT_MARBLE_PENTELIC",
+        "material_accent": "MAT_ELEUSINIAN_LIMESTONE",
+        "architectural_order": "Dorisch (Außenfronten) & Ionisch (Durchgangshalle)",
+        "shape": "Zentraler Torbau mit fünf Durchgängen und asymmetrischen Seitenflügeln (Nordflügel/Pinakothek)",
+        "details": "Verbindet den Aufgang über die steile Westrampe mit dem Akropolis-Plateau.",
+        "local_x_m": -96.53,
+        "local_y_m": 22.2
+      },
+      {
+        "id": "ATH_03",
+        "name": "Erechtheion",
+        "zone": "Akropolis Nordseite",
+        "category": "Sakralbau",
+        "lat": 37.9721,
+        "lon": 23.7266,
+        "elevation_m": 154.0,
+        "length_m": 24.3,
+        "width_m": 11.6,
+        "height_m": 10.5,
+        "azimuth_deg": 90,
+        "material_primary": "MAT_MARBLE_PENTELIC",
+        "material_accent": "MAT_ELEUSINIAN_LIMESTONE",
+        "architectural_order": "Ionisch & Korenhalle (Karyatiden)",
+        "shape": "Asymmetrischer mehrteiliger Tempelbau auf leicht versetztem Geländeniveau mit Ost-, Nord- und Süd-Korenhalle",
+        "details": "Karyatidenhalle im Süden mit sechs Korenstatuen auf hoher Brüstung.",
+        "local_x_m": -8.78,
+        "local_y_m": 66.6
+      },
+      {
+        "id": "ATH_04",
+        "name": "Antike Agora von Athen & Stoa des Attalos",
+        "zone": "Nordwestlich unterhalb der Akropolis",
+        "category": "Platzanlage / Stoa",
+        "lat": 37.9746,
+        "lon": 23.7222,
+        "elevation_m": 78.0,
+        "length_m": 220.0,
+        "width_m": 160.0,
+        "height_m": 11.0,
+        "azimuth_deg": 140,
+        "material_primary": "MAT_MARBLE_PENTELIC",
+        "material_accent": "MAT_LIMESTONE_ATHENS",
+        "architectural_order": "Dorisch (EG) & Ionisch (OG) in der Stoa",
+        "shape": "Offener Versammlungs- und Marktplatz mit Panathenäischer Straße, Bouleuterion, Tholos, Hephaisteion und zweigeschossiger Stoa",
+        "details": "Zentrum des öffentlichen und politischen Lebens.",
+        "local_x_m": -394.9,
+        "local_y_m": 344.1
+      },
+      {
+        "id": "ATH_05",
+        "name": "Dionysostheater am Südhang der Akropolis",
+        "zone": "Akropolis Südhang",
+        "category": "Theater",
+        "lat": 37.9704,
+        "lon": 23.7278,
+        "elevation_m": 115.0,
+        "length_m": 95.0,
+        "width_m": 82.0,
+        "height_m": 22.0,
+        "azimuth_deg": 180,
+        "material_primary": "MAT_MARBLE_PENTELIC",
+        "material_accent": "MAT_LIMESTONE_ATHENS",
+        "architectural_order": "Griechisch-Römisch (Cavea, Orchestra & Skene)",
+        "shape": "Halbkreisförmige Sitzreihen am natürlichen Südhang der Akropolis mit Orchestra und Bühnenbau (Skene)",
+        "details": "Ursprungsort des antiken griechischen Dramas; marmorne Ehrensitze in der vordersten Reihe.",
+        "local_x_m": 96.53,
+        "local_y_m": -122.1
+      },
+      {
+        "id": "ATH_06",
+        "name": "Olympieion (Tempel des Olympischen Zeus)",
+        "zone": "Südöstlich der Akropolis",
+        "category": "Sakralbau / Dipteros",
+        "lat": 37.9693,
+        "lon": 23.7331,
+        "elevation_m": 82.0,
+        "length_m": 107.8,
+        "width_m": 41.1,
+        "height_m": 17.0,
+        "azimuth_deg": 95,
+        "material_primary": "MAT_MARBLE_PENTELIC",
+        "material_accent": "MAT_MARBLE_PENTELIC",
+        "architectural_order": "Korinthisch (Dipteros, 8 x 20 Säulen)",
+        "shape": "Monumentaler korinthischer Dipteros auf großem Peribolos-Areal (ca. 206 x 130 m)",
+        "details": "Unter Kaiser Hadrian 131/132 n. Chr. vollendet; riesige korinthische Marmorsäulen.",
+        "local_x_m": 561.63,
+        "local_y_m": -244.2
+      },
+      {
+        "id": "ATH_07",
+        "name": "Hephaisteion (Theseion an der Westseite der Agora)",
+        "zone": "Agoraios Kolonos (Westrand der Agora)",
+        "category": "Sakralbau / Peripteros",
+        "lat": 37.9756,
+        "lon": 23.7215,
+        "elevation_m": 88.0,
+        "length_m": 31.8,
+        "width_m": 13.7,
+        "height_m": 10.2,
+        "azimuth_deg": 100,
+        "material_primary": "MAT_MARBLE_PENTELIC",
+        "material_accent": "MAT_LIMESTONE_ATHENS",
+        "architectural_order": "Dorisch (Hexastil-Peripteros, 6 x 13 Säulen)",
+        "shape": "Gut erhaltener dorischer Peripteraltempel auf Stufenbau über dem Westrand der Agora",
+        "details": "Pentelischer Marmor für Oberbau, Säulen und Skulpturen über Kalkstein-/Poros-Fundament.",
+        "local_x_m": -456.33,
+        "local_y_m": 455.1
+      },
+      {
+        "id": "ATH_08",
+        "name": "Hadriansbibliothek & Römische Agora",
+        "zone": "Nördlich/Nordöstlich unterhalb der Akropolis",
+        "category": "Bibliothek & Marktplatz",
+        "lat": 37.9752,
+        "lon": 23.7261,
+        "elevation_m": 82.0,
+        "length_m": 122.0,
+        "width_m": 82.0,
+        "height_m": 16.0,
+        "azimuth_deg": 90,
+        "material_primary": "MAT_MARBLE_PENTELIC",
+        "material_accent": "MAT_LIMESTONE_ATHENS",
+        "architectural_order": "Korinthisch / Römisch-Griechischer Peristylbau",
+        "shape": "Großer ummauerter Peristylhof mit Exedren, zentralem Wasserbecken und Säulenhallen im Osten",
+        "details": "Kaiserzeitliche Ergänzung des antiken Stadtbildes unter Hadrian (ca. 132 n. Chr.).",
+        "local_x_m": -52.65,
+        "local_y_m": 410.7
+      }
+    ],
+    "detailed_substructures": {
+      "ATH_01": {
+        "building": "Parthenon",
+        "stylobat_dimensions_m": [
+          69.5,
+          30.9
+        ],
+        "columns_front": 8,
+        "columns_side": 17,
+        "modeling_notes": "Dorischer Peripteros (8 x 17) mit feinen optischen Korrekturen (Kurvatur, Entasis) und ionischem Fries im Inneren."
+      },
+      "ATH_03": {
+        "building": "Erechtheion",
+        "length_m": 24.3,
+        "width_m": 11.6,
+        "modeling_notes": "Unregelmäßiger Grundriss durch unterschiedliche Bodenhöhen und Kultstätten; Südvorhalle mit sechs Karyatiden."
+      },
+      "ATH_06": {
+        "building": "Olympieion",
+        "stylobat_dimensions_m": [
+          107.8,
+          41.1
+        ],
+        "columns_front": 8,
+        "columns_side": 20,
+        "modeling_notes": "Korinthischer Dipteros auf hohem Stufenbau innerhalb eines weitläufigen ummauerten Heiligtumsbezirks."
+      },
+      "ATH_02": {
+        "building": "Propyläen",
+        "central_gate_width_m": 18.0,
+        "north_wing_m": [
+          10.8,
+          8.9
+        ],
+        "columns_doric_outer": 6,
+        "modeling_notes": "Zentraler Torbau mit fünf Durchgängen und asymmetrischen Seitenflügeln an der steilen Westrampe."
+      },
+      "ATH_04": {
+        "building": "Antike Agora & Stoa des Attalos",
+        "stoa_length_m": 116.5,
+        "stoa_width_m": 19.4,
+        "stoa_stories": 2,
+        "modeling_notes": "Zweigeschossige Säulenhalle mit dorischem Erdgeschoss und ionischem Obergeschoss sowie Ladenräumen."
+      }
+    },
+    "road_axes": [
+      {
+        "id": "ROAD_PANATHENAIC_WAY_ATH",
+        "name": "Panathenäische Straße (Dipylon / Agora – Akropolis-Aufgang)",
+        "width_m": 9.0,
+        "material": "MAT_GRAVEL_LIMESTONE_ATHENS",
+        "waypoints_wgs84": [
+          [
+            37.9756,
+            23.7208,
+            72.0
+          ],
+          [
+            37.9743,
+            23.7224,
+            78.0
+          ],
+          [
+            37.9724,
+            23.7244,
+            118.0
+          ],
+          [
+            37.9717,
+            23.7255,
+            150.0
+          ]
+        ],
+        "waypoints_local": [
+          {
+            "x": -517.76,
+            "y": 455.1,
+            "z": 72.0,
+            "lat": 37.9756,
+            "lon": 23.7208
+          },
+          {
+            "x": -377.35,
+            "y": 310.8,
+            "z": 78.0,
+            "lat": 37.9743,
+            "lon": 23.7224
+          },
+          {
+            "x": -201.84,
+            "y": 99.9,
+            "z": 118.0,
+            "lat": 37.9724,
+            "lon": 23.7244
+          },
+          {
+            "x": -105.31,
+            "y": 22.2,
+            "z": 150.0,
+            "lat": 37.9717,
+            "lon": 23.7255
+          }
+        ]
+      },
+      {
+        "id": "ROAD_WEST_GATE_DROMOS_ATH",
+        "name": "Westlicher Zugang & Kerameikos-/Dipylon-Achse zur Agora",
+        "width_m": 8.0,
+        "material": "MAT_GRAVEL_LIMESTONE_ATHENS",
+        "waypoints_wgs84": [
+          [
+            37.9775,
+            23.7185,
+            70.0
+          ],
+          [
+            37.9756,
+            23.7208,
+            72.0
+          ],
+          [
+            37.9746,
+            23.7222,
+            78.0
+          ]
+        ],
+        "waypoints_local": [
+          {
+            "x": -719.59,
+            "y": 666.0,
+            "z": 70.0,
+            "lat": 37.9775,
+            "lon": 23.7185
+          },
+          {
+            "x": -517.76,
+            "y": 455.1,
+            "z": 72.0,
+            "lat": 37.9756,
+            "lon": 23.7208
+          },
+          {
+            "x": -394.9,
+            "y": 344.1,
+            "z": 78.0,
+            "lat": 37.9746,
+            "lon": 23.7222
+          }
+        ]
+      }
+    ],
+    "pbr_materials": [
+      {
+        "id": "MAT_MARBLE_PENTELIC",
+        "name": "Pentelischer Marmor",
+        "usage": "Parthenon, Propyläen, Erechtheion, Olympieion",
+        "base_color_hex": "#EFECE4",
+        "base_color_rgb": [
+          0.937,
+          0.925,
+          0.894
+        ],
+        "roughness": 0.35,
+        "metallic": 0.0,
+        "subsurface_weight": 0.09,
+        "normal_notes": "Feinkörniger weißer Marmor mit schwachem Goldschimmer durch eisenhaltige Glimmeradern bei Verwitterung."
+      },
+      {
+        "id": "MAT_ELEUSINIAN_LIMESTONE",
+        "name": "Eleusinischer Kalkstein (Dunkelblaugrau)",
+        "usage": "Fries-/Sockelkontraste am Erechtheion und an den Propyläen",
+        "base_color_hex": "#4B545E",
+        "base_color_rgb": [
+          0.294,
+          0.329,
+          0.369
+        ],
+        "roughness": 0.52,
+        "metallic": 0.0,
+        "normal_notes": "Dunkler Kalkstein als bewusster Farbkontrast zum hellen pentelischen Marmor.",
+        "subsurface_weight": 0.0
+      },
+      {
+        "id": "MAT_LIMESTONE_ATHENS",
+        "name": "Attischer Kalkstein & Felsboden",
+        "usage": "Akropolis-Fels, Stützmauern, Agora-Randbauten",
+        "base_color_hex": "#B5AC99",
+        "base_color_rgb": [
+          0.71,
+          0.675,
+          0.6
+        ],
+        "roughness": 0.82,
+        "metallic": 0.0,
+        "normal_notes": "Raue Kalksteinoberfläche mit Spalten und mediterraner Bodenvegetation.",
+        "subsurface_weight": 0.0
+      },
+      {
+        "id": "MAT_GRAVEL_LIMESTONE_ATHENS",
+        "name": "Verdichteter Kalkschotter / Panathenäische Straße",
+        "usage": "Hauptwege auf der Agora und Aufgangsweg",
+        "base_color_hex": "#C8BFA9",
+        "base_color_rgb": [
+          0.784,
+          0.749,
+          0.663
+        ],
+        "roughness": 0.78,
+        "metallic": 0.0,
+        "normal_notes": "Gekörnter Kalksteinschotter mit leichtem Abrieb.",
+        "subsurface_weight": 0.0
+      },
+      {
+        "id": "MAT_TERRACOTTA_ROOF",
+        "name": "Attische Terrakotta-Dachziegel (Tegulae & Imbrices)",
+        "usage": "Tempel- und Stoadächer, Antefixe, Wasserleitungen",
+        "base_color_hex": "#A9553B",
+        "base_color_rgb": [
+          0.663,
+          0.333,
+          0.231
+        ],
+        "roughness": 0.68,
+        "metallic": 0.0,
+        "subsurface_weight": 0.02,
+        "normal_notes": "Gebrannte Tonziegel mit Rippenstruktur und leichter Verwitterung."
+      }
+    ],
+    "lighting_presets": [
+      {
+        "id": "LIGHT_ATH_MORNING",
+        "name": "Klares ägäisches Vormittagslicht auf die Akropolis",
+        "time_of_day": "09:30 Uhr (Frühling/Herbst, ca. 37,97° N)",
+        "sun_elevation_deg": 40.0,
+        "sun_azimuth_deg": 120.0,
+        "color_temp_kelvin": 5400,
+        "sun_intensity_blender": 5.0,
+        "best_for": "Parthenon, Erechtheion, Südhang"
+      },
+      {
+        "id": "LIGHT_ATH_GOLDEN",
+        "name": "Spätnachmittag / Goldene Stunde über Agora & Propyläen",
+        "time_of_day": "17:45 Uhr",
+        "sun_elevation_deg": 15.0,
+        "sun_azimuth_deg": 255.0,
+        "color_temp_kelvin": 4000,
+        "sun_intensity_blender": 4.0,
+        "best_for": "Propyläen, Agora, Akropolis-Silhouette"
+      },
+      {
+        "id": "LIGHT_ATH_MIDDAY",
+        "name": "Klares Zenit-/Mittagslicht über Akropolis & Agora",
+        "time_of_day": "12:15 Uhr",
+        "sun_elevation_deg": 62.0,
+        "sun_azimuth_deg": 180.0,
+        "color_temp_kelvin": 5500,
+        "sun_intensity_blender": 5.3,
+        "best_for": "Akropolis-Plateau, Agora, Hephaisteion"
+      }
+    ],
+    "camera_presets": [
+      {
+        "id": "CAM_ATH_01_ACROPOLIS_PANORAMA",
+        "name": "Kamera 01 – Überblick Akropolis-Plateau (Parthenon & Erechtheion)",
+        "location_local": [
+          -180.0,
+          -90.0,
+          185.0
+        ],
+        "target_local": [
+          15.0,
+          20.0,
+          158.0
+        ],
+        "lens_mm": 28.0,
+        "description": "Erhöhter Blick über Propyläen, Erechtheion und Parthenon auf dem Akropolis-Fels."
+      },
+      {
+        "id": "CAM_ATH_02_AGORA_TO_ACROPOLIS",
+        "name": "Kamera 02 – Von der Agora zur Akropolis",
+        "location_local": [
+          -400.0,
+          340.0,
+          95.0
+        ],
+        "target_local": [
+          -20.0,
+          20.0,
+          155.0
+        ],
+        "lens_mm": 35.0,
+        "description": "Blick aus der Unterstadt/Agora hinauf zum Akropolis-Fels mit Propyläen und Parthenon."
+      },
+      {
+        "id": "CAM_ATH_03_SOUTH_SLOPE_THEATER",
+        "name": "Kamera 03 – Südhang, Dionysostheater & Olympieion",
+        "location_local": [
+          220.0,
+          -280.0,
+          120.0
+        ],
+        "target_local": [
+          120.0,
+          -120.0,
+          125.0
+        ],
+        "lens_mm": 32.0,
+        "description": "Blick über Südhang, Dionysostheater und Richtung Olympieion."
+      }
+    ],
+    "architectural_proportions": {
+      "column_orders": [
+        {
+          "order": "Dorisch (Klassisch-Attisch)",
+          "height_to_lower_diameter_ratio": "ca. 5,5 : 1 bis 6,5 : 1",
+          "flutes": 20,
+          "locations_in_athens": "Parthenon, Propyläen außen, Hephaisteion",
+          "entablature_height_ratio": "ca. 1/4 bis 1/3 der Säulenhöhe (bzw. bauartabhängig)"
+        },
+        {
+          "order": "Ionisch (Attisch)",
+          "height_to_lower_diameter_ratio": "ca. 8,5 : 1 bis 9,5 : 1",
+          "flutes": 24,
+          "locations_in_athens": "Erechtheion, Propyläen innen, Niketempel",
+          "entablature_height_ratio": "ca. 1/4 bis 1/3 der Säulenhöhe (bzw. bauartabhängig)"
+        },
+        {
+          "order": "Korinthisch",
+          "height_to_lower_diameter_ratio": "ca. 10 : 1",
+          "flutes": 24,
+          "locations_in_athens": "Olympieion",
+          "entablature_height_ratio": "ca. 1/4 bis 1/3 der Säulenhöhe (bzw. bauartabhängig)"
+        }
+      ],
+      "street_furniture_props": [
+        {
+          "prop": "Hermen & Statuenbasen",
+          "dimensions_m": "ca. 1,6–2,0 m",
+          "placement": "Agora, Panathenäische Straße, Heiligtümer"
+        },
+        {
+          "prop": "Brunnenhäuser (Krene)",
+          "dimensions_m": "variabel",
+          "placement": "Agora-Südseite, Aufgangswege"
+        },
+        {
+          "prop": "Peribolos- & Stützmauern der Akropolis",
+          "dimensions_m": "Höhe ca. 6–15 m entlang der Felsränder",
+          "placement": "Akropolis-Kante"
+        }
+      ]
+    },
+    "frescoes_and_wall_paintings": {
+      "overview": "In der griechischen Klassik und Kaiserzeit spielte vor allem die architektonische Polychromie (farbige Fassung von Marmor- und Stuckflächen) sowie Wandmalerei in Stoen und Wohnhäusern eine zentrale Rolle.",
+      "styles_and_techniques": [
+        {
+          "id": "ATH_FRESCO_01",
+          "name": "Architektonische Polychromie & Bauplastik-Fassung (Parthenon, Propyläen, Erechtheion)",
+          "technique": "Enkaustik (Wachsfarben) und Tempera-Bindemittel direkt auf fein geglättetem Pentelischem Marmor",
+          "pigments": [
+            {
+              "name": "Ägyptisch Blau (Kyanos)",
+              "hex": "#234F82"
+            },
+            {
+              "name": "Zinnober / Roter Ocker (Miltos)",
+              "hex": "#9E2B22"
+            },
+            {
+              "name": "Goldblatt / Vergoldung (Bronze- & Marmorakzente)",
+              "hex": "#D4AF37"
+            },
+            {
+              "name": "Grüner Malachit / Verdigris",
+              "hex": "#3B7A57"
+            }
+          ],
+          "motifs": "Triglyphen in Blau, Metopen- und Giebelhintergründe in Rot/Blau, Mäander- und Palmettenbänder an Geisa und Kassettendecken (Propyläen-Kassetten mit goldenen Sternen auf blauem Grund)",
+          "locations": "Parthenon, Propyläen, Erechtheion, Hephaisteion",
+          "blender_shader_notes": "Marmor-BaseColor mit subtilen verwitterten Farbpigment-Masken an Triglyphen, Friesen und Kassettendecken."
+        },
+        {
+          "id": "ATH_FRESCO_02",
+          "name": "Wandmalerei in öffentlichen Hallen & Wohnhäusern (Stoa Poikile / Mauerwerk-Inkrustationsstil)",
+          "technique": "Kalkputz-Fresko und Tafelbilder (Pinakes) auf verputzten Lehmziegel- oder Poroswänden",
+          "motifs": "Historien- und Mythologiebilder (in der Stoa Poikile an der Agora), im Wohnbau strukturierter Mauerwerk-/Inkrustationsstil (Sockel, Orthostaten, Gesims)",
+          "locations": "Agora (Stoa Poikile), klassische und hellenistisch-römische Wohnhäuser an den Hängen von Areopag und Pnyx",
+          "blender_shader_notes": "Matte Kalkputz-Shader (Roughness 0.65–0.80) mit horizontalen Quaderfugen-Reliefs im Sockelbereich."
+        }
+      ]
+    },
+    "mosaics": {
+      "overview": "Entwicklung vom klassischen Kieselsteinmosaik (ab spätem 5. Jh. v. Chr.) hin zum hellenistischen und kaiserzeitlichen Tesserae-Mosaik.",
+      "types": [
+        {
+          "id": "ATH_MOSAIC_01",
+          "name": "Klassisches Kieselsteinmosaik (Opus Barbaricum / Kieselmosaik)",
+          "tessera_size_mm": "10–25 mm (natürliche runde Flusskiesel)",
+          "materials": "Schwarze, weiße, rötliche und graue Flusskiesel in Kalkmörtel",
+          "motifs": "Strahlenrosetten, Wellenbänder, Palmetten, Greifen und mythologische Szenen in Andrones (Speiseräumen)",
+          "locations": "Klassische Wohnhäuser nahe Agora, Areopag und Kerameikos"
+        },
+        {
+          "id": "ATH_MOSAIC_02",
+          "name": "Hellenistisch-Römisches Tesserae- & Opus-Sectile-Mosaik",
+          "tessera_size_mm": "4–10 mm (behauene Steinwürfel)",
+          "materials": "Pentelischer und Hymettischer Marmor, dunkler Kalkstein, farbige Glaspaste",
+          "motifs": "Geometrische Kassettenmuster, Ranken, Emblemata in kaiserzeitlichen Villen und Thermen",
+          "locations": "Römische Agora, Hadriansbibliothek, Villen am Südhang und Olympieion-Umfeld"
+        }
+      ]
+    },
+    "construction_methods_bauart": {
+      "overview": "Klassische griechische Quader- und Säulenarchitektur (Pfosten-Sturz-System / Trabeation) aus trocken gefügtem Marmor mit höchster stereometrischer Präzision.",
+      "techniques": [
+        {
+          "name": "Marmor-Quaderbau mit Anathyrosis & Eisenklammern",
+          "description": "Mörtellose Stoßfugen mit fein geschliffenem Randsaum (Anathyrosis) und vertieftem Spiegel; Quader und Säulentrommeln durch Doppel-T-Eisenklammern und Empolia-Holzdübel in Bleiverguss gesichert.",
+          "usage": "Parthenon, Propyläen, Erechtheion, Olympieion"
+        },
+        {
+          "name": "Optische Verfeinerungen (Kurvatur, Entasis, Inklination)",
+          "description": "Leichte Aufwärtswölbung von Stylobat und Gebälk (Kurvatur), sanfte Schwellung der Säulenschäfte (Entasis) und minimale Einwärtsneigung der Säulen (Inklination) gegen optische Durchhäng-Täuschungen.",
+          "usage": "Parthenon, Propyläen"
+        },
+        {
+          "name": "Dachstuhl aus Holz mit Marmor-/Terrakotta-Deckung",
+          "description": "Frei gespannte Dachsparren und Pfetten aus Zedern-/Zypressenholz, gedeckt mit korinthischen Flach- (Solenes) und Deckziegeln (Kalypteres) aus Pentelischem Marmor oder Terrakotta.",
+          "usage": "Alle Tempel und Stoen"
+        },
+        {
+          "name": "Lehmziegel auf Kalksteinsockel (Wohn- & Profanbau)",
+          "description": "Sockel aus polygonalem oder orthogonalem Kalkstein gegen Bodenfeuchtigkeit, darüber luftgetrocknete Lehmziegelwände mit Kalkputz.",
+          "usage": "Wohnhäuser rund um Agora, Areopag und Pnyx"
+        }
+      ]
+    },
+    "building_materials_baustoffe": [
+      {
+        "material": "Pentelischer Marmor",
+        "origin": "Pentelikon-Gebirge (ca. 16 km nordöstlich)",
+        "properties": "Feinkristallin, strahlend weiß mit feinen eisenhaltigen Glimmeradern (patiniert goldbraun)",
+        "use": "Parthenon, Propyläen, Erechtheion, Olympieion, Dachziegel"
+      },
+      {
+        "material": "Hymettischer Marmor",
+        "origin": "Hymettos-Gebirge (östlich von Athen)",
+        "properties": "Bläulich-grauer, gestreifter Marmor, sehr hart",
+        "use": "Stufen, Wandverkleidungen, kaiserzeitliche Säulen und Schwellen"
+      },
+      {
+        "material": "Eleusinischer Kalkstein",
+        "origin": "Eleusis (westlich von Athen)",
+        "properties": "Dunkelblaugrauer bis fast schwarzer dichter Kalkstein",
+        "use": "Frieshintergrund am Erechtheion, Orthostaten/Sockel in den Propyläen"
+      },
+      {
+        "material": "Poros (Piräus-Kalkstein)",
+        "origin": "Akti-Halbinsel / Piräus",
+        "properties": "Leichter zu bearbeitender gelblich-grauer Muschelkalkstein",
+        "use": "Fundamente (Stereobat), Unterbauten, ältere Bauten, Mauern"
+      },
+      {
+        "material": "Attische Terrakotta & Lehmziegel",
+        "origin": "Kerameikos / Kephisos-Ebene",
+        "properties": "Eisenreicher Ton, rötlich-ockerfarben gebrannt",
+        "use": "Dachziegel (Tegulae/Imbrices), Antefixe, Wasserrohre, Lehmziegelwände"
+      },
+      {
+        "material": "Zypressen- und Zedernholz",
+        "origin": "Import / Peloponnes / Libanon",
+        "properties": "Harzreich, tragfähig, fäulnisresistent",
+        "use": "Dachgebälk, Türen, Empolia-Dübelzentren"
+      }
+    ],
+    "terrain_and_landscape_details": {
+      "geomorphology": "Markanter mesozoischer Kalkstein-Inselberg der Akropolis (ca. 156 m ü. NN, steile Felsabbrüche im Norden, Osten und Süden, Rampe im Westen), umgeben von Areopag (115 m), Pnyx/Museion-Hügel (147 m) und dem Becken der Agora (75–85 m).",
+      "hydrology_and_drainage": "Eridanos-Bach (nördlich der Agora), Ilissos-Fluss (südöstlich nahe Olympieion), Klepsydra-Quelle am Nordwesthang der Akropolis sowie Peisistratische Wasserleitungen und Zisternen.",
+      "vegetation_and_ground_cover": "Olivenbäume (Olea europaea), Zypressen, Feigen, Pinien, mediterrane Macchia (Thymian, Rosmarin, Stein- und Kermeseiche) auf den Kalksteinhügeln.",
+      "heightmap_assets_note": "Zugehörige 10m-Höhendaten liegen als 'athen_antike_3d_komplett_10m.asc' und 'athen_antike_3d_komplett_10m_heightmap_16bit.png' vor."
+    }
+  },
+  "dem_10m_metadata": {
+    "description": "Synthetisches/approximiertes 10m-Geländemodell für Antikes Athen (Klassik & Kaiserzeit, ca. 430 v. Chr. – 140 n. Chr.) (lokales Raster + 16-bit Heightmap)",
+    "note": "Kein externer Original-GeoTIFF-Download erfolgt; direkt als .asc und 16-bit .png in demselben Verzeichnis nutzbar.",
+    "grid_shape_ny_nx": [
+      191,
+      221
+    ],
+    "step_m": 10.0,
+    "x_range_m": [
+      -1000.0,
+      1200.0
+    ],
+    "y_range_m": [
+      -900.0,
+      1000.0
+    ],
+    "elevation_range_m": [
+      76.86,
+      156.09
+    ],
+    "water_level_reference_m": null,
+    "blender_displacement_settings": {
+      "plane_size_x_m": 2200.0,
+      "plane_size_y_m": 1900.0,
+      "plane_center_xy_m": [
+        100.0,
+        50.0
+      ],
+      "displace_mid_level": 0.0,
+      "displace_strength_m": 79.23,
+      "base_z_offset_m": 76.86
+    }
+  },
+  "modeling_and_architecture_notes_markdown": "# Antikes Athen 3D-Stadtmodell – Alle Hinweise & Hilfestellungen (Gesamtnotizen v4-Standard)\n\n## 1. Umgebung, Topografie & Vegetation (Environment)\n* **Akropolis-Felsplateau vs. Unterstadt:** Das Kalksteinplateau der Akropolis (`ca. 150–156 m ü. NN`) erhebt sich markant über die tiefer liegende Agora (`ca. 75–85 m ü. NN`), den Areopag (`115 m`) und den Pnyx-/Museion-Hügel (`147 m`). Hänge und Felsränder sauber mit dem Gelände verzahnen.\n* **Wasserläufe & Quellen:** Eridanos-Bach nördlich der Agora, Ilissos südöstlich Richtung Olympieion sowie Klepsydra-Quelle am Nordwesthang und antike Zisternen/Kanäle berücksichtigen.\n* **Mediterrane Vegetation:** Olivenbäume, Zypressen, Feigen, Pinien und trockene Kalkstein-Macchia (Sträucher, Gräser) an Hängen und Rändern; Agora und Heiligtumsplätze überwiegend offen und gepflastert/beschottert halten.\n\n## 2. Lichtstimmung & Sonnenstand (ca. 37,97° N)\n* **Ägäisches Vormittagslicht (`ca. 40°` Elevation, `120°` Azimut):** Hebt West-/Südost- und Ostfassaden von Parthenon, Erechtheion und Südhang klar hervor (`~5400 K`).\n* **Goldene Stunde (`ca. 15°` Elevation, `255°` Azimut):** Warme Schräglichtstimmung (`~4000 K`) über Propyläen, Agora und Akropolis-Silhouette.\n\n## 3. Bauart, Baustoffe, Fresken/Polychromie & Mosaike\n* **Bauart:** Griechischer Marmor-Quader- und Säulenbau (*Trabeation*) mit *Anathyrosis*, Eisen-/Bleiklammern und optischen Verfeinerungen (Kurvatur, Entasis, Inklination); Wohnbauten mit Kalksteinsockel und Lehmziegeln.\n* **Baustoffe:** Pentelischer Marmor, Hymettischer Marmor, Eleusinischer Kalkstein, Poros-Kalkstein, attische Terrakotta und Zypressen-/Zedernholz.\n* **Polychromie, Fresken & Mosaike:** Farbige Fassung von Triglyphen, Metopen, Friesen und Kassetten (Ägyptisch Blau, Roter Ocker, Goldakzente), Wandmalerei/Pinakes in Stoen und Häusern sowie klassische Kieselsteinmosaike und spätere Tesserae-/Opus-sectile-Böden.\n\n## 4. Praxis-Tipps für den 3D-Aufbau\n* **Säulen & Kanneluren:** Kannelierte Säulen als Instanzen/Arrays anlegen und Entasis/Kurvatur moderat halten, damit Meshes sauber bleiben.\n* **Zwei-Zonen-Aufbau:** Akropolis-Plateau oben und Agora/Unterstadt unten getrennt in Collections organisieren.\n",
+  "source_research_prio_1_to_5": {
+    "PRIO_1_GELAENDE_DEM_UND_KUESTENLINIE": [
+      {
+        "gegenstand": "Archäologische Topografie Athen",
+        "fund": "iDAI.objects / Arachne – Athen",
+        "direktlink": "https://arachne.dainst.org/",
+        "dateiformat": "Web-Datenbank",
+        "aufloesung_massstab": "Objekt-/Topografiekontext (kein direkter GeoTIFF-Download)",
+        "lizenz": "unbestätigt (Lizenz pro Medium prüfen)",
+        "verlaesslichkeit": "mittel – Wissenschaftliches Repositorium; kein direkter GeoTIFF-Download."
+      }
+    ],
+    "PRIO_2_PLAENE_UND_MASSE_DER_HAUPTBAUTEN": [
+      {
+        "gegenstand": "Akropolis & Bauwerke Athens",
+        "fund": "iDAI.objects / Arachne",
+        "direktlink": "https://arachne.dainst.org/",
+        "dateiformat": "Web-Datenbank",
+        "aufloesung_massstab": "Band-/Objektabhängig",
+        "lizenz": "unbestätigt (Lizenz pro Medium prüfen)",
+        "verlaesslichkeit": "hoch – Zentrale Datenbank für klassische Architektur und Bauornamentik."
+      }
+    ],
+    "PRIO_3_KARTEN_UND_STADTPLAN": [
+      {
+        "gegenstand": "Stadtplan & Grabungsübersicht",
+        "fund": "iDAI.objects / Arachne",
+        "direktlink": "https://arachne.dainst.org/",
+        "dateiformat": "Web-Datenbank",
+        "aufloesung_massstab": "Objektabhängig",
+        "lizenz": "unbestätigt (Lizenz pro Medium prüfen)",
+        "verlaesslichkeit": "mittel – Verweist auf Pläne und Literatur, liefert aber keinen georeferenzierten GeoTIFF-Plan."
+      }
+    ],
+    "PRIO_4_TEXTUREN_CC0_CC_BY": [
+      {
+        "gegenstand": "CC0-PBR-Texturen (Marmor, Kalkstein, Terrakotta, Schotter)",
+        "fund": "ambientCG",
+        "direktlink": "https://ambientcg.com/",
+        "dateiformat": "PBR-Maps",
+        "aufloesung_massstab": "Bis 2K–8K",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-Repositorium für PBR-Materialien."
+      },
+      {
+        "gegenstand": "CC0-PBR-Texturen",
+        "fund": "Poly Haven Textures",
+        "direktlink": "https://polyhaven.com/textures",
+        "dateiformat": "PBR-Maps",
+        "aufloesung_massstab": "Bis 8K+",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-Repositorium für PBR-Materialien."
+      }
+    ],
+    "PRIO_5_DETAILS_FUER_REALISMUS": [
+      {
+        "gegenstand": "CC0-Vegetation (Bäume / Zypressen / Sträucher)",
+        "fund": "Poly Haven Models – Trees",
+        "direktlink": "https://polyhaven.com/models/nature/trees",
+        "dateiformat": "3D-Modelle",
+        "aufloesung_massstab": "Modellabhängig",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-3D-Baummodelle; genaue Arten im Katalog prüfen."
+      }
+    ],
+    "NICHT_GEFUNDEN_ODER_UNBESTAETIGT": [
+      "PRIO 1: Direkte verifizierte GeoTIFF-Downloads für Athen.",
+      "PRIO 2 & 3: Vollständige georeferenzierte Bauaufnahmen/Einzelmaße aller 8 Bauten mit pauschal ausgewiesener CC-Lizenz."
+    ]
+  }
+}
