@@ -31,10 +31,15 @@ Research package `recherche/` (ZIP `karthago_recherche`, status 05.12.2026, over
 | Structure | Model value before | Model value now | Source | Confidence |
 |---|---|---|---|---|
 | CAR_03 Antoninus-Pius-Thermen | 180 × 120 m, 26 m | 200 × 120 m, 29 m (length and height as minimums) | Wikipedia "Baths of Antoninus" (secondary), see `recherche/bauten_masse.csv` | C |
+| CAR_02 Cothon basin radius | 150 m | 160 m (from about 8 ha) | Beulé, cited by Fantar 1993, p. 128 (via Wikipedia) | C |
+| CAR_02 basin depth | none (basin filled) | 3.7 m below the model sea plane, cut into the terrain | Goiran et al. 2025, p. 114 (3.2–3.7 m, reconstructed) | C |
+| CAR_02 shipsheds | 24 | 30 on the island + 140 on the edge | Ennabli 1992, p. 7 (island, measured); Beschaouch 1993, Lancel 2000 (edge, reconstructed) | B/C |
+| CAR_02 quay blocks | 64 blocks 14 × 12 × 3.5 m | continuous ring quay, texture with blocks 2.30 × 0.77 m | Ennabli 1992, p. 2 (2.30 × 2.20 × 0.75 m, measured) | B |
+
+Harbour details still assumed: island radius 70 m, shipshed size 6 × 20 m, quay width 12 m and top at 3 m, rectangular harbour not modelled (the 520 × 340 m slab of the data set was removed because it filled the basin). The model sea plane is the present sea level; the ancient level was about 0.5–1 m lower (Goiran 2025, Ennabli 1992), not modelled.
 
 Not sourced, kept as assumptions (marked in `README.md`):
 - CAR_02 harbour 520 × 340 m, 5 m (data set). Hurst & Stager (1978) only give 400 × 150 m as a dimensioning assumption for the rectangular basin.
-- Cothon ring radius 150 m and 64 quay blocks of 14 × 12 × 3.5 m (typology). Ennabli (1992), *Les ports de Carthage* (UNESCO/INAA), gives measured quay blocks of 2.30 × 2.20 × 0.75 m and about 140 shipsheds (reconstructed). Not yet applied, the ring would become sparse at this size.
 - CAR_06 La Malga cisterns 127 × 102 m, chamber 102 × 7.4 × 7 m, 50,000–60,000 m³ (Wikipedia; Figueiredo et al.). Not modelled, no cistern geometry in the model. Chamber count disputed: 15 + 4 or 24.
 - Byrsa height 58 m or 62 m (data set contradicts itself). Not verified; no DEM check against sources.
 - Street grid 200 m, width 8 m; wall polyline: no source (see `recherche/dem_vergleich.csv`, `recherche/bauten_masse.csv`).

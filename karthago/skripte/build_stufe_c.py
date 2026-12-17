@@ -82,8 +82,8 @@ print("CAR_01: Forum, Statuensockel, Eshmun-Tempel mit Cella, Altar, Bodenmosaik
 
 # ------------------------------------------------------------------ CAR_02 Cothon: Ringkai, Schiffshäuser, Kiosk
 s = S["CAR_02"]; cx, cy = s["local_x_m"], s["local_y_m"]
-box("CAR_02_Kai", cx, cy, -0.5, s["width_m"], s["length_m"], 1.5, s["azimuth_deg"], PAVE)
-cyl("CAR_02_Insel", cx, cy, 1.0, 70.0, 3.0, PAVE, 48)
+R_COTHON, R_INSEL, Z_BECKEN = L.R_COTHON, L.R_INSEL, L.Z_BECKEN
+cyl("CAR_02_Insel", cx, cy, Z_BECKEN, R_INSEL, 4.0 - Z_BECKEN, PAVE, 48)
 cyl("CAR_02_Kiosk_Sockel", cx, cy, 4.0, 12.0, 1.0, SAND, 24)
 kf = Frame(cx, cy, 0, 5.0)
 kf.shell("CAR_02_Kiosk", 16, 16, 9, 0.8, SAND, door_w=4, door_h=3.0, roof=True, mat_roof=SAND)
@@ -93,19 +93,20 @@ cyl("CAR_02_Kiosk_Tisch_Fuss", *kf.w(0, -3), 5.17, 0.06, 0.7, MARB, 8)
 cyl("CAR_02_Kiosk_Tisch_Platte", *kf.w(0, -3), 5.17 + 0.7, 0.6, 0.06, MARB, 16)
 for k, px in enumerate([-1.2, 1.2]):
     cyl(f"CAR_02_Kiosk_Hocker_{k}", *kf.w(px, -3), 5.17, 0.2, 0.45, SAND, 12)
-R_COTHON = 150.0
-for k in range(64):
-    a = 2 * math.pi * k / 64
-    box(f"CAR_02_Ring_{k}", cx + R_COTHON * math.cos(a), cy + R_COTHON * math.sin(a), -0.5, 14, 12, 3.5, math.degrees(a), SAND)
-for k in range(48):                                                        # Poller am Ringkai
+L.ring("CAR_02_Ringkai", cx, cy, R_COTHON, R_COTHON + 12, Z_BECKEN, 3.0 - Z_BECKEN, mat("QUAY"))  # Quader 2,30 x 0,75 m (Ennabli 1992)
+for k in range(48):                                                        # Poller auf dem Ringkai
     a = 2 * math.pi * k / 48
-    cyl(f"CAR_02_Poller_{k}", cx + (R_COTHON - 9) * math.cos(a), cy + (R_COTHON - 9) * math.sin(a), 3.0, 0.3, 1.0, GRAN, 8)
-for k in range(24):                                                        # 24 Schiffshäuser, nach außen offen
-    a = 2 * math.pi * k / 24
-    f = Frame(cx + 105 * math.cos(a), cy + 105 * math.sin(a), math.degrees(a), 0.0)
-    f.shell(f"CAR_02_Schiffshaus_{k}", 10, 14, 6, 0.5, SAND, door_w=4, door_h=3.2, roof=True, mat_roof=PLAS)
-    f.local_box(f"CAR_02_Schiffshaus_{k}_Boot", 0, 0, 2.2, 11, 0.9, 0.1, SAND)   # Rumpf, vereinfacht
-    f.local_box(f"CAR_02_Schiffshaus_{k}_Mast", 0, -1, 0.15, 0.15, 5.0, 0.9, SAND)
+    cyl(f"CAR_02_Poller_{k}", cx + (R_COTHON + 6) * math.cos(a), cy + (R_COTHON + 6) * math.sin(a), 3.0, 0.3, 1.0, GRAN, 8)
+# Schiffshäuser: 30 auf der Insel (Ennabli 1992, gemessen), 140 am Beckenrand (Beschaouch 1993, Lancel 2000, rekonstruiert).
+# Breite 6 m, Länge 20 m: Annahmen. Öffnung zum Wasser; Boote nur in den Inselhäusern.
+for n, r, turn in ((30, R_INSEL + 10, 90), (140, R_COTHON - 10, -90)):
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        f = Frame(cx + r * math.cos(a), cy + r * math.sin(a), math.degrees(a) + turn, 0.0)
+        f.shell(f"CAR_02_Schiffshaus_{n}_{k}", 6, 20, 6, 0.5, SAND, door_w=4, door_h=3.2, roof=True, mat_roof=PLAS)
+        if n == 30:
+            f.local_box(f"CAR_02_Schiffshaus_{n}_{k}_Boot", 0, 0, 2.2, 16, 0.9, 0.1, SAND)   # Rumpf, vereinfacht
+            f.local_box(f"CAR_02_Schiffshaus_{n}_{k}_Mast", 0, -1, 0.15, 0.15, 5.0, 0.9, SAND)
 print("CAR_02: Ringkai, 24 Schiffshäuser als Hüllen, Poller, Kiosk mit Innenboden")
 
 # ------------------------------------------------------------------ CAR_03 Thermen: Hülle mit Räumen

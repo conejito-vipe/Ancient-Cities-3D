@@ -18,12 +18,22 @@ DEM = np.loadtxt(os.path.join(ROOT, "daten", "dem_copernicus_glo30_16m.asc"), sk
 N, STEP, X0, Y1 = DEM.shape[0], 16.0, -1600.0, 1600.0
 MATS = {m["id"]: m for m in J["pbr_materials"]}
 S = {s["id"]: s for s in J["structures"]}
+# Belegte Mindestmaße der Thermen (siehe karthago_lib.py)
+S["CAR_03"]["length_m"] = 200.0
+S["CAR_03"]["height_m"] = 29.0
+# Cothon (Kriegshafen): Becken ins Gelände schneiden. Quellen: daten/recherche/quellen_ergaenzung_2026-12-17.md
+# Radius 160 m aus der Fläche von etwa 8 ha (Beulé, nach Fantar 1993); Tiefe etwa 3,5 m (Goiran et al. 2025).
+# Inselradius 70 m: Annahme (kein Maß gefunden).
+R_COTHON, R_INSEL, Z_BECKEN = 160.0, 70.0, -3.7
+_hx, _hy = S["CAR_02"]["local_x_m"], S["CAR_02"]["local_y_m"]
+_d = np.hypot((X0 + STEP * np.arange(N))[None, :] - _hx, (Y1 - STEP * np.arange(N))[:, None] - _hy)
+DEM[(_d < R_COTHON) & (_d > R_INSEL)] = Z_BECKEN
 rnd = random.Random(11)
 
 # Textur-Sets (siehe make_textures.py) und Kachelgröße in m
 TEXSETS = {"MAT_SANDSTONE_CARTHAGE": ("sandstone", 6.0), "MAT_MARBLE_CARTHAGE": ("marble", 4.0),
            "MAT_GRANITE_CARTHAGE": ("granite", 4.0), "MAT_LIMESTONE_PAVING_CARTHAGE": ("paving", 3.0),
-           "MAT_PLASTER_LIME_CARTHAGE": ("plaster", 4.0), "TERRAIN": ("terrain", 40.0), "MOSAIC": ("mosaic", 2.0), "RELIEF": ("relief", 2.0), "STELE": ("stele", 1.0)}
+           "MAT_PLASTER_LIME_CARTHAGE": ("plaster", 4.0), "TERRAIN": ("terrain", 40.0), "MOSAIC": ("mosaic", 2.0), "RELIEF": ("relief", 2.0), "STELE": ("stele", 1.0), "QUAY": ("quay", 4.6)}
 
 
 def hz(x, y):
@@ -107,6 +117,23 @@ def cyl(name, cx, cy, z0, r, h, material, seg=32):
     return add(name, me, material)
 
 
+
+def ring(name, cx, cy, r_in, r_out, z0, h, material, seg=128):
+    """Kreisring (z. B. Ringkai) von r_in bis r_out, Unterkante z0, Höhe h."""
+    import bpy
+    v, f = [], []
+    for k in range(seg):
+        a = 2 * math.pi * k / seg; c, s = math.cos(a), math.sin(a)
+        for r in (r_in, r_out):
+            for z in (z0, z0 + h):
+                v.append((cx + r * c, cy + r * s, z))
+    for k in range(seg):
+        i, j = 4 * k, 4 * ((k + 1) % seg)                              # 0 innen unten, 1 innen oben, 2 außen unten, 3 außen oben
+        f += [(i + 1, j + 1, j + 3, i + 3), (i, i + 2, j + 2, j), (i, j, j + 1, i + 1), (i + 2, i + 3, j + 3, j + 2)]
+    me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.update()
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+    return add(name, me, material)
+
 def segment(name, p, q, width, thick, material):
     L = math.hypot(q[0] - p[0], q[1] - p[1])
     ang = math.degrees(math.atan2(q[1] - p[1], q[0] - p[0]))
@@ -153,20 +180,17 @@ print("CAR_01: Kolonnade, Gebälk, Tempelkörper, 5 Reliefplatten (Position ange
 
 # ------------------------------------------------------------------ CAR_02 Cothon
 s = S["CAR_02"]; cx, cy = s["local_x_m"], s["local_y_m"]
-box("CAR_02_Kai", cx, cy, -0.5, s["width_m"], s["length_m"], 1.5, s["azimuth_deg"], PAVE)
-cyl("CAR_02_Insel", cx, cy, 1.0, 70.0, 3.0, PAVE, 48)
+cyl("CAR_02_Insel", cx, cy, Z_BECKEN, R_INSEL, 4.0 - Z_BECKEN, PAVE, 48)
 cyl("CAR_02_Kiosk_Sockel", cx, cy, 4.0, 12.0, 1.0, SAND, 24)
 box("CAR_02_Kiosk", cx, cy, 5.0, 16, 16, 9, 0, SAND)
-R_COTHON = 150.0
-for k in range(64):                                                   # Ringkai des Kriegshafens
-    a = 2 * math.pi * k / 64
-    box(f"CAR_02_Ring_{k}", cx + R_COTHON * math.cos(a), cy + R_COTHON * math.sin(a), -0.5,
-        14, 12, 3.5, math.degrees(a), SAND)
-for k in range(24):                                                   # Schiffshäuser (Hallen) am Innenring
-    a = 2 * math.pi * k / 24
-    box(f"CAR_02_Schiffshaus_{k}", cx + 105 * math.cos(a), cy + 105 * math.sin(a), 0.0,
-        10, 14, 6, math.degrees(a), SAND)
-print("CAR_02: Ringkai, Schiffshäuser, Insel mit Kiosk (vereinfachter Cothon)")
+ring("CAR_02_Ringkai", cx, cy, R_COTHON, R_COTHON + 12, Z_BECKEN, 3.0 - Z_BECKEN, mat("QUAY"))  # Quader 2,30 x 0,75 m in der Textur
+# Schiffshäuser: 30 auf der Insel (Ennabli 1992, gemessen), 140 am Beckenrand (Beschaouch 1993, Lancel 2000, rekonstruiert).
+# Breite 6 m und Länge 20 m sind Annahmen.
+for n, r, turn in ((30, R_INSEL + 10, 90), (140, R_COTHON - 10, -90)):
+    for k in range(n):
+        a = 2 * math.pi * k / n
+        box(f"CAR_02_Schiffshaus_{n}_{k}", cx + r * math.cos(a), cy + r * math.sin(a), 0.0, 6, 20, 6, math.degrees(a) + turn, SAND)
+print("CAR_02: Becken r = 160 m, Ringkai, 30 + 140 Schiffshäuser, Insel mit Kiosk")
 
 # ------------------------------------------------------------------ CAR_03 Antoninus-Pius-Thermen
 s = S["CAR_03"]; cx, cy = s["local_x_m"], s["local_y_m"]; z0 = hz(cx, cy)

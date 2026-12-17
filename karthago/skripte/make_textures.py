@@ -183,7 +183,23 @@ def fresco(rng):
     save("fresco", col, h, 0.6 + 0.1 * n, 1.2)
 
 
+def quay(rng):
+    """Kaiquader des Cothon: 6 Lagen x 2 Blöcke je Kachel (4,6 m) = Quader 2,30 x 0,77 m (Ennabli 1992: 2,30 x 2,20 x 0,75 m)."""
+    n = fbm(rng, 4, 6); g = fbm(rng, 16, 3)
+    rows, row_h = 6, N // 6
+    yi = np.arange(N); r = np.minimum(yi // row_h, rows - 1)
+    yy = (yi - r * row_h) / row_h
+    xb = np.arange(N)[None, :] / N * 2 + 0.5 * (r[:, None] % 2)
+    xx = xb % 1
+    joint = (yy[:, None] < 0.03) | (yy[:, None] > 0.97) | (xx < 0.012) | (xx > 0.988)
+    blk = rng.random((rows, 4))
+    tone = 0.85 + 0.25 * blk[np.broadcast_to(r[:, None], (N, N)), np.floor(xb).astype(int) % 4]
+    h = 0.5 * n + 0.2 * g + 0.22 * (~joint) - 0.25 * joint
+    col = tint((0.76, 0.64, 0.47), n, g) * tone[..., None] * np.where(joint[..., None], 0.7, 1.0)
+    save("quay", col, h, 0.75 + 0.15 * g + 0.1 * joint, 3.0)
+
+
 if __name__ == "__main__":
     rng = np.random.default_rng(42)
-    for f in (sandstone, relief, marble, granite, paving, plaster, terrain, mosaic, fresco):
+    for f in (sandstone, relief, marble, granite, paving, plaster, terrain, mosaic, fresco, quay):
         f(rng)

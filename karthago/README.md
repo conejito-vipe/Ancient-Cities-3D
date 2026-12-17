@@ -16,7 +16,7 @@ Terrain: real Copernicus GLO-30 (DSM) since 17.12.2026, all stages rebuilt. Not 
 | `viewer/index.html` | Standalone three.js viewer for Stage C, with a roof toggle ("Dächer") |
 
 ## Stage C: what it adds
-- Closed shells with doors: Eshmun temple (cella, cult plinth, altar, floor mosaic), kiosk on the Cothon island, 24 shipsheds, Thermae, 16 courtyard houses
+- Closed shells with doors: Eshmun temple (cella, cult plinth, altar, floor mosaic), kiosk on the Cothon island, 170 shipsheds (30 on the island, 140 on the basin edge), Thermae, 16 courtyard houses
 - Thermae rooms in sequence: Apodyterium, Frigidarium (basin, 4 columns), Tepidarium, Caldarium, with mosaic floors and doorways
 - Courtyard houses: court, cistern, well, rear rooms; one house with fresco walls
 - Surfaces: ashlar sandstone (coursed blocks), relief panels with a typological meander band on the Eshmun temple (procedural, no depicted motif, no inscriptions)
@@ -33,7 +33,8 @@ Terrain: real Copernicus GLO-30 (DSM) since 17.12.2026, all stages rebuilt. Not 
 - Street grid spacing 200 m, width 8 m; tree species and distribution
 - The theatre cavea stays open (no interior)
 - Dimensions of the six structures: unverified except CAR_03 Thermae (see `daten/README.md`, section "Sourced dimensions")
-- Cothon ring radius 150 m, quay block size, 200 m street grid: assumptions, not sourced
+- Cothon: island radius, shipshed size and quay height are assumptions; radius, depth, shipshed count and block size are sourced (see `daten/README.md`)
+- 200 m street grid: assumption, not sourced
 
 ## Rebuild
     python3 -I skripte/make_photo_textures.py    # stele texture from a CC BY-SA 4.0 photo (daten/bilder/LIZENZEN.md)

@@ -20,6 +20,13 @@ S = {s["id"]: s for s in J["structures"]}
 # Hauptblock > 200 m x > 100 m, Gewölbe > 29 m. Ersetzt die Werte 180 x 120 x 26 aus der Ausgangsdatei.
 S["CAR_03"]["length_m"] = 200.0
 S["CAR_03"]["height_m"] = 29.0
+# Cothon (Kriegshafen): Becken ins Gelände schneiden. Quellen: daten/recherche/quellen_ergaenzung_2026-12-17.md
+# Radius 160 m aus der Fläche von etwa 8 ha (Beulé, nach Fantar 1993); Tiefe etwa 3,5 m (Goiran et al. 2025).
+# Inselradius 70 m: Annahme (kein Maß gefunden).
+R_COTHON, R_INSEL, Z_BECKEN = 160.0, 70.0, -3.7
+_hx, _hy = S["CAR_02"]["local_x_m"], S["CAR_02"]["local_y_m"]
+_d = np.hypot((X0 + STEP * np.arange(N))[None, :] - _hx, (Y1 - STEP * np.arange(N))[:, None] - _hy)
+DEM[(_d < R_COTHON) & (_d > R_INSEL)] = Z_BECKEN
 
 
 def hz(x, y):
@@ -64,6 +71,23 @@ def box(name, cx, cy, z0, dx, dy, dz, az_deg, material):
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     return add(name, me, material)
 
+
+
+def ring(name, cx, cy, r_in, r_out, z0, h, material, seg=128):
+    """Kreisring (z. B. Ringkai) von r_in bis r_out, Unterkante z0, Höhe h."""
+    import bpy
+    v, f = [], []
+    for k in range(seg):
+        a = 2 * math.pi * k / seg; c, s = math.cos(a), math.sin(a)
+        for r in (r_in, r_out):
+            for z in (z0, z0 + h):
+                v.append((cx + r * c, cy + r * s, z))
+    for k in range(seg):
+        i, j = 4 * k, 4 * ((k + 1) % seg)                              # 0 innen unten, 1 innen oben, 2 außen unten, 3 außen oben
+        f += [(i + 1, j + 1, j + 3, i + 3), (i, i + 2, j + 2, j), (i, j, j + 1, i + 1), (i + 2, i + 3, j + 3, j + 2)]
+    me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.update()
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+    return add(name, me, material)
 
 def segment(name, p, q, width, thick, material):
     """Straßensegment zwischen zwei Punkten (x, y, z)."""
@@ -111,15 +135,15 @@ struct_box("CAR_03", "MAT_MARBLE_CARTHAGE")                        # Antoninus-P
 struct_box("CAR_04", "MAT_SANDSTONE_CARTHAGE")                     # Theater (Volumen, ohne Cavea)
 struct_box("CAR_05", "MAT_SANDSTONE_CARTHAGE")                     # Tophet / Viertel
 
-# CAR_02 Häfen: Kai als Rechteck, Zentralinsel als Zylinder (vereinfacht, kein Cothon-Ring)
+# CAR_02 Häfen: Cothon-Becken (im Gelände), Ringkai und Zentralinsel als Zylinder
 s = S["CAR_02"]; cx, cy = s["local_x_m"], s["local_y_m"]
-box("CAR_02_Kai", cx, cy, -0.5, s["width_m"], s["length_m"], 1.5, s["azimuth_deg"], mat("MAT_SANDSTONE_CARTHAGE"))
+ring("CAR_02_Ringkai", cx, cy, R_COTHON, R_COTHON + 12, Z_BECKEN, 3.0 - Z_BECKEN, mat("MAT_SANDSTONE_CARTHAGE"))
 bm = bmesh.new()
-bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=70.0, radius2=70.0, depth=3.0,
-                      matrix=Matrix.Translation((cx, cy, 1.5)))
+bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=R_INSEL, radius2=R_INSEL, depth=4.0 - Z_BECKEN,
+                      matrix=Matrix.Translation((cx, cy, (4.0 + Z_BECKEN) / 2)))
 me = bpy.data.meshes.new("CAR_02_Insel"); bm.to_mesh(me); bm.free()
 add("CAR_02_Insel", me, mat("MAT_SANDSTONE_CARTHAGE"))
-print("CAR_02: Kai und Insel vereinfacht, kein Hafenring")
+print("CAR_02: Becken (r = 160 m, Tiefe 3,7 m), Ringkai, Insel")
 
 # CAR_06 Stadtmauer: Rechteck um den Ursprung, Außenmaße 850 (X) x 1100 (Y), 4 m dick, 12 m hoch
 s = S["CAR_06"]; W, L, T, HW = s["width_m"], s["length_m"], 4.0, s["height_m"]
