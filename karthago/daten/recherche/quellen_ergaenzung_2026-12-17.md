@@ -45,12 +45,14 @@ Not usable:
 
 Still missing: a close-up of a Carthage stele or inscription under CC BY / CC BY-SA / CC0; a plan with an open licence. Wikimedia Commons could not be reached from this session.
 
-## Positions and heights checked on 17.12.2026 (not applied)
+## Positions and heights checked on 17.12.2026
 | Item | Data set | Found | Source | Note |
 |---|---|---|---|---|
-| Antonine Baths position | 36.8548 N, 10.3318 E (local 757 / 189 m) | 36.854321 N, 10.335104 E (local about 1052 / 135 m) | Wikipedia "Baths of Antoninus" (coordinates) | About 300 m further east, on the coast. Not moved: the coast in the terrain data must be checked first. |
+| Antonine Baths position | 36.8548 N, 10.3318 E (local 757 / 189 m) | 36.854321 N, 10.335104 E (local about 1052 / 135 m) | Wikipedia "Baths of Antoninus" (coordinates) | About 300 m further east, on the coast. Terrain there 1.8 m (land). **Applied.** |
 | Antonine Baths height | 26 m (model now 29 m) | 40 m | Wikipedia "Baths of Antoninus" (infobox) | Contradicts the research package (> 29 m vault). Kept 29 m. |
-| Byrsa height | 58 m or 62 m | not stated | Wikipedia "Byrsa" | Copernicus DSM gives about 48 m at the JSON point. Still open. |
-| Theatre position | 36.8538 N, 10.3175 E | not checked | Pleiades and the French Wikipedia page could not be read from this session | Open. |
+| Byrsa height | 58 m or 62 m | not stated | Wikipedia "Byrsa" | Copernicus DSM: about 48 m at the JSON point, 58.1 m at the Pleiades point (with buildings). 62 m not supported. |
+| Theatre position | 36.8538 N, 10.3175 E | 36.8578491076 N, 10.3295221913 E (local 554 / 525 m) | Pleiades 158203459 (CC BY 3.0), read by the user | About 1.15 km from the data set point. **Applied.** |
+| Military harbour position | 36.8465 N, 10.327 E | 36.8456504 N, 10.3248036 E (local 134 / −824 m) | Pleiades 836358555 (CC BY 3.0), read by the user | Terrain there 0.1 m: today's circular lagoon. **Applied.** |
+| Carthago representative point | – | 36.853056 N, 10.323056 E (local −22 / −5 m) | Pleiades 314921 (CC BY 3.0), read by the user | On the Byrsa; Copernicus DSM there 58.1 m. Matches the 58 m of the data set, but the DSM includes buildings (the cathedral on the Byrsa). Byrsa kept at the terrain value. |
 | Louvre stelae AO 23538, AO 23981: dimensions | – | not found | Louvre collection records not found by search | Comparable Tophet stelae in the Louvre: AO 23364 is 20 × 14 × 7.4 cm, AO 28203 is 9.5 × 8.3 × 4 cm. The relief panels in the model are therefore enlarged (temple 1.4 × 2.7 m, Tophet 0.5 × 1.0 m). |
 | Amphitheatre position and size | part of CAR_04 (36.8538 N, 10.3175 E, 115 × 95 m, together with the theatre) | 36.856336 N, 10.314921 E (local about −747 / 358 m); external axes 156 × 128 m | Wikipedia "List of Roman amphitheatres" (row Carthago) | Separate building about 370 m north-west of the CAR_04 point. Not yet modelled; arena size and height not found. |

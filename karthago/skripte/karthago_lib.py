@@ -16,6 +16,18 @@ S = {s["id"]: s for s in J["structures"]}
 # Hauptblock > 200 m x > 100 m, Gewölbe > 29 m. Ersetzt die Werte 180 x 120 x 26 aus der Ausgangsdatei.
 S["CAR_03"]["length_m"] = 200.0
 S["CAR_03"]["height_m"] = 29.0
+# Lagen nach Pleiades (CC BY 3.0: Theater 158203459, Kriegshafen 836358555) und Wikipedia (Thermen), lokal umgerechnet.
+# Quelle und Rechnung: daten/recherche/quellen_ergaenzung_2026-12-17.md
+_ORIG = {k: (v["local_x_m"], v["local_y_m"]) for k, v in S.items()}
+for _k, (_x, _y) in {"CAR_02": (133.9, -823.7), "CAR_03": (1051.4, 135.0), "CAR_04": (554.2, 525.1)}.items():
+    S[_k]["local_x_m"], S[_k]["local_y_m"] = _x, _y
+for _c in J["camera_presets"]:                                       # Kameras folgen den verschobenen Bauten
+    _k = {"CAM_CAR_02_THERMAE_AND_COAST": "CAR_03", "CAM_CAR_01_BYRSA_TO_HARBORS": "CAR_02"}.get(_c["id"])
+    if _k:
+        _dx, _dy = S[_k]["local_x_m"] - _ORIG[_k][0], S[_k]["local_y_m"] - _ORIG[_k][1]
+        if _k == "CAR_03":
+            _c["location_local"] = [_c["location_local"][0] + _dx, _c["location_local"][1] + _dy, _c["location_local"][2]]
+        _c["target_local"] = [_c["target_local"][0] + _dx, _c["target_local"][1] + _dy, _c["target_local"][2]]
 # Cothon (Kriegshafen): Becken ins Gelände schneiden. Quellen: daten/recherche/quellen_ergaenzung_2026-12-17.md
 # Radius 160 m aus der Fläche von etwa 8 ha (Beulé, nach Fantar 1993); Tiefe etwa 3,5 m (Goiran et al. 2025).
 # Inselradius 70 m: Annahme (kein Maß gefunden).

@@ -32,6 +32,9 @@ Research package `recherche/` (ZIP `karthago_recherche`, status 05.12.2026, over
 | Structure | Model value before | Model value now | Source | Confidence |
 |---|---|---|---|---|
 | CAR_03 Antoninus-Pius-Thermen | 180 × 120 m, 26 m | 200 × 120 m, 29 m (length and height as minimums) | Wikipedia "Baths of Antoninus" (secondary), see `recherche/bauten_masse.csv` | C |
+| CAR_02 harbour position | 329.6 / −732.6 m | 133.9 / −823.7 m (36.8456504 N, 10.3248036 E); the terrain there is 0.1 m, i.e. today's circular lagoon | Pleiades 836358555 "Carthage military harbor" (CC BY 3.0), read by the user on 17.12.2026 | B |
+| CAR_04 theatre position | −516.6 / 77.7 m | 554.2 / 525.1 m (36.8578491 N, 10.3295222 E), terrain 39.5 m | Pleiades 158203459 "Roman theater at Carthage" (CC BY 3.0) | B |
+| CAR_03 Baths position | 757.1 / 188.7 m | 1051.4 / 135.0 m (36.854321 N, 10.335104 E), terrain 1.8 m, on the coast | Wikipedia "Baths of Antoninus" (coordinates) | C |
 | CAR_02 Cothon basin radius | 150 m | 160 m (from about 8 ha) | Beulé, cited by Fantar 1993, p. 128 (via Wikipedia) | C |
 | CAR_02 basin depth | none (basin filled) | 3.7 m below the model sea plane, cut into the terrain | Goiran et al. 2025, p. 114 (3.2–3.7 m, reconstructed) | C |
 | CAR_02 shipsheds | 24 | 30 on the island + 140 on the edge | Ennabli 1992, p. 7 (island, measured); Beschaouch 1993, Lancel 2000 (edge, reconstructed) | B/C |
