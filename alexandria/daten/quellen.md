@@ -17,6 +17,8 @@ Sicherheitsgrad: **hoch** = Primärquelle oder wörtliche Angabe geprüft; **mit
 | Pharos-Bau | 284–246 v. Chr. (Ptolemaios II.) | dieselbe | mittel | |
 | Serapeion | Ptolemäisch, 246–222 v. Chr.; Rom. Umbau 181–217 n. Chr.; zerstört 391 | https://en.wikipedia.org/wiki/Serapeum_of_Alexandria | mittel | keine Maße, keine Obelisken genannt |
 | Pompeiussäule | 298–302 n. Chr. | dieselbe | mittel | außerhalb des Zeitfensters, nicht gebaut |
-| Kom el-Dikka Theater | spätantik (Datierung laut Projektdatei abweichend: „römisch“) | PCMA-Seite (pcma.uw.edu.pl) nicht abrufbar (Captcha) | niedrig | offen |
+| Kom el-Dikka Theater, Datierung | Bau 4. Jh. n. Chr., Umbau um 500, Nutzung bis frühes 7. Jh. | https://en.wikipedia.org/wiki/Kom_El_Deka (zitiert Hemeda 2013, MAA 13(2)) | mittel | außerhalb des Zeitfensters; PCMA-Berichte nur hinter Captcha |
+| Kom el-Dikka, Vorgängerbau | Odeion „ursprünglich 2. Jh. n. Chr.“ (Beschilderung), Zusammenfassung „ca. 145–211“ | https://ancienttheatrearchive.com/theatre/alexandria-modern-alexandria | niedrig | widerspricht der Bauzeit 4. Jh.; ungeklärt |
+| Kom el-Dikka Theater, Maße | Cavea ca. 33 m Durchmesser, Orchestra 6 m, 13 Reihen, ca. 600 Plätze | dieselbe (nennt Sear 2006, Roman Theatres) | mittel | Platzzahl dort auch 700/800, widersprüchlich |
 | Copernicus GLO-30, Kachel N31_00_E029_00 | 30 m DSM | https://copernicus-dem-30m.s3.amazonaws.com/ | hoch (Datenquelle) | Oberflächenmodell, Gebäude enthalten; lokal `daten/quellen/dem_n31e029.tif` |
 | Stadtmauer-Verlauf und Tore | angenommen | Ableitung aus Strabon 17.1.8 | niedrig | `daten/alexandria_stadtmauer_trace.json` |

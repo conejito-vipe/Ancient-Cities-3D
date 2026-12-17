@@ -12,7 +12,7 @@ Die Modellierung in Stufe A verwendet die unten genannten Entscheidungen.
 | 3 | Kanobos-Straße Länge | Struktur 1200 m, Wegpunkte ca. 3900 m | 1200 m (Strukturdatensatz) | Die Wegpunkte weichen ab; offen, siehe unten |
 | 4 | Kanobos-Straße Breite | Struktur 30 m, Achse 24 m | 24 m Fahrbahn + 3 m Kolonnade je Seite (= 30 m) | Beides ist vereinbar, wenn die Kolonnaden zählen |
 | 5 | Gittermaß Modell | 10 m | 20 m (Export) | Dateigröße glTF ca. 10 MB statt ca. 36 MB; 10-m-Raster bleibt in `daten/` |
-| 6 | Theater Kom el-Dikka | „römisch“, Zeitfenster 3. Jh. v. – 2. Jh. n. Chr. | Modell gekennzeichnet als `SPAETANTIK` | Datierung spätantik (ca. 4.–5. Jh. n. Chr.), außerhalb des Zeitfensters |
+| 6 | Theater Kom el-Dikka | „römisch“, Zeitfenster 3. Jh. v. – 2. Jh. n. Chr. | Modell gekennzeichnet als `SPAETANTIK` | Bau 4. Jh. n. Chr. (Wikipedia nach Hemeda 2013), außerhalb des Zeitfensters |
 
 ## Offen (nicht geklärt, in Stufe A nur als Näherung)
 
@@ -21,7 +21,7 @@ Die Modellierung in Stufe A verwendet die unten genannten Entscheidungen.
 - **Stadtmauer:** Verlauf ist Annahme (Strabon 17.1.8), Tore angenommen. Siehe `daten/alexandria_stadtmauer_trace.json`.
 - **Serapeion:** Lage und Podesthöhe nach Grabungsplänen prüfen. Obelisken sind Platzhalter (3 × 3 m, 18 m).
 - **Königsviertel:** Vier Hallenblöcke sind Platzhalter, keine belegten Grundrisse.
-- **Theater Kom el-Dikka:** Cavea als massiver Halbring, nicht gestuft. Für Stufe B mit Sitzstufen neu aufbauen.
+- **Theater Kom el-Dikka:** In Stufe B gestuft, in Stufe C auf Quellmaße korrigiert (siehe unten).
 - **Sonnenstände:** Die Werte der Lichtpresets sind übernommen, aber nicht gegen einen Sonnenstandsrechner geprüft.
 - **Kameras:** Die Presets aus der Datei sind übernommen. Die Blickachse der Pharos-Kamera trifft den Turm nicht direkt (Ziel liegt bei x −1800 m, der Turm bei x −3180 m).
 
@@ -42,4 +42,8 @@ Quellen und Sicherheitsgrade werden mit der Recherche (siehe `00_auftrag`-Paket)
 - **Serapeion:** Obelisken aus Stufe B entfernt; die Quelle nennt keine Obelisken. Pompeius-Säule (298–302 n. Chr.) liegt außerhalb des Zeitfensters und ist nicht gebaut.
 - **Stadtmauer:** Schmalseiten 2 × 1,35 km (Strabon 17.1.8), 7 m hoch, 2,5 m dick, Ecktürme und Torturm angenommen. Verlauf nicht belegt.
 - **Quellen:** Strabon 17.1 (penelope.uchicago.edu), Wikipedia Lighthouse of Alexandria und Serapeum of Alexandria, Copernicus GLO-30 (copernicus-dem-30m.s3.amazonaws.com).
-- **Offen:** Kanobos-Länge (1200 m vs. ca. 3900 m), Heptastadion-Breite 180 m, Kom el-Dikka-Datierung (Quelle nicht abgerufen).
+- **Kanobos-Länge** (1200 m vs. ca. 3900 m): Strabon nennt keine Länge; die Werte passen zum Heptastadion (1200 m / 3900 ft), vermutlich Verwechslung. Ungeklärt.
+- **Heptastadion:** Länge 1260 m (Wikipedia, mittel). Breite: Modell nutzt 200 m (Wikipedia, ohne Quellenangabe, niedrig); Datei hatte 180 m.
+- **Kom el-Dikka:** Bau 4. Jh. n. Chr. (Wikipedia nach Hemeda 2013), bleibt als SPAETANTIK gekennzeichnet. Ein Vorgänger-Odeion des 2. Jh. wird nur auf einer Beschilderung genannt (niedrig). Maße korrigiert: Cavea 33 m statt ca. 68 m, 13 statt 10 Reihen, Orchestra 6 m. Stufenhöhe 0,4 m und Bühnenwand sind Annahmen.
+- **Pharos-Höhe** 103–118 m (Schätzungen), nicht gesichert.
+- Vollständige Liste mit Sicherheitsgraden: `daten/quellen.md`.

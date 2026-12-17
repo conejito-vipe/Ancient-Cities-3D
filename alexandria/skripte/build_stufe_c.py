@@ -337,13 +337,16 @@ rect_prism("ALX_04_Architrav_Ost", cx_t + 26, cy_t, 74, 2.0, 0, sg + 16.5, sg + 
 # ------------------------------------------------------------------ Theater Kom el-Dikka (spätantik, gekennzeichnet)
 th = S["ALX_05"]
 tx, ty, tg = th["local_x_m"], th["local_y_m"], th["elevation_m"]
-TIERS = 10
-radii = [8.0] + [14.2 + 2.2 * k for k in range(TIERS)]   # Ringgrenzen; Ring k zwischen radii[k] und radii[k+1]
+# Maße nach Ancient Theatre Archive (Cavea ca. 33 m Durchmesser, Orchestra 6 m, 13 Reihen) und
+# Wikipedia "Kom El Deka" (Bau 4. Jh., Umbau um 500). Stufenhöhe 0,4 m und Bühnenwand sind Annahmen.
+TIERS = 13
+R_ORCH, R_OUT = 3.0, 16.5
+radii = [R_ORCH + (R_OUT - R_ORCH) * k / TIERS for k in range(TIERS + 1)]   # Ring k zwischen radii[k] und radii[k+1]
 for k in range(TIERS):
     r_in, r_out = radii[k], radii[k + 1]
     sector(f"ALX_05_Theater_Sitzreihe_{k + 1:02d}_SPAETANTIK", tx, ty, r_in, r_out, math.pi, 2 * math.pi,
-           tg, tg + 1.4 * (k + 1), M_MARBLE)
-rect_prism("ALX_05_Theater_Buehnenwand_SPAETANTIK", tx, ty + 12, 50, 3.0, 0, tg, tg + 8.0, M_MARBLE)
+           tg, tg + 0.4 * (k + 1), M_MARBLE)
+rect_prism("ALX_05_Theater_Buehnenwand_SPAETANTIK", tx, ty + 4, 33, 1.5, 0, tg, tg + 6.0, M_MARBLE)
 
 # ------------------------------------------------------------------ Kanobos-Straße
 ks = S["ALX_06"]
