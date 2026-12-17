@@ -1,6 +1,6 @@
 # Petra (Petra)
 
-Status: in progress (planning stage, no 3D model yet).
+Status: Stufe A fertig (Gelände aus Copernicus DEM, sechs Bauten als Massen mit Details, Kolonnadenstraße, prozedurale Texturen). Stufe B (Feindetails, Innenräume, Vegetation, Viewer) offen.
 
 All development of this city's model lives in this folder and is edited only here:
 
@@ -14,3 +14,10 @@ All development of this city's model lives in this folder and is edited only her
 | `renderings/` | Preview renderings |
 
 Shared tools live outside city folders: `tools/` (site build) and `site/` (page order).
+
+## Stufe A (17.12.2026)
+- Skripte: `skripte/lade_dem_copernicus.py` (DEM), `skripte/texturen.py` (Texturen), `skripte/build_petra_stufe_a.py` (Modell und Render).
+- Build: `python3 -I skripte/build_petra_stufe_a.py build modell` (erzeugt `modell/petra_stufe_a.blend` und `.glb`).
+- Render: `python3 -I skripte/build_petra_stufe_a.py render renderings` (drei Vorschaubilder).
+- Entscheidungen: Gebäude stehen auf dem Copernicus-DEM (v5-Höhen verworfen, siehe `daten/widersprueche.md` Nr. 1). Ad-Deir mit Höhe 47 m (Wikipedia) und Breite 47 m (Behörde). Theater mit 45 Reihen, dreistöckige Bühnenrückwand.
+- Offen: Maße ohne Quelle (Königsgräber-Länge, Kolonnadenlänge, Qasr-Maße), Innenräume, Reliefs, Vegetation, Viewer.
