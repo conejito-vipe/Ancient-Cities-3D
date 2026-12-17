@@ -79,6 +79,11 @@
   [
    "Stage C (textures, CC0 from ambientCG; Pantheon rotunda as hollow ring with floor). Interiors beyond the Pantheon not yet built.",
    "Stufe C (Texturen CC0 von ambientCG; Pantheon-Rotunde als Hohlring mit Innenboden). Innenräume über das Pantheon hinaus noch nicht gebaut."
+  ],
+  [
+   "Stage D (interiors, Richtwerte marked _RW): Pantheon dome with oculus, Colosseum arena and four tiers, Basilica Ulpia nave (no roof, section). Browser viewer published (opt-in).",
+   "Stufe D (Innenräume, Richtwerte mit _RW): Pantheon-Kuppel mit Oculus, Kolosseum-Arena und vier Ränge, Basilica-Ulpia-Schiff (ohne Dach, Schnitt). Browser-Viewer veröffentlicht (Opt-in)."
   ]
- ]
+ ],
+ "viewer": true
 }

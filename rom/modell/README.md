@@ -21,3 +21,11 @@ Bekannte Punkte im Blockout:
 - Materialzuordnung: Travertin (Trajansforum, Forum), Ziegel/Opus Latericium, Carrara-Marmor, Buntmarmor (Pantheon-Innenboden), Basalt-Pflaster (Via Sacra), Putz (Aula Regia).
 - Lizenz: ambientCG, CC0, keine Namensnennung nötig. Quelle je Textur im Skript.
 - Innenräume über das Pantheon hinaus sind nicht gebaut (Stufe D, offen).
+
+## Stufe D
+- `rom_stufe_d.blend` / `rom_stufe_d.glb`: Stufe C mit Innenräumen (Richtwerte, `_RW`).
+- Pantheon: Rotunde korrigiert (Innen-Ø 43,3 m, Wand 6 m, Außen-Ø 55,3 m); Innenkuppel mit Oculus Ø 9,1 m (`Pantheon_Kuppel_Innen_RW`); Innenboden r 21,65 m.
+- Kolosseum: Block ersetzt durch vier Ränge (je 12 m hoch, Innenkontur 8 m nach außen je Rang); Arena-Sand (`Kolosseum_Arena_RW`).
+- Basilica Ulpia: Vollkörper ersetzt durch vier Wände (3 m), Boden und zwei Säulenreihen (je 9, Höhe 17 m). Kein Dach (Schnitt).
+- Erzeugt mit `rom/skripte/build_stufe_d.py`. Die Innenkuppel hat nach innen zeigende Normalen und wird nicht neu berechnet.
+- Viewer: `rom/viewer/` (Skript `rom/skripte/build_viewer.py`, Vorlage aus der Viewer-Vorlage der Projektfamilie). Texturen: ambientCG (CC0) als `tex/tex_<art>.jpg`.
