@@ -60,8 +60,14 @@ Die Datei enthält keine Innenmaße. Die folgenden Maße sind frei gewählt und 
 ## Korrektur
 Stufen B und C hatten drei Türme des Westgopura mit absoluten statt relativen Koordinaten. Sie standen über dem Heiligtum. Behoben in den Stufen B, C und D.
 
+## Stufe D: Relieffoto (ergänzt)
+- Foto: „Angkor Wat reliefs (Sept2009j).jpg“, Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Angkor_Wat_reliefs_(Sept2009j).jpg
+- Lizenz: CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), Urheberin Allie Caulfield, Original auf Flickr: https://www.flickr.com/photos/wm_archiv/3936434704/
+- Datei: `daten/relief_foto/quelle_angkor_wat_reliefs_sept2009j.jpg` (unverändert). Daraus `modell/tex/relieffoto_*.jpg`: quadratischer Ausschnitt aus der Mitte, 1024 px, entsättigt, Farbe auf den Sandstein-Wert der Datei getönt, Normal-Map aus der Helligkeit (Annahme).
+- Verwendung: Reliefplatten der Außengalerie, Kachel 2,5 m. Das Foto wird auf alle Platten gelegt, es zeigt nicht die echte Abfolge der Friese.
+
 ## Nicht in Stufe D (offen)
-- Echte Reliefmotive (Apsaras, Devatas, Friese): Brauchen eine Bildquelle, deren Lizenz die Nutzung erlaubt. Die Reliefplatten sind weiterhin Platzhalter.
+- Echte Anordnung der Reliefs (welches Motiv an welcher Wand): Braucht eine geprüfte Quelle, z. B. Bauaufnahmen.
 - Innenräume aus Plänen: Grundrisse und Maße fehlen.
 - Stufe-2-Details an den Ecktürmen der Umfassung, Abgleich der Maße mit geprüften Quellen.
 

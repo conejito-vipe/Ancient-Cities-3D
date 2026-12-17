@@ -324,9 +324,9 @@ for x in np.arange(mx0 + 8, b3[0] - 6, 3.0):
     inst("Naga_S", nag_m, (x, -6.2, GROUND + 0.3 + 0.55), (2.5, 0.4, 1.1))
 
 # ------------------------------------------------------------------ Details Stufe C (Reliefs, Nischen, Abdeckungen)
-# Reliefs: Platzhalter-Reliefplatten an der Außengalerie (Textur mit Normal-Map). ANNAHME: keine Motive,
-# die echten Apsara-Friese sind nicht belegt. Platten 0,4 m vor der Wand, 8 m hoch, Lücken bei den Säulen.
-relief_m = pbr("RELIEF_PLATTE", "relief", 2.0, normal_strength=2.5)
+# Reliefs: Platten an der Außengalerie mit einem Foto eines Reliefs (Stufe D). Das Foto ist eine Textur auf
+# Platten, keine Nachbildung der Abfolge der Friese; die Platten sind Annahmen. Platten 0,4 m vor der Wand, 8 m hoch, Lücken bei den Säulen.
+relief_m = pbr("RELIEF_FOTO", "relieffoto", 2.5, normal_strength=1.0)   # Foto-Relief, CC BY 2.0 (siehe daten/relief_foto/)
 rp = S["AW_02"]["height_m"]
 for side, (ax, ay, horiz) in {"N": (0, 1, True), "S": (0, -1, True), "E": (1, 0, False), "W": (-1, 0, False)}.items():
     lo, hi = (b2[0] + 6, b2[1] - 6) if horiz else (b2[2] + 6, b2[3] - 6)

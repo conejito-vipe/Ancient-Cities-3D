@@ -1,6 +1,6 @@
 # Angkor Wat (Angkor Wat)
 
-Status: in progress. Stages A to D built (C: details and CC0 materials, D: interiors). Browser viewer for stage D.
+Status: in progress. Stages A to D built (C: details and CC0 materials, D: interiors and a CC BY 2.0 relief photo). Browser viewer for stage D.
 
 All development of this city's model lives in this folder and is edited only here:
 
