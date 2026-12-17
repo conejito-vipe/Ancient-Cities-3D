@@ -70,6 +70,9 @@ tf.local_box("CAR_01_Eshmun_Kultsockel", 0, 12, 7, 6, 1.6, top + 0.15, MARB)
 tf.local_box("CAR_01_Eshmun_Altar", 0, -14, 3, 3, 1.2, top + 0.15, SAND)
 liner(tf, 36, 50, 12, 1.0 / 2 + 0.03, 6, top, FRESCO)
 tf.local_box("CAR_01_Eshmun_Statue_Koerper", 0, 12, 1.0, 0.6, 2.2, top + 1.75, MARB)
+RELIEF = mat("RELIEF")                                               # Reliefplatten an der Außenseite der Nordwand
+for i in range(5):
+    box(f"CAR_01_Eshmun_Relief_{i}", cx - 40 + (i - 2) * 6.5, cy + 25 + 0.15, top + 4.0, 5.0, 0.3, 3.0, 0, RELIEF)
 cyl("CAR_01_Eshmun_Statue_Kopf", *tf.w(0, 12), top + 3.95, 0.3, 0.4, MARB, 16)
 for k, (px, py) in enumerate([(-1.0, -14), (0.0, -12), (1.0, -14)]):          # Weihgaben auf dem Altar
     cyl(f"CAR_01_Eshmun_Weihgabe_{k}", *tf.w(px, py), top + 1.35, 0.15, 0.4, SAND, 12)

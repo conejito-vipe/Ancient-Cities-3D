@@ -23,7 +23,7 @@ rnd = random.Random(11)
 # Textur-Sets (siehe make_textures.py) und Kachelgröße in m
 TEXSETS = {"MAT_SANDSTONE_CARTHAGE": ("sandstone", 6.0), "MAT_MARBLE_CARTHAGE": ("marble", 4.0),
            "MAT_GRANITE_CARTHAGE": ("granite", 4.0), "MAT_LIMESTONE_PAVING_CARTHAGE": ("paving", 3.0),
-           "MAT_PLASTER_LIME_CARTHAGE": ("plaster", 4.0), "TERRAIN": ("terrain", 40.0), "MOSAIC": ("mosaic", 2.0)}
+           "MAT_PLASTER_LIME_CARTHAGE": ("plaster", 4.0), "TERRAIN": ("terrain", 40.0), "MOSAIC": ("mosaic", 2.0), "RELIEF": ("relief", 2.0)}
 
 
 def hz(x, y):
@@ -147,7 +147,9 @@ for side in (-1, 1):
 box("CAR_01_Eshmun_Tempel", cx - 40, cy, top, 36, 50, 12, 0, MARB)    # Tempelkörper auf dem Plateau
 for k in range(-2, 3):
     cyl(f"CAR_01_Tempelsaeule_{k}", cx - 40 + 21, cy + k * 10, top, 0.5, 10, MARB, 12)
-print("CAR_01: Kolonnade, Gebälk, Tempelkörper (Position angenommen)")
+for i in range(5):                                                    # Flachreliefplatten an der Nordwand des Tempels
+    box(f"CAR_01_Eshmun_Relief_{i}", cx - 40 + (i - 2) * 6.5, cy + 25 + 0.15, top + 4.0, 5.0, 0.3, 3.0, 0, mat("RELIEF"))
+print("CAR_01: Kolonnade, Gebälk, Tempelkörper, 5 Reliefplatten (Position angenommen)")
 
 # ------------------------------------------------------------------ CAR_02 Cothon
 s = S["CAR_02"]; cx, cy = s["local_x_m"], s["local_y_m"]

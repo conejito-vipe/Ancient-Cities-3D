@@ -19,6 +19,7 @@ Terrain: real Copernicus GLO-30 (DSM) since 17.12.2026, all stages rebuilt. Not 
 - Closed shells with doors: Eshmun temple (cella, cult plinth, altar, floor mosaic), kiosk on the Cothon island, 24 shipsheds, Thermae, 16 courtyard houses
 - Thermae rooms in sequence: Apodyterium, Frigidarium (basin, 4 columns), Tepidarium, Caldarium, with mosaic floors and doorways
 - Courtyard houses: court, cistern, well, rear rooms; one house with fresco walls
+- Surfaces: ashlar sandstone (coursed blocks), relief panels with a typological meander band on the Eshmun temple (procedural, no depicted motif, no inscriptions)
 - Frescoes (procedural): red dado, ochre and Egyptian-blue fields, meander frieze
 - Harbour: 48 bollards on the ring quay, boats with masts in the shipsheds
 - Furniture (typological): Thermae benches, labra, lamp stands, basin; temple cult statue, altar with offerings; kiosk table and stools; houses with bed, table, amphorae, hearth

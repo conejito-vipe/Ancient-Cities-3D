@@ -16,6 +16,10 @@
 
 ## Assumptions in Stage B (not from the data set)
 Listed in `README.md`. Briefly: detail positions, street grid, trees and tree species.
+Surfaces and reliefs (procedural, no photographs, no licence issues):
+- Sandstone: generic ashlar pattern (8 courses per 6 m tile, offset joints, tone variation per block, chisel noise). Not taken from a site.
+- Relief panels (5 on the north wall of the Eshmun temple): a framed field with a typological meander band. No depicted motif, no inscription. Placement is an assumption.
+- No Punic or Latin inscriptions are modelled. None is sourced, and no licensed image of a relief or inscription was found.
 
 ## Assumptions in Stage C (not from the data set)
 Interior floor plans (Thermae sequence, courtyard houses, temple cella, kiosk, shipshed doors) are typological.

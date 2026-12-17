@@ -52,11 +52,34 @@ def tint(base, t, k):
 
 
 def sandstone(rng):
+    """Kissenquader (Ashlar) aus Sandstein: 8 Lagen je Kachel, versetzte Stoßfugen, Tonvariation je Block, Meißelspuren."""
     n = fbm(rng, 4, 6); g = fbm(rng, 16, 3)
-    pits = (vnoise(rng, 64) > 0.78).astype(float) * 0.3
-    h = 0.6 * n + 0.25 * g - pits
-    col = tint((0.79, 0.66, 0.49), n, g)
-    save("sandstone", col, h, 0.72 + 0.15 * g, 3.0)
+    rows, row_h = 8, N // 8
+    yi = np.arange(N)
+    r = yi // row_h                                              # Lage je Zeile
+    yy = (yi % row_h) / row_h                                    # Position in der Lage (0..1)
+    xb = np.arange(N)[None, :] / N * 4 + 0.5 * (r[:, None] % 2)  # 4 Blöcke je Kachel, jede zweite Lage versetzt
+    xx = xb % 1
+    joint = (yy[:, None] < 0.04) | (yy[:, None] > 0.96) | (xx < 0.03) | (xx > 0.97)
+    blk = rng.random((rows, 8))
+    tone = 0.85 + 0.25 * blk[np.broadcast_to(r[:, None], (N, N)), np.floor(xb).astype(int) % 8]
+    chisel = (vnoise(rng, 128) > 0.6).astype(float) * 0.08
+    h = 0.5 * n + 0.2 * g + 0.22 * (~joint) - 0.25 * joint + chisel
+    base = tint((0.79, 0.66, 0.49), n, g)
+    col = base * tone[..., None] * np.where(joint[..., None], 0.7, 1.0)
+    save("sandstone", col, h, 0.72 + 0.15 * g + 0.1 * joint, 3.0)
+
+
+def relief(rng):
+    """Flachrelief-Platte: gerahmtes Feld mit einem typologischen Wellenband (Mäander-Schema), kein Motiv einer Quelle."""
+    n = fbm(rng, 8, 4)
+    x = np.arange(N)[None, :] / N; y = np.arange(N)[:, None] / N
+    frame = (x < 0.06) | (x > 0.94) | (y < 0.06) | (y > 0.94)
+    band = (y > 0.42) & (y < 0.58)
+    meander = ((np.floor(x * 16) % 2 == 0) & (np.abs(((y * 16) % 1) - 0.5) < 0.2)).astype(float)
+    h = 0.25 * n + 0.45 * frame + 0.35 * band * meander + 0.12 * band
+    col = tint((0.80, 0.68, 0.52), n, n) * (1 - 0.05 * frame[..., None])
+    save("relief", col, h, 0.7 + 0.1 * n, 4.0)
 
 
 def marble(rng):
@@ -162,5 +185,5 @@ def fresco(rng):
 
 if __name__ == "__main__":
     rng = np.random.default_rng(42)
-    for f in (sandstone, marble, granite, paving, plaster, terrain, mosaic, fresco):
+    for f in (sandstone, relief, marble, granite, paving, plaster, terrain, mosaic, fresco):
         f(rng)

@@ -21,7 +21,7 @@ S["CAR_03"]["height_m"] = 29.0
 TEXSETS = {"MAT_SANDSTONE_CARTHAGE": ("sandstone", 6.0), "MAT_MARBLE_CARTHAGE": ("marble", 4.0),
            "MAT_GRANITE_CARTHAGE": ("granite", 4.0), "MAT_LIMESTONE_PAVING_CARTHAGE": ("paving", 3.0),
            "MAT_PLASTER_LIME_CARTHAGE": ("plaster", 4.0), "MAT_TERRAIN": ("terrain", 40.0),
-           "MOSAIC": ("mosaic", 2.0), "FRESCO": ("fresco", 3.0)}
+           "MOSAIC": ("mosaic", 2.0), "FRESCO": ("fresco", 3.0), "RELIEF": ("relief", 2.0)}
 
 C_K = None
 _img = {}
