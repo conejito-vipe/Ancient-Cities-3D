@@ -185,7 +185,11 @@ b2 = bounds(s["local_x_m"], s["local_y_m"], s["length_m"], s["width_m"], s["azim
 # Die Datei setzt die Galerie so, dass es 75 m sind. Stufe D verschiebt die Galerie deshalb nach Osten.
 SANCT_X = S["AW_01"]["local_x_m"]
 GAL_DX = (SANCT_X + 94.0) - b2[1]
-b2 = (b2[0] + GAL_DX, b2[1] + GAL_DX, b2[2], b2[3])
+# Plan EFEO 1969 (Nafilyan; Abb. 29 bei Svamivastu & Maleesee 2025): Tempelachse 96,0 m von der Nordkante,
+# 91,0 m von der Suedkante der Galerie, also 2,5 m suedlich der Galeriemitte.
+SANCT_Y = S["AW_01"]["local_y_m"]
+GAL_DY = (SANCT_Y + 96.0) - b2[3]
+b2 = (b2[0] + GAL_DX, b2[1] + GAL_DX, b2[2] + GAL_DY, b2[3] + GAL_DY)
 gm = mat_of("MAT_SANDSTONE_ANGKOR_GREY")
 # Galerie: hohl, siehe Innenräume (Stufe D)
 # ANNAHME: vier Ecktürme, 14 m breit, 6 m über Galeriehöhe
@@ -283,17 +287,19 @@ def inst(name, me, loc, scale, coll=None, rot=0.0):
 # Galerie nach Glaize 1944: glatte Innenwand mit Reliefs, Gang 2,45 m, außen eine Säulenreihe,
 # davor ein Seitenschiff mit Halbgewölbe auf Säulen. Abstände d von der Außenkante b2 nach innen:
 # Seitenschiff-Säulen d=0,6; Hauptsäulen d=3,1; Gang d=3,55..6,0 (2,45 m); Reliefwand d=6,0..9,0.
-# Gesamttiefe 9 m nach dem Plan EFEO 1929 (Bandbreite 8,4–9,7 m gemessen, Maßstab aus 187 x 215 m).
-# ANNAHME: Aufteilung der 9 m auf Seitenschiff (2,5 m) und Wand (3 m), Säulen 0,9 m und alle 3 m,
+# Tiefe nach Plan EFEO 1969 (Abb. 29 bei Svamivastu & Maleesee 2025, Maßstab aus 187 x 215 m = 0,1014 m/px):
+# äußere Säulenreihe 2,0 m, Hauptsäulen 3,2 m, Reliefwand 6,6–7,1 m, Wandrückseite 7,1–8,7 m (Mittel 7,9 m).
+# Der Plan EFEO 1929 ergab 8,4–9,7 m. Gang 2,45 m nach Glaize (Plan: rund 2,8 m, im Rahmen der Unschärfe).
+# ANNAHME: Wandrückseite 8,0 m, Säulen 0,9 m und alle 3 m,
 # Höhen (Seitenschiff 4 m, Gang 9 m). Die Datei nennt 14 m Galeriehöhe; das Modell bleibt darunter (siehe Quellen-Notiz).
-GAL = dict(aisle=0.6, pillar=3.1, nave0=3.55, nave1=6.0, wall1=9.0, h_aisle=4.0, h_nave=9.0)
+GAL = dict(aisle=2.0, pillar=3.1, nave0=3.55, nave1=6.0, wall1=8.0, h_aisle=4.0, h_nave=9.0)
 def gal_range(side):
     """Längsbereich je Seite: an allen Ecken 18,5 m frei (Eckpavillons)."""
     if side in ("N", "S"): return b2[0] + 18.5, b2[1] - 18.5
     return b2[2] + 18.5, b2[3] - 18.5
 def gal_axis(side):
-    """Achse der Galerie-Gopuras: Nord/Süd auf der Achse des Heiligtums (Plan EFEO 1929), West/Ost mittig."""
-    return SANCT_X if side in ("N", "S") else (b2[2] + b2[3]) / 2
+    """Achse der Galerie-Gopuras: alle auf den Achsen des Heiligtums (Pläne EFEO 1929 und 1969)."""
+    return SANCT_X if side in ("N", "S") else SANCT_Y
 GOP = 6.0   # halbe Breite der Gopura-Vorsprünge (Plan EFEO 1929: rund 12 m); hier enden die Reliefs
 def gal_box(name, side, a0, a1, d0, d1, z0, z1, mat):
     """Box entlang einer Galerieseite: a längs, d von der Außenkante nach innen."""

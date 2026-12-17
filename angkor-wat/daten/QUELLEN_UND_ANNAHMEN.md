@@ -108,12 +108,22 @@ Quelle: Maurice Glaize, *Les monuments du groupe d'Angkor* (1944), englische Onl
 ### Plan der EFEO 1929 (Messung)
 - Quelle: *Le temple d'Angkor Vat*, Mémoires archéologiques EFEO II, Paris: G. van Oest 1929, Tafel B „Plan du temple d'Angkor Vat“; Scan der NYPL Digital Collections (https://digitalcollections.nypl.org/items/510d47d9-a889-a3d9-e040-e00a18064a99), vom Nutzer bereitgestellt (490 x 760 px). Rechtsstatus nicht geprüft; der Plan liegt deshalb nicht im Repo, nur die gemessenen Werte.
 - Maßstab aus Glaize (187 x 215 m): 289 x 335 px, also rund 0,645 m/px; Seitenverhältnis passt (1,159 gegen 1,150). Messgenauigkeit etwa ±1 px = ±0,65 m.
-- Galerieband (3. Umfassung): 13–15 px = 8,4–9,7 m tief. → Modell: 9 m.
+- Galerieband (3. Umfassung): 13–15 px = 8,4–9,7 m tief. → Ersetzt durch die Messung am Plan von 1969 (siehe unten).
 - Eckpavillons: an allen vier Ecken; Armbreite etwa 16 px = 10 m; Vorsprung über die Galerie-Außenkante etwa 13 px = 8,4 m. → Modell übernommen.
 - Lage des Heiligtums: Mitte (Terrasse und zweite Galerie) rund 146 px = 94 m von der Ostkante der Reliefgalerie, 121 m von der Westkante. Die Datei ergibt 75 m und 140 m. → Stufen A bis D verschieben die Galerie um 19 m nach Osten (seit dem Umbau der Stufen A–C gleich). Die Hofterrasse AW_05 ragt dadurch im Westen über die Galerie hinaus.
 - Gopuras der Nord- und Südgalerie: auf der Achse des Heiligtums (Plan), Vorsprung etwa 18 px = 12 m breit. → Modell: Durchgang an dieser Achse, Reliefs enden 6 m davor.
 - Flügellängen damit: Südgalerie West (Prozession) 96,5 m, Ost (Himmel und Höllen) 69,5 m; Glaize nennt 90 m und 60 m. Das Verhältnis passt, die Längen sind im Modell 6–9 m größer (Gopura- und Pavillonbreite nur auf ±1 px genau).
 - Die Commons-Kategorien „Reliefs of Angkor Wat by gallery“ ordnen die acht Motive denselben Galerieflügeln zu wie Roveda (Bestätigung der Wandzuordnung).
+- Hinweis: Die NYPL bietet den Plan nur in 490 x 760 px an (IIIF-Bilddienst `https://iiif.nypl.org/iiif/3/76812`, Höchstgröße 490 x 760). Eine größere Fassung gibt es dort nicht.
+
+### Plan der EFEO 1969 (Messung, 17.12.2026)
+- Quelle: Svamivastu, V.; Maleesee, K.: „The Geometrical Relationship Between Ancient Hindu Technical Treatises and the Planning and Organization of Angkor Wat“. *Buildings* 15 (8), 1210 (2025), https://doi.org/10.3390/buildings15081210, Artikel CC BY 4.0. Abbildung 29 gibt den Plan aus Nafilyan, *Angkor Vat. Description graphique du temple* (EFEO, Mémoires archéologiques 4, 1969) mit Modulraster wieder (2946 x 3907 px). Der Plan selbst ist ein Werk der EFEO; er liegt deshalb nicht im Repo, nur die gemessenen Werte.
+- Maßstab: Außenkanten der Galerie 1844 x 2122 px (N–S x O–W); Verhältnis 1,151 gegen 1,150 bei 187 x 215 m, also 0,1014 m/px. Der eingezeichnete Maßstabsbalken ergibt 0,093 m/px und das Raster (2,75 m) 0,098 m/px; beide passen nicht zu 187 x 215 m und wurden nicht verwendet. Die Linien sind unscharf (etwa ±3 px = ±0,3 m).
+- Lage des Heiligtums Ost–West: 93,3 m von der Ostkante, 121,9 m von der Westkante. Bestätigt die Werte aus dem Plan von 1929 (94 / 121 m). → Modell unverändert.
+- Lage Nord–Süd (neu): Die Tempelachse liegt 96,0 m von der Nordkante und 91,0 m von der Südkante, also 2,5 m südlich der Galeriemitte. Der Artikel nennt im Raster dafür 31 und 29 Module. → Stufen A bis D verschieben die Galerie um 2,5 m nach Norden; die Gopuras der West- und Ostgalerie liegen auf der Tempelachse.
+- Galerietiefe, gemessen von der Außenkante an allen vier Seiten: äußere Säulenreihe 1,7–2,4 m, Hauptsäulen 2,7–3,9 m (Mittel 3,2 m), Reliefwand 6,6–7,1 m, Rückseite der Wand 7,1–8,7 m (Mittel 7,9 m), Säulen etwa 0,9 m. → Modell: äußere Säulenreihe 2,0 m (vorher 0,6 m), Wandrückseite 8,0 m (vorher 9,0 m). Reliefwand bleibt bei 6,0 m, damit der Gang 2,45 m breit ist wie bei Glaize; der Plan ergibt rund 2,8 m. Der Unterschied liegt im Rahmen der Unschärfe.
+- Eckpavillons: Vorsprung über die Galerie-Außenkante 8,4 m (Osten) und 9,1 m (Norden), mit Treppen. Bestätigt die 8,4 m von 1929. → Modell unverändert.
+- Die Messwerte aus dem Plan von 1929 zur Galerietiefe (8,4–9,7 m) sind durch die genauere Messung ersetzt.
 
 ### Szenenfotos (eingebaut 17.12.2026)
 Vom Nutzer angehängt, Lizenzen auf den Commons-Seiten geprüft; Liste und Zuordnung: `daten/relief_foto/LIZENZEN.md`. Texturen: `skripte/prepare_relief_textures.py` (512 px).
@@ -123,6 +133,7 @@ Vom Nutzer angehängt, Lizenzen auf den Commons-Seiten geprüft; Liste und Zuord
 - Eckturm-Foto „Awatcornertower01“: zeigt einen Turm der oberen Terrasse, nicht der Umfassung; nicht verwendet.
 
 ### Pläne
+- Nafilyan, G.: *Angkor Vat. Description graphique du temple*, EFEO, Mémoires archéologiques 4, Paris 1969, 113 Tafeln. Die genaueste Bauaufnahme; nur gedruckt (EFEO Diffusion, 110 €, https://publications.efeo.fr/en/livres/18_angkor-vat), nicht frei online. Für Einzelmaße (Türme, Wände) wäre sie die nächste Quelle.
 - Commons, „Angkor Wat map(cs).svg“ (Podzemnik nach Markalexander100), CC BY-SA 3.0 / GFDL: schematischer Plan.
 - Commons, „Angkor wat plano v.png“ (3coma14), CC BY-SA 3.0 / GFDL: Skizze; der Autor schreibt selbst, Lage und Maße der Einzelteile seien nicht genau.
 - Finot, Goloubew, Marchal u. a.: *Le temple d'Angkor Vat*, Mémoires archéologiques EFEO II, 1929–1932, mit „Plan d'ensemble“ und „Plan du temple“; Scans bei der NYPL Digital Collections (https://digitalcollections.nypl.org/items/510d47d9-a889-a3d9-e040-e00a18064a99). Vermessener Plan, aber die Seite ist aus der Arbeitsumgebung nicht erreichbar, und der Rechtsstatus ist nicht geprüft (in den USA vermutlich gemeinfrei, in Frankreich nicht sicher).
