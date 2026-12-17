@@ -1,6 +1,6 @@
 # Machu Picchu (Machu Picchu)
 
-Status: in progress. Stage B built (tapered walls, thatch roofs, 66 kancha houses, trees, 3 lighting presets). Not yet in the viewer; stage B is a preview-level model.
+Status: in progress. Stage C built (details and CC0 materials on top of stage B). Not yet in the viewer; the model is at preview level, not survey-accurate.
 
 All development of this city's model lives in this folder and is edited only here:
 
@@ -41,7 +41,22 @@ Adds to stage A:
 - 260 trees (trunk and crown, shared mesh) on slopes outside the central area
 - World light, an overview camera (added here, not in the data file), 3 renders at the lighting presets from the data file (morning, afternoon, golden ridge)
 
-Known issues: a dark ceiling-like band in the afternoon view (`renderings/stufe_b_kamera02_nachmittag.png`) is not yet explained; camera 02 is lifted 3 m above the data file's position because it sat inside the terrain. Not modelled: trapezoidal openings, sculpted rock, frescoes, fountain detail beyond the basins.
+Stage B fixes: the terrain face winding was inverted in stages A and B (surfaces rendered dark); stage C corrects it. Camera 02 is lifted 3 m above the data file's position because it sat inside the terrain. The dark band at the top of the afternoon view is most likely the shadowed flank of Huayna Picchu in the Copernicus terrain, not a rendering fault.
+
+## Stage C
+
+Build: `python3 -I skripte/build_stufe_c.py` (needs `bpy`; `SAMPLES=n` sets samples, `RENDER=0` skips renders).
+
+Adds to stage B:
+- Materials: CC0 photo textures from ambientCG (Granite002A, Rock035, Grass005, Plaster001; see `daten/texturen/README.md`), mapped with object coordinates. Thatch, water and openings stay procedural.
+- Kancha walls: plaster with horizontal pigment bands from MP_WALL_01 (red ochre, yellow ochre, kaolin white, charcoal).
+- Details: trapezoidal doors and windows with lintels on the main structures and on the 66 kancha houses; MP_03 has three windows.
+- Intihuatana monolith on MP_01; water channel along the fountain cascade MP_06.
+- Stepped treads on the terrace stair road; grass tops on the 12 terrace steps of MP_04.
+- 40 boulders on the slopes.
+- A detail camera on the Intihuatana and an overview with the afternoon light.
+
+Not modelled: sculpted rock, frescoes beyond the pigment bands, trapezoidal wall openings cut into the masonry (they are added on the surface), the curved wall of MP_02 (still a block), viewer integration.
 
 ## Sources and limits
 
