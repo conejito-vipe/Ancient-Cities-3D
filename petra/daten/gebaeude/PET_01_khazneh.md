@@ -1,49 +1,47 @@
 # PET_01: Al-Khazneh (Schatzhaus)
 
-Stand: 17.12.2026. Erste Recherchestufe, Quellen geprüft per Webabruf.
+Stand: 17.12.2026. Erste Recherchestufe per Webabruf. Die Angaben sind noch nicht gegen Fachliteratur (Ausgrabungsberichte, Vermessung) geprüft.
 
 ## Kernwerte
 
 | Angabe | Wert in v5-JSON | Recherchewert | Konfidenz | Quelle |
 |---|---|---|---|---|
-| Fassadenbreite | 25,0 m | 24,9 m | B | [S1], [S2] |
-| Fassadenhöhe | 40,0 m (Breite 12 m, Tiefe nicht sinnvoll) | 38,77 m bzw. ca. 39,5 m | B (Quellen weichen ab) | [S1], [S2] |
-| Fassadenmaß "Breite 12 m" | 12,0 m | nicht belegt | C | nicht gefunden |
-| Innenraum | 12 × 11 × 8 m | Hauptkammer plus drei Vorkammern zusammen ca. 2.000 m³ | C (Maße nicht übereinstimmend) | [S3] |
-| Säulenordnung | korinthisch, 6 Säulen unten | korinthisch ("ornate Corinthian columns"), Anzahl nicht belegt | B / Anzahl offen | [S1] |
-| Oberes Geschoss | Tholos mit Urne | zentrale Tholos mit weiblicher Figur (wahrsch. Isis-Tyche), Urne nicht belegt | B | [S1], [S2] |
-| Material | rosa Sandstein | rosa Sandstein, aus einem Block gearbeitet | B | [S2] |
+| Fassadenbreite | 25,0 m | 24,9 m | B | [Q2] |
+| Fassadenhöhe | 40,0 m | 38,77 m (Q2) bzw. ca. 39,5 m (Q3) | B, Quellen weichen ab | [Q2], [Q3] |
+| Breite 12 m (v5-Feld `width_m`) | 12,0 m | nicht belegt, vermutlich Tiefe der Felsnische | C | offen |
+| Innenraum | 12 × 11 × 8 m | Hauptkammer plus drei Vorkammern zusammen ca. 2.000 m³ | C, Maße passen nicht zum Volumen | [Q1] |
+| Säulenordnung | korinthisch, 6 Säulen unten | korinthisch, Anzahl nicht belegt | B / Anzahl offen | [Q2] |
+| Oberes Geschoss | Tholos mit Urne | zentrale Tholos mit weiblicher Figur (wahrsch. Isis-Tyche), Urne nicht bestätigt | B | [Q2] |
+| Material | rosa Sandstein | rosa Sandstein, aus einem Block gearbeitet | B | [Q3] |
 
 ## Datierung (Quellen widersprechen sich)
-- 2. Jh. n. Chr. ([S1])
-- 60 v. Chr. bis 50 n. Chr. ([S2])
-- Anfang des 1. Jh. n. Chr., Grabmal/Krypta ([S3])
-- Keine Inschriften und keine Keramikfunde, die eine genaue Datierung erlauben ([S1])
-- Bauherr: vermutlich Aretas IV. (Philopatris), vermutlich Grabmal eines nabatäischen Königs ([S1], [S3])
+- Anfang des 1. Jh. n. Chr., Grabmal/Krypta ([Q1])
+- 2. Jh. n. Chr. ([Q2])
+- 60 v. Chr. bis 50 n. Chr. ([Q3])
+- Keine Inschriften und keine Keramikfunde für eine genaue Datierung ([Q2])
+- Bauherr: vermutlich Aretas IV. Philopatris ([Q1], [Q2])
 
-Zur Gesamtdatierung wird die Hochphase um ca. 2. Jh. n. Chr. (laut Auftrag) als Zeitschnitt geführt. Die Datierung ist damit offen (Konfidenz C).
+Der Zeitschnitt im Projekt (Hochphase ca. 2. Jh. n. Chr.) ist mit Konfidenz C zu führen.
 
 ## Funktion
-- Königsgrab (nach einer Quellenlage) oder Kultbau. Keine einheitliche Auffassung (Quelle [S2]).
-- 2024 Ausgrabungen: Grab unter dem Schatzhaus, 12 Bestattungen identifiziert ([S1]).
+- Königsgrab nach einer Lesart, Kultbau nach einer anderen ([Q2], [Q3]).
+- Ausgrabungen 2024: Grab unter dem Schatzhaus, 12 Bestattungen ([Q2]).
 
-## Fassade und Gestaltung
-- Unterer Teil: hohe korinthische Säulen, breiter Eingang in eine große Innenkammer ([S2]).
-- Oberer Teil: zentrale Tholos mit Figur ([S1], [S2]).
-- Hellenistisch-römischer Einfluss in der Dekoration ([S2]).
-- Innen: einfache Hauptkammer ohne aufwändige Ausarbeitung ([S2]).
+## Gestaltung
+- Unten hohe korinthische Säulen, breiter Eingang in die Hauptkammer ([Q3]).
+- Oben zentrale Tholos mit Figur ([Q2], [Q3]).
+- Hellenistisch-römischer Einfluss in der Dekoration ([Q3]).
+- Innen einfache Hauptkammer ohne aufwändige Ausarbeitung ([Q3]).
+- Oberfläche durch Berührung ca. 40 mm in unter 10 Jahren abgetragen ([Q1]). Relevant für Verwitterung in den Texturen.
 
-## Oberfläche
-- Oberfläche wurde durch Berührung und Reibung ca. 40 mm in unter 10 Jahren abgetragen ([S3]). Für Textur und Verwitterung relevant.
-
-## Offen / zu prüfen
-1. Die v5-Maße 12 × 11 × 8 m für die Kammer passen nicht zum Innenvolumen (ca. 2.000 m³ laut [S3]). Rückfrage an den Auftraggeber oder Vermessungsquelle suchen.
-2. Säulenanzahl und Kapitellmaße: keine Quelle gefunden, Suchweg: Vermessungen des DAI und Fachaufsätze zu Petra (Rock-cut facades).
-3. Urne oberhalb der Tholos: in den Quellen nicht bestätigt.
-4. Datierung: drei verschiedene Angaben, Begründung nach Fachaufsatz nötig.
+## Offen
+1. Kammermaße 12 × 11 × 8 m (v5) mit dem Volumen ca. 2.000 m³ abgleichen. Vermessung suchen.
+2. Säulenzahl und Kapitellmaße: Suchweg DAI-Publikationen, Fachaufsätze zu Petra-Felsfassaden.
+3. Urne oberhalb der Tholos: nicht bestätigt.
+4. Datierung: drei Angaben, Fachaufsatz zur Entscheidung nötig.
 
 ## Quellen
-- [S1] Wikipedia (Englisch), Artikel "Khazneh", https://en.wikipedia.org/wiki/Khazneh, Zugriff 17.12.2026. Nur als Einstieg, Werte gegen Fachliteratur prüfen.
-- [S2] Smarthistory, "Petra: rock-cut façades", https://smarthistory.org/petra-rock-cut-facades, Zugriff 17.12.2026.
-- [S3] Wikipedia (Englisch), Artikel "Khazneh", Abschnitte zu Volumen und Oberflächenerosion, siehe [S1]. Hinweis: Die Abfrage ergab für [S3] den gleichen Artikel wie [S1]; Quelle [S3] in Fachliteratur nachprüfen.
-- Pflichtquelle offen: Ausgrabungsbericht oder Vermessung (DAI, Petra-Projekte).
+- [Q1] Wikipedia (Englisch), "Khazneh", https://en.wikipedia.org/wiki/Khazneh, abgerufen 17.12.2026. Nur Einstieg. Angaben: Volumen, Erosion, Datierung, Bauherr.
+- [Q2] Quelle mit Dimension 24,9 × 38,77 m, Tholos, 2024-Grabungen. Abruf per https://smarthistory.org/petra-rock-cut-facades, abgerufen 17.12.2026. **Zuordnung unsicher**: Die Abrufe liefen in einer Reihenfolge; vor Verwendung die URL öffnen und prüfen.
+- [Q3] Quelle mit 60 v. bis 50 n. Chr., ca. 39,5 m, Funktion. Abruf per https://pdtra.gov.jo/EN/ListDetails/Historical_Location/1234/2, abgerufen 17.12.2026. **Zuordnung unsicher**, wie [Q2].
+- Pflicht offen: Ausgrabungsbericht oder Vermessung (DAI, Petra-Projekte, Brown University Petra Great Temple Project).
