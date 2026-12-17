@@ -51,3 +51,11 @@ Glasurreliefs am Ischtar-Tor, Torbogen, Innenräume, Hofgliederung, Rampe am Ete
 - Stadtmauer-Lage (Stufe B/C): Nordseite des Rings läuft durch das Ischtar-Tor. Begründung: Das Tor ist ein Durchgang in der Stadtmauer, die Prozessionsstraße führt hindurch. Ring-Mitte (-250 / 65) ist eine Annahme. Wandstücke im Torbereich (±23 m) entfallen.
 - Detailpass Prozessionsmauer: Kranzleiste (rote Pigmentlinie), Pilaster alle 14 m (2,2 × 1,0 m), zwei Rosettenreihen über jedem Relief. Alle Maße und Muster sind Annahmen (typologisch, keine Vermessung).
 - Reliefbilder aus Fotos: geprüft, aber nicht eingebaut. Die Berliner Relieffotos sind urheberrechtlich geschützt (bpk / Staatliche Museen zu Berlin). Ein Commons-Foto (AO 21118) hat keine verifizierte Lizenz. Solange keine freie Lizenz belegt ist, bleiben die Reliefs schematisch.
+
+## Relieffotos (Stufe C, 17.12.2026)
+
+- Löwen an der Prozessionsstraße, Stiere und Mušḫuššu am Ischtar-Tor sind Fototafeln aus Wikimedia Commons (Löwe: Mary Harrsch, CC BY 2.0; Stier und Mušḫuššu: Osama Shukir Muhammed Amin, CC BY-SA 4.0). Nachweise in `daten/relieffotos/LIZENZ.md`.
+- Die Fotos zeigen die Rekonstruktion im Pergamonmuseum Berlin, nicht den Befund vor Ort.
+- Zuordnung: Löwen an die Prozessionsstraße, Stiere und Mušḫuššu an das Tor (wie im Pergamonmuseum). Die schematischen Silhouetten sind ersetzt.
+- Annahmen: Laufrichtung der Löwen zum Ischtar-Tor, der Tiere am Tor zum Durchgang; Tafelgrößen (Löwe 3,0 × 2,0 m, Tor 3,6 × 2,6–2,7 m), Abstand 7 m, Höhe über Boden.
+- Fehler behoben: Die zweite Prozessionsmauer jedes Abschnitts stand 6 m statt 10,5 m von der Achse (überschriebene Variable in der Rosetten-Schleife).

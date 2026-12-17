@@ -149,7 +149,7 @@ body.walk #geo{bottom:46px}
 const VIEWS = {"Gesamtstadt": {"p": [-1100.0, 800.0, 700.0], "t": [-250.0, 30.0, -350.0]}, "Stadtkern": {"p": [-260.0, 140.0, 300.0], "t": [-40.0, 30.0, -40.0]}, "Euphrat": {"p": [-720.0, 95.0, -260.0], "t": [-120.0, 48.0, -220.0]}, "Etemenanki": {"p": [-160.0, 62.0, 140.0], "t": [10.0, 58.0, -60.0]}, "Esagila": {"p": [120.0, 70.0, 260.0], "t": [0.0, 12.0, 55.0]}, "Ischtar": {"p": [-300.0, 38.0, -500.0], "t": [-310.0, 38.0, -615.0]}, "Suedburg": {"p": [-200.0, 90.0, -560.0], "t": [-375.0, 25.0, -777.0]}, "Stadtmauer": {"p": [-1000.0, 160.0, 250.0], "t": [-250.0, 10.0, -65.0]}, "Bruecke": {"p": [-700.0, 40.0, -60.0], "t": [-563.0, 26.0, -166.0]}, "Prozession": {"p": [-247.0, 31.0, -470.0], "t": [-223.0, 31.0, -415.0]}};
 const LIST = [
   ["Übersicht", [["Gesamtstadt", "Gesamtstadt"], ["Stadtkern", "Stadtkern"], ["Euphrat", "Euphrat und Brücke"]]],
-  ["Bauwerke", [["Etemenanki", "Etemenanki-Zikkurat"], ["Esagila", "Esagila-Tempelbezirk"], ["Ischtar", "Ischtar-Tor und Prozessionsstraße"], ["Suedburg", "Südburg"]]],
+  ["Bauwerke", [["Etemenanki", "Etemenanki-Zikkurat"], ["Esagila", "Esagila-Tempelbezirk"], ["Ischtar", "Ischtar-Tor (Stiere, Mušḫuššu)"], ["Prozession", "Prozessionsstraße (Löwen)"], ["Suedburg", "Südburg"]]],
   ["Befestigung", [["Stadtmauer", "Stadtmauer (angenommen)"], ["Bruecke", "Euphrat-Brücke"]]]
 ];
 // Blockout-Körper, die nahe Ansichten verdecken würden
@@ -162,7 +162,7 @@ const TX = {
   de: { sub: "Neubabylonisches Reich, ca. 605–562 v. Chr.", infoAria: "Hinweise zum Modell", canvasAria: "3D-Modell der Stadt Babylon", viewsAria: "Ansichten", jumpAria: "Springen", jump: "Sprung",
     info1: "<b>Rekonstruktion nach Maßangaben aus dem Projektdatensatz</b>, kein Bauplan. Sechs Hauptbauwerke sind im Massenmodell mit Details dargestellt; die übrige Stadt ist nicht rekonstruiert.",
     info2: "Das Gelände ist ein synthetisches 10-m-Raster. Der Verlauf der Stadtmauer ist angenommen, nicht belegt. Die Glasurreliefs sind vereinfacht, Palmen und Pappeln sind Platzhalter.",
-    info3: "Quellen: Projektdatensatz v5, Texturen von Poly Haven und dem Ephesos-Projekt (CC0). Details: <a href=\"../../#sources\">Quellenübersicht</a>.",
+    info3: "Quellen: Projektdatensatz v5, Texturen von Poly Haven und dem Ephesos-Projekt (CC0). Relieffotos (Pergamonmuseum) von Wikimedia Commons: Löwe von Mary Harrsch (<a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>), Stier und Mušḫuššu von Osama Shukir Muhammed Amin (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>), zugeschnitten. Details: <a href=\"../../#sources\">Quellenübersicht</a>.",
     walkStart: "Rundgang starten", walkEnd: "Rundgang beenden", pers3: "Ansicht: 3. Person", pers1: "Ansicht: 1. Person",
     walkNote: "WASD / Pfeile: gehen · Shift: rennen · Leertaste: springen · Ziehen: umsehen · Mausrad: Abstand · V: Perspektive. Ein Klick auf eine Ansicht links setzt dich dorthin.",
     display: "Anzeige", tTrees: "Bäume", tHouses: "Wohnhäuser (schematisch)", tRoof: "Dächer", tMauer: "Stadtmauer (angenommen)", tTex: "Texturen",
@@ -172,7 +172,7 @@ const TX = {
   en: { sub: "Neo-Babylonian period, c. 605–562 BC", infoAria: "Notes on the model", canvasAria: "3D model of the city of Babylon", viewsAria: "Views", jumpAria: "Jump", jump: "Jump",
     info1: "<b>Reconstruction from measured data in the project dataset</b>, not a building plan. Six main structures are modelled as massing with details; the rest of the city is not reconstructed.",
     info2: "The terrain is a synthetic 10 m grid. The course of the city wall is assumed, not attested. Glazed reliefs are simplified; palms and poplars are placeholders.",
-    info3: "Sources: project dataset v5, textures from Poly Haven and the Ephesos project (CC0). Details: <a href=\"../../#sources\">source overview</a>.",
+    info3: "Sources: project dataset v5, textures from Poly Haven and the Ephesos project (CC0). Relief photos (Pergamon Museum) from Wikimedia Commons: lion by Mary Harrsch (<a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>), aurochs and mušḫuššu by Osama Shukir Muhammed Amin (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>), cropped. Details: <a href=\"../../#sources\">source overview</a>.",
     walkStart: "Start walk-through", walkEnd: "End walk-through", pers3: "View: 3rd person", pers1: "View: 1st person",
     walkNote: "WASD / arrows: walk · Shift: run · Space: jump · Drag: look around · Mouse wheel: distance · V: perspective. Clicking a view on the left places you there.",
     display: "Display", tTrees: "Trees", tHouses: "Houses (schematic)", tRoof: "Roofs", tMauer: "City wall (assumed)", tTex: "Textures",
@@ -182,7 +182,7 @@ const TX = {
 };
 const EN_LIST = { "Übersicht": "Overview", "Bauwerke": "Structures", "Befestigung": "Fortifications",
   Gesamtstadt: "Whole city", Stadtkern: "City centre", Euphrat: "Euphrates and bridge", Etemenanki: "Etemenanki ziggurat", Esagila: "Esagila temple precinct",
-  Ischtar: "Ishtar Gate and processional way", Suedburg: "Southern Palace", Stadtmauer: "City wall (assumed)", Bruecke: "Euphrates bridge" };
+  Ischtar: "Ishtar Gate (bulls, mušḫuššu)", Prozession: "Processional way (lions)", Suedburg: "Southern Palace", Stadtmauer: "City wall (assumed)", Bruecke: "Euphrates bridge" };
 let LANG = document.documentElement.getAttribute("data-lang") === "de" ? "de" : "en";
 const L = k => TX[LANG][k];
 let lmsgFn = () => "", hintKey = "hintOrbit", persThird = true, navLabels = [], navGroups = [];

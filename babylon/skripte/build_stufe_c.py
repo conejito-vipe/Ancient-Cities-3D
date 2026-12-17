@@ -98,6 +98,51 @@ def mesh_obj(name, bm, mat):
     return ob
 
 
+FOTO_DIR = os.path.join(HERE, "..", "daten", "relieffotos")
+# Blickrichtung des Tieres im Foto: True = nach rechts
+FOTO_RECHTS = {"loewe": True, "stier": True, "muschhusch": False}
+_FOTO_MATS = {}
+
+
+def photo_mat(motiv):
+    """Material mit Relieffoto (Wikimedia Commons, Lizenz siehe daten/relieffotos/LIZENZ.md)."""
+    if motiv not in _FOTO_MATS:
+        m = bpy.data.materials.new(f"RELIEFFOTO_{motiv.upper()}")
+        m.use_nodes = True
+        nt = m.node_tree; bsdf = nt.nodes["Principled BSDF"]
+        bsdf.inputs["Roughness"].default_value = 0.35
+        tex = nt.nodes.new("ShaderNodeTexImage")
+        tex.image = bpy.data.images.load(os.path.abspath(os.path.join(FOTO_DIR, f"relief_{motiv}.jpg")))
+        nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
+        _FOTO_MATS[motiv] = m
+    return _FOTO_MATS[motiv]
+
+
+def photo_panel(bm, centre, z0, w, h, normal, walk, motiv, lift=0.03):
+    """Fototafel vor einer Wand. normal zeigt zum Betrachter, walk = Laufrichtung des Tieres (2D)."""
+    n = np.array(normal, float); n /= np.linalg.norm(n)
+    right = np.array([-n[1], n[0]])            # rechts aus Sicht des Betrachters
+    mirror = (float(np.dot(walk, right)) > 0) != FOTO_RECHTS[motiv]
+    c = np.array(centre, float) + n * lift
+    a, b = c - right * w / 2, c + right * w / 2
+    vs = [bm.verts.new((a[0], a[1], z0)), bm.verts.new((b[0], b[1], z0)),
+          bm.verts.new((b[0], b[1], z0 + h)), bm.verts.new((a[0], a[1], z0 + h))]
+    f = bm.faces.new(vs)
+    uv = bm.loops.layers.uv.verify()
+    us = (1, 0, 0, 1) if mirror else (0, 1, 1, 0)
+    for loop, uu, vv in zip(f.loops, us, (0, 0, 1, 1)):
+        loop[uv].uv = (uu, vv)
+
+
+def photo_obj(name, bm, motiv):
+    me = bpy.data.meshes.new(name)
+    bm.to_mesh(me); bm.free()
+    me.materials.append(photo_mat(motiv))
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(ob)
+    return ob
+
+
 def rect_pts(cx, cy, L, W, az):
     u = axis(az)
     v = np.array([-u[1], u[0]])
@@ -256,6 +301,18 @@ def build_structures():
         frieze(p, z_base, v, W / 2, u, tw)
         frieze(p, z_base, -v, W / 2, u, tw)
         frieze(p, z_base, side * u, tw / 2, v, W)
+    stier_bm = bmesh.new(); drache_bm = bmesh.new()
+    for side in (-1, 1):
+        p = np.array([cx, cy]) + side * (L / 2 - tw / 2) * u
+        z_base = hz(p[0], p[1]) - 0.5
+        walk = -side * u                       # Tiere laufen zum Durchgang (Annahme)
+        for nv in (v, -v):
+            for t in (-2.4, 2.4):
+                c = p + t * u + nv * (W / 2)
+                photo_panel(stier_bm, c, z_base + 3.0, 3.6, 2.6, nv, walk, "stier")
+                photo_panel(drache_bm, c, z_base + H * 0.525 - 1.35, 3.6, 2.7, nv, walk, "muschhusch")
+    photo_obj("BAB_03_relief_stier", stier_bm, "stier")
+    photo_obj("BAB_03_relief_muschhusch", drache_bm, "muschhusch")
     mesh_obj("BAB_03_rosetten", rosette, MATS[g["material_accent"]])
     mesh_obj("BAB_03_rosetten_gold", gold, MATS["RELIEF_GOLD"])
     # Mittelteil mit Durchgang: zwei Pfeiler, Bogen (Profil in u-z, über die Tiefe W extrudiert)
@@ -432,7 +489,7 @@ def build_processional_reliefs():
     """Prozessionsmauern vom Ischtar-Tor bis vor die Esagila, Reliefs auf der Innenseite."""
     pts = [PROC_START] + PROC_MID + [PROC_END]
     walls = bmesh.new()
-    figs = bmesh.new()
+    loewen = bmesh.new()
     cornice = bmesh.new()    # Kranzleiste oben, rote Pigmentlinie
     pilast = bmesh.new()     # Pilaster (Wandvorlagen) im Rhythmus von 14 m
     rosett = bmesh.new()     # Rosettenreihe über jedem Relief
@@ -460,20 +517,18 @@ def build_processional_reliefs():
             s_pos = FIG_STEP / 2
             while s_pos < L - FIG_STEP / 2:
                 c = p + dn * s_pos + off
-                fig = FIG[FIG_ORDER[rnd_idx % len(FIG_ORDER)]]
-                rnd_idx += 1
                 zb = hz(c[0], c[1]) - 0.5
-                face = c + inner * (WALL_T / 2 - 0.02)   # Innenfläche der Mauer
-                add_fig(figs, fig, np.array([face[0], face[1], 0.0]), dn, inner, zb + 0.6, FIG_HEIGHT / 2.0, 0.15)
+                face = c + inner * (WALL_T / 2)          # Innenfläche der Mauer
+                photo_panel(loewen, face, zb + 1.6, 3.0, 2.0, inner, -dn, "loewe")
                 for band in (0.0, 1.0):
                     for t in (-1.2, 0.0, 1.2):
-                        q = face + dn * t + inner * 0.12
+                        qr = face + dn * t + inner * 0.12   # nicht q: q ist der Abschnittsendpunkt
                         zr = zb + WALL_H - 2.2 - band * 1.0
-                        pos = Matrix.Translation((q[0], q[1], zr)) @ rot_to(inner)
+                        pos = Matrix.Translation((qr[0], qr[1], zr)) @ rot_to(inner)
                         bmesh.ops.create_cone(rosett, cap_ends=True, segments=8, radius1=0.3, radius2=0.3, depth=0.12, matrix=pos)
                 s_pos += FIG_STEP
     mesh_obj("Prozessionsmauer", walls, MATS["MAT_GLAZED_BRICK_BABYLON"])
-    mesh_obj("Prozessionsreliefs", figs, MATS["RELIEF_LOEWE"])
+    photo_obj("Prozessionsreliefs_Loewen", loewen, "loewe")
     mesh_obj("Prozessionskranz", cornice, MATS["PIGMENT_ROT"])
     mesh_obj("Prozessionspilaster", pilast, MATS["MAT_GLAZED_BRICK_BABYLON"])
     mesh_obj("Prozessionsrosetten", rosett, MATS["RELIEF_GOLD"])
