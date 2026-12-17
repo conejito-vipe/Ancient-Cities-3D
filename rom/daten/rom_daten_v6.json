@@ -1,0 +1,930 @@
+{
+  "meta": {
+    "title": "Antikes Rom (Kaiserzeit, ca. 100–150 n. Chr.) – 3D-Stadtmodell & Gesamtdatensatz (Ephesos-Standard) (v6)",
+    "epoch_focus": "Kaiserzeit, ca. 100–150 n. Chr.",
+    "generated_date": "2026-12-05",
+    "description": "Vollständiger 3D-Datensatz für Antikes Rom im Aufbau-Standard des Ephesos-Pakets (inkl. Fresken/Wandfassungen, Bauart, Mosaiken, Baustoffen, Gelände-Details, 10m-DEM-Metadaten, Praxis-Notizen und Prio-1–5-Quellen).",
+    "version_note": "v6 = v5 mit: Maxentiusbasilika entfernt; Caracalla-Thermen durch Trajansthermen ersetzt; Titusbogen-Maße aus Quelle; Oculus 9,1 m; Kolosseum Höhe 48 m und Arena 87 × 55 m; Trajansforum-Hof 120 × 91 m; Circus Maximus Breite 150 m; Gelände als Stützpunkt-Modell."
+  },
+  "ephesus_3d_master": {
+    "project": "Antikes Rom 3D-Stadtmodell Vollkompendium v3 (Bauwerke, Innen-/Detailmaße, Straßenachsen, PBR-Materialien, Licht & Kameras)",
+    "coordinate_system": {
+      "geographic": "WGS84 (EPSG:4326)",
+      "local_metric_origin": {
+        "name": "Forum Romanum / Rostra & Tabularium-Bereich",
+        "lat": 41.8925,
+        "lon": 12.4853,
+        "elevation_m": 15.0,
+        "x_axis": "Ost (+X) / West (-X) in Metern",
+        "y_axis": "Nord (+Y) / Süd (-Y) in Metern",
+        "z_axis": "Höhe über Meeresspiegel (m ü. NN)"
+      }
+    },
+    "terrain_peaks": [
+      {
+        "name": "Kapitol (Mons Capitolinus)",
+        "lat": 41.8931,
+        "lon": 12.4832,
+        "peak_elevation_m": 48.0,
+        "local_x_m": -174.02,
+        "local_y_m": 66.6
+      },
+      {
+        "name": "Palatin (Mons Palatinus)",
+        "lat": 41.8891,
+        "lon": 12.4875,
+        "peak_elevation_m": 51.0,
+        "local_x_m": 182.31,
+        "local_y_m": -377.4
+      },
+      {
+        "name": "Aventin (Mons Aventinus)",
+        "lat": 41.8825,
+        "lon": 12.4835,
+        "peak_elevation_m": 46.0,
+        "local_x_m": -149.16,
+        "local_y_m": -1110.0
+      },
+      {
+        "name": "Tiber-Flussbett (Antikes Niveau)",
+        "lat": 41.8915,
+        "lon": 12.4785,
+        "peak_elevation_m": 6.0,
+        "local_x_m": -563.49,
+        "local_y_m": -111.0
+      }
+    ],
+    "structures": [
+      {
+        "id": "ROM_01",
+        "name": "Kolosseum (Amphitheatrum Flavium)",
+        "zone": "Tal zwischen Palatin, Esquilin und Celio",
+        "category": "Amphitheater",
+        "lat": 41.8902,
+        "lon": 12.4922,
+        "elevation_m": 18.0,
+        "length_m": 189.0,
+        "width_m": 156.0,
+        "height_m": 48.0,
+        "azimuth_deg": 315,
+        "material_primary": "MAT_TRAVERTINE_ROMAN",
+        "material_accent": "MAT_BRICK_OPUS_LATERICIUM",
+        "architectural_order": "Toskanisch (EG), Ionisch (OG1), Korinthisch (OG2), Attika mit korinthischen Pilastern (OG3)",
+        "shape": "Elliptisches Amphitheater mit viergeschossiger Außenfassade, 80 Bögen pro Geschoss, Cavea und Hypogäum",
+        "details": "Arena ca. 87 x 55 m (Quelle); 240 Masten für das Velarium; ca. 50.000+ Zuschauerplätze.",
+        "local_x_m": 571.78,
+        "local_y_m": -255.3
+      },
+      {
+        "id": "ROM_02",
+        "name": "Pantheon (Marsfeld)",
+        "zone": "Marsfeld (Campus Martius)",
+        "category": "Sakralbau / Rotunde",
+        "lat": 41.8986,
+        "lon": 12.4769,
+        "elevation_m": 15.0,
+        "length_m": 43.3,
+        "width_m": 43.3,
+        "height_m": 43.3,
+        "azimuth_deg": 0,
+        "material_primary": "MAT_BRICK_OPUS_LATERICIUM",
+        "material_accent": "MAT_MARBLE_COLORED_IMPERIAL",
+        "architectural_order": "Korinthisch (Portikus mit 16 Granitsäulen) & Kuppelbau",
+        "shape": "Vorgelagerter Oktastil-Portikus (33.4 x 15.8 m) mit Dreiecksgiebel und zylindrischer Rotunde (Innendurchmesser und Scheitelhöhe je ca. 43.3 m)",
+        "details": "Opaion (Lichtöffnung im Kuppelscheitel, Durchmesser ca. 8.9 m); 5 Kassettenringe; reiche Innenverkleidung aus buntem Marmor.",
+        "local_x_m": -696.08,
+        "local_y_m": 677.1
+      },
+      {
+        "id": "ROM_03",
+        "name": "Forum Romanum & Via Sacra",
+        "zone": "Tal zwischen Kapitol und Palatin",
+        "category": "Öffentlicher Platz / Politisches Zentrum",
+        "lat": 41.8925,
+        "lon": 12.4853,
+        "elevation_m": 15.0,
+        "length_m": 240.0,
+        "width_m": 90.0,
+        "height_m": 14.0,
+        "azimuth_deg": 115,
+        "material_primary": "MAT_TRAVERTINE_ROMAN",
+        "material_accent": "MAT_MARBLE_WHITE_CARRARA",
+        "architectural_order": "Korinthisch / Komposit",
+        "shape": "Länglicher Talraum mit gepflasterter Via Sacra, Rostra, Basiliken, Tempeln und Ehrenbögen",
+        "details": "Zentrum für Rechtsprechung, Politik, Kult und Triumphzüge.",
+        "local_x_m": 0.0,
+        "local_y_m": 0.0
+      },
+      {
+        "id": "ROM_04",
+        "name": "Trajansforum & Trajansmärkte",
+        "zone": "Sattel zwischen Kapitol und Quirinal",
+        "category": "Kaiserforum / Markt- & Verwaltungsbau",
+        "lat": 41.8958,
+        "lon": 12.4842,
+        "elevation_m": 22.0,
+        "length_m": 300.0,
+        "width_m": 185.0,
+        "height_m": 38.0,
+        "azimuth_deg": 325,
+        "material_primary": "MAT_MARBLE_WHITE_CARRARA",
+        "material_accent": "MAT_BRICK_OPUS_LATERICIUM",
+        "architectural_order": "Korinthisch / Römischer Ziegel- & Gewölbebau",
+        "shape": "Monumentale Platzanlage mit Basilica Ulpia, Trajanssäule (ca. 38 m inkl. Sockel) und halbkreisförmigen Ziegel-Markthallen am Hang",
+        "details": "Eingeweiht 112/113 n. Chr.; Tabernen und gewölbte Gänge in den Märkten.",
+        "local_x_m": -91.15,
+        "local_y_m": 366.3
+      },
+      {
+        "id": "ROM_05",
+        "name": "Circus Maximus",
+        "zone": "Tal zwischen Palatin und Aventin",
+        "category": "Wagenrennbahn",
+        "lat": 41.8861,
+        "lon": 12.4857,
+        "elevation_m": 12.0,
+        "length_m": 621.0,
+        "width_m": 150.0,
+        "height_m": 28.0,
+        "azimuth_deg": 122,
+        "material_primary": "MAT_TRAVERTINE_ROMAN",
+        "material_accent": "MAT_PLASTER_ROMAN",
+        "architectural_order": "Toskanisch / Arkadenbau",
+        "shape": "Langgestreckte Rennbahn mit halbrundem Ostende (Sphendone), Carceres im Westen und zentraler Spina mit Obelisken und Metae",
+        "details": "Größte Spielstätte Roms. Breite 150 m nach Humphrey 1986 (Einleitung der Quelle nennt 118 m).",
+        "local_x_m": 33.15,
+        "local_y_m": -710.4
+      },
+      {
+        "id": "ROM_06",
+        "name": "Kaiserpaläste auf dem Palatin (Domus Flavia / Domus Augustana)",
+        "zone": "Palatin",
+        "category": "Kaiserresidenz",
+        "lat": 41.8891,
+        "lon": 12.4875,
+        "elevation_m": 48.0,
+        "length_m": 210.0,
+        "width_m": 160.0,
+        "height_m": 24.0,
+        "azimuth_deg": 135,
+        "material_primary": "MAT_BRICK_OPUS_LATERICIUM",
+        "material_accent": "MAT_MARBLE_COLORED_IMPERIAL",
+        "architectural_order": "Korinthisch / Römischer Repräsentationsbau",
+        "shape": "Mehrflügeliger Palastkomplex mit repräsentativer Aula Regia, Basilica, Peristylhöfen und tieferliegendem Wohnbereich",
+        "details": "Beherrscht visuell das Forum Romanum im Norden und den Circus Maximus im Süden.",
+        "local_x_m": 182.31,
+        "local_y_m": -377.4
+      },
+      {
+        "id": "ROM_07",
+        "name": "Titusbogen",
+        "zone": "Velia / Ost-Forum",
+        "category": "Ehrenbogen",
+        "lat": 41.8907,
+        "lon": 12.4885,
+        "elevation_m": 18.0,
+        "length_m": null,
+        "width_m": 13.5,
+        "height_m": 15.4,
+        "azimuth_deg": 115,
+        "material_primary": "MAT_MARBLE_WHITE_CARRARA",
+        "material_accent": null,
+        "architectural_order": "Komposit / Gewölbebau",
+        "shape": "Eintoriger Marmorbogen an der Via Sacra (um 81 n. Chr.)",
+        "details": "Höhe 15,4 m, Breite 13,5 m (Quelle). Innenbogen 8,3 m hoch, 5,36 m breit. Länge nicht belegt.",
+        "local_x_m": 265.17,
+        "local_y_m": -199.8
+      },
+      {
+        "id": "ROM_08",
+        "name": "Trajansthermen (Thermae Traianae)",
+        "zone": "Oppischer Hügel / Südteil Esquilin",
+        "category": "Kaiserthermen",
+        "lat": 41.8918667,
+        "lon": 12.4962806,
+        "elevation_m": 9.0,
+        "length_m": 330.0,
+        "width_m": 340.0,
+        "height_m": null,
+        "azimuth_deg": null,
+        "material_primary": "MAT_BRICK_OPUS_LATERICIUM",
+        "material_accent": "MAT_MARBLE_COLORED_IMPERIAL",
+        "architectural_order": "nicht belegt",
+        "shape": "Thermenkomplex, Einweihung 1. Juli 109 n. Chr. (Baubeginn unter Domitian um 96)",
+        "details": "Fläche ca. 330 × 340 m (Quelle). Höhe und Grundriss nicht belegt. elevation_m ist ein Modellwert aus den Stützpunkten (ungeprüft).",
+        "local_x_m": 910.0,
+        "local_y_m": -70.0
+      }
+    ],
+    "detailed_substructures": {
+      "ROM_01": {
+        "building": "Kolosseum",
+        "outer_axes_m": [
+          189.0,
+          156.0
+        ],
+        "facade_height_m": 48.0,
+        "arena_axes_m": [
+          87.0,
+          55.0
+        ],
+        "arcades_per_story": 80,
+        "tiers_count": 4,
+        "modeling_notes": "Elliptische Außenwand mit vier Geschossen; untere drei Geschosse mit Arkaden und Halbsäulen (Toskanisch, Ionisch, Korinthisch), oberstes Geschoss mit Pilastern, Konsolen und Mastlöchern."
+      },
+      "ROM_02": {
+        "building": "Pantheon",
+        "rotunda_inner_diameter_m": 43.3,
+        "rotunda_apex_height_m": 43.3,
+        "oculus_diameter_m": 9.1,
+        "portico_dimensions_m": [
+          33.4,
+          15.8
+        ],
+        "coffer_rings": 5,
+        "modeling_notes": "Strenger geometrischer Zusammenhang (Kugel mit Durchmesser 43,3 m passt in den Zylinderraum); Portikus mit Giebel und gestuften Entlastungsbögen in der Ziegelrotunde."
+      },
+      "ROM_05": {
+        "building": "Circus Maximus",
+        "length_m": 621.0,
+        "width_m": 150.0,
+        "modeling_notes": "Lange parallele Zuschauerränge (Cavea) entlang Palatin und Aventin, gebogene Sphendone am Ende, mittlere Spina mit Wasserbecken, Obelisken und Wendemalen (Metae)."
+      },
+      "ROM_04": {
+        "building": "Trajansforum & Märkte",
+        "forum_court_m": [
+          120.0,
+          91.0
+        ],
+        "basilica_ulpia_m": [
+          117.0,
+          55.0
+        ],
+        "column_height_m": 38.0,
+        "market_levels": 6,
+        "modeling_notes": "Axialsymmetrisches Forum mit Basilika, Säule und gestaffelten Ziegel-Markthallen am Hang."
+      },
+      "ROM_06": {
+        "building": "Kaiserpaläste Palatin",
+        "aula_regia_m": [
+          40.0,
+          32.0
+        ],
+        "peristyle_m": [
+          54.0,
+          44.0
+        ],
+        "modeling_notes": "Repräsentative Staatsräume (Domus Flavia) und tieferliegende Wohn-/Gartenhöfe (Domus Augustana)."
+      },
+      "ROM_07": {
+        "building": "Titusbogen",
+        "height_m": 15.4,
+        "width_m": 13.5,
+        "inner_arch_m": [
+          8.3,
+          5.36
+        ]
+      }
+    },
+    "road_axes": [
+      {
+        "id": "ROAD_VIA_SACRA_ROM",
+        "name": "Via Sacra (Kapitol – Forum Romanum – Kolosseum)",
+        "width_m": 10.0,
+        "material": "MAT_BASALT_SELCIO_PAVEMENT",
+        "waypoints_wgs84": [
+          [
+            41.8929,
+            12.4841,
+            18.0
+          ],
+          [
+            41.8924,
+            12.4856,
+            15.0
+          ],
+          [
+            41.8913,
+            12.4883,
+            15.5
+          ],
+          [
+            41.8904,
+            12.4912,
+            17.5
+          ]
+        ],
+        "waypoints_local": [
+          {
+            "x": -99.44,
+            "y": 44.4,
+            "z": 18.0,
+            "lat": 41.8929,
+            "lon": 12.4841
+          },
+          {
+            "x": 24.86,
+            "y": -11.1,
+            "z": 15.0,
+            "lat": 41.8924,
+            "lon": 12.4856
+          },
+          {
+            "x": 248.6,
+            "y": -133.2,
+            "z": 15.5,
+            "lat": 41.8913,
+            "lon": 12.4883
+          },
+          {
+            "x": 488.91,
+            "y": -233.1,
+            "z": 17.5,
+            "lat": 41.8904,
+            "lon": 12.4912
+          }
+        ]
+      },
+      {
+        "id": "ROAD_TIBER_AXIS_ROM",
+        "name": "Tiber-Ufer & Hafen-/Brückenachse (Isola Tiberina / Pons Fabricius)",
+        "width_m": 14.0,
+        "material": "MAT_TRAVERTINE_ROMAN",
+        "waypoints_wgs84": [
+          [
+            41.8935,
+            12.4778,
+            8.0
+          ],
+          [
+            41.8912,
+            12.4785,
+            7.5
+          ],
+          [
+            41.8885,
+            12.4792,
+            7.5
+          ]
+        ],
+        "waypoints_local": [
+          {
+            "x": -621.5,
+            "y": 111.0,
+            "z": 8.0,
+            "lat": 41.8935,
+            "lon": 12.4778
+          },
+          {
+            "x": -563.49,
+            "y": -144.3,
+            "z": 7.5,
+            "lat": 41.8912,
+            "lon": 12.4785
+          },
+          {
+            "x": -505.49,
+            "y": -444.0,
+            "z": 7.5,
+            "lat": 41.8885,
+            "lon": 12.4792
+          }
+        ]
+      },
+      {
+        "id": "ROAD_VIA_APPIA_SOUTH_ROM",
+        "name": "Südliche Ausfall-/Talachse Richtung Circus Maximus & Aventin",
+        "width_m": 9.0,
+        "material": "MAT_BASALT_SELCIO_PAVEMENT",
+        "waypoints_wgs84": [
+          [
+            41.8905,
+            12.485,
+            14.0
+          ],
+          [
+            41.8875,
+            12.4855,
+            12.0
+          ],
+          [
+            41.884,
+            12.4865,
+            15.0
+          ]
+        ],
+        "waypoints_local": [
+          {
+            "x": -24.86,
+            "y": -222.0,
+            "z": 14.0,
+            "lat": 41.8905,
+            "lon": 12.485
+          },
+          {
+            "x": 16.57,
+            "y": -555.0,
+            "z": 12.0,
+            "lat": 41.8875,
+            "lon": 12.4855
+          },
+          {
+            "x": 99.44,
+            "y": -943.5,
+            "z": 15.0,
+            "lat": 41.884,
+            "lon": 12.4865
+          }
+        ]
+      }
+    ],
+    "pbr_materials": [
+      {
+        "id": "MAT_TRAVERTINE_ROMAN",
+        "name": "Römischer Travertin (Lapis Tiburtinus)",
+        "usage": "Kolosseum-Fassade, Theater-/Circus-Bauten, Straßenrandsteine, Brücken",
+        "base_color_hex": "#DDD2BE",
+        "base_color_rgb": [
+          0.867,
+          0.824,
+          0.745
+        ],
+        "roughness": 0.58,
+        "metallic": 0.0,
+        "normal_notes": "Charakteristische feine Poren, Schichtung und warm-cremefarbene bis gelbgraue Tönung.",
+        "subsurface_weight": 0.0
+      },
+      {
+        "id": "MAT_BRICK_OPUS_LATERICIUM",
+        "name": "Römisches Ziegelmauerwerk (Opus latericium / caementicium)",
+        "usage": "Pantheon-Rotunde, Trajansmärkte, Kaiserpaläste, Thermen",
+        "base_color_hex": "#B85D43",
+        "base_color_rgb": [
+          0.722,
+          0.365,
+          0.263
+        ],
+        "roughness": 0.76,
+        "metallic": 0.0,
+        "normal_notes": "Dreieckige Ziegelvorsprünge in Mörtelfugen; oft ursprünglich verputzt oder mit Marmorplatten verkleidet.",
+        "subsurface_weight": 0.0
+      },
+      {
+        "id": "MAT_MARBLE_WHITE_CARRARA",
+        "name": "Weißer Marmor (Carrara / Luna)",
+        "usage": "Trajansforum, Ehrensäulen, Triumphbögen, Tempelordnungen",
+        "base_color_hex": "#ECE8DF",
+        "base_color_rgb": [
+          0.925,
+          0.91,
+          0.875
+        ],
+        "roughness": 0.34,
+        "metallic": 0.0,
+        "subsurface_weight": 0.08,
+        "normal_notes": "Heller kristalliner Marmor mit dezenter grauer Äderung."
+      },
+      {
+        "id": "MAT_MARBLE_COLORED_IMPERIAL",
+        "name": "Farbiger kaiserzeitlicher Dekor-Marmor (Porphyr / Giallo Antico / Cipollino)",
+        "usage": "Innenausstattungen, Pantheon, Paläste, Säulen",
+        "base_color_hex": "#9E5B4B",
+        "base_color_rgb": [
+          0.62,
+          0.357,
+          0.295
+        ],
+        "roughness": 0.26,
+        "metallic": 0.0,
+        "normal_notes": "Polierte dekorative Steinarten in Rotbraun, Ockergelb oder Grün-Grau.",
+        "subsurface_weight": 0.0
+      },
+      {
+        "id": "MAT_BASALT_SELCIO_PAVEMENT",
+        "name": "Selce-Basaltpflaster (Polygonalplatten)",
+        "usage": "Via Sacra, römische Straßen und Plätze",
+        "base_color_hex": "#4E5257",
+        "base_color_rgb": [
+          0.306,
+          0.322,
+          0.341
+        ],
+        "roughness": 0.42,
+        "metallic": 0.0,
+        "normal_notes": "Dunkelgraue bis blauschwarze Polygonalsteine mit Wagenspuren und abgerundeten Kanten.",
+        "subsurface_weight": 0.0
+      },
+      {
+        "id": "MAT_TIBER_WATER",
+        "name": "Tiber-Wasser (Flusslauf)",
+        "usage": "Tiber durch Rom",
+        "base_color_hex": "#5B6454",
+        "base_color_rgb": [
+          0.357,
+          0.392,
+          0.329
+        ],
+        "roughness": 0.12,
+        "metallic": 0.0,
+        "ior": 1.333,
+        "normal_notes": "Leicht getrübtes Flusswasser mit Strömungs- und Windkräuseln.",
+        "subsurface_weight": 0.0
+      },
+      {
+        "id": "MAT_PLASTER_ROMAN",
+        "name": "Römischer Kalk-Marmormehlputz & Fresko (Tectorium)",
+        "usage": "Innenwände, Paläste, Gewölbe, ältere Fassaden",
+        "base_color_hex": "#E3D8C6",
+        "base_color_rgb": [
+          0.89,
+          0.847,
+          0.776
+        ],
+        "roughness": 0.62,
+        "metallic": 0.0,
+        "subsurface_weight": 0.05,
+        "normal_notes": "Feinkörniger Kalkputz mit leichter Glättung und Pigment-Schattierung."
+      }
+    ],
+    "lighting_presets": [
+      {
+        "id": "LIGHT_ROM_AFTERNOON",
+        "name": "Nachmittagssonne über Forum & Palatin",
+        "time_of_day": "15:00 Uhr (Frühling/Herbst, ca. 41,9° N)",
+        "sun_elevation_deg": 40.0,
+        "sun_azimuth_deg": 230.0,
+        "color_temp_kelvin": 5100,
+        "sun_intensity_blender": 4.8,
+        "best_for": "Forum Romanum, Kolosseum, Palatin"
+      },
+      {
+        "id": "LIGHT_ROM_GOLDEN_HOUR",
+        "name": "Goldene Stunde über dem Tiber",
+        "time_of_day": "18:00 Uhr (Spätsommer)",
+        "sun_elevation_deg": 13.0,
+        "sun_azimuth_deg": 265.0,
+        "color_temp_kelvin": 3950,
+        "sun_intensity_blender": 3.8,
+        "best_for": "Pantheon, Marsfeld, Tiber-Achse"
+      },
+      {
+        "id": "LIGHT_ROM_NOON_ZENITH",
+        "name": "Mittagslicht über Foren & Kapitol",
+        "time_of_day": "12:30 Uhr",
+        "sun_elevation_deg": 56.0,
+        "sun_azimuth_deg": 180.0,
+        "color_temp_kelvin": 5400,
+        "sun_intensity_blender": 5.2,
+        "best_for": "Forum Romanum, Trajansforum, Circus Maximus"
+      }
+    ],
+    "camera_presets": [
+      {
+        "id": "CAM_ROM_01_FORUM_PALATINE",
+        "name": "Kamera 01 – Forum Romanum Richtung Kapitol & Palatin",
+        "location_local": [
+          220.0,
+          -80.0,
+          52.0
+        ],
+        "target_local": [
+          -40.0,
+          20.0,
+          22.0
+        ],
+        "lens_mm": 28.0,
+        "description": "Überblick über Forum Romanum, Kaiserforen, Kapitol und Palatin."
+      },
+      {
+        "id": "CAM_ROM_02_COLOSSEUM",
+        "name": "Kamera 02 – Kolosseum Außenfassade",
+        "location_local": [
+          420.0,
+          -390.0,
+          38.0
+        ],
+        "target_local": [
+          575.0,
+          -255.0,
+          32.0
+        ],
+        "lens_mm": 32.0,
+        "description": "Ansicht des Kolosseums im Tal zwischen den Hügeln."
+      },
+      {
+        "id": "CAM_ROM_03_PANTHEON_MARSELD",
+        "name": "Kamera 03 – Pantheon & Marsfeld-Achse",
+        "location_local": [
+          -560.0,
+          520.0,
+          32.0
+        ],
+        "target_local": [
+          -696.0,
+          677.0,
+          24.0
+        ],
+        "lens_mm": 30.0,
+        "description": "Blick auf Portikus und Rotunde des Pantheons im Marsfeld-Kontext."
+      }
+    ],
+    "architectural_proportions": {
+      "column_orders": [
+        {
+          "order": "Toskanisch / Dorisch (Römisch)",
+          "height_to_lower_diameter_ratio": "ca. 7 : 1",
+          "flutes": 20,
+          "locations_in_rome": "Kolosseum EG, Circus Maximus, Tempelpodien",
+          "entablature_height_ratio": "ca. 1/4 bis 1/3 der Säulenhöhe (bzw. bauartabhängig)"
+        },
+        {
+          "order": "Korinthisch / Komposit",
+          "height_to_lower_diameter_ratio": "ca. 9,5 : 1 bis 10 : 1",
+          "flutes": 24,
+          "locations_in_rome": "Pantheon-Portikus, Trajansforum, Triumphbögen, Kolosseum OG2",
+          "entablature_height_ratio": "ca. 1/4 bis 1/3 der Säulenhöhe (bzw. bauartabhängig)"
+        },
+        {
+          "order": "Ionisch (Römisch)",
+          "height_to_lower_diameter_ratio": "ca. 8,5 : 1 bis 9 : 1",
+          "flutes": 24,
+          "entablature_height_ratio": "ca. 1/4 der Säulenhöhe",
+          "locations_in_rome": "Kolosseum OG1, Tempelpodien am Forum"
+        }
+      ],
+      "street_furniture_props": [
+        {
+          "prop": "Ehrensäulen & Triumphbögen",
+          "dimensions_m": "variabel (z. B. 15–38 m)",
+          "placement": "Via Sacra, Foren"
+        },
+        {
+          "prop": "Laufbrunnen & Nymphäen",
+          "dimensions_m": "variabel",
+          "placement": "Plätze, Straßenkreuzungen, Marsfeld"
+        },
+        {
+          "prop": "Insulae & Tabernen",
+          "dimensions_m": "mehrgeschossige Wohnblöcke mit Ladenzeilen",
+          "placement": "Marsfeld, Subura, Hanglagen"
+        },
+        {
+          "prop": "Aquädukt-Bögen & Wasserverteiler (Castellum Aquae)",
+          "dimensions_m": "variabel (Höhe ca. 12–25 m)",
+          "placement": "Palatin, Celio, Esquilin, stadteinwärts"
+        }
+      ]
+    },
+    "frescoes_and_wall_paintings": {
+      "overview": "Römische Wandmalerei der Kaiserzeit (besonders 3. und 4. Pompejanischer Stil sowie kaiserzeitliche Villen- und Palastdekoration auf dem Palatin, in den Trajansmärkten und in Insulae).",
+      "styles_and_techniques": [
+        {
+          "id": "ROM_FRESCO_01",
+          "name": "3. & 4. Pompejanischer Stil (Palast- & Villenmalerei)",
+          "technique": "Buon Fresco (Malerei auf feuchtem Kalkputz / Tectorium mit mehrschichtigem Marmormehl-Untergrund) + Secco-Nacharbeit",
+          "pigments": [
+            {
+              "name": "Zinnoberrot / Pompejanisch-Rot (Cinnabaris / Ocker)",
+              "hex": "#8E2921"
+            },
+            {
+              "name": "Ockergelb (Sil)",
+              "hex": "#C9933B"
+            },
+            {
+              "name": "Ägyptisch Blau (Caeruleum)",
+              "hex": "#2A5684"
+            },
+            {
+              "name": "Rußschwarz (Atramentum)",
+              "hex": "#1E1E20"
+            },
+            {
+              "name": "Kalkweiß (Paraetonium)",
+              "hex": "#F1EDE4"
+            }
+          ],
+          "motifs": "Scheinarchitekturen, Ädikulen, Kandelaber, Girlanden, mythologische Tafelbilder (Pinakes), Marmorimitationen (Inkrustationssockel)",
+          "locations": "Domus Flavia / Domus Augustana (Palatin), gehobene Domus, Thermen, Repräsentationsräume",
+          "blender_shader_notes": "Principled BSDF mit BaseColor-Map, leichter Putz-Bump (Roughness 0.55–0.75) und Wachs-Glanz (Ganosis, Clearcoat 0.15) auf Repräsentationsflächen."
+        },
+        {
+          "id": "ROM_FRESCO_02",
+          "name": "Stuckreliefs & Gewölbemalerei (Stucco & Volta)",
+          "technique": "Feiner weißer Kalk-Marmormehl-Stuck auf Tonnen- und Kreuzgratgewölben kombiniert mit farbigen Feldern",
+          "motifs": "Kassettenfelder, Rankenwerk, Viktorien, Greifen, mythologische Medaillons",
+          "locations": "Kaiserpaläste, Thermengewölbe, Trajansmärkte (Aula)",
+          "blender_shader_notes": "Normal-/Displacement-Map für Stuckprofile + leicht glänzender Kalkstuck (Roughness 0.42)."
+        }
+      ]
+    },
+    "mosaics": {
+      "overview": "Fußboden- und Wandmosaike aus kleinen Stein-, Marmor- und Glaspaste-Würfeln (Tesserae) in Mörtelbett (Nucleus / Supranucleus).",
+      "types": [
+        {
+          "id": "ROM_MOSAIC_01",
+          "name": "Opus Tessellatum (Schwarz-Weiß- & Polychrom-Mosaike)",
+          "tessera_size_mm": "8–12 mm",
+          "materials": "Weißer Kalkstein/Marmor (Palombino), schwarzer Basalt/Schiefer, roter und gelber Marmor",
+          "motifs": "Geometrische Mäander, Flechtbänder, Peltenschilde, Meerestiere (Tritonen, Nereiden, Delfine) in Thermen und Vorhallen",
+          "locations": "Thermen, Peristyle, Empfangshallen (Palatin, Marsfeld)"
+        },
+        {
+          "id": "ROM_MOSAIC_02",
+          "name": "Opus Sectile (Marmor-Intarsienböden & -wände)",
+          "tessera_size_mm": "Großformatige zugeschnittene Steinplatten (150–900 mm)",
+          "materials": "Roter Porphyr (Ägypten), Giallo Antico (Tunesien), Pavonazzetto (Phrygien), Verde Antico (Thessalien), Carrara-Marmor",
+          "motifs": "Rauten-, Kreis- und Quadratmuster in kontrastierenden Edelmarmoren",
+          "locations": "Aula Regia (Palatin), Basilica Ulpia (Trajansforum), Pantheon-Fußboden"
+        },
+        {
+          "id": "ROM_MOSAIC_03",
+          "name": "Opus Musivum (Wand- & Nischenmosaike mit Glaspaste)",
+          "tessera_size_mm": "4–8 mm",
+          "materials": "Farbige Glaspaste (Smalte), Perlmutt, Bimsstein-Einlagen",
+          "motifs": "Brunnen- und Nymphäendekor, Gartenlandschaften, Ranken",
+          "locations": "Nymphäen, Brunnenanlagen auf dem Palatin und in Gärten"
+        }
+      ]
+    },
+    "construction_methods_bauart": {
+      "overview": "Römische Ingenieurbaukunst kombiniert tragende Gussmauerwerk-Kerne (Opus caementicium) mit Verblendmauerwerk, Werkstein-Arkaden und weitgespannten Gewölben.",
+      "techniques": [
+        {
+          "name": "Opus Caementicium (Römischer Beton / Gussmauerwerk)",
+          "description": "Gusskern aus Kalk-Puzzolan-Mörtel (Pulvis Puteolanus) und Zuschlagstoffen (Caementa: Tuff, Ziegelbruch, travertin, im Pantheon nach oben leichter werdend bis Bimsstein).",
+          "usage": "Kuppeln (Pantheon), Tonnen- und Kreuzgratgewölbe (Trajansmärkte, Kaiserpaläste), Substruktionen"
+        },
+        {
+          "name": "Opus Latericium / Testaceum (Ziegelverblendung)",
+          "description": "Dreieckige gebrannte Tonziegel (Bessales, Sesquipedales, Bipedales) als verlorene Schalung vor Opus caementicium, mit Entlastungsbögen über Öffnungen.",
+          "usage": "Pantheon-Rotunde, Trajansmärkte, Kaiserpaläste, mehrgeschossige Insulae"
+        },
+        {
+          "name": "Opus Quadratum (Quaderwerk mit Dübeln & Klammern)",
+          "description": "Trocken versetzte, exakt behauene Travertin- und Tuffquader, verbunden durch eiserne, mit Blei vergossene Schwalbenschwanz-Klammern und Vertikaldübel.",
+          "usage": "Kolosseum-Pfeiler und -Fassade, Tempelpodien, Forumsmauern"
+        },
+        {
+          "name": "Bogen-, Gewölbe- & Kuppelbau",
+          "description": "Rundbögen auf Pfeilern mit vorgesetzten Halbsäulen (Tabularium-Motiv), Kassettenkuppeln (Pantheon mit Opaion) und Kreuzgratgewölbe.",
+          "usage": "Kolosseum, Circus Maximus, Basilica Ulpia, Trajansmärkte"
+        }
+      ]
+    },
+    "building_materials_baustoffe": [
+      {
+        "material": "Travertin (Lapis Tiburtinus)",
+        "origin": "Tivoli (Tibur)",
+        "properties": "Heller, poröser Kalksinter, druckfest, wetterbeständig",
+        "use": "Kolosseum, Arkaden, Podien, Straßenborde"
+      },
+      {
+        "material": "Tuff (Tufo giallo / Lionato / Peperino)",
+        "origin": "Latium / Albaner Berge",
+        "properties": "Vulkanisches Gestein, leicht zu bearbeiten, feuerhemmend",
+        "use": "Fundamente, Kerne, ältere Tempelpodien"
+      },
+      {
+        "material": "Puzzolanerde (Pulvis Puteolanus) & Kalkmörtel",
+        "origin": "Kampanien / Latium",
+        "properties": "Hydraulischer Mörtel, härtet extrem fest und auch unter Wasser aus",
+        "use": "Opus caementicium, Gewölbe, Hafen- und Uferbauten"
+      },
+      {
+        "material": "Gebrannte Tonziegel & Dachziegel (Tegulae & Imbrices)",
+        "origin": "Ziegeleien im Tibertal",
+        "properties": "Normierte Formate (Bipedales ca. 59 cm), gestempelt",
+        "use": "Mauerverblendung, Bögen, Hypokausten, Dacheindeckung"
+      },
+      {
+        "material": "Weißer Marmor (Carrara / Luna) & Buntmarmore",
+        "origin": "Carrara, Griechenland, Kleinasien, Ägypten, Nordafrika",
+        "properties": "Repräsentativ, polierfähig",
+        "use": "Säulen, Kapitelle, Verkleidungsplatten (Crustae), Opus sectile"
+      },
+      {
+        "material": "Selce-Basalt (Leucitit)",
+        "origin": "Vulkanische Lavaströme um Rom",
+        "properties": "Extrem abriebfestes dunkelgraues Hartgestein",
+        "use": "Polygonalpflaster der Via Sacra und Hauptstraßen"
+      },
+      {
+        "material": "Bimsstein (Pumex)",
+        "origin": "Vesuv- / Vulkanregionen",
+        "properties": "Sehr geringes Raumgewicht",
+        "use": "Zuschlagstoff im oberen Kuppelbereich des Pantheons"
+      }
+    ],
+    "terrain_and_landscape_details": {
+      "geomorphology": "Sieben vulkanisch-sedimentäre Tuffhügel (Kapitol, Palatin, Aventin, Quirinal, Viminal, Esquilin, Celio) rund um alluviale Talsohlen (Forum Romanum, Velabrum, Circus Maximus, Marsfeld) und die Flussschleife des Tiber.",
+      "hydrology_and_drainage": "Tiber (antikes Mittelwasser ca. 6–7 m ü. NN), Cloaca Maxima (Entwässerungskanal des Forum-Tals zum Tiber), Aquädukte (z. B. Aqua Claudia, Anio Novus auf dem Palatin/Celio).",
+      "vegetation_and_ground_cover": "Pinien (Pinus pinea), Zypressen (Cupressus sempervirens), Steineichen, Lorbeer und gepflegte Peristylgärten auf dem Palatin; dicht bebaute urbane Tal- und Hangzonen.",
+      "heightmap_assets_note": "Zugehörige 10m-Höhendaten liegen als 'rom_antike_3d_komplett_10m.asc' und 'rom_antike_3d_komplett_10m_heightmap_16bit.png' vor."
+    }
+  },
+  "dem_10m_metadata": {
+    "description": "Synthetisches/approximiertes 10m-Geländemodell für Antikes Rom (Kaiserzeit, ca. 100–150 n. Chr.) (lokales Raster + 16-bit Heightmap)",
+    "note": "v6: Gelände aus rom/daten/rom_dem_antik_stuetzpunkte_10m.asc (Stützpunkt-Interpolation). Zusätzlich Copernicus-Oberfläche: rom_dem_copernicus_10m.asc (heutige Oberfläche mit Bebauung).",
+    "grid_shape_ny_nx": [
+      211,
+      261
+    ],
+    "step_m": 10.0,
+    "x_range_m": [
+      -1200.0,
+      1400.0
+    ],
+    "y_range_m": [
+      -1000.0,
+      1100.0
+    ],
+    "elevation_range_m": [
+      5.92,
+      51.55
+    ],
+    "water_level_reference_m": 6.5,
+    "blender_displacement_settings": {
+      "plane_size_x_m": 2600.0,
+      "plane_size_y_m": 2100.0,
+      "plane_center_xy_m": [
+        100.0,
+        50.0
+      ],
+      "displace_mid_level": 0.0,
+      "displace_strength_m": 45.629999999999995,
+      "base_z_offset_m": 5.92
+    }
+  },
+  "modeling_and_architecture_notes_markdown": "# Antikes Rom 3D-Stadtmodell – Alle Hinweise & Hilfestellungen (Gesamtnotizen v4-Standard)\n\n## 1. Umgebung, Topografie & Vegetation (Environment)\n* **Hügel- & Tallandschaft:** Kapitol (`ca. 48 m`), Palatin (`ca. 51 m`), Aventin (`ca. 46 m`), Quirinal, Viminal, Esquilin und Celio umgeben die tieferen Talräume des Forum Romanum (`ca. 15 m`), Velabrum und Circus Maximus (`ca. 12 m`). Terrain immer leicht unter die Fundament-/Podiumskanten setzen, damit an Hängen keine Lücken entstehen.\n* **Tiber & Hafen-/Brückenkontext:** Der Tiber fließt westlich der Kernstadt (`ca. 6–7 m ü. NN`) mit Brücken (z. B. Pons Fabricius) und der Tiberinsel; Ost- und Westufer mit Ufermauern, Anlegestellen und *Horrea* ausstatten.\n* **Mediterrane Vegetation & Stadtgärten:** Pinien (*Pinus pinea*), Zypressen, Steineichen und Lorbeer auf Hügeln und in Palast-/Villengärten (Palatin, Aventin); im dicht bebauten Talbereich zurückhaltend einsetzen, damit Straßen und Plätze klar lesbar bleiben.\n\n## 2. Lichtstimmung & Sonnenstand (ca. 41,89° N)\n* **Nachmittagssonne (`ca. 40°` Elevation, `230°` Azimut):** Schafft plastische Schatten an Kolosseum-Arkaden, Forumstempeln und Palatinhängen.\n* **Goldene Stunde (`ca. 13°` Elevation, `265°` Azimut):** Warme Schrägbeleuchtung (`~3950 K`) über Marsfeld, Pantheon und Tiber.\n\n## 3. Bauart, Baustoffe, Fresken & Mosaike\n* **Bauart:** Kombination aus *Opus caementicium* (Gussmörtel-/Ziegel-/Tuff-/Bimsstein-Kerne), *Opus latericium* (Ziegelverblendung mit Entlastungsbögen), *Opus quadratum* (Travertin-/Tuffquader) sowie weitgespannten Bögen, Tonnen-/Kreuzgratgewölben und Kuppeln (Pantheon mit Opaion).\n* **Baustoffe:** Travertin (*Lapis Tiburtinus*), Tuff, Puzzolan-Kalkmörtel, gebrannte Ziegel/Dachziegel (*Tegulae* & *Imbrices*), weißer Carrara-Marmor, farbige Kaiserzeit-Marmore (Porphyr, *Giallo Antico*, *Pavonazzetto*, *Verde Antico*) und *Selce*-Basaltpflaster.\n* **Fresken & Mosaike:** *Buon Fresco* (3./4. Pompejanischer Stil mit Scheinarchitektur, Kandelabern, Pinakes und Stuckreliefs) in Palästen/Thermen; *Opus tessellatum* (Schwarz-Weiß- und Polychrom-Mosaike), *Opus sectile* (Marmor-Intarsien) und *Opus musivum* (Glaspaste-Mosaike).\n\n## 4. Praxis-Tipps für den 3D-Aufbau\n* **Modulare Bögen & Kassetten:** Arkadenbögen (Kolosseum) und Kassettenringe (Pantheon) als Array- oder Instanz-Geometrie aufbauen statt als Einzel-Mesh.\n* **Sichtachsen priorisieren:** Kapitol – Forum – Palatin – Circus Maximus sowie Pantheon und Kolosseum zuerst als Blockout setzen, danach Details und PBR-Texturen ergänzen.\n",
+  "source_research_prio_1_to_5": {
+    "PRIO_1_GELAENDE_DEM_UND_KUESTENLINIE": [
+      {
+        "gegenstand": "Topografie & Tiber-Kontext Rom",
+        "fund": "Forma Urbis Romae / Tiber- & Hügeltopografie (Referenzrahmen)",
+        "direktlink": "https://formaurbis.stanford.edu/",
+        "dateiformat": "Web / Planfragmente",
+        "aufloesung_massstab": "Historischer Stadtplan / Fragmente (kein direktes GeoTIFF-DEM)",
+        "lizenz": "unbestätigt (Nutzungshinweise der Plattform prüfen)",
+        "verlaesslichkeit": "mittel – Bekanntes Referenzprojekt zu antiken Stadtplänen Roms, ersetzt aber kein GeoTIFF-DEM."
+      }
+    ],
+    "PRIO_2_PLAENE_UND_MASSE_DER_HAUPTBAUTEN": [
+      {
+        "gegenstand": "Römische Bauwerke & Architektur (Arachne)",
+        "fund": "iDAI.objects / Arachne – Rom-Einträge",
+        "direktlink": "https://arachne.dainst.org/",
+        "dateiformat": "Web-Datenbank",
+        "aufloesung_massstab": "Objektabhängig (Bauaufnahmen/Pläne je Eintrag)",
+        "lizenz": "unbestätigt (Lizenz pro Medium prüfen)",
+        "verlaesslichkeit": "hoch – Wissenschaftliche Datenbank für antike Architektur und Objekte."
+      }
+    ],
+    "PRIO_3_KARTEN_UND_STADTPLAN": [
+      {
+        "gegenstand": "Historischer Stadtplan / Forma Urbis",
+        "fund": "Stanford Digital Forma Urbis Romae Project",
+        "direktlink": "https://formaurbis.stanford.edu/",
+        "dateiformat": "Web / Katalog",
+        "aufloesung_massstab": "Fragmentarischer Marmorplan (severisch)",
+        "lizenz": "unbestätigt (auf der Seite prüfen)",
+        "verlaesslichkeit": "hoch – Zentrale Quelle für Fragmente des antiken Marmorplans von Rom."
+      }
+    ],
+    "PRIO_4_TEXTUREN_CC0_CC_BY": [
+      {
+        "gegenstand": "CC0-PBR-Texturen (Travertin, Ziegel, Marmor, Basalt, Putz)",
+        "fund": "ambientCG",
+        "direktlink": "https://ambientcg.com/",
+        "dateiformat": "PBR-Maps (Color, Normal, Roughness, Displacement)",
+        "aufloesung_massstab": "Bis 2K–8K",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-PBR-Repositorium; Einzelpakete im Katalog auswählen."
+      },
+      {
+        "gegenstand": "CC0-PBR-Texturen",
+        "fund": "Poly Haven Textures",
+        "direktlink": "https://polyhaven.com/textures",
+        "dateiformat": "PBR-Maps",
+        "aufloesung_massstab": "Bis 8K+",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-PBR-Repositorium; Einzelpakete im Katalog auswählen."
+      }
+    ],
+    "PRIO_5_DETAILS_FUER_REALISMUS": [
+      {
+        "gegenstand": "CC0-Vegetation (Bäume / Pinien / Zypressen)",
+        "fund": "Poly Haven Models – Trees",
+        "direktlink": "https://polyhaven.com/models/nature/trees",
+        "dateiformat": "3D-Modelle",
+        "aufloesung_massstab": "Modellabhängig",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-3D-Baummodelle; genaue Arten im Katalog prüfen."
+      }
+    ],
+    "NICHT_GEFUNDEN_ODER_UNBESTAETIGT": [
+      "PRIO 1: Direkte verifizierte GeoTIFF-Downloads für Rom (37.925–37.955 N passt nicht zu Rom, ca. 41.89 N, 12.48 E).",
+      "PRIO 2 & 3: Vollständige georeferenzierte CAD-/Bauaufnahmen aller 8 Bauten mit pauschal ausgewiesener CC-Lizenz."
+    ]
+  }
+}

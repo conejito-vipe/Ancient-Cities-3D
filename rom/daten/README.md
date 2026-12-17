@@ -1,7 +1,9 @@
 # rom/daten
 
-- `rom_alles_komplett_v5.json`: Eingangsdaten (Strukturen, Materialien, Licht, Kameras, Straßen, Quellen), Deutsch.
+- `rom_alles_komplett_v5.json`: Eingangsdaten (unverändert).
+- `rom_daten_v6.json`: korrigierter Datensatz nach den Entscheidungen vom 17.12.2026. Änderungen in `version_note`.
 - `RECHERCHE_AUFTRAG.md`: Auftrag für das Recherche-Paket.
-- `recherche/`: Ergebnis des Auftrags (Maße, Epochen, Materialien, Lizenzen, offene Fragen). Start: `recherche/README.md`.
-- `rom_dem_copernicus_10m.asc`, `rom_dem_copernicus_10m_heightmap_16bit.png`, `rom_dem_copernicus_meta.json`: Gelände aus Copernicus DEM GLO-30 (Oberflächenmodell, mit Bebauung). Nicht das antike Gelände; siehe `recherche/01_gelaende/README.md`.
-- `licht_sonne_praesets.csv`: berechneter Sonnenstand der drei Presets.
+- `recherche/`: Recherche-Ergebnis. Start: `recherche/README.md`. Entscheidungen und Umsetzung: `recherche/07_entscheidungen.md`.
+- `rom_dem_antik_stuetzpunkte_10m.asc` (+ `_heightmap_16bit.png`, `_meta.json`): antikes Gelände als Stützpunkt-Modell. Grob, nur Palatin quellenbelegt.
+- `rom_dem_copernicus_10m.asc` (+ `_heightmap_16bit.png`, `_meta.json`): heutige Oberfläche (Copernicus GLO-30, mit Bebauung). Nur Referenz.
+- `licht_sonne_praesets.csv`: berechneter Sonnenstand der drei Presets (Datum 2026, zum Vergleich).

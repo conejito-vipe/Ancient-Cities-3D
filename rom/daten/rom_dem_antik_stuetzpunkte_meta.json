@@ -1,0 +1,132 @@
+{
+  "method": "Thin-plate spline through elevation anchors, 10 m grid, minimum 5 m",
+  "anchors": [
+    {
+      "name": "Palatin",
+      "xy_m": [
+        182.31,
+        -377.4
+      ],
+      "elev_m": 51.2,
+      "status": "quelle"
+    },
+    {
+      "name": "Kapitol",
+      "xy_m": [
+        -174.02,
+        66.6
+      ],
+      "elev_m": 48.0,
+      "status": "json"
+    },
+    {
+      "name": "Forum Romanum",
+      "xy_m": [
+        0.0,
+        0.0
+      ],
+      "elev_m": 15.0,
+      "status": "json"
+    },
+    {
+      "name": "Kolosseum",
+      "xy_m": [
+        571.78,
+        -255.3
+      ],
+      "elev_m": 18.0,
+      "status": "json"
+    },
+    {
+      "name": "Titusbogen",
+      "xy_m": [
+        265.17,
+        -199.8
+      ],
+      "elev_m": 18.0,
+      "status": "json"
+    },
+    {
+      "name": "Trajansforum",
+      "xy_m": [
+        -91.15,
+        366.3
+      ],
+      "elev_m": 22.0,
+      "status": "json"
+    },
+    {
+      "name": "Circus Maximus",
+      "xy_m": [
+        33.15,
+        -710.4
+      ],
+      "elev_m": 12.0,
+      "status": "json"
+    },
+    {
+      "name": "Pantheon",
+      "xy_m": [
+        -696.08,
+        677.1
+      ],
+      "elev_m": 15.0,
+      "status": "json"
+    },
+    {
+      "name": "Tiber Achse N",
+      "xy_m": [
+        -621.5,
+        111.0
+      ],
+      "elev_m": 8.0,
+      "status": "json"
+    },
+    {
+      "name": "Tiber Achse M",
+      "xy_m": [
+        -563.49,
+        -144.3
+      ],
+      "elev_m": 7.5,
+      "status": "json"
+    },
+    {
+      "name": "Tiber Achse S",
+      "xy_m": [
+        -505.49,
+        -444.0
+      ],
+      "elev_m": 7.5,
+      "status": "json"
+    },
+    {
+      "name": "Via Sacra W",
+      "xy_m": [
+        -99.44,
+        44.4
+      ],
+      "elev_m": 18.0,
+      "status": "json"
+    },
+    {
+      "name": "Via Sacra M",
+      "xy_m": [
+        248.6,
+        -133.2
+      ],
+      "elev_m": 15.5,
+      "status": "json"
+    }
+  ],
+  "status_legend": {
+    "quelle": "source-verified",
+    "json": "data-set value, not verified"
+  },
+  "elevation_range_m": [
+    5.0,
+    55.87
+  ],
+  "caveat": "Coarse model. Only the Palatine anchor is source-verified. Hill slopes are interpolated, not measured.",
+  "tool": "rom/skripte/dem_antik_stuetzpunkte.py"
+}
