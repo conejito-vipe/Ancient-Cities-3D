@@ -13,3 +13,5 @@ Stand: 17.12.2026.
 | Urne Ad-Deir | Fotos und Vermessung |
 | Gelände-Basis (Auftraggeber vs. DEM) | Entscheidung des Auftraggebers |
 | CC0-Texturen (ambientCG, Poly Haven) | Netzfreigabe in den Einstellungen, sonst prozedural |
+| Lage und Umgebung des Temenos-Tors (Felsrahmen, Schlucht) | Vermessung, Ausgrabungsplan Qasr-Bezirk, eigene Fotos der Umgebung |
+| Höhenmodell mit feinerer Auflösung als 30 m (Schluchtwände) | LiDAR- oder Drohnendaten, falls verfügbar |

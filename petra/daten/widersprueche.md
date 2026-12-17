@@ -25,3 +25,6 @@ Stand: 17.12.2026. Jede Zeile nennt Quelle und Vorschlag.
 | 19 | Straßenpflaster | Kalkstein | Material nicht genannt | Kalkstein als Arbeitsannahme, markiert |
 | 20 | Oleander, Tamariske, Akazie | genannt | keine Quelle | nicht verwenden |
 | 21 | Lichtpresets | 08:15 el 28°, 16:45 el 20° | Sonnenstand Dez.: 7,5° bzw. 9,7°, März/Sept.: ca. 19–25° | Tabelle `sonnenstand.csv` verwenden, Datum wählen |
+| 22 | Temenos-Tor Lage | Platzhalter (-215, 80), östlich von Qasr al-Bint, freistehend im Talboden | Madain: am Ende der Kolonnadenstraße; Petra-Behörde: vor dem westlichen Eingang des Tempels; Wikipedia/WHE: am westlichen Ende der Straße. Keine Quelle nennt Felsrahmen oder Schlucht. | Lage offen. Vergleich mit Bildern (Nutzer-Hinweis: Tor steht zwischen Felsen in einer Schlucht) |
+| 23 | Gelände am Tor | flach, freistehend | Copernicus-DEM 30 m: Talboden um 874 m, ±60 m E-W nahezu flach; Felsen nur ca. +9 m im Norden. Das 30-m-Raster bildet Schluchtwände nicht ab. | Felsrahmen nur aus Fotos oder Vermessung; nicht erfunden |
+| 24 | Temenos-Tor Maße | 4 × 22 × 13,5 m (Platzhalter) | ca. 17 m hoch, dreibogig, Seitentürme (WHE); keine Breite und Bogenmaße in den Quellen | 17 m als Höhe übernehmen |
