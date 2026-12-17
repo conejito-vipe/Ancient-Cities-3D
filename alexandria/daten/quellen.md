@@ -1,0 +1,22 @@
+# Quellen und Sicherheitsgrade (Alexandria)
+
+Sicherheitsgrad: **hoch** = Primärquelle oder wörtliche Angabe geprüft; **mittel** = Sekundärquelle (Enzyklopädie) mit Angabe; **niedrig** = ohne Beleg oder Annahme.
+
+| Aussage | Wert | Quelle | Grad | Anmerkung |
+|---|---|---|---|---|
+| Schmalseiten der Stadt (Landengen) | 7–8 Stadien (ca. 1,3–1,4 km) | Strabon 17.1.8, https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/17A1*.html | hoch | Längsseiten ca. 30 Stadien |
+| Heptastadion-Name | „Sieben Stadien“ Länge | Strabon 17.1, Anm. 35 (Editor) | hoch | Name, keine Maßangabe im Text |
+| Heptastadion-Länge | 1260 m (Infobox), „1200 m“ (Textpassage) | https://en.wikipedia.org/wiki/Heptastadion | mittel | Wikipedia-Angaben ohne Quellenbezug zu den Maßen |
+| Heptastadion-Breite | 200 m (laut Wikipedia-Text) | dieselbe | niedrig | ohne Quellenangabe; Modell nutzt 180 m (Dateiwert, unbelegt) |
+| Heptastadion-Bau | 3. Jh. v. Chr., evtl. Ptolemaios I. | dieselbe | mittel | |
+| Kanobos-Straße Länge | keine Angabe | Strabon 17.1.10 (Text und Anm. 44) | hoch (für „keine Angabe“) | Die Datei nennt 1200 m und 3900 m; beide Werte passen zu den Heptastadion-Angaben oben (1200 m / 3900 ft), nicht zur Kanobos-Straße. Hypothese, nicht belegt |
+| Pharos Höhe | 103–118 m (moderne Schätzungen), 162 m (Idrisi) | https://en.wikipedia.org/wiki/Lighthouse_of_Alexandria | mittel | Höhe nicht gesichert |
+| Pharos Sockel | 30 × 30 m | dieselbe | mittel | |
+| Pharos Mitte (Achteck) | 24 Ellen, ca. 16,4 m Breite | dieselbe | mittel | |
+| Pharos Turmkopf | 12,73 Ellen, ca. 8,7 m Durchmesser | dieselbe | mittel | |
+| Pharos-Bau | 284–246 v. Chr. (Ptolemaios II.) | dieselbe | mittel | |
+| Serapeion | Ptolemäisch, 246–222 v. Chr.; Rom. Umbau 181–217 n. Chr.; zerstört 391 | https://en.wikipedia.org/wiki/Serapeum_of_Alexandria | mittel | keine Maße, keine Obelisken genannt |
+| Pompeiussäule | 298–302 n. Chr. | dieselbe | mittel | außerhalb des Zeitfensters, nicht gebaut |
+| Kom el-Dikka Theater | spätantik (Datierung laut Projektdatei abweichend: „römisch“) | PCMA-Seite (pcma.uw.edu.pl) nicht abrufbar (Captcha) | niedrig | offen |
+| Copernicus GLO-30, Kachel N31_00_E029_00 | 30 m DSM | https://copernicus-dem-30m.s3.amazonaws.com/ | hoch (Datenquelle) | Oberflächenmodell, Gebäude enthalten; lokal `daten/quellen/dem_n31e029.tif` |
+| Stadtmauer-Verlauf und Tore | angenommen | Ableitung aus Strabon 17.1.8 | niedrig | `daten/alexandria_stadtmauer_trace.json` |
