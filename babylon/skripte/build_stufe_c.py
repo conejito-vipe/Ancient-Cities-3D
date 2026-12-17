@@ -50,7 +50,7 @@ CITY_WALL_CENTER = (-250.0, 615.0 - WALL_NS / 2)
 # Ischtar-Tor: Datensatz (-347,24 / 699,3) liegt im Umriss der Südburg. Verschoben vor die Südburg
 # an die Straßenachse (Prozessionsstraße), Südkante der Südburg bei y = 637 m.
 GATE_XY = (-310.0, 615.0)
-RIVER_X = -563.1
+from lage import RIVER_X, BRIDGE_X, SUEDBURG_XY   # Lagekorrekturen, siehe lage.py
 
 
 def hz(x, y):
@@ -272,7 +272,8 @@ def build_terrain():
 
 
 def build_water():
-    box("Euphrat_Wasser", RIVER_X, 0.0, WATER_Z - 0.05, 156.0, 2000.0, 0.1, 0, MATS["MAT_EUPHRATES_WATER"])
+    box("Euphrat_Wasser", RIVER_X, 0.0, WATER_Z - 0.05, 2000.0, 156.0, 0.1, 0,   # L entlang Nord-Süd (Fehler bis 17.12.2026: Ost-West)
+        MATS["MAT_EUPHRATES_WATER"])
 
 
 # ------------------------------------------------------------------ Bauwerke
@@ -368,7 +369,7 @@ def build_structures():
     mesh_obj("BAB_03_bogen", arch_bm, MATS[g["material_accent"]])
 
     # BAB_04 Südburg: Ringmauer mit Zinnen, Thronsaal-Block
-    p = S["BAB_04"]; cx, cy = p["local_x_m"], p["local_y_m"]
+    p = S["BAB_04"]; cx, cy = SUEDBURG_XY   # Lage verschoben, siehe lage.py
     ring("BAB_04_mauer", cx, cy, p["length_m"], p["width_m"], 10.0, p["height_m"], p["azimuth_deg"], MATS[p["material_primary"]], seg=20.0, zinnen=True)
     box("BAB_04_thronsaal", cx, cy, hz(cx, cy) - 0.5, 60.0, 30.0, 16.0, p["azimuth_deg"], MATS[p["material_primary"]])
     bm = bmesh.new()   # Vorlagen alle 8 m (Nischengliederung, ANNAHME)
@@ -396,7 +397,7 @@ def build_structures():
     mesh_obj("Stadtmauer_tuerme_aussen", bm, MATS[w["material_accent"]])
 
     # BAB_06 Euphrat-Brücke: Widerlager und Mittelpfeiler, Fahrbahn
-    b = S["BAB_06"]; cx, cy = b["local_x_m"], b["local_y_m"]; mat = MATS[b["material_primary"]]
+    b = S["BAB_06"]; cx, cy = BRIDGE_X, b["local_y_m"]; mat = MATS[b["material_primary"]]
     for dx in (-60.0, 0.0, 60.0):
         box(f"BAB_06_pfeiler{dx:+.0f}", cx + dx, cy, 21.0 - 0.5, 6.0, b["width_m"], 26.0 - 21.0 + 0.5, 90, mat)
     box("BAB_06_fahrbahn", cx, cy, 25.0, b["length_m"], b["width_m"], 1.0, 90, mat)
@@ -457,6 +458,24 @@ def make_poplar(x, y, rnd):
     return mesh_obj(f"Baum_Pappel_{int(x)}_{int(y)}", bm, MATS["BAUM_BLATT"])
 
 
+def baum_frei(x, y):
+    """Kein Baum in der Südburg, auf der Prozessionsstraße oder in der Stadtmauer."""
+    sx, sy = SUEDBURG_XY
+    if abs(x - sx) < 95 + 8 and abs(y - sy) < 140 + 8:
+        return False
+    pts = [PROC_START] + PROC_MID + [PROC_END]
+    for (x0, y0), (x1, y1) in zip(pts[:-1], pts[1:]):
+        dx, dy = x1 - x0, y1 - y0
+        t = max(0.0, min(1.0, ((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy)))
+        if math.hypot(x - x0 - t * dx, y - y0 - t * dy) < WALL_OFFSET + 6:
+            return False
+    cx, cy = CITY_WALL_CENTER
+    for half in (WALL_NS / 2, WALL_NS / 2 + 10.92):
+        if abs(abs(y - cy) - half) < 12 or abs(abs(x - cx) - (S["BAB_05"]["length_m"] / 2 + (half - WALL_NS / 2))) < 12:
+            return False
+    return True
+
+
 def build_trees():
     rnd = random.Random(7)
     # Dattelpalmen am Euphrat-Ufer (beidseits des Flussbetts)
@@ -464,18 +483,22 @@ def build_trees():
     while placed < 40:
         x = RIVER_X + rnd.choice((-1, 1)) * rnd.uniform(90, 170)
         y = rnd.uniform(-900, 900)
-        if hz(x, y) < WATER_Z + 2.0:
+        if hz(x, y) < WATER_Z + 2.0 or not baum_frei(x, y):
             continue
         make_palm(x, y, rnd); placed += 1
-    # Palmen im Palastgarten (Umkreis der Südburg)
-    for _ in range(10):
+    # Palmen im Umkreis der Südburg (ANNAHME, Lage siehe lage.py)
+    placed = 0
+    while placed < 10:
         a = rnd.uniform(0, 2 * math.pi); r = rnd.uniform(130, 210)
-        make_palm(-375.4 + r * math.cos(a), 777.0 + r * math.sin(a) * 0.7, rnd)
+        x, y = SUEDBURG_XY[0] + r * math.cos(a), SUEDBURG_XY[1] + r * math.sin(a) * 1.3
+        if hz(x, y) < WATER_Z + 2.0 or not baum_frei(x, y):
+            continue
+        make_palm(x, y, rnd); placed += 1
     # Pappeln/Weiden entlang des Flussufers
     for _ in range(25):
         x = RIVER_X + rnd.choice((-1, 1)) * rnd.uniform(70, 110)
         y = rnd.uniform(-900, 900)
-        if hz(x, y) < WATER_Z + 1.0:
+        if hz(x, y) < WATER_Z + 1.0 or not baum_frei(x, y):
             continue
         make_poplar(x, y, rnd)
 
@@ -587,7 +610,8 @@ def make_world():
     bg.inputs[1].default_value = 0.35
 
 
-CAM_OVERRIDE = {"CAM_BAB_02_ISHTAR_GATE_PROCESSION": ((-300.0, 500.0, 38.0), (-310.0, 615.0, 38.0))}
+CAM_OVERRIDE = {"CAM_BAB_02_ISHTAR_GATE_PROCESSION": ((-300.0, 500.0, 38.0), (-310.0, 615.0, 38.0)),
+                "CAM_BAB_03_EUPHRATES_PALACE_OVERVIEW": ((-900.0, 300.0, 110.0), (-420.0, 450.0, 30.0))}
 
 
 EXTRA_CAMS = [

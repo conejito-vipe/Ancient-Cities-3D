@@ -31,6 +31,7 @@ MAT_SRC = {m["id"]: m for m in J["pbr_materials"]}
 N, STEP, X0, Y1 = 201, 10.0, -1000.0, 1000.0
 DEM = np.loadtxt(os.path.join(DATA, "babylon_10m_dem.asc"), skiprows=6)
 WATER_Z = 22.0
+from lage import RIVER_X, BRIDGE_X, SUEDBURG_XY   # Lagekorrekturen, siehe lage.py
 WALL_NS = 1600.0   # Nord-Süd-Länge nach Koldewey Kap. XXV, wie Stufe C
 CITY_WALL_CENTER = (-250.0, 615.0 - WALL_NS / 2)   # ANNAHME: Nordseite durch das Ischtar-Tor, wie Stufe C (siehe city.json)
 
@@ -140,8 +141,9 @@ def build_terrain():
 
 def build_water():
     # Flussbett: Wasser auf 22 m, Breite entspricht dem Bereich unter 22 m
-    cx = -563.1
-    box("Euphrat_Wasser", cx, 0.0, WATER_Z - 0.05, 156.0, 2000.0, 0.1, 0, MATS["MAT_EUPHRATES_WATER"])
+    cx = RIVER_X
+    box("Euphrat_Wasser", cx, 0.0, WATER_Z - 0.05, 2000.0, 156.0, 0.1, 0,   # L entlang Nord-Süd (Fehler bis 17.12.2026: Ost-West)
+        MATS["MAT_EUPHRATES_WATER"])
 
 
 # ------------------------------------------------------------------ Bauwerke
@@ -170,7 +172,7 @@ def build_structures():
     box("BAB_03_mitte", cx, cy, hz(cx, cy) - 0.5, L - 2 * tw, W, 16.0, az, MATS[g["material_accent"]])
 
     # BAB_04 Südburg: Ringmauer und Thronsaal-Block
-    p = S["BAB_04"]; cx, cy = p["local_x_m"], p["local_y_m"]
+    p = S["BAB_04"]; cx, cy = SUEDBURG_XY   # Lage verschoben, siehe lage.py
     ring("BAB_04_mauer", cx, cy, p["length_m"], p["width_m"], 10.0, p["height_m"], p["azimuth_deg"], MATS[p["material_primary"]], seg=20.0)
     box("BAB_04_thronsaal", cx, cy, hz(cx, cy) - 0.5, 60.0, 30.0, 16.0, p["azimuth_deg"], MATS[p["material_primary"]])
 
@@ -180,7 +182,7 @@ def build_structures():
     ring("BAB_05_aussen", cx, cy, w["length_m"] + 21.84, WALL_NS + 21.84, 3.72, 10.0, 90, MATS[w["material_accent"]], seg=40.0)
 
     # BAB_06 Euphrat-Brücke: Pfeiler an den Ufern und in der Mitte, Fahrbahn
-    b = S["BAB_06"]; cx, cy = b["local_x_m"], b["local_y_m"]; mat = MATS[b["material_primary"]]
+    b = S["BAB_06"]; cx, cy = BRIDGE_X, b["local_y_m"]; mat = MATS[b["material_primary"]]
     for dx in (-60.0, 0.0, 60.0):
         box(f"BAB_06_pfeiler{dx:+.0f}", cx + dx, cy, 21.0 - 0.5, 6.0, b["width_m"], 26.0 - 21.0 + 0.5, 90, mat)
     box("BAB_06_fahrbahn", cx, cy, 25.0, b["length_m"], b["width_m"], 1.0, 90, mat)

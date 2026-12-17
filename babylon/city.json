@@ -66,12 +66,12 @@
    "Südburg-Terrasse: Datensatz nennt 44 m Spitze, das Modell nutzt 32 m Terrasse."
   ],
   [
-   "Terrain is a synthetic 10 m grid, not a survey.",
-   "Das Gelände ist ein synthetisches 10-m-Raster, keine Vermessung."
-  ],
-  [
    "Ishtar Gate moved in front of the Southern Palace (x -310, y 615) to keep it visible; original data coordinates (-347, 699) lie inside the palace footprint.",
    "Das Ischtar-Tor wurde vor die Südburg verschoben (x -310, y 615), damit es sichtbar ist; die Datensatz-Koordinaten (-347, 699) liegen im Umriss der Südburg."
+  ],
+  [
+   "Terrain is a synthetic 10 m grid, not a survey.",
+   "Das Gelände ist ein synthetisches 10-m-Raster, keine Vermessung."
   ],
   [
    "Palms and poplars are procedural placeholders; glazed reliefs are rosette and band patterns, not animal figures.",
@@ -86,12 +86,16 @@
    "Die Relieftafeln zeigen Fotos von Wikimedia Commons der Rekonstruktion im Pergamonmuseum: Löwen an der Prozessionsstraße (Mary Harrsch, CC BY 2.0), Stiere und Mušḫuššu am Ischtar-Tor (Osama Shukir Muhammed Amin, CC BY-SA 4.0). Die Prozessionsmauern haben außerdem eine rote Kranzleiste, Pilaster alle 14 m und Rosettenreihen. Laufrichtungen und Tafelgrößen sind Annahmen."
   ],
   [
-   "City wall after Koldewey, The Excavations at Babylon (1914), ch. XXV: double wall with a 7.2 m gap; main wall 6.5 m thick with towers 9.5 m wide every 18.1 m (alternately 11.4 m and 8.06 m deep); second wall 3.72 m thick with towers 5.1 m wide every 20.5 m. North side runs through the Ishtar Gate (ch. VI: the gate was joined to the inner town wall). North–south length 1600 m (eastern wall 1.5–1.7 km), east–west 1400 m from the data set (assumption). Towers are placed on the outer side (assumption). The Southern Palace from the data set lies north of the gate and so outside the wall; historically it lay inside (open point).",
-   "Stadtmauer nach Koldewey, The Excavations at Babylon (1914), Kap. XXV: Doppelmauer mit 7,2 m Zwischenraum; Hauptmauer 6,5 m dick mit Türmen 9,5 m breit alle 18,1 m (abwechselnd 11,4 m und 8,06 m tief); zweite Mauer 3,72 m dick mit Türmen 5,1 m breit alle 20,5 m. Die Nordseite läuft durch das Ischtar-Tor (Kap. VI: Das Tor war mit der inneren Stadtmauer verbunden). Nord-Süd-Länge 1600 m (Ostmauer 1,5–1,7 km), Ost-West 1400 m aus dem Datensatz (Annahme). Türme stehen an der Außenseite (Annahme). Die Südburg aus dem Datensatz liegt nördlich des Tors und damit außerhalb der Mauer; historisch lag sie innerhalb (offener Punkt)."
+   "City wall after Koldewey, The Excavations at Babylon (1914), ch. XXV: double wall with a 7.2 m gap; main wall 6.5 m thick with towers 9.5 m wide every 18.1 m (alternately 11.4 m and 8.06 m deep); second wall 3.72 m thick with towers 5.1 m wide every 20.5 m. North side runs through the Ishtar Gate (ch. VI: the gate was joined to the inner town wall). North–south length 1600 m (eastern wall 1.5–1.7 km), east–west 1400 m from the data set (assumption). Towers are placed on the outer side (assumption).",
+   "Stadtmauer nach Koldewey, The Excavations at Babylon (1914), Kap. XXV: Doppelmauer mit 7,2 m Zwischenraum; Hauptmauer 6,5 m dick mit Türmen 9,5 m breit alle 18,1 m (abwechselnd 11,4 m und 8,06 m tief); zweite Mauer 3,72 m dick mit Türmen 5,1 m breit alle 20,5 m. Die Nordseite läuft durch das Ischtar-Tor (Kap. VI: Das Tor war mit der inneren Stadtmauer verbunden). Nord-Süd-Länge 1600 m (Ostmauer 1,5–1,7 km), Ost-West 1400 m aus dem Datensatz (Annahme). Türme stehen an der Außenseite (Annahme)."
   ],
   [
    "Surface articulation: buttresses every 6 m on the Esagila enclosure and every 8 m on the Southern Palace (assumption, typical Neo-Babylonian niche-and-buttress walls). Brick bond (bricks 0.33 m, courses 0.11 m) is procedural in the renderings; the viewer uses brick and clay textures.",
    "Oberflächengliederung: Wandvorlagen alle 6 m an der Esagila-Umfassung und alle 8 m an der Südburg (Annahme, typische neubabylonische Nischengliederung). Der Ziegelverband (Ziegel 0,33 m, Lagen 0,11 m) ist in den Renderings prozedural; der Viewer nutzt Ziegel- und Lehmtexturen."
+  ],
+  [
+   "Positions changed against the data set (assumptions): the Southern Palace now lies inside the city wall, south-west of the Ishtar Gate (centre -435/465 instead of -375/777), as described by Koldewey (1914, ch. VI); the Euphrates and the bridge lie 60 m further west (x = -623 instead of -563) so the palace fits between river and gate. The river water surface now runs north–south (it ran east–west by mistake until 17.12.2026).",
+   "Gegenüber dem Datensatz verschoben (Annahmen): Die Südburg liegt jetzt innerhalb der Stadtmauer, südwestlich des Ischtar-Tors (Mitte -435/465 statt -375/777), wie bei Koldewey (1914, Kap. VI); Euphrat und Brücke liegen 60 m weiter westlich (x = -623 statt -563), damit die Burg zwischen Fluss und Tor passt. Die Wasserfläche des Euphrat verläuft jetzt Nord-Süd (bis 17.12.2026 versehentlich Ost-West)."
   ]
  ],
  "banner": [

@@ -22,7 +22,7 @@ X0 = -1000.0       # x des Knotens j=0
 Y1 = 1000.0        # y des Knotens i=0 (Norden oben)
 PLAIN = 27.5       # Schwemmebene, Mittelwert der Datensatz-Angaben
 RIVER_BOTTOM = 21.0
-RIVER_X = -563.1   # Lage Euphrat-Flussbett laut Datensatz (Euphrat-Brücke)
+from lage import RIVER_X, SUEDBURG_XY   # Euphrat 60 m westlich der Datensatz-Lage, siehe lage.py
 
 
 def smooth(t):
@@ -35,8 +35,8 @@ def hoehe(x, y):
     bank = smooth((dx - 60.0) / 120.0)               # Flussbett -> Ebene
     z = RIVER_BOTTOM + (PLAIN - RIVER_BOTTOM) * bank
     z += 1.0 * np.sin(x / 200.0) * np.cos(y / 260.0) * bank   # leichte Unebenheit
-    # Südburg-Terrasse: ca. 32 m Plattform um (-375.4, 777)
-    d = np.hypot((x + 375.4) / 230.0, (y - 777.0) / 200.0)
+    # Südburg-Terrasse: ca. 32 m Plattform um die Südburg (Lage siehe lage.py)
+    d = np.hypot((x - SUEDBURG_XY[0]) / 230.0, (y - SUEDBURG_XY[1]) / 200.0)
     z += 4.5 * (1.0 - smooth((d - 0.8) / 0.4))
     return z
 

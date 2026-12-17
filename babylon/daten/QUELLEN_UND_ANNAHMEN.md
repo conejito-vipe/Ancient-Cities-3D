@@ -72,3 +72,12 @@ Quelle: Robert Koldewey, *The Excavations at Babylon* (1914), Project Gutenberg 
 - Stufe A nutzt dieselbe Mauerlage und dieselben Dicken (ohne Türme).
 - Oberflächenmuster: Wandvorlagen alle 6 m (Esagila, 2,0 × 0,8 m) und alle 8 m (Südburg, 3,0 × 1,2 m), Annahme nach typischer neubabylonischer Nischengliederung. Ziegelverband in den Renderings prozedural: Ziegel 0,33 m (Koldewey: 32–33 cm), Lage 0,11 m (Annahme).
 - Fehler behoben: Die Torlücke wurde in beiden langen Mauerseiten ausgeschnitten, also auch in der Südmauer. Jetzt nur noch auf der Torseite.
+
+## Südburg und Euphrat verschoben (17.12.2026, Entscheidung des Nutzers)
+
+- Problem: Die Südburg (Datensatz -375 / 777) lag nördlich des Ischtar-Tors und damit außerhalb der Stadtmauer. Nach Koldewey (1914, Kap. VI) lag sie innerhalb, südwestlich des Tors, am Euphrat.
+- Zwischen dem Euphrat (Datensatz x = -563) und dem Westturm des Tors war für die 190 m breite Burg zu wenig Platz.
+- Lösung (gewählt vom Nutzer): Euphrat und Brücke 60 m nach Westen (x = -623,1), Südburg-Mitte auf (-435 / 465). Ausdehnung x -530 bis -340, y 325 bis 605. Gelände (DEM) mit Terrasse an der neuen Stelle neu erzeugt. Alle Werte in `skripte/lage.py`.
+- Annahmen: genaue Lage und Abstände; Palmen im Umkreis der Burg.
+- Fehler behoben: Die Wasserfläche des Euphrat lag seit Stufe A Ost-West quer durch die Stadt (Länge und Breite vertauscht). Sie folgt jetzt dem Flussbett Nord-Süd.
+- Stufe B ist nicht neu gebaut und zeigt noch die alte Lage.
