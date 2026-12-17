@@ -1,0 +1,34 @@
+{
+  "source": "Copernicus DEM GLO-30 (tile N41 E012), via AWS open data bucket copernicus-dem-30m",
+  "type": "DSM (surface model, includes buildings and vegetation)",
+  "native_resolution_m": 30,
+  "grid_resolution_m": 10.0,
+  "resampling": "bilinear, 30 m -> 10 m",
+  "grid_shape_ny_nx": [
+    211,
+    261
+  ],
+  "x_range_m": [
+    -1200.0,
+    1400.0
+  ],
+  "y_range_m": [
+    -1000.0,
+    1100.0
+  ],
+  "origin": {
+    "name": "Forum Romanum",
+    "lat": 41.8925,
+    "lon": 12.4853,
+    "elevation_m": 15.0
+  },
+  "elevation_range_m": [
+    5.5,
+    78.45
+  ],
+  "valid_cells": 55071,
+  "licence": "Copernicus DEM: free licence (Copernicus / EU and ESA)",
+  "attribution": "Produced using Copernicus WorldDEM-30 ... DLR e.V. (2010-2014) and Airbus Defence and Space GmbH (2014-2018), provided under COPERNICUS by the European Union and ESA; all rights reserved. (Modified data: this notice applies, see licence PDF.)",
+  "caveat_ancient_level": "Modern surface, not ancient ground level. Ancient Tiber level (c. 6-7 m) not verified.",
+  "tool": "rom/skripte/dem_aus_copernicus.py"
+}
