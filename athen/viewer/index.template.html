@@ -95,11 +95,13 @@ body.walk #geo{bottom:46px}
  #scale{bottom:max(64px,calc(env(safe-area-inset-bottom,0px) + 56px));left:auto;right:12px;text-align:right}
  body.walk #geo{top:64px;bottom:auto}
 }
+#bBack{font-size:13px;white-space:nowrap;color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:6px;padding:4px 8px;opacity:.85}
+#bBack:hover,#bBack:focus-visible{opacity:1}
 </style>
 
 <canvas id="stage" tabindex="0" data-i18n-aria="canvasAria" aria-label="3D-Modell der Stadt Athen"></canvas>
 <div id="ui">
-  <div id="title" class="panel"><div class="trow"><div><h1>Athen</h1><p data-i18n="sub"></p></div><button id="bInfo" type="button" data-i18n-aria="infoAria" aria-label="Hinweise zum Modell" aria-expanded="false">i</button></div><div id="infoBox" hidden><p class="note" data-i18n="info1"></p><p class="note" data-i18n="info2"></p><p class="note" data-i18n="info3"></p></div></div>
+  <div id="title" class="panel"><div class="trow"><a id="bBack" href="../../" title="Overview / Übersicht" aria-label="Overview / Übersicht">← Übersicht</a><div><h1>Athen</h1><p data-i18n="sub"></p></div><button id="bInfo" type="button" data-i18n-aria="infoAria" aria-label="Hinweise zum Modell" aria-expanded="false">i</button></div><div id="infoBox" hidden><p class="note" data-i18n="info1"></p><p class="note" data-i18n="info2"></p><p class="note" data-i18n="info3"></p></div></div>
   <nav id="views" class="panel" data-i18n-aria="viewsAria" aria-label="Ansichten"></nav>
   <div id="side">
     <div class="panel" style="padding:10px">

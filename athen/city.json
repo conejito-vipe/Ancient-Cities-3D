@@ -62,12 +62,16 @@
    "Der Titel der Datendatei nennt ca. 430 v. Chr., aber Olympieion (vollendet 131/132 n. Chr.) und Hadriansbibliothek (um 132 n. Chr.) sind jünger; daher der Zeitschnitt 140 n. Chr."
   ],
   [
-   "The terrain is synthetic; Bouleuterion and Tholos are mentioned without dimensions.",
-   "Das Gelände ist synthetisch; Bouleuterion und Tholos werden ohne Maße erwähnt."
+   "The terrain is a Copernicus GLO-30 surface model (DSM, includes modern buildings), resampled to 10 m; Bouleuterion and Tholos are mentioned without dimensions.",
+   "Das Gelände ist ein Copernicus-GLO-30-Oberflächenmodell (DSM mit moderner Bebauung), auf 10 m umgerechnet; Bouleuterion und Tholos werden ohne Maße erwähnt."
   ],
   [
-   "The Parthenon has a gabled roof, not a hipped roof.",
-   "Das Parthenon hat ein Satteldach, kein Walmdach."
+   "The Parthenon has a gabled roof, not a hipped roof, covered in marble tiles (8,957 tiles and 130 antefixes in Pentelic marble, Acropolis Museum).",
+   "Das Parthenon hat ein Satteldach, kein Walmdach, gedeckt mit Marmorziegeln (8.957 Ziegel und 130 Antefixe aus Pentelischem Marmor, Acropolis Museum)."
+  ],
+  [
+   "Sun positions use the equinox values of the research (Q005) instead of the dataset presets.",
+   "Sonnenstände nutzen die Äquinoktium-Werte der Recherche (Q005) statt der Voreinstellungen im Datensatz."
   ]
  ]
 }
