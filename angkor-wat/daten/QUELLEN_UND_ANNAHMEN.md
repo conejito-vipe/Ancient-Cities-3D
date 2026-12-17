@@ -122,7 +122,7 @@ Quelle: Maurice Glaize, *Les monuments du groupe d'Angkor* (1944), englische Onl
 | Krishna gegen Bana | Agni on a Rhinoceros 0914.jpg (Ausschnitt der Bana-Szene, Zuordnung nach Szenenkenntnis, nicht durch die Datei belegt) | CC BY-SA 4.0 | Michael Gunther |
 | Devas gegen Asuras | Angkor Wat.- Battle of Devas and Asuras (4).jpg | CC BY-SA 4.0 / GFDL | Pierre André Leclercq |
 - Die Bilddateien selbst sind aus der Arbeitsumgebung nicht ladbar (upload.wikimedia.org antwortet mit HTTP 429). CC-BY-SA-Fotos verlangen, dass die daraus erzeugten Texturen ebenfalls unter CC BY-SA stehen.
-- Ecktürme: Commons „Awatcornertower01.JPG“ (CC BY-SA 3.0 / GFDL) zeigt einen Eckturm; Maße der Umfassungsecken nennt keine der Quellen. Glaize beschreibt an der äußeren Laterit-Umfassung keine Ecktürme, nur die Westgopura (235 m Kolonnade) und Gopuras auf den anderen Seiten.
+- Ecktürme: Commons „Awatcornertower01.JPG“ (CC BY-SA 3.0 / GFDL) zeigt einen Eckturm; Maße der Umfassungsecken nennt keine der Quellen. In den gelesenen Abschnitten erwähnt Glaize an der äußeren Laterit-Umfassung keine Ecktürme (nicht geprüft für den ganzen Text), nur die Westgopura (235 m Kolonnade) und Gopuras auf den anderen Seiten.
 
 ## Nicht in Stufe D (offen)
 - Echte Anordnung der Reliefs an den Galeriewänden (welches Motiv an welcher Wand): Braucht Panelpläne oder Bauaufnahmen; die Roveda-Dissertation (Teil II) und der Galerieteil sind noch nicht eingesehen.
