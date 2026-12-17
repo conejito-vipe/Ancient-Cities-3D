@@ -81,3 +81,14 @@ Quelle: Robert Koldewey, *The Excavations at Babylon* (1914), Project Gutenberg 
 - Annahmen: genaue Lage und Abstände; Palmen im Umkreis der Burg.
 - Fehler behoben: Die Wasserfläche des Euphrat lag seit Stufe A Ost-West quer durch die Stadt (Länge und Breite vertauscht). Sie folgt jetzt dem Flussbett Nord-Süd.
 - Stufe B am 17.12.2026 mit denselben Lagen neu gebaut (Mauer nach Koldewey ohne Türme, Südburg, Euphrat, Brücke, Wasserfläche Nord-Süd).
+
+## Löwenstraße, Pflaster, Etemenanki, Stadtmauer Ost-West (17.12.2026)
+
+Quellen: Koldewey, *The Excavations at Babylon* (1914), Kap. V (https://gutenberg.org/ebooks/71398); A. R. George, „The Tower of Babel: archaeology, history and cuneiform texts“, *Archiv für Orientforschung* 51 (2005/2006), SOAS-Repository (https://soas-repository.worktribe.com/output/421527); Wikipedia „Etemenanki“ und „Babylon“.
+
+- Löwenstraße: Nach Koldewey Kap. V säumen die Löwenfriese die Prozessionsstraße **nördlich** des Ischtar-Tors: zwei Friese von 180 m, Löwen ca. 2 m lang, Mauern 7 m dick. Umgesetzt auf der Datensatz-Achse ab der Torfront nach Norden, 60 Löwen je Seite (Abstand 3 m), Laufrichtung zum Tor (Annahme).
+- Korrektur: Bis 17.12.2026 standen Löwenmauern, Pilaster, Rosetten und Kranzleiste südlich des Tors. Dafür gibt es keine Quelle; entfernt.
+- Pflaster (Koldewey Kap. V): Mitte Kalksteinplatten 1,05 × 1,05 m, Ränder rote, weiß geäderte Brekzie 0,66 × 0,66 m, Fugen mit Asphalt. Breite der Brekzie-Streifen (je 2 m) ist Annahme. Plattenmuster im Rendering prozedural.
+- Mauerhöhe der Löwenstraße 9 m: Annahme (Koldewey nennt keine).
+- Etemenanki: Esagila-Tafel – sieben Stufen, Höhe und Basis je ca. 91 m. George: Hochtempel 30 neubabylonische Ellen (ca. 15 m); die Tafel sei eher ideell als baulich zu lesen. Umgesetzt: sechs Terrassen zu je 12,7 m und Hochtempel 15 m. Terrassenhöhen und Tempelgrundfläche (24 m) sind Annahmen. Stufenmaße nach Schmid (1995, Baghdader Forschungen 17) nicht eingesehen.
+- Stadtmauer Ost-West: Keine Quelle für die Länge der Innenstadtmauer gefunden. Wikipedia „Babylon“ nennt nur das Ruinenfeld (ca. 2 × 1 km, Längsachse Nord-Süd). Die 1400 m aus dem Datensatz bleiben Annahme.

@@ -146,10 +146,10 @@ body.walk #geo{bottom:46px}
 <canvas id="mini" width="340" height="340"></canvas>
 <div id="scale"><div class="bar" id="scBar"></div><span id="scTxt"></span></div>
 <script>
-const VIEWS = {"Gesamtstadt": {"p": [-1100.0, 800.0, 700.0], "t": [-250.0, 30.0, -350.0]}, "Stadtkern": {"p": [-260.0, 140.0, 300.0], "t": [-40.0, 30.0, -40.0]}, "Euphrat": {"p": [-780.0, 95.0, -260.0], "t": [-120.0, 48.0, -220.0]}, "Etemenanki": {"p": [-160.0, 62.0, 140.0], "t": [10.0, 58.0, -60.0]}, "Esagila": {"p": [120.0, 70.0, 260.0], "t": [0.0, 12.0, 55.0]}, "Ischtar": {"p": [-300.0, 38.0, -500.0], "t": [-310.0, 38.0, -615.0]}, "Suedburg": {"p": [-260.0, 90.0, -300.0], "t": [-435.0, 25.0, -465.0]}, "Stadtmauer": {"p": [-1150.0, 260.0, -900.0], "t": [-250.0, 10.0, 185.0]}, "Bruecke": {"p": [-760.0, 40.0, -60.0], "t": [-623.0, 26.0, -166.0]}, "Prozession": {"p": [-247.0, 31.0, -470.0], "t": [-223.0, 31.0, -415.0]}};
+const VIEWS = {"Gesamtstadt": {"p": [-1100.0, 800.0, 700.0], "t": [-250.0, 30.0, -350.0]}, "Stadtkern": {"p": [-260.0, 140.0, 300.0], "t": [-40.0, 30.0, -40.0]}, "Euphrat": {"p": [-780.0, 95.0, -260.0], "t": [-120.0, 48.0, -220.0]}, "Etemenanki": {"p": [-160.0, 62.0, 140.0], "t": [10.0, 58.0, -60.0]}, "Esagila": {"p": [120.0, 70.0, 260.0], "t": [0.0, 12.0, 55.0]}, "Ischtar": {"p": [-300.0, 38.0, -500.0], "t": [-310.0, 38.0, -615.0]}, "Suedburg": {"p": [-260.0, 90.0, -300.0], "t": [-435.0, 25.0, -465.0]}, "Stadtmauer": {"p": [-1150.0, 260.0, -900.0], "t": [-250.0, 10.0, 185.0]}, "Bruecke": {"p": [-760.0, 40.0, -60.0], "t": [-623.0, 26.0, -166.0]}, "Prozession": {"p": [-360.0, 31.0, -792.0], "t": [-318.0, 37.1, -630.0]}};
 const LIST = [
   ["Übersicht", [["Gesamtstadt", "Gesamtstadt"], ["Stadtkern", "Stadtkern"], ["Euphrat", "Euphrat und Brücke"]]],
-  ["Bauwerke", [["Etemenanki", "Etemenanki-Zikkurat"], ["Esagila", "Esagila-Tempelbezirk"], ["Ischtar", "Ischtar-Tor (Stiere, Mušḫuššu)"], ["Prozession", "Prozessionsstraße (Löwen)"], ["Suedburg", "Südburg"]]],
+  ["Bauwerke", [["Etemenanki", "Etemenanki-Zikkurat"], ["Esagila", "Esagila-Tempelbezirk"], ["Ischtar", "Ischtar-Tor (Stiere, Mušḫuššu)"], ["Prozession", "Löwenstraße nördlich des Tors"], ["Suedburg", "Südburg"]]],
   ["Befestigung", [["Stadtmauer", "Stadtmauer (angenommen)"], ["Bruecke", "Euphrat-Brücke"]]]
 ];
 // Blockout-Körper, die nahe Ansichten verdecken würden
@@ -182,7 +182,7 @@ const TX = {
 };
 const EN_LIST = { "Übersicht": "Overview", "Bauwerke": "Structures", "Befestigung": "Fortifications",
   Gesamtstadt: "Whole city", Stadtkern: "City centre", Euphrat: "Euphrates and bridge", Etemenanki: "Etemenanki ziggurat", Esagila: "Esagila temple precinct",
-  Ischtar: "Ishtar Gate (bulls, mušḫuššu)", Prozession: "Processional way (lions)", Suedburg: "Southern Palace", Stadtmauer: "City wall (assumed)", Bruecke: "Euphrates bridge" };
+  Ischtar: "Ishtar Gate (bulls, mušḫuššu)", Prozession: "Lion street north of the gate", Suedburg: "Southern Palace", Stadtmauer: "City wall (assumed)", Bruecke: "Euphrates bridge" };
 let LANG = document.documentElement.getAttribute("data-lang") === "de" ? "de" : "en";
 const L = k => TX[LANG][k];
 let lmsgFn = () => "", hintKey = "hintOrbit", persThird = true, navLabels = [], navGroups = [];

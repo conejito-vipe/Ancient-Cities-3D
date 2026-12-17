@@ -87,6 +87,7 @@ MATS["RELIEF_GOLD"] = pbr("RELIEF_GOLD", (0.82, 0.62, 0.22), 0.35)
 MATS["BAUM_BLATT"] = pbr("BAUM_BLATT", (0.23, 0.38, 0.14), 0.8)
 MATS["BAUM_STAMM"] = pbr("BAUM_STAMM", (0.42, 0.33, 0.22), 0.9)
 MATS["RELIEF_LOEWE"] = pbr("RELIEF_LOEWE", (0.80, 0.56, 0.20), 0.35)
+MATS["PFLASTER_BREKZIE"] = pbr("PFLASTER_BREKZIE", (0.55, 0.24, 0.20), 0.55)   # rote Brekzie, weiß geädert (Koldewey Kap. V)
 
 
 # ------------------------------------------------------------------ Geometrie-Helfer
@@ -280,7 +281,12 @@ def build_water():
 def build_structures():
     # BAB_01 Etemenanki: 7 Stufen, Glasur-Band je Stufe, Rampe an der Südseite
     e = S["BAB_01"]; cx, cy = e["local_x_m"], e["local_y_m"]; z0 = hz(cx, cy)
-    stages = 7; h = e["height_m"] / stages; s_base = e["length_m"]; s_top = 40.0
+    # Esagila-Tafel: sieben Stufen, Höhe und Basis je ca. 91 m; Hochtempel 30 Ellen = 15 m (George 2005/2006).
+    # Aufteilung der Terrassenhöhen und Größe des Tempels: ANNAHME (Stufenmaße bei Schmid 1995, nicht eingesehen).
+    stages = 6; tempel_h = 15.0; h = (e["height_m"] - tempel_h) / stages; s_base = e["length_m"]; s_top = 40.0
+    tz = z0 + stages * h
+    box("BAB_01_hochtempel", cx, cy, tz, 24.0, 24.0, tempel_h - 1.0, 0, MATS[e["material_accent"]])
+    box("BAB_01_hochtempel_dach", cx, cy, tz + tempel_h - 1.0, 25.0, 25.0, 1.0, 0, MATS["RELIEF_GOLD"])
     for i in range(stages):
         sz = s_base - i * (s_base - s_top) / (stages - 1)
         zb = z0 + i * h
@@ -463,8 +469,7 @@ def baum_frei(x, y):
     sx, sy = SUEDBURG_XY
     if abs(x - sx) < 95 + 8 and abs(y - sy) < 140 + 8:
         return False
-    pts = [PROC_START] + PROC_MID + [PROC_END]
-    for (x0, y0), (x1, y1) in zip(pts[:-1], pts[1:]):
+    for (x0, y0), (x1, y1) in list(zip(LOEWEN_PTS[:-1], LOEWEN_PTS[1:])) + [(PROC_START, PROC_MID[0]), (PROC_MID[0], PROC_END)]:
         dx, dy = x1 - x0, y1 - y0
         t = max(0.0, min(1.0, ((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy)))
         if math.hypot(x - x0 - t * dx, y - y0 - t * dy) < WALL_OFFSET + 6:
@@ -520,10 +525,14 @@ FIG = {
 }
 FIG_ORDER = ["Loewe", "Stier", "Muschhusch"]
 FIG_HEIGHT = 1.6          # Höhe laut Datensatz 1,2–2,2 m; Mitte des Bereichs
-WALL_OFFSET = 10.5        # Mitte der Mauer von der Straßenachse (Straßenbreite 18 m)
-WALL_H = 9.0              # Annahme
-WALL_T = 2.5
-FIG_STEP = 7.0
+# Löwenstraße nach Koldewey (1914), Kap. V: nördlich des Ischtar-Tors, zwei Friese von je 180 m,
+# Mauern 7 m dick, Löwen je ca. 2 m lang. Achse = Datensatz-Straße ROAD_PROCESSIONAL_WAY_BAB (18 m breit).
+LOEWEN_PTS = [(-317.9, 632.0), (-347.24, 699.3), (-362.9, 804.7)]   # ab Torfront nach Norden, 180 m
+WALL_OFFSET = 9.0 + 3.5   # Mauermitte: halbe Straßenbreite (18 m) + halbe Mauerdicke
+WALL_H = 9.0              # ANNAHME (keine Höhe bei Koldewey)
+WALL_T = 7.0              # Koldewey Kap. V
+FIG_STEP = 3.0            # 180 m / 60 Löwen je Seite
+BREKZIE_B = 2.0           # Breite der Brekzie-Randstreifen (ANNAHME; Plattengröße 0,66 m nach Koldewey)
 PROC_START = (-298.0, 587.0)   # 30 m südlich des Ischtar-Tors, Richtung Esagila
 PROC_END = (-19.6, 34.8)       # 40 m vor dem Esagila-Mittelpunkt
 PROC_MID = [(-187.7, 333.0)]
@@ -552,52 +561,39 @@ def add_fig(bm, poly, origin, along, nrm, z0, scale, depth):
 
 
 def build_processional_reliefs():
-    """Prozessionsmauern vom Ischtar-Tor bis vor die Esagila, Reliefs auf der Innenseite."""
-    pts = [PROC_START] + PROC_MID + [PROC_END]
-    walls = bmesh.new()
-    loewen = bmesh.new()
-    cornice = bmesh.new()    # Kranzleiste oben, rote Pigmentlinie
-    pilast = bmesh.new()     # Pilaster (Wandvorlagen) im Rhythmus von 14 m
-    rosett = bmesh.new()     # Rosettenreihe über jedem Relief
-    rnd_idx = 0
+    """Löwenstraße nördlich des Ischtar-Tors (Koldewey 1914, Kap. V): glasierte Mauern mit Löwenfries auf der
+    Innenseite, Pflaster aus Kalksteinplatten (Mitte) und roter Brekzie (Ränder)."""
+    pts = LOEWEN_PTS
+    walls = bmesh.new(); loewen = bmesh.new(); brekzie = bmesh.new(); kalk = bmesh.new()
     for k in range(len(pts) - 1):
         p = np.array(pts[k], float); q = np.array(pts[k + 1], float)
         d = q - p; L = float(np.linalg.norm(d)); dn = d / L
-        nrm = np.array([-dn[1], dn[0]])           # links der Fahrtrichtung
+        nrm = np.array([-dn[1], dn[0]])
         az = math.degrees(math.atan2(dn[0], dn[1]))
         for side in (-1, 1):
             off = side * WALL_OFFSET * nrm
             mid = (p + q) / 2 + off
-            z_base = hz(mid[0], mid[1]) - 0.5
-            add_prism(walls, rect_pts(mid[0], mid[1], L, WALL_T, az), z_base, WALL_H)
-            add_prism(cornice, rect_pts(mid[0], mid[1], L, WALL_T + 0.5, az), z_base + WALL_H - 0.5, 0.5)
-            inner = -side * nrm
-            s_p = 7.0
-            while s_p < L - 3.0:
-                c = p + dn * s_p + off + inner * (WALL_T / 2 + 0.5)
-                zc = hz(c[0], c[1]) - 0.5
-                add_prism(pilast, rect_pts(c[0], c[1], 2.2, 1.0, az), zc, WALL_H - 0.6)
-                s_p += 14.0
-            # Innenseite zeigt zur Straße: -side * nrm
+            add_prism(walls, rect_pts(mid[0], mid[1], L + WALL_T, WALL_T, az), hz(mid[0], mid[1]) - 0.5, WALL_H)
+            # Pflaster in 5-m-Stücken, jeweils auf Geländehöhe (Datensatz-Straße liegt teils unter dem Gelände)
+            n_st = max(1, math.ceil(L / 5.0)); st = L / n_st
+            for j in range(n_st):
+                c0 = p + dn * (st * (j + 0.5))
+                if side == -1:   # Kalksteinplatten in der Mitte
+                    add_prism(kalk, rect_pts(c0[0], c0[1], st + 0.3, 18.0 - 2 * BREKZIE_B, az), hz(c0[0], c0[1]) + 0.1, 0.4)
+                ms = c0 + side * (9.0 - BREKZIE_B / 2) * nrm   # Brekzie-Randstreifen
+                add_prism(brekzie, rect_pts(ms[0], ms[1], st + 0.3, BREKZIE_B, az), hz(ms[0], ms[1]) + 0.1, 0.4)
             inner = -side * nrm
             s_pos = FIG_STEP / 2
-            while s_pos < L - FIG_STEP / 2:
+            while s_pos < L:
                 c = p + dn * s_pos + off
                 zb = hz(c[0], c[1]) - 0.5
-                face = c + inner * (WALL_T / 2)          # Innenfläche der Mauer
-                photo_panel(loewen, face, zb + 1.6, 3.0, 2.0, inner, -dn, "loewe")
-                for band in (0.0, 1.0):
-                    for t in (-1.2, 0.0, 1.2):
-                        qr = face + dn * t + inner * 0.12   # nicht q: q ist der Abschnittsendpunkt
-                        zr = zb + WALL_H - 2.2 - band * 1.0
-                        pos = Matrix.Translation((qr[0], qr[1], zr)) @ rot_to(inner)
-                        bmesh.ops.create_cone(rosett, cap_ends=True, segments=8, radius1=0.3, radius2=0.3, depth=0.12, matrix=pos)
+                face = c + inner * (WALL_T / 2)
+                photo_panel(loewen, face, zb + 1.6, FIG_STEP - 0.1, 2.0, inner, -dn, "loewe")   # Löwen laufen zum Tor (ANNAHME)
                 s_pos += FIG_STEP
     mesh_obj("Prozessionsmauer", walls, MATS["MAT_GLAZED_BRICK_BABYLON"])
+    mesh_obj("Prozessionspflaster_Brekzie", brekzie, MATS["PFLASTER_BREKZIE"])
+    mesh_obj("Prozessionspflaster_Kalkstein", kalk, MATS["MAT_LIMESTONE_PAVING_BABYLON"])
     photo_obj("Prozessionsreliefs_Loewen", loewen, "loewe")
-    mesh_obj("Prozessionskranz", cornice, MATS["PIGMENT_ROT"])
-    mesh_obj("Prozessionspilaster", pilast, MATS["MAT_GLAZED_BRICK_BABYLON"])
-    mesh_obj("Prozessionsrosetten", rosett, MATS["RELIEF_GOLD"])
 
 
 # ------------------------------------------------------------------ Licht und Kameras
@@ -615,9 +611,9 @@ CAM_OVERRIDE = {"CAM_BAB_02_ISHTAR_GATE_PROCESSION": ((-300.0, 500.0, 38.0), (-3
 
 
 EXTRA_CAMS = [
-    {"id": "CAM_PROZESSION", "location_local": [-247.0, 470.0, 31.0], "target_local": [-223.0, 415.0, 31.0], "lens_mm": 28.0},
+    {"id": "CAM_PROZESSION", "location_local": [-360.0, 792.0, hz(-360.0, 792.0) + 2.5], "target_local": [-318.0, 630.0, hz(-318.0, 630.0) + 6.0], "lens_mm": 28.0},
     {"id": "CAM_STADTMAUER", "location_local": [-170.0, 700.0, 45.0], "target_local": [-300.0, 615.0, 30.0], "lens_mm": 30.0},
-    {"id": "CAM_PROZESS_OBEN", "location_local": [-150.0, 330.0, 330.0], "target_local": [-170.0, 330.0, 0.0], "lens_mm": 35.0},
+    {"id": "CAM_PROZESS_OBEN", "location_local": [-330.0, 700.0, 300.0], "target_local": [-336.0, 712.0, 0.0], "lens_mm": 35.0},
 ]
 
 
@@ -670,7 +666,8 @@ def ziegelverband():
     """Prozeduraler Ziegelverband (Läuferverband) für alle *BRICK*-Materialien, nur im Rendering.
     Ziegel 0,33 m lang, Lage 0,11 m (ANNAHME nach Standardformat), Fuge 1,5 cm."""
     for m in bpy.data.materials:
-        if "BRICK" not in m.name or not m.use_nodes:
+        pflaster = "PAVING" in m.name or "BREKZIE" in m.name
+        if ("BRICK" not in m.name and not pflaster) or not m.use_nodes:
             continue
         nt = m.node_tree; b = nt.nodes.get("Principled BSDF")
         if b is None or b.inputs["Base Color"].is_linked:
@@ -681,11 +678,17 @@ def ziegelverband():
         comb = nt.nodes.new("ShaderNodeCombineXYZ"); br = nt.nodes.new("ShaderNodeTexBrick")
         nt.links.new(tc.outputs["Object"], sep.inputs[0])
         nt.links.new(sep.outputs["X"], add.inputs[0]); nt.links.new(sep.outputs["Y"], add.inputs[1])
-        nt.links.new(add.outputs[0], comb.inputs["X"]); nt.links.new(sep.outputs["Z"], comb.inputs["Y"])
+        if pflaster:   # Aufsicht: Platten in x-y (Koldewey Kap. V: Kalkstein 1,05 m, Brekzie 0,66 m)
+            nt.links.new(sep.outputs["X"], comb.inputs["X"]); nt.links.new(sep.outputs["Y"], comb.inputs["Y"])
+        else:
+            nt.links.new(add.outputs[0], comb.inputs["X"]); nt.links.new(sep.outputs["Z"], comb.inputs["Y"])
         nt.links.new(comb.outputs[0], br.inputs["Vector"])
         br.inputs["Scale"].default_value = 1.0
-        br.inputs["Brick Width"].default_value = 0.33
-        br.inputs["Row Height"].default_value = 0.11
+        plat = 0.66 if "BREKZIE" in m.name else 1.05
+        br.inputs["Brick Width"].default_value = plat if pflaster else 0.33
+        br.inputs["Row Height"].default_value = plat if pflaster else 0.11
+        if pflaster:
+            br.offset = 0.0
         br.inputs["Mortar Size"].default_value = 0.015
         br.inputs["Color1"].default_value = base
         br.inputs["Color2"].default_value = tuple(x * 0.85 for x in base[:3]) + (1.0,)
