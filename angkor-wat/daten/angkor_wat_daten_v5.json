@@ -1,0 +1,703 @@
+{
+  "meta": {
+    "title": "Angkor Wat (Khmer-Reich / Suryavarman II., ca. 1115–1150 n. Chr.) – 3D-Stadtmodell & Gesamtdatensatz (Ephesos-Standard)",
+    "epoch_focus": "Khmer-Reich / Suryavarman II., ca. 1115–1150 n. Chr.",
+    "generated_date": "2026-12-05",
+    "description": "Vollständiger 3D-Datensatz für Angkor Wat im Aufbau-Standard des Ephesos-Pakets (inkl. Reliefs/Wandfassungen, Bauart, Stein-/Plattenmuster, Baustoffen, Gelände-Details, 10m-DEM-Metadaten, Praxis-Notizen und Prio-1–5-Quellen)."
+  },
+  "ephesus_3d_master": {
+    "project": "Angkor Wat 3D-Stadtmodell Vollkompendium v3 (Bauwerke, Innen-/Detailmaße, Straßenachsen, PBR-Materialien, Licht & Kameras)",
+    "coordinate_system": {
+      "geographic": "WGS84 (EPSG:4326)",
+      "local_metric_origin": {
+        "name": "Angkor Wat Zentrales Heiligtum (Quincunx-Turm & Äußerer Umgang)",
+        "lat": 13.4125,
+        "lon": 103.867,
+        "elevation_m": 65.0,
+        "x_axis": "Ost (+X) / West (-X) in Metern",
+        "y_axis": "Nord (+Y) / Süd (-Y) in Metern",
+        "z_axis": "Höhe über Meeresspiegel (m ü. NN)"
+      }
+    },
+    "terrain_peaks": [
+      {
+        "name": "Zentraler Prasat-Turm (Prang / Quincunx-Spitze)",
+        "lat": 13.4125,
+        "lon": 103.867,
+        "peak_elevation_m": 130.0,
+        "local_x_m": 0.0,
+        "local_y_m": 0.0
+      },
+      {
+        "name": "Phnom Bakheng (Hügel nahe Angkor Wat im Nordwesten)",
+        "lat": 13.4258,
+        "lon": 103.8562,
+        "peak_elevation_m": 132.0,
+        "local_x_m": -1169.46,
+        "local_y_m": 1476.3
+      },
+      {
+        "name": "Äußerer Wassergraben (Moat / Baray-Kontext)",
+        "lat": 13.4125,
+        "lon": 103.8648,
+        "peak_elevation_m": 61.5,
+        "local_x_m": -238.22,
+        "local_y_m": 0.0
+      },
+      {
+        "name": "Siem-Reap-Ebene / Dschungel-Flachland",
+        "lat": 13.416,
+        "lon": 103.872,
+        "peak_elevation_m": 66.0,
+        "local_x_m": 541.42,
+        "local_y_m": 388.5
+      }
+    ],
+    "structures": [
+      {
+        "id": "AW_01",
+        "name": "Zentrales Heiligtum (Oberste Terrasse & Quincunx-Prasats)",
+        "zone": "Zentrale Galerie / Oberste Ebene",
+        "category": "Sakralbau / Zentralheiligtum",
+        "lat": 13.4125,
+        "lon": 103.867,
+        "elevation_m": 78.0,
+        "length_m": 60.0,
+        "width_m": 60.0,
+        "height_m": 65.0,
+        "azimuth_deg": 270,
+        "material_primary": "MAT_SANDSTONE_ANGKOR_GREY",
+        "material_accent": "MAT_LATERITE_KHMER",
+        "architectural_order": "Khmer-Angkor-Wat-Stil (gestufte Prasat-Türme mit Lotosknospen-Bekrönung & Galeriehöfen)",
+        "shape": "Quadratische Oberterrasse mit Ecktürmen, Verbindungsgalerien und zentralem Hauptturm (Quincunx-Anordnung von 5 Türmen)",
+        "details": "Steile Treppenaufgänge (ca. 70°) an den vier Seiten; reiche Reliefs, Nischen und Scheintüren.",
+        "local_x_m": 0.0,
+        "local_y_m": 0.0
+      },
+      {
+        "id": "AW_02",
+        "name": "Äußere Galerie (Umfassungsgalerie mit Reliefs & Ecktürmen)",
+        "zone": "Mittlere / Äußere Tempelanlage",
+        "category": "Galerie / Wandelhalle",
+        "lat": 13.4125,
+        "lon": 103.8667,
+        "elevation_m": 66.0,
+        "length_m": 215.0,
+        "width_m": 187.0,
+        "height_m": 14.0,
+        "azimuth_deg": 270,
+        "material_primary": "MAT_SANDSTONE_ANGKOR_GREY",
+        "material_accent": "MAT_LATERITE_KHMER",
+        "architectural_order": "Khmer-Galeriebau mit Säulenarkaden & Reliefwänden",
+        "shape": "Geschlossener rechteckiger Galeriering mit vier Ecktürmen und inneren Kreuzhöfen",
+        "details": "Berühmte Flachrelief-Friese (u. a. Quirlen des Milchozeans, Schlachten und Prozessionen).",
+        "local_x_m": -32.49,
+        "local_y_m": 0.0
+      },
+      {
+        "id": "AW_03",
+        "name": "Westlicher Monumental-Gopura & Brückenzugang",
+        "zone": "Westseite / Grabenübergang",
+        "category": "Eingangstor / Gopura",
+        "lat": 13.4125,
+        "lon": 103.8649,
+        "elevation_m": 65.0,
+        "length_m": 230.0,
+        "width_m": 22.0,
+        "height_m": 16.0,
+        "azimuth_deg": 270,
+        "material_primary": "MAT_SANDSTONE_ANGKOR_GREY",
+        "material_accent": "MAT_LATERITE_KHMER",
+        "architectural_order": "Khmer-Gopura mit drei Portalen & Turmbekrönung",
+        "shape": "Langgestreckte Torhalle mit mittlerem Hauptdurchgang, Seitenflügeln und drei Türmen über dem Westzugang",
+        "details": "Verbindet den gepflasterten Dammweg über den Wassergraben mit dem inneren Hofareal.",
+        "local_x_m": -227.4,
+        "local_y_m": 0.0
+      },
+      {
+        "id": "AW_04",
+        "name": "Äußerer Wassergraben (Moat) & Dammweg",
+        "zone": "Umlaufend um die gesamte Tempelanlage",
+        "category": "Wasserbau / Graben & Damm",
+        "lat": 13.4125,
+        "lon": 103.8655,
+        "elevation_m": 61.5,
+        "length_m": 1500.0,
+        "width_m": 1300.0,
+        "height_m": 4.0,
+        "azimuth_deg": 0,
+        "material_primary": "MAT_ANGKOR_MOAT_WATER",
+        "material_accent": "MAT_SANDSTONE_ANGKOR_GREY",
+        "architectural_order": "Khmer-Wasserbau (Grabenbreite ca. 190–200 m, Sandstein-Uferstufen)",
+        "shape": "Rechteckiger Wassergraben (ca. 1,5 km x 1,3 km Außenmaß) mit westlichem Hauptdammweg und Nagas-Balustraden",
+        "details": "Reguliert Grundwasser und Mikroklima sowie Stabilität der Fundamente.",
+        "local_x_m": -162.43,
+        "local_y_m": 0.0
+      },
+      {
+        "id": "AW_05",
+        "name": "Bibliotheken & Kreuzhof-Terrassen im Innenhof",
+        "zone": "Zwischen West-Gopura und Zentralheiligtum",
+        "category": "Nebenbauten / Höfe",
+        "lat": 13.4125,
+        "lon": 103.8661,
+        "elevation_m": 65.5,
+        "length_m": 95.0,
+        "width_m": 75.0,
+        "height_m": 9.5,
+        "azimuth_deg": 270,
+        "material_primary": "MAT_SANDSTONE_ANGKOR_GREY",
+        "material_accent": "MAT_LATERITE_KHMER",
+        "architectural_order": "Khmer-Pavillon- & Terrassenarchitektur",
+        "shape": "Symmetrisch angeordnete Bibliotheks-Pavillons mit gestuften Dächern und kreuzförmigem Terrassenhof",
+        "details": "Gliedert die freie Hof- und Wasserbeckenfläche vor dem Aufstieg zur Oberterrasse.",
+        "local_x_m": -97.46,
+        "local_y_m": 0.0
+      },
+      {
+        "id": "AW_06",
+        "name": "Äußere Umfassungsmauer (Laterit-Mauer) & West-Spiegelteiche",
+        "zone": "Äußerer Tempelbezirk",
+        "category": "Umfassungsmauer & Wasserbecken",
+        "lat": 13.4125,
+        "lon": 103.8658,
+        "elevation_m": 64.5,
+        "length_m": 1025.0,
+        "width_m": 800.0,
+        "height_m": 5.5,
+        "azimuth_deg": 0,
+        "material_primary": "MAT_LATERITE_KHMER",
+        "material_accent": "MAT_ANGKOR_MOAT_WATER",
+        "architectural_order": "Khmer-Laterit-Mauerwerk mit Sandstein-Abdeckung",
+        "shape": "Rechteckige Außenmauer (ca. 1.025 x 800 m) innerhalb des Grabens mit zwei symmetrischen Wasserbecken westlich der Zentralachse",
+        "details": "Typische Spiegelung der Prasat-Türme in den beiden rechteckigen Wasserbecken.",
+        "local_x_m": -129.94,
+        "local_y_m": 0.0
+      },
+      {
+        "id": "AW_07",
+        "name": "Ost-Gopura & Östlicher Zugangsbereich",
+        "zone": "Ostseite der Tempelanlage",
+        "category": "Eingangstor / Gopura",
+        "lat": 13.4125,
+        "lon": 103.8685,
+        "elevation_m": 65.0,
+        "length_m": 90.0,
+        "width_m": 20.0,
+        "height_m": 14.0,
+        "azimuth_deg": 90,
+        "material_primary": "MAT_SANDSTONE_ANGKOR_GREY",
+        "material_accent": "MAT_LATERITE_KHMER",
+        "architectural_order": "Khmer-Gopura mit Kreuzgrundriss & Scheingewölben",
+        "shape": "Östliches Gegenstück zum Hauptzugang mit vorgelagerter Terrasse und Galerieanschluss",
+        "details": "Ermöglicht axialen Durchblick und Blickbeziehung durch die gesamte Anlage.",
+        "local_x_m": 162.43,
+        "local_y_m": 0.0
+      }
+    ],
+    "detailed_substructures": {
+      "AW_01": {
+        "building": "Zentrales Heiligtum (Quincunx)",
+        "upper_terrace_m": [
+          60.0,
+          60.0
+        ],
+        "central_tower_height_m": 65.0,
+        "corner_towers_count": 4,
+        "stair_steepness_deg": 70.0,
+        "modeling_notes": "Fünf gestaffelte Prasat-Türme (Mitte + 4 Ecken) mit abgetreppten Gesimsen, Lotosknospen-Bekrönung und umlaufender Galerie."
+      },
+      "AW_02": {
+        "building": "Äußere Galerie",
+        "gallery_outer_m": [
+          215.0,
+          187.0
+        ],
+        "gallery_height_m": 14.0,
+        "relief_bands": true,
+        "modeling_notes": "Geschlossener Galeriering mit innenliegenden Säulenreihen, äußerer Reliefwand und vier Ecktürmen."
+      },
+      "AW_03": {
+        "building": "Westlicher Monumental-Gopura",
+        "span_width_m": 230.0,
+        "depth_m": 22.0,
+        "towers_count": 3,
+        "modeling_notes": "Langgestreckte Toranlage mit zentralem Durchgang, Seitengalerien und drei Türmen."
+      }
+    },
+    "road_axes": [
+      {
+        "id": "ROAD_WEST_CAUSEWAY_AW",
+        "name": "Westlicher Hauptdammweg (Grabenbrücke -> West-Gopura -> Zentralheiligtum)",
+        "width_m": 12.0,
+        "material": "MAT_SANDSTONE_ANGKOR_GREY",
+        "waypoints_wgs84": [
+          [
+            13.4125,
+            103.8642,
+            65.0
+          ],
+          [
+            13.4125,
+            103.8649,
+            65.0
+          ],
+          [
+            13.4125,
+            103.8661,
+            65.5
+          ],
+          [
+            13.4125,
+            103.867,
+            66.5
+          ]
+        ],
+        "waypoints_local": [
+          {
+            "x": -303.19,
+            "y": 0.0,
+            "z": 65.0,
+            "lat": 13.4125,
+            "lon": 103.8642
+          },
+          {
+            "x": -227.4,
+            "y": 0.0,
+            "z": 65.0,
+            "lat": 13.4125,
+            "lon": 103.8649
+          },
+          {
+            "x": -97.46,
+            "y": 0.0,
+            "z": 65.5,
+            "lat": 13.4125,
+            "lon": 103.8661
+          },
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 66.5,
+            "lat": 13.4125,
+            "lon": 103.867
+          }
+        ]
+      },
+      {
+        "id": "ROAD_EAST_AXIS_AW",
+        "name": "Östliche Axialverbindung (Zentralheiligtum -> Ost-Gopura)",
+        "width_m": 8.0,
+        "material": "MAT_SANDSTONE_ANGKOR_GREY",
+        "waypoints_wgs84": [
+          [
+            13.4125,
+            103.867,
+            66.5
+          ],
+          [
+            13.4125,
+            103.8678,
+            65.5
+          ],
+          [
+            13.4125,
+            103.8685,
+            65.0
+          ]
+        ],
+        "waypoints_local": [
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 66.5,
+            "lat": 13.4125,
+            "lon": 103.867
+          },
+          {
+            "x": 86.63,
+            "y": 0.0,
+            "z": 65.5,
+            "lat": 13.4125,
+            "lon": 103.8678
+          },
+          {
+            "x": 162.43,
+            "y": 0.0,
+            "z": 65.0,
+            "lat": 13.4125,
+            "lon": 103.8685
+          }
+        ]
+      }
+    ],
+    "pbr_materials": [
+      {
+        "id": "MAT_SANDSTONE_ANGKOR_GREY",
+        "name": "Khmer-Sandstein (Grau-Ocker / Phnom Kulen Sandstein)",
+        "usage": "Prasat-Türme, Galerien, Gopuras, Reliefwände, Dammplatten",
+        "base_color_hex": "#9E937E",
+        "base_color_rgb": [
+          0.62,
+          0.576,
+          0.494
+        ],
+        "roughness": 0.68,
+        "metallic": 0.0,
+        "subsurface_weight": 0.02,
+        "normal_notes": "Feinkörniger Sandstein mit Schichtungen, feinen Reliefstrukturen sowie Flechten-/Moos-Patina in feuchten Zonen."
+      },
+      {
+        "id": "MAT_LATERITE_KHMER",
+        "name": "Laterit-Mauerwerk (Eisenhaltiger Rotbraun-Stein)",
+        "usage": "Fundamente, Umfassungsmauern, Kernmauerwerk, versteckte Tragstrukturen",
+        "base_color_hex": "#8A4A36",
+        "base_color_rgb": [
+          0.541,
+          0.29,
+          0.212
+        ],
+        "roughness": 0.84,
+        "metallic": 0.0,
+        "subsurface_weight": 0.0,
+        "normal_notes": "Poröser, wabenartiger Eisen-Laterit mit rauer Oberfläche und dunkler Verwitterung."
+      },
+      {
+        "id": "MAT_ANGKOR_MOAT_WATER",
+        "name": "Wassergraben & Spiegelteiche (Angkor Moat)",
+        "usage": "Äußerer Wassergraben und rechteckige Wasserbecken im Innenhof",
+        "base_color_hex": "#435C4F",
+        "base_color_rgb": [
+          0.263,
+          0.361,
+          0.31
+        ],
+        "roughness": 0.14,
+        "metallic": 0.0,
+        "subsurface_weight": 0.0,
+        "ior": 1.333,
+        "normal_notes": "Ruhiges bis leicht gekräuseltes Wasser mit Algen-/Grünton und klarer Reflexion der Türme."
+      },
+      {
+        "id": "MAT_TROPICAL_JUNGLE_FLORA",
+        "name": "Tropische Wald- & Grasvegetation (Kambodscha / Siem Reap)",
+        "usage": "Umgebung außerhalb des Grabens, Waldinseln, Rasen- und Bodenflächen",
+        "base_color_hex": "#3F5E2B",
+        "base_color_rgb": [
+          0.247,
+          0.369,
+          0.169
+        ],
+        "roughness": 0.82,
+        "metallic": 0.0,
+        "subsurface_weight": 0.04,
+        "normal_notes": "Sattes tropisches Blattgrün mit feiner Struktur und leichter Subsurface-Streuung an Blättern."
+      },
+      {
+        "id": "MAT_PLASTER_STUCCO_KHMER",
+        "name": "Historischer Kalk-/Stuckputz & Polychromie-Reste",
+        "usage": "Nischen, Deckenuntersichten, ornamentale Akzente",
+        "base_color_hex": "#D7C9B1",
+        "base_color_rgb": [
+          0.843,
+          0.788,
+          0.694
+        ],
+        "roughness": 0.64,
+        "metallic": 0.0,
+        "subsurface_weight": 0.03,
+        "normal_notes": "Feiner Putzüberzug mit dezenter Alterung und roter/ockerfarbener Pigmentspuren."
+      }
+    ],
+    "lighting_presets": [
+      {
+        "id": "LIGHT_AW_SUNRISE_EAST",
+        "name": "Sonnenaufgang hinter den Prasat-Türmen (Blick von Westen)",
+        "time_of_day": "06:30 Uhr (Trockenzeit, ca. 13,41° N)",
+        "sun_elevation_deg": 14.0,
+        "sun_azimuth_deg": 95.0,
+        "color_temp_kelvin": 3800,
+        "sun_intensity_blender": 3.8,
+        "best_for": "Silhouette der Quincunx-Türme und Spiegelung in den West-Wasserbecken"
+      },
+      {
+        "id": "LIGHT_AW_MORNING_LIGHT",
+        "name": "Klares tropisches Vormittagslicht",
+        "time_of_day": "09:30 Uhr",
+        "sun_elevation_deg": 48.0,
+        "sun_azimuth_deg": 115.0,
+        "color_temp_kelvin": 5300,
+        "sun_intensity_blender": 5.0,
+        "best_for": "Galeriereliefs, Gopuras, Terrassen und Grabenanlage"
+      },
+      {
+        "id": "LIGHT_AW_GOLDEN_AFTERNOON",
+        "name": "Warmes Spätnachmittagslicht über dem Westzugang",
+        "time_of_day": "16:45 Uhr",
+        "sun_elevation_deg": 24.0,
+        "sun_azimuth_deg": 255.0,
+        "color_temp_kelvin": 4200,
+        "sun_intensity_blender": 4.3,
+        "best_for": "West-Gopura, Dammweg, Sandstein-Oberflächen"
+      }
+    ],
+    "camera_presets": [
+      {
+        "id": "CAM_AW_01_WEST_REFLECTION_POND",
+        "name": "Kamera 01 – Klassischer Blick von den westlichen Wasserbecken auf die Türme",
+        "location_local": [
+          -145.0,
+          -28.0,
+          72.0
+        ],
+        "target_local": [
+          35.0,
+          0.0,
+          92.0
+        ],
+        "lens_mm": 30.0,
+        "description": "Ansicht der fünf Prasat-Türme über die westlichen Spiegelteiche und Terrassen."
+      },
+      {
+        "id": "CAM_AW_02_MOAT_CAUSEWAY_APPROACH",
+        "name": "Kamera 02 – Westlicher Dammweg & Monumental-Gopura",
+        "location_local": [
+          -360.0,
+          -18.0,
+          76.0
+        ],
+        "target_local": [
+          -230.0,
+          0.0,
+          72.0
+        ],
+        "lens_mm": 28.0,
+        "description": "Blick entlang des Grabenübergangs auf den westlichen Gopura und dahinterliegende Galerien."
+      },
+      {
+        "id": "CAM_AW_03_AERIAL_QUINCUNX",
+        "name": "Kamera 03 – Schräger Überblick über Graben, Galerien & Zentralheiligtum",
+        "location_local": [
+          -420.0,
+          -340.0,
+          210.0
+        ],
+        "target_local": [
+          20.0,
+          0.0,
+          78.0
+        ],
+        "lens_mm": 26.0,
+        "description": "Gesamtübersicht über den quadratischen Graben, die Umfassungsmauern und den Quincunx-Kern."
+      }
+    ],
+    "architectural_proportions": {
+      "column_orders": [
+        {
+          "order": "Khmer-Säule mit Kapitell & Basis (Angkor-Wat-Stil)",
+          "height_to_lower_diameter_ratio": "ca. 7,5 : 1 bis 8,5 : 1",
+          "flutes": 16,
+          "entablature_height_ratio": "ca. 1/3 der Säulenhöhe (inkl. abgetrepptem Gebälk & Giebelbekrönung)",
+          "locations_in_angkor_wat": "Galerie-Arkaden, Gopura-Vorhallen, Bibliotheks-Pavillons"
+        }
+      ],
+      "street_furniture_props": [
+        {
+          "prop": "Naga-Balustraden & Grenzsteine",
+          "dimensions_m": "Länge ca. 2,0–3,5 m, Höhe ca. 0,9–1,3 m",
+          "placement": "Westlicher Dammweg, Treppenaufgänge, Terrassenränder"
+        },
+        {
+          "prop": "Apsaras-, Devata- & Wächterfiguren (Dvarapala)",
+          "dimensions_m": "Höhe ca. 1,2–2,5 m",
+          "placement": "Nischen der Galerien, Gopura-Portale, Heiligtumszugänge"
+        }
+      ]
+    },
+    "frescoes_and_wall_paintings": {
+      "overview": "In Angkor Wat prägen dichte Sandstein-Flachreliefs (Apsaras, Devatas, mythologische Friese) sowie ursprüngliche Putz- und Farbfassungen in Nischen und Innenräumen das Erscheinungsbild.",
+      "styles_and_techniques": [
+        {
+          "id": "AW_RELIEF_01",
+          "name": "Architektonische Sandstein-Flachreliefs & Devata-Nischen",
+          "technique": "Tief gestaffeltes Flach- und Hochrelief direkt in feinkörnigem Sandstein mit feinen Gewand- und Ornamentdetails",
+          "pigments": [
+            {
+              "name": "Rotbrauner Ocker / Eisenoxid",
+              "hex": "#8D3B2A"
+            },
+            {
+              "name": "Goldblatt / Gelbocker",
+              "hex": "#C8963E"
+            },
+            {
+              "name": "Dunkler Harz-/Lack- oder Pigmentrest",
+              "hex": "#2A2420"
+            }
+          ],
+          "motifs": "Apsaras-Tänzerinnen, Devatas in Nischen, Lotosranken, Kalas, mythologische Szenen an den Galeriewänden",
+          "locations": "Äußere Galerie, Zentralheiligtum, Gopuras",
+          "blender_shader_notes": "Sandstein-Shader mit detaillierter Normal-/Bump-Map für Reliefkanten und dezenter Moos-/Flechtenmaske in feuchten Vertiefungen."
+        }
+      ]
+    },
+    "mosaics": {
+      "overview": "Klassische Mosaike aus kleinen Steinchen gab es im Khmer-Bau nicht; stattdessen bilden präzise versetzte Sandstein- und Lateritquader sowie geometrische Spiegelteiche und Dammplatten das flächige Mustergefüge.",
+      "types": [
+        {
+          "id": "AW_MOSAIC_01",
+          "name": "Versatzfugen- & Plattenmuster aus Sandstein und Laterit",
+          "tessera_size_mm": "Quader & Platten von 250 bis 1.400 mm",
+          "materials": "Grau-ockerfarbener Sandstein und rotbrauner Laterit",
+          "motifs": "Rechtwinklige Quaderverbände, gestufte Treppenläufe und eingefasste Beckenränder",
+          "locations": "Dammwege, Terrassenböden, Wasserbecken-Einfassungen"
+        }
+      ]
+    },
+    "construction_methods_bauart": {
+      "overview": "Charakteristisch für Angkor Wat ist die Kombination aus Laterit-Kernen/Fundamenten, fein zugerichteten Sandstein-Bauteilen im Trockenbau ohne Mörtel, abgetreppten Scheingewölben und der Quincunx-Turmanordnung (5 Türme).",
+      "techniques": [
+        {
+          "name": "Mörtelloser Sandstein-Trockenbau auf Laterit-Basis",
+          "description": "Präzise aufeinander geschliffene Sandsteinblöcke (teils mit Verzapfungen) über soliden Laterit-Fundamenten und Stützmauern.",
+          "usage": "Zentrales Heiligtum, Galerien, Gopuras, Treppen"
+        },
+        {
+          "name": "Abgetreppte Scheingewölbe & Lotosknospen-Prasats",
+          "description": "Überkragende Steinschichten bilden spitzbogig anmutende Scheingewölbe in Galerien; die Prasat-Türme steigen in gestaffelten Geschossen zur Lotosknospen-Spitze auf.",
+          "usage": "Wandelhallen, Oberterrasse, fünf Haupttürme"
+        }
+      ]
+    },
+    "building_materials_baustoffe": [
+      {
+        "material": "Khmer-Sandstein (Phnom Kulen / Umgebung)",
+        "origin": "Phnom-Kulen-Massiv (ca. 35–50 km nordöstlich)",
+        "properties": "Gut bearbeitbarer, feinkörniger Sandstein mit hoher Detailtauglichkeit für Reliefs",
+        "use": "Türme, Galerien, Säulen, Reliefs, Türstürze"
+      },
+      {
+        "material": "Laterit",
+        "origin": "Regionale Böden in der Umgebung von Angkor",
+        "properties": "Eisenreicher, im feuchten Zustand schneidbarer und an der Luft aushärtender Hartstein",
+        "use": "Fundamente, Umfassungsmauern, Kernstrukturen"
+      },
+      {
+        "material": "Wasser & Sandstein-Uferverbau",
+        "origin": "Lokales Grundwasser & Kanalsystem von Angkor",
+        "properties": "Stabilisiert das Gelände und schafft klare Sichtachsen/Spiegelungen",
+        "use": "Äußerer Wassergraben (Moat) und Spiegelteiche"
+      }
+    ],
+    "terrain_and_landscape_details": {
+      "geomorphology": "Flache bis sanft gewellte Schwemmlandebene bei Siem Reap / Angkor (ca. 60–70 m ü. NN) mit künstlich angelegtem, rechteckigem Wassergraben und gestuften Tempelterrassen bis zum Zentralturm.",
+      "hydrology_and_drainage": "Umlaufender Wassergraben (ca. 1,5 km x 1,3 km außen, ca. 190–200 m breit), innere Spiegelteiche sowie angebundene Baray-/Kanalstrukturen.",
+      "vegetation_and_ground_cover": "Tropischer Laubwald und Dschungel-Randvegetation außerhalb der Graben-/Hofachsen, gepflegte Gras- und Gehölzflächen im Außenbereich.",
+      "heightmap_assets_note": "Zugehörige 10m-Höhendaten liegen als 'angkor_wat_10m_dem.asc' und 'angkor_wat_10m_heightmap_16bit.png' vor."
+    }
+  },
+  "dem_10m_metadata": {
+    "description": "Synthetisches/approximiertes 10m-Geländemodell für Angkor Wat (Khmer-Reich / Suryavarman II., ca. 1115–1150 n. Chr.) (lokales Raster + 16-bit Heightmap)",
+    "note": "Kein externer Original-GeoTIFF-Download erfolgt; direkt als .asc und 16-bit .png in demselben Verzeichnis nutzbar.",
+    "grid_shape_ny_nx": [
+      181,
+      201
+    ],
+    "step_m": 10.0,
+    "x_range_m": [
+      -1000.0,
+      1000.0
+    ],
+    "y_range_m": [
+      -900.0,
+      900.0
+    ],
+    "elevation_range_m": [
+      61.5,
+      132.0
+    ],
+    "water_level_reference_m": 62.0,
+    "blender_displacement_settings": {
+      "plane_size_x_m": 2000.0,
+      "plane_size_y_m": 1800.0,
+      "plane_center_xy_m": [
+        0.0,
+        0.0
+      ],
+      "displace_mid_level": 0.0,
+      "displace_strength_m": 70.5,
+      "base_z_offset_m": 61.5
+    }
+  },
+  "modeling_and_architecture_notes_markdown": "# Angkor Wat 3D-Stadtmodell – Alle Hinweise & Hilfestellungen (Gesamtnotizen v4-Standard)\n\n## 1. Umgebung, Topografie & Vegetation (Environment)\n* **Wassergraben & Westzugang:** Der umlaufende Wassergraben (`ca. 1,5 km x 1,3 km` außen, ca. `190–200 m` breit) und der westliche Dammweg prägen die Anmutung und Höhenlage (`ca. 61,5–66 m ü. NN`). Wasserflächen exakt auf Graben- und Beckenniveau setzen.\n* **Gestufte Tempelanlage & Quincunx:** Von der äußeren Umfassungsmauer über Galeriehöfe und Bibliotheken steigt die Anlage zum Zentralheiligtum mit fünf Prasat-Türmen an. Fundamente leicht in das Gelände einbinden, damit keine Lücken entstehen.\n* **Tropische Flora:** Außerhalb der klaren Sicht- und Grabenachsen tropische Gehölze, Palmen/Laubbäume und Bodengrün einsetzen; Hauptachsen und Wasserflächen übersichtlich halten.\n\n## 2. Lichtstimmung & Sonnenstand (ca. 13,41° N)\n* **Sonnenaufgang über den Türmen (`ca. 14°` Elevation, `95°` Azimut):** Klassische Gegen-/Schräglichtstimmung (`~3800 K`) mit Spiegelungen in den westlichen Wasserbecken.\n* **Tropisches Vormittagslicht (`ca. 48°` Elevation, `115°` Azimut):** Klare Ausleuchtung (`~5300 K`) der Sandsteinreliefs, Galerien und Gopuras.\n\n## 3. Bauart, Baustoffe, Reliefs & Mosaike\n* **Bauart:** Mörtelloser Sandstein-Trockenbau auf Laterit-Fundamenten, gestaffelte Prasat-Türme (Quincunx-Anordnung) und abgetreppte Scheingewölbe.\n* **Baustoffe:** Khmer-Sandstein (grau-ocker), rotbrauner Laterit, Wasser der Gräben/Spiegelteiche sowie tropische Vegetation.\n* **Reliefs & Flächenmuster:** Detailreiche Sandstein-Flachreliefs (Apsaras, Devatas, Friese) und regelmäßige Quader-/Plattenverbände sowie Wasserbecken-Kanten.\n\n## 4. Praxis-Tipps für den 3D-Aufbau\n* **Quincunx-Symmetrie & Instanzen:** Türme, Säulen, Nischenfiguren und Balustraden als wiederverwendbare Instanzen/Collections aufbauen.\n* **West-Ost-Achse als Leitlinie:** Den westlichen Dammweg über Gopura und Höfe bis zum Zentralheiligtum als Hauptachse ausrichten.\n",
+  "source_research_prio_1_to_5": {
+    "PRIO_1_GELAENDE_DEM_UND_KUESTENLINIE": [
+      {
+        "gegenstand": "Topografie & Höhendaten Angkor / Siem Reap",
+        "fund": "OpenTopography (SRTM / Copernicus / ALOS-Referenzportal)",
+        "direktlink": "https://portal.opentopography.org/",
+        "dateiformat": "Web-Portal / Rasterdaten",
+        "aufloesung_massstab": "Regional / Hochland- & Ebenen-Topografie (kein direkter GeoTIFF-Link in dieser Umgebung)",
+        "lizenz": "unbestätigt (Datensatz-Lizenz im Portal prüfen)",
+        "verlaesslichkeit": "mittel – Bekanntes Geodaten-Portal, ersetzt aber keinen direkten geprüften GeoTIFF-Download."
+      }
+    ],
+    "PRIO_2_PLAENE_UND_MASSE_DER_HAUPTBAUTEN": [
+      {
+        "gegenstand": "Architektur & Baupläne Angkor Wat",
+        "fund": "iDAI.objects / Arachne (Referenzdatenbank)",
+        "direktlink": "https://arachne.dainst.org/",
+        "dateiformat": "Web-Datenbank",
+        "aufloesung_massstab": "Objektabhängig",
+        "lizenz": "unbestätigt (Lizenz pro Medium prüfen)",
+        "verlaesslichkeit": "niedrig – Schwerpunkt von Arachne liegt primär auf dem Mittelmeerraum/Antike; für Khmer-Architektur nur eingeschränkt einschlägig."
+      }
+    ],
+    "PRIO_3_KARTEN_UND_STADTPLAN": [
+      {
+        "gegenstand": "Gelände- & Grabenübersicht Angkor Wat",
+        "fund": "OpenTopography / Topografischer Referenzrahmen",
+        "direktlink": "https://portal.opentopography.org/",
+        "dateiformat": "Web-Portal",
+        "aufloesung_massstab": "unbestätigt",
+        "lizenz": "unbestätigt",
+        "verlaesslichkeit": "niedrig – Kein direkter georeferenzierter Plan von Angkor Wat verifiziert."
+      }
+    ],
+    "PRIO_4_TEXTUREN_CC0_CC_BY": [
+      {
+        "gegenstand": "CC0-PBR-Texturen (Sandstein, Stein, Wasser, Flora)",
+        "fund": "ambientCG",
+        "direktlink": "https://ambientcg.com/",
+        "dateiformat": "PBR-Maps (Color, Normal, Roughness, Displacement)",
+        "aufloesung_massstab": "Bis 2K–8K",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-PBR-Repositorium; Einzelpakete im Katalog auswählen."
+      },
+      {
+        "gegenstand": "CC0-PBR-Texturen",
+        "fund": "Poly Haven Textures",
+        "direktlink": "https://polyhaven.com/textures",
+        "dateiformat": "PBR-Maps",
+        "aufloesung_massstab": "Bis 8K+",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-PBR-Repositorium; Einzelpakete im Katalog auswählen."
+      }
+    ],
+    "PRIO_5_DETAILS_FUER_REALISMUS": [
+      {
+        "gegenstand": "CC0-Vegetation (Bäume / Tropische Gehölze)",
+        "fund": "Poly Haven Models – Trees",
+        "direktlink": "https://polyhaven.com/models/nature/trees",
+        "dateiformat": "3D-Modelle",
+        "aufloesung_massstab": "Modellabhängig",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-3D-Baummodelle; genaue Arten im Katalog prüfen."
+      }
+    ],
+    "NICHT_GEFUNDEN_ODER_UNBESTAETIGT": [
+      "PRIO 1: Direkte verifizierte GeoTIFF-Downloads für Angkor Wat.",
+      "PRIO 2 & 3: Vollständige georeferenzierte Bauaufnahmen/Einzelmaße aller 7 Bauten/Komplexe mit pauschal ausgewiesener CC-Lizenz."
+    ]
+  }
+}
