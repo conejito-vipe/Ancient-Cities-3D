@@ -8,8 +8,9 @@
 
 | Datei | Inhalt | Quelle | Status |
 |---|---|---|---|
-| `athen_dem_10m.asc` | Geländehöhe in m ü. NN, 10-m-Raster wie Datensatz (x −1000…1200, y −900…1000 m, 221 × 191) | Copernicus DEM GLO-30, Kachel N37 E023 (`https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_E023_00_DEM/Copernicus_DSM_COG_10_N37_00_E023_00_DEM.tif`), erzeugt mit `skripte/make_dem_athen.py` | Stufe B nutzt es. Quelldatei nicht im Repo |
+| `athen_dem_10m.asc` | Geländehöhe in m ü. NN, 10-m-Raster wie Datensatz (x −1000…1200, y −900…1000 m, 221 × 191) | Copernicus DEM GLO-30, Kachel N37 E023 (`https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_E023_00_DEM/Copernicus_DSM_COG_10_N37_00_E023_00_DEM.tif`), erzeugt mit `skripte/make_dem_athen.py` | Stufe B nutzt es. Quelldatei nicht im Repo. Die Recherche vom 05.12.2026 führte das DEM noch als „nicht gefunden“; die Kachel ist seit 17.12.2026 geprüft |
 
+- Prüfsumme der Kachel (SHA256, Stand Download 17.12.2026): `c8b33e52681e6d15c4217472e9db7c54fab88f9ccf3b7d9ad177b611891e1d74`
 - Lizenz: Copernicus DEM, frei nutzbar mit Namensnennung ("© DLR e.V. 2020–2025 and © Airbus Defence and Space GmbH 2020–2025, provided under COPERNICUS by the European Union and ESA; all rights reserved").
 - Auflösung: 1 Bogensekunde (ca. 30 m), auf 10 m bilinear umgerechnet, mit 3×3-Medianfilter.
 - Grenzen: Es ist ein **Oberflächenmodell** (DSM). Moderne Bebauung ist enthalten, am stärksten in der Unterstadt. Der Median-Filter mindert das, entfernt es aber nicht vollständig. Bauplätze der Bauwerke übernehmen die Höhe aus dem Datensatz (Parthenon: DEM 155,1 m gegenüber Datensatz 155 m).
