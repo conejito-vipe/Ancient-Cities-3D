@@ -48,8 +48,8 @@ Parthenon-Dach: Marmorziegel (Pentelischer Marmor), 8.957 Ziegel, 130 Antefixe. 
 
 | Punkt | Entscheidung | Quelle / Konfidenz |
 |---|---|---|
-| Bouleuterion (spätes 5. Jh. v. Chr.) | Modelliert als `ATH_RW_Bouleuterion`: 22,5 × 17,5 m, Traufe 7 m, First 9,5 m. Lage innerhalb der Agora ist Annahme, Höhe geschätzt | Maße: Wikipedia „Bouleuterion“ (Konfidenz mittel). Lage und Höhe: Annahme |
-| Tholos (c. 470 v. Chr.) | Modelliert als `ATH_RW_Tholos`: Radius 9 m, massiver Drum, Kegeldach aus Ziegeln. Keine Innensäulen (von Hadrian entfernt, 117–138 n. Chr.) | Durchmesser > 18 m, sechs Innensäulen, Entfernung unter Hadrian: greeceathensaegeaninfo.com (Konfidenz niedrig bis mittel). Lage und Höhe: Annahme |
+| Bouleuterion (spätes 5. Jh. v. Chr.) | Modelliert als `ATH_RW_Bouleuterion`: 22,5 × 17,5 m, Traufe 7 m, First 9,5 m, Westseite der Agora | Maße: Wikipedia „Bouleuterion“ (Konfidenz mittel). Lage: ToposText 37.975183 N, 23.721800 E (topostext.org/place/380237BBol). Höhe: Annahme |
+| Tholos (c. 470 v. Chr.) | Modelliert als `ATH_RW_Tholos`: Radius 9 m, massiver Drum, Kegeldach aus Ziegeln. Keine Innensäulen (von Hadrian entfernt, 117–138 n. Chr.) | Durchmesser > 18 m, sechs Innensäulen, Entfernung unter Hadrian: greeceathensaegeaninfo.com (Konfidenz niedrig bis mittel). Lage: ToposText 37.974874 N, 23.721934 E (topostext.org/place/380237BTho). Höhe: Annahme |
 | Hephaisteion-Dach | Marmorziegel | Dinsmoor 1976, S. 223 und 242 (Pentelischer und Parischer Marmor; Konfidenz hoch) |
 | Parthenon-Dach | Marmorziegel, 8.957 Stück, 130 Antefixe | Acropolis Museum, Seite „Parthenon antefix“ (Konfidenz hoch) |
 | Olympieion-Dach | Terrakotta (Datensatz). Nicht belegt | keine Quelle gefunden |
@@ -59,3 +59,6 @@ Parthenon-Dach: Marmorziegel (Pentelischer Marmor), 8.957 Ziegel, 130 Antefixe. 
 | Pläne und Bilder (Arachne u. a.) | Nicht verwendet: Lizenz nicht bestätigt | `03_plaene_bilder/plaene_lizenzen.csv` |
 | Sonnenstand | Äquinoktium-Werte der Recherche (Q005) statt der Datensatz-Voreinstellungen | Recherche 2026-12-05 |
 | DEM-Unterstadt | 7×7-Median (ca. 70 m) unter 118 m, Akropolis-Fels unverändert | `make_dem_athen.py` |
+| Stoa des Attalos | Lage nach ToposText 37.975003 N, 23.724200 E (topostext.org/place/380237BSAt), Längsachse Nord-Süd, Front nach Westen. Vorher relativ zur Agora-Mitte des Datensatzes, rund 115 m zu weit westlich | Kontrolle: Hephaisteion nach ToposText (37.9756 N, 23.7214 E) liegt 9 m neben dem Datensatz |
+| Grundhöhen Unterstadt | Aus dem DEM (20-%-Quantil auf Grundfläche + 30 m Rand): Agora 59,1, Theater 90,8, Olympieion 77,8, Hephaisteion 62,5, Hadriansbibliothek 65,8, Stoa 63,2 m. Datensatz: 78, 115, 82, 88, 82 m. Akropolis bleibt beim Datensatz (passt zum DEM) | `ELEV_DEM` in `build_stufe_b.py` |
+| Straßen | Auf das Gelände gelegt (alle 8 m, beide Ränder einzeln). Die z-Werte der Wegpunkte im Datensatz werden nicht mehr genutzt | `road()` in `build_stufe_b.py` |

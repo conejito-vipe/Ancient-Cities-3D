@@ -33,6 +33,19 @@ MODE = sys.argv[1] if len(sys.argv) > 1 else "build"
 
 J = json.load(open(DATA, encoding="utf-8"))["ephesus_3d_master"]
 S = {s["id"]: s for s in J["structures"]}
+# Unterstadt: Basishöhe aus dem Copernicus-DEM statt der synthetischen Datensatz-Höhe
+# (20-%-Quantil auf Grundfläche + 30 m Rand; DSM misst stehende Bauten und Bäume mit).
+# Datensatz: ATH_04 78, ATH_05 115, ATH_06 82, ATH_07 88, ATH_08 82 m. Akropolis bleibt beim Datensatz.
+# Theater: Grundhöhe (Orchestra) aus dem DEM, der Zuschauerraum lehnt am Akropolis-Südhang.
+ELEV_DEM = {"ATH_04": 59.1, "ATH_05": 90.8, "ATH_06": 77.8, "ATH_07": 62.5, "ATH_08": 65.8}
+for _k, _z in ELEV_DEM.items():
+    S[_k]["elevation_m"] = _z
+# Lage nach ToposText (WGS84, umgerechnet wie der Datensatz; Hephaisteion dort 9 m neben dem Datensatz)
+STOA_XY, STOA_Z = (-219.4, 390.0), 63.2       # Stoa des Attalos, 37.975003 N, 23.724200 E
+THOLOS_XY = (-418.2, 375.6)                   # Tholos, 37.974874 N, 23.721934 E
+BOULEUTERION_XY = (-430.0, 410.0)             # Bouleuterion, 37.975183 N, 23.721800 E
+# Rechteckige Bauplätze: (x, y, halbe Breite x, halbe Länge y, Höhe); 6 m Rand, 25 m Übergang
+EXTRA_PADS = [(STOA_XY[0], STOA_XY[1], 19.4 / 2, 116.5 / 2, STOA_Z)]
 PBR = {m["id"]: m for m in J["pbr_materials"]}
 BASE_Z = 78.0
 PIGMENTS = J["frescoes_and_wall_paintings"]["styles_and_techniques"][0]["pigments"]
@@ -324,6 +337,10 @@ def apply_pads(X, Y, Z):
         d = np.sqrt((X - s["local_x_m"]) ** 2 + (Y - s["local_y_m"]) ** 2)
         w = np.clip((R + 25.0 - d) / 25.0, 0.0, 1.0)
         Z = Z * (1.0 - w) + s["elevation_m"] * w
+    for px, py, hx, hy, pz in EXTRA_PADS:
+        d = np.hypot(np.maximum(np.abs(X - px) - hx, 0.0), np.maximum(np.abs(Y - py) - hy, 0.0))
+        w = np.clip((6.0 + 25.0 - d) / 25.0, 0.0, 1.0)
+        Z = Z * (1.0 - w) + pz * w
     return Z
 
 
@@ -359,7 +376,17 @@ def terrain(coll):
 
 
 def road(name, wps, width, coll):
-    pts = [(w["x"], w["y"], w["z"]) for w in wps]
+    # Polylinie alle 8 m abtasten, Höhe aus dem Gelände (nach Bauplätzen)
+    src = [(w["x"], w["y"]) for w in wps]
+    pts = []
+    for (x0, y0), (x1, y1) in zip(src[:-1], src[1:]):
+        k = max(1, int(math.hypot(x1 - x0, y1 - y0) // 8.0))
+        for i in range(k):
+            t = i / k
+            pts.append((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t))
+    pts.append(src[-1])
+    zz = height(np.array([p[0] for p in pts]), np.array([p[1] for p in pts]))
+    pts = [(x, y, float(z)) for (x, y), z in zip(pts, zz)]
     n = len(pts)
     left, right = [], []
     for i, (x, y, z) in enumerate(pts):
@@ -369,8 +396,12 @@ def road(name, wps, width, coll):
         L = math.hypot(dx, dy) or 1.0
         nx, ny = -dy / L, dx / L
         hw = width / 2
-        left.append((x + nx * hw, y + ny * hw, z + 0.25))
-        right.append((x - nx * hw, y - ny * hw, z + 0.25))
+        left.append((x + nx * hw, y + ny * hw))
+        right.append((x - nx * hw, y - ny * hw))
+    zl = height(np.array([p[0] for p in left]), np.array([p[1] for p in left]))
+    zr = height(np.array([p[0] for p in right]), np.array([p[1] for p in right]))
+    left = [(x, y, float(z) + 0.35) for (x, y), z in zip(left, zl)]
+    right = [(x, y, float(z) + 0.35) for (x, y), z in zip(right, zr)]
     verts = left + right
     faces = [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)]
     me = bpy.data.meshes.new(name)
@@ -446,9 +477,10 @@ def erechtheion(coll):
     return P.finish("ATH_03_Erechtheion", coll)
 
 
-def stoa_attalos(coll, agora_x, agora_y):
+def stoa_attalos(coll):
+    """Stoa des Attalos an der Lage nach ToposText, Längsachse Nord-Süd, Säulenfront nach Westen zur Agora."""
     L, W, H = 116.5, 19.4, 11.0
-    P = Part(agora_x + 66.0, agora_y, BASE_Z, theta_for(0.0))
+    P = Part(STOA_XY[0], STOA_XY[1], STOA_Z, theta_for(0.0))
     P.sel("putz").box(-L / 2, L / 2, -W / 2, -W / 2 + 1.2, 0, H)            # Rückwand (Putz)
     P.sel("marmor").box(-L / 2, L / 2, W / 2 - 1.7, W / 2 - 0.7, 5.2, 6.0)
     for x in np.linspace(-L / 2 + 1.0, L / 2 - 1.0, 39):
@@ -512,20 +544,19 @@ def polyline_sides(wps, spacing_frac=(0.25, 0.75), offset=6.0):
 
 
 def agora_rundbauten(coll):
-    """Tholos und Bouleuterion (Richtwerte). Maße belegt, Lage innerhalb der Agora und Höhen sind Annahmen.
+    """Tholos und Bouleuterion (Richtwerte). Maße und Lage belegt (Lage: ToposText), Höhen sind Annahmen.
     Tholos: Durchmesser > 18 m, c. 470 v. Chr., sechs Innensäulen (von Hadrian entfernt, 117-138 n. Chr.), Ziegeldach.
     Bouleuterion (spätes 5. Jh. v. Chr.): 17,5 x 22,5 m. Quellen: siehe daten/README.md."""
-    ax, ay = S["ATH_04"]["local_x_m"], S["ATH_04"]["local_y_m"]
-    # Tholos (Mitte bei ax-40, ay-10; Radius 9 m)
-    tx, ty = ax - 40.0, ay - 10.0
+    # Tholos (Lage nach ToposText; Radius 9 m)
+    tx, ty = THOLOS_XY
     T = Part(tx, ty, float(height(np.array(tx), np.array(ty))), 0.0)
-    T.sel("marmor").cyl(0, 0, 9.0, 0.0, 4.0, n=24)
+    T.sel("marmor").cyl(0, 0, 9.0, -1.5, 4.0, n=24)
     T.sel("ziegel").cone(0, 0, 9.6, 4.0, 7.5, n=24)
     ob = T.finish("ATH_RW_Tholos", coll)
-    # Bouleuterion (Mitte bei ax+40, ay+20; 22,5 m x 17,5 m, Traufhöhe 7 m, Firsthöhe 9,5 m)
-    bx, by = ax + 40.0, ay + 20.0
+    # Bouleuterion (Lage nach ToposText; 22,5 m x 17,5 m, Traufhöhe 7 m, Firsthöhe 9,5 m)
+    bx, by = BOULEUTERION_XY
     B = Part(bx, by, float(height(np.array(bx), np.array(by))), 0.0)
-    B.sel("marmor").box(-11.25, 11.25, -8.75, 8.75, 0.0, 7.0)
+    B.sel("marmor").box(-11.25, 11.25, -8.75, 8.75, -1.5, 7.0)
     B.sel("ziegel").gable(-11.25, 11.25, 8.75, 7.0, 9.5)
     ob += B.finish("ATH_RW_Bouleuterion", coll)
     return ob
@@ -563,6 +594,8 @@ def vegetation(coll, seed=42):
     zs = height(xs, ys)
     bw = [(s["local_x_m"], s["local_y_m"], 0.5 * math.hypot(s["length_m"], s["width_m"]) + 10.0)
           for s in S.values()]
+    bw += [(px, py, math.hypot(hx, hy) + 10.0) for px, py, hx, hy, _ in EXTRA_PADS]
+    bw += [(THOLOS_XY[0], THOLOS_XY[1], 15.0), (BOULEUTERION_XY[0], BOULEUTERION_XY[1], 20.0)]
     rp = np.array([(w["x"], w["y"]) for ra in J["road_axes"] for w in ra["waypoints_local"]])
     ok = []
     for x, y, z in zip(xs, ys, zs):
@@ -617,6 +650,8 @@ def add_cameras(coll):
     cams = list(J["camera_presets"])
     cams.append({"id": "CAM_B_NAHANSICHT_PARTHENON", "lens_mm": 35.0,
                  "location_local": [-95.0, -80.0, 172.0], "target_local": [0.0, 0.0, 162.0]})
+    cams.append({"id": "CAM_B_AGORA_PLATZ", "lens_mm": 28.0,
+                 "location_local": [-320.0, 180.0, 130.0], "target_local": [-330.0, 400.0, 62.0]})
     for c in cams:
         cd = bpy.data.cameras.new(c["id"])
         cd.lens = c["lens_mm"]
@@ -667,8 +702,7 @@ def build():
            col_h=6.4, cella_inset=3.8, roof="marmor")  # Marmorziegel, Dinsmoor 1976 S. 223, 242
     agora_platz(c_unt)
     agora_rundbauten(c_unt)
-    agora = S["ATH_04"]
-    stoa_attalos(c_unt, agora["local_x_m"], agora["local_y_m"])
+    stoa_attalos(c_unt)
     hadrianbibliothek(c_unt)
     for ra in J["road_axes"]:
         road(f"Strasse_{ra['id']}", ra["waypoints_local"], ra["width_m"], c_str)
@@ -704,6 +738,7 @@ def render_all():
         ("CAM_ATH_02_AGORA_TO_ACROPOLIS", "LIGHT_ATH_GOLDEN", "Agora"),
         ("CAM_ATH_03_SOUTH_SLOPE_THEATER", "LIGHT_ATH_MIDDAY", "Suedhang"),
         ("CAM_B_NAHANSICHT_PARTHENON", "LIGHT_ATH_MORNING", "Parthenon_Nah"),
+        ("CAM_B_AGORA_PLATZ", "LIGHT_ATH_MORNING", "Agora_Platz"),
     ]
     sun = bpy.data.objects["Sonne"]
     for cam, light, tag in jobs:
