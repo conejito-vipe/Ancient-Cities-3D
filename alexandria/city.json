@@ -55,16 +55,8 @@
    "Das Theater Kom el-Dikka ist spätantik und liegt außerhalb des Zeitfensters."
   ],
   [
-   "The width of the Canopic Street conflicts in the file (30 m vs. 24 m).",
-   "Die Breite der Kanobos-Straße widerspricht sich in der Datei (30 m bzw. 24 m)."
-  ],
-  [
-   "Houses and palms are schematic placeholders; the city wall is not modelled.",
-   "Wohnhäuser und Palmen sind schematische Platzhalter; die Stadtmauer ist nicht modelliert."
-  ],
-  [
-   "The city wall is an assumption from Strabo 17.1.8 (short sides about 1.35 km); its line and the two gates are not documented.",
-   "Die Stadtmauer ist eine Annahme aus Strabon 17.1.8 (Schmalseiten ca. 1,35 km); Verlauf und zwei Tore sind nicht belegt."
+   "The Canopic Street is 5.3 km long (Strabo: 30 stadia) on a 65° axis (Ferro & Magli 2012). The city wall stands at both street ends with the Gates of the Sun and Moon; its length follows Strabo (7–8 stadia), its exact course is assumed.",
+   "Die Kanobos-Straße ist 5,3 km lang (Strabon: 30 Stadien), Achse 65° (Ferro & Magli 2012). Die Stadtmauer steht an beiden Straßenenden mit Sonnen- und Mondtor; ihre Länge folgt Strabon (7–8 Stadien), der genaue Verlauf ist angenommen."
   ]
  ],
  "viewer": true

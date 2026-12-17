@@ -31,7 +31,9 @@ VIEWS_LOCAL = {
     "Koenigsviertel": ((-950, 980, 85), (-250, 450, 15)),      # Kamera 02
     "Serapeion": ((-1700, -1500, 120), (-2209, -2009, 25)),
     "Theater": ((-1350, -480, 28), (-1110, -390, 14)),         # Kamera 03
-    "Kanobos": ((-950, -60, 25), (-200, 0, 6)),
+    "Kanobos": ((-1135, -523, 25), (-590, -272, 8)),          # Achse 65°15', Mitte (-409, -188)
+    "Westtor": ((-2621, -1121, 40), (-2815, -1298, 10)),       # Mondtor am Westende der Straße
+    "Osttor": ((1738, 890, 40), (1998, 921, 10)),              # Sonnentor / Kanobisches Tor
 }
 
 
@@ -47,7 +49,7 @@ LIST = [
     ["Übersicht", [["Gesamtstadt", "Gesamtstadt"], ["Stadtkern", "Stadtkern"], ["Hafen", "Hafen und Pharos-Blick"]]],
     ["Monumente", [["Pharos", "Pharos-Leuchtturm"], ["Koenigsviertel", "Königsviertel"], ["Serapeion", "Serapeion"],
                    ["Theater", "Theater Kom el-Dikka (spätantik)"], ["Kanobos", "Kanobos-Straße"]]],
-    ["Weitere Bauten", [["Heptastadion", "Heptastadion"]]],
+    ["Weitere Bauten", [["Heptastadion", "Heptastadion"], ["Westtor", "Mondtor (Westen)"], ["Osttor", "Sonnentor (Osten)"]]],
 ]
 
 EN_LIST = {
@@ -55,16 +57,17 @@ EN_LIST = {
     "Gesamtstadt": "Whole city", "Stadtkern": "City centre", "Hafen": "Harbour and Pharos view",
     "Pharos": "Pharos lighthouse", "Koenigsviertel": "Royal quarter", "Serapeion": "Serapeion",
     "Theater": "Theatre of Kom el-Dikka (late antique)", "Kanobos": "Canopic Street", "Heptastadion": "Heptastadion",
+    "Westtor": "Gate of the Moon (west)", "Osttor": "Gate of the Sun (east)",
 }
 
 INFO_DE = [
     "<b>Rekonstruktion nach Maßangaben aus der Projektdatei</b>, kein Bauplan. Monumente sind als Blöcke mit Details modelliert; Wohnhäuser und Palmen sind schematische Platzhalter.",
-    "Das Gelände basiert auf Copernicus GLO-30 (30 m, geglättet, Monumente auf Maßhöhe gesetzt). Die Stadtmauer ist eine Annahme (Strabon 17.1.8: Schmalseiten ca. 1,35 km), Tore sind angenommen. Das Theater Kom el-Dikka ist spätantik und liegt außerhalb des Zeitfensters. Texturen sind prozedural erzeugt.",
+    "Das Gelände basiert auf Copernicus GLO-30 (30 m, geglättet, Monumente auf Maßhöhe gesetzt). Die Kanobos-Straße ist 5,3 km lang (Strabon: 30 Stadien) mit der Achse 65° (Ferro & Magli 2012). Die Stadtmauer steht an den Straßenenden mit Sonnen- und Mondtor; Verlauf und Länge (Strabon: 7–8 Stadien) sind Annahmen. Das Theater Kom el-Dikka ist spätantik und liegt außerhalb des Zeitfensters. Texturen sind prozedural erzeugt.",
     "Quellen: Projektdatensatz v5 (Lizenzen dort meist unbestätigt). Offene Punkte: alexandria/daten/korrekturen.md.",
 ]
 INFO_EN = [
     "<b>Reconstruction from the measurements in the project file</b>, not a building plan. Monuments are modelled as blocks with details; houses and palms are schematic placeholders.",
-    "The terrain is based on Copernicus GLO-30 (30 m, smoothed, monuments set to measured heights). The city wall is an assumption (Strabo 17.1.8: short sides about 1.35 km), gates are assumed. The Kom el-Dikka theatre is late antique and lies outside the time window. Textures are procedural.",
+    "The terrain is based on Copernicus GLO-30 (30 m, smoothed, monuments set to measured heights). The Canopic Street is 5.3 km long (Strabo: 30 stadia) on a 65° axis (Ferro & Magli 2012). The city wall stands at the street ends with the Gates of the Sun and Moon; its course and length (Strabo: 7–8 stadia) are assumptions. The Kom el-Dikka theatre is late antique and lies outside the time window. Textures are procedural.",
     "Sources: project dataset v5 (licences mostly unconfirmed there). Open points: alexandria/daten/korrekturen.md.",
 ]
 

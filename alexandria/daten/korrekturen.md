@@ -50,3 +50,11 @@ Quellen und Sicherheitsgrade werden mit der Recherche (siehe `00_auftrag`-Paket)
 - **Kom el-Dikka:** Bau 4. Jh. n. Chr. (Wikipedia nach Hemeda 2013), bleibt als SPAETANTIK gekennzeichnet. Ein Vorgänger-Odeion des 2. Jh. wird nur auf einer Beschilderung genannt (niedrig). Maße korrigiert: Cavea 33 m statt ca. 68 m, 13 Reihen (laut Ancient Theatre Archive ursprünglich bis 17 Reihen) statt 10, Orchestra 6 m. Gründungsdatum widersprüchlich (Ende 4. Jh. oder spätes 2./frühes 3. Jh.). Stufenhöhe 0,4 m und Bühnenwand sind Annahmen.
 - **Pharos-Höhe** 103–118 m (Schätzungen), nicht gesichert.
 - Vollständige Liste mit Sicherheitsgraden: `daten/quellen.md`.
+
+## Stufe C, Nachtrag 17.12.2026 (Kanobos-Straße, Mauer, Heptastadion)
+
+- **Kanobos-Straße:** 5,3 km statt 1200 m (Strabon: 30 Stadien). Achse 65,25° statt 285° (Ferro & Magli 2012). Mitte 450 m westlich des Ursprungs, damit das Serapeion innerhalb der Westmauer liegt (Annahme). Die Straße folgt jetzt dem Gelände (50-m-Abschnitte) und ist nicht mehr eingeebnet.
+- **Stadtmauer:** an beiden Straßenenden senkrecht zur Straße, je 1340 m (Strabon 7–8 Stadien), mittig auf dem Tor. Das heutige DEM zeigt dort weder Küste noch Seeufer (Verlandung); die Lage der Enden ist deshalb eine Annahme. Tore: Mondtor (Westen), Sonnentor / Kanobisches Tor (Osten).
+- **Heptastadion:** 1300 m (Goiran et al. 2009), am Festlandende gekürzt. Breite weiter 200 m, unbelegt (keine Fachquelle nennt eine Breite).
+- **Häuser:** Raster an der Straßenachse ausgerichtet (65,25° / 155,25°), Bereich zwischen den Toren.
+- **Pharos:** 110 m bleibt; mittelalterliche Messungen ergeben 106–132 m.

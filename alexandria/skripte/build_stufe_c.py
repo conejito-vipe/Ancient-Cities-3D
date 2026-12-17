@@ -53,6 +53,11 @@ MAT_RGB = {m["id"]: m["base_color_rgb"] for m in J["pbr_materials"]}
 LIGHTS = {l["id"]: l for l in J["lighting_presets"]}
 CAMS = {c["id"]: c for c in J["camera_presets"]}
 CAUSEWAY = [(-1923.42, -11.1), (-2351.91, 599.4), (-2875.62, 1265.4)]
+# Heptastadion: Länge 1300 m (Goiran et al. 2009); Polylinie am Südende (Festland) gekürzt
+_L = [math.hypot(CAUSEWAY[i + 1][0] - CAUSEWAY[i][0], CAUSEWAY[i + 1][1] - CAUSEWAY[i][1]) for i in range(2)]
+_cut = sum(_L) - 1300.0
+_t = _cut / _L[0]
+CAUSEWAY[0] = (CAUSEWAY[0][0] + (CAUSEWAY[1][0] - CAUSEWAY[0][0]) * _t, CAUSEWAY[0][1] + (CAUSEWAY[1][1] - CAUSEWAY[0][1]) * _t)
 
 DEM_PATH = os.path.join(DATA, "alexandria_10m_dem.asc")
 DEC = int(os.environ.get("DEC", 2))
@@ -350,11 +355,18 @@ rect_prism("ALX_05_Theater_Buehnenwand_SPAETANTIK", tx, ty + 4, 33, 1.5, 0, tg, 
 
 # ------------------------------------------------------------------ Kanobos-Straße
 ks = S["ALX_06"]
+ks["azimuth_deg"] = WALLS["street_azimuth_deg"]      # 65°15' nach Ferro & Magli 2012 (Datei: 285°)
+ks["length_m"] = WALLS["street_length_m"]             # 30 Stadien nach Strabon (Datei: 1200 m)
+ks["local_x_m"], ks["local_y_m"] = WALLS["street_center_xy"]
 kx6, ky6 = ks["local_x_m"], ks["local_y_m"]
 ROAD_W = 24.0
 COL_OFF = ROAD_W / 2 + 1.5
 G = 6.0                                                        # Straßenhöhe
-rect_prism("ALX_06_Kanobos_Strasse", kx6, ky6, ks["length_m"], ROAD_W, ks["azimuth_deg"], G, G + 0.2, M_PAVING, C_R)
+SEG = 20.0                                                     # Straße in Abschnitten, folgt dem Gelände
+for k, s_pos in enumerate(np.arange(-ks["length_m"] / 2 + SEG / 2, ks["length_m"] / 2, SEG)):
+    x, y = local(kx6, ky6, s_pos, 0, ks["azimuth_deg"])
+    g = max(hz(*local(x, y, a_, b_, ks["azimuth_deg"])) for a_ in (-SEG / 2, 0, SEG / 2) for b_ in (-ROAD_W / 2, 0, ROAD_W / 2))
+    rect_prism(f"ALX_06_Kanobos_Strasse_{k:03d}", x, y, SEG + 0.5, ROAD_W, ks["azimuth_deg"], g - 2.0, g + 0.3, M_PAVING, C_R)
 
 col_c = proto("saeule_k6", circle(0, 0, 0.6, 8), 0.6, 8.0, M_MARBLE)        # Protos relativ zum Boden
 base_c = proto("basis_k6", rect_poly(0, 0, 1.4, 1.4, 0), 0.0, 0.6, M_MARBLE)
@@ -374,9 +386,12 @@ for s_pos in np.arange(-half + 3.0, half, 6.0):
         inst(f"Basis_K_{n_col:03d}", base_c, C_V, x, y, g)
         inst(f"Kapitell_K_{n_col:03d}", cap_c, C_V, x, y, g)
         n_col += 1
-for side in (-1, 1):                                           # Architrav beidseits
-    cx_b, cy_b = local(kx6, ky6, 0, side * (COL_OFF), ks["azimuth_deg"])
-    rect_prism(f"Architrav_K_{side}", cx_b, cy_b, ks["length_m"] - 10, 1.0, ks["azimuth_deg"], G + 8.6, G + 9.6, M_MARBLE)
+for side in (-1, 1):                                           # Architrav beidseits, in Abschnitten
+    for k, s_pos in enumerate(np.arange(-half + 3.0, half - 6.0, 6.0)):
+        x, y = local(kx6, ky6, s_pos + 3.0, side * COL_OFF, ks["azimuth_deg"])
+        g = min(hz(*local(kx6, ky6, s_pos, side * COL_OFF, ks["azimuth_deg"])),
+                hz(*local(kx6, ky6, s_pos + 6.0, side * COL_OFF, ks["azimuth_deg"])))
+        rect_prism(f"Architrav_K_{side}_{k:04d}", x, y, 6.2, 1.0, ks["azimuth_deg"], g + 8.6, g + 9.6, M_MARBLE)
 for s_pos in np.arange(-half + 30, half, 60.0):                # Laternen in der Straßenmitte-Seite
     for side in (-1, 1):
         x, y = local(kx6, ky6, s_pos, side * 9.0, ks["azimuth_deg"])
@@ -396,25 +411,28 @@ print("Kanobos: Säulen", n_col, "Laternen", n_lamp, "Statuen", n_stat)
 # ------------------------------------------------------------------ Stadtmauer (angenommen) und Tore
 W_H, W_T = 7.0, 2.5
 for wi, w in enumerate(WALLS["walls"]):
-    xw = w["x"]
-    ys_w = np.linspace(w["y_coast"], w["y_lake"], int(abs(w["y_coast"] - w["y_lake"]) // 20) + 1)
-    for k in range(len(ys_w) - 1):
-        ya, yb = ys_w[k], ys_w[k + 1]
-        ym = (ya + yb) / 2
-        g = hz(xw, ym)
-        rect_prism(f"Stadtmauer_{wi}_{k:03d}", xw, ym, abs(yb - ya) + 0.5, W_T, 0, g - 1.0, g + W_H, M_STONE)
-# Ecktürme (an Küste und Südende), Tortürme in der Mitte
-for wi, w in enumerate(WALLS["walls"]):
-    for n, yy in enumerate((w["y_coast"], w["y_lake"])):
-        g = hz(w["x"], yy)
-        rect_prism(f"Stadtmauer_Eckturm_{wi}_{n}", w["x"], yy, 8, 8, 0, g - 1.0, g + W_H + 3, M_STONE)
-for gi, gate in enumerate(WALLS["gates"]):
+    x1, y1, x2, y2 = w["x1"], w["y1"], w["x2"], w["y2"]
+    L = math.hypot(x2 - x1, y2 - y1)
+    az_w = math.degrees(math.atan2(x2 - x1, y2 - y1)) % 360
+    n = max(1, int(L // 20))
+    gate = WALLS["gates"][wi]
+    for k in range(n):
+        t0, t1 = k / n, (k + 1) / n
+        xm, ym = x1 + (x2 - x1) * (t0 + t1) / 2, y1 + (y2 - y1) * (t0 + t1) / 2
+        if math.hypot(xm - gate["x"], ym - gate["y"]) < 14.0 + L / n / 2:   # Durchgang für Straße
+            continue
+        g = hz(xm, ym)
+        rect_prism(f"Stadtmauer_{wi}_{k:03d}", xm, ym, L / n + 0.5, W_T, az_w, g - 1.0, g + W_H, M_STONE)
+    for e, (xx, yy) in enumerate(((x1, y1), (x2, y2))):        # Ecktürme an beiden Enden
+        g = hz(xx, yy)
+        rect_prism(f"Stadtmauer_Eckturm_{wi}_{e}", xx, yy, 8, 8, az_w, g - 1.0, g + W_H + 3, M_STONE)
+                                                                # Tor an der Straße, Türme beidseits
     gx, gy = gate["x"], gate["y"]
     g = hz(gx, gy)
     for side in (-1, 1):
-        rect_prism(f"Stadtmauer_Tor_{gi}_{side}", gx, gy + side * 7.0, 6, 6, 0, g - 1.0, g + W_H + 4, M_STONE)
-    # Torbogen als Architrav
-    rect_prism(f"Stadtmauer_Tor_Sturz_{gi}", gx, gy, 14.0, 2.0, 0, g + W_H + 1.5, g + W_H + 3.0, M_STONE)
+        tx_, ty_ = local(gx, gy, side * 17.0, 0, az_w)
+        rect_prism(f"Stadtmauer_Tor_{wi}_{side}", tx_, ty_, 6, 6, az_w, g - 1.0, g + W_H + 4, M_STONE)
+    rect_prism(f"Stadtmauer_Tor_Sturz_{wi}", gx, gy, 34.0, 3.0, az_w, g + W_H + 1.5, g + W_H + 3.0, M_STONE)
 print("Stadtmauer:", len(WALLS["walls"]), "Abschnitte,", len(WALLS["gates"]), "Tore")
 
 # ------------------------------------------------------------------ Kulisse: Häuser und Palmen
@@ -445,18 +463,18 @@ house_mesh_b = proto("haus_brick", rect_poly(0, 0, 1, 1, 0), 0.0, 1.0, M_BRICK)
 house_mesh_p = proto("haus_putz", rect_poly(0, 0, 1, 1, 0), 0.0, 1.0, M_BRICK2)
 roof_mesh = proto("dach_ziegel", rect_poly(0, 0, 1, 1, 0), 0.0, 1.0, M_TILE)
 n_house = 0
-CELL = 30.0
-for x0 in np.arange(-2400, 1500, CELL):
-    for y0 in np.arange(-1200, 600, CELL):
-        if rng.random() < 0.45:
+CELL = 34.0
+HALF_S = ks["length_m"] / 2 - 30
+for s0 in np.arange(-HALF_S, HALF_S, CELL):
+    for n0 in np.arange(-1000, 900, CELL):
+        if rng.random() < 0.5:
             continue
-        x = x0 + rng.uniform(0, CELL)
-        y = y0 + rng.uniform(0, CELL)
+        x, y = local(kx6, ky6, s0 + rng.uniform(0, CELL), n0 + rng.uniform(0, CELL), ks["azimuth_deg"])
         if hz(x, y) < 2.0 or excluded(x, y):
             continue
         w, d = rng.uniform(8, 12), rng.uniform(8, 11)
         h = rng.choice([4.0, 6.5, 9.0], p=[0.35, 0.45, 0.2])
-        az = float(rng.choice([285.0, 15.0]))
+        az = float(rng.choice([ks["azimuth_deg"], ks["azimuth_deg"] + 90.0]))
         g = hz(x, y)
         mesh = house_mesh_b if rng.random() < 0.7 else house_mesh_p
         inst(f"Haus_brick_{n_house:04d}" if mesh is house_mesh_b else f"Haus_plaster_{n_house:04d}",
@@ -469,8 +487,8 @@ palm_trunk = proto("palme_stamm", circle(0, 0, 0.3, 8), 0.0, 9.0, M_TRUNK)
 palm_crown = proto("palme_krone", circle(0, 0, 3.2, 10), 0.0, 0.4, M_PALM)
 palm_crown2 = proto("palme_krone2", circle(0, 0, 1.6, 8), 0.4, 1.0, M_PALM)
 n_palm = 0
-for x0 in np.arange(-3000, 1500, 60):
-    for y0 in np.arange(-1200, 800, 60):
+for x0 in np.arange(-3000, 2300, 60):
+    for y0 in np.arange(-2000, 1700, 60):
         x = x0 + rng.uniform(-20, 20)
         y = y0 + rng.uniform(-20, 20)
         g = hz(x, y)

@@ -1,40 +1,50 @@
 {
-  "description": "Angenommener Verlauf der Stadtmauer an den Schmalseiten (Westen und Osten). Die langen Seiten liegen laut Strabon 17.1.8 an Meer und See und brauchen keine Mauer.",
-  "basis": "Strabon 17.1.8: Länge etwa 30 Stadien, Schmalseiten (Landengen) etwa 7–8 Stadien. Länge der Mauer daraus abgeleitet (1350 m), Lage an der Küste grob. Verlauf nicht belegt.",
-  "dem_check_automatic": [
-    {
-      "x": -2650.0,
-      "y_coast": 110.0,
-      "y_lake": -3000.0
-    },
-    {
-      "x": 2650.0,
-      "y_coast": 1490.0,
-      "y_lake": 1380.0
-    }
+  "description": "Stadtmauer an den Schmalseiten (Westen und Osten), senkrecht zur Kanobos-Straße an deren Enden, vom Meer bis zum See. Die langen Seiten liegen laut Strabon 17.1.8 an Meer und See.",
+  "basis": "Strabon 17.1.8 (Schmalseiten 7–8 Stadien, Landengen zwischen Meer und See), Strabon 17.1.10 (Längsstraße bis zum Kanobischen Tor), Achilles Tatius 5.1 (Sonnentor und Mondtor an den Enden der Längsstraße), Achse 65°15' nach Ferro & Magli 2012. Genauer Mauerverlauf nicht belegt. Das heutige DEM zeigt an den Straßenenden kein Wasser (Verlandung), daher Länge nach Strabon (1350 m), mittig auf dem Tor (Annahme).",
+  "street_azimuth_deg": 65.25,
+  "street_length_m": 5300.0,
+  "street_center_xy": [
+    -408.7,
+    -188.4
+  ],
+  "wall_length_m_from_dem": [
+    1340.0,
+    1340.0
+  ],
+  "strabo_short_side_m": [
+    1240,
+    1420
   ],
   "walls": [
     {
-      "x": -2650.0,
-      "y_coast": 150.0,
-      "y_lake": -1200.0
+      "x1": -3095.7,
+      "y1": -689.4,
+      "x2": -2534.7,
+      "y2": -1906.3,
+      "laenge_m": 1340.0,
+      "bis_meer": false,
+      "bis_see": false
     },
     {
-      "x": 2650.0,
-      "y_coast": 150.0,
-      "y_lake": -1200.0
+      "x1": 1717.4,
+      "y1": 1529.5,
+      "x2": 2278.4,
+      "y2": 312.6,
+      "laenge_m": 1340.0,
+      "bis_meer": false,
+      "bis_see": false
     }
   ],
   "gates": [
     {
-      "name": "Westtor (angenommen)",
-      "x": -2650.0,
-      "y": -525.0
+      "name": "Mondtor (Westen)",
+      "x": -2815.2,
+      "y": -1297.8
     },
     {
-      "name": "Osttor (angenommen)",
-      "x": 2650.0,
-      "y": -525.0
+      "name": "Sonnentor / Kanobisches Tor (Osten)",
+      "x": 1997.9,
+      "y": 921.1
     }
   ]
 }

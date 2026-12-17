@@ -38,10 +38,16 @@ FLAT = [  # (cx, cy, L, W, az, zt, margin, blend)
     (-1114.06, -399.6, 65, 55, 0, 11.0, 40, 60),          # ALX_05 Theater
     (-399.92, 488.4, 260, 190, 290, 7.0, 40, 60),         # ALX_03 Königsviertel
     (-3180.32, 1520.7, 60, 60, 0, 12.0, 0, 60),           # ALX_01 Pharos-Sockel
-    (0.0, 0.0, 1200, 30, 285, 6.0, 20, 20),               # ALX_06 Kanobos-Straße
+    # ALX_06 Kanobos-Straße: nicht mehr eingeebnet, die Straße folgt dem Gelände (5,3 km)
 ]
 CAUSEWAY = [(-1923.42, -11.1), (-2351.91, 599.4), (-2875.62, 1265.4)]
 CAUSEWAY_HALF_W = 90.0
+# Kanobos-Straße: Achse 65°15' (Ferro & Magli, Oxford Journal of Archaeology 2012, arXiv:1103.0939),
+# Länge etwa 30 Stadien = 5,3 km (Strabon 17.1.8 und 17.1.10), Mitte im Ursprung
+STREET_AZ = 65.25
+STREET_LEN = 5300.0
+STREET_CENTER_S = -450.0  # Mitte 450 m westlich des Ursprungs, damit das Serapeion (Rhakotis) innerhalb der Westmauer liegt (Annahme)
+WALL_MAX = 675.0    # je Seite vom Tor aus: Strabon 7–8 Stadien ≈ 1350 m gesamt (Wasser im heutigen DEM fehlt an den Enden)
 
 
 def ll_to_local(lat, lon):
@@ -133,12 +139,39 @@ def main():
     causeway_z = float(np.median(z[strip & ~sea])) if np.any(strip & ~sea) else 3.0
     z = np.where(strip, causeway_z, z)
 
-    # Mauer: fester Ansatz nach Strabon 17.1.8 (Schmalseite etwa 7–8 Stadien ≈ 1,35 km),
-    # Nordende an der Küste (y 150), Südende 1350 m weiter südlich. Die automatische Suche
-    # am Küstenrand liefert im DEM kein eindeutiges Ergebnis (siehe closure_wall, nur Prüfung).
-    walls = [{"x": -2650.0, "y_coast": 150.0, "y_lake": -1200.0},
-             {"x": 2650.0, "y_coast": 150.0, "y_lake": -1200.0}]
-    check = [closure_wall(raw, -2650.0), closure_wall(raw, 2650.0)]
+    # Mauer: an beiden Straßenenden senkrecht zur Kanobos-Straße, vom Tor nach Norden bis zum Meer
+    # und nach Süden bis zum See (Strabon 17.1.8: Schmalseiten sind Landengen zwischen Meer und See).
+    ux, uy = math.sin(math.radians(STREET_AZ)), math.cos(math.radians(STREET_AZ))
+    nx, ny = -uy, ux                                     # senkrecht, zeigt nach Nordwesten
+    zgrid = z
+
+    def zat(x, y):
+        c = int(round((x - X0) / STEP)); r = int(round((y - Y0) / STEP))
+        if not (0 <= c < zgrid.shape[1] and 0 <= r < zgrid.shape[0]):
+            return None
+        return float(zgrid[r, c])
+
+    def walk(x, y, dx, dy, water):
+        last = 0.0
+        for t in np.arange(0, WALL_MAX + 1, 10.0):
+            v = zat(x + dx * t, y + dy * t)
+            if v is None or v <= water:
+                return last, v is not None
+            last = float(t)
+        return last, False
+
+    walls, gates = [], []
+    for name, sgn in (("Mondtor (Westen)", -1), ("Sonnentor / Kanobisches Tor (Osten)", 1)):
+        s_end = STREET_CENTER_S + sgn * STREET_LEN / 2
+        ex, ey = s_end * ux, s_end * uy
+        t_sea, hit_sea = walk(ex, ey, nx, ny, -1.5)
+        t_lake, hit_lake = walk(ex, ey, -nx, -ny, -0.5)
+        walls.append({"x1": round(ex + nx * t_sea, 1), "y1": round(ey + ny * t_sea, 1),
+                      "x2": round(ex - nx * t_lake, 1), "y2": round(ey - ny * t_lake, 1),
+                      "laenge_m": round(t_sea + t_lake, 1),
+                      "bis_meer": hit_sea, "bis_see": hit_lake})
+        gates.append({"name": name, "x": round(ex, 1), "y": round(ey, 1)})
+    check = [w["laenge_m"] for w in walls]
 
     # Schreiben: ESRI-ASCII, Zeile 0 = Norden
     os.makedirs(DATA, exist_ok=True)
@@ -171,19 +204,21 @@ def main():
         json.dump(meta, f, ensure_ascii=False, indent=2)
 
     trace = {
-        "description": "Angenommener Verlauf der Stadtmauer an den Schmalseiten (Westen und Osten). Die langen Seiten liegen laut Strabon 17.1.8 an Meer und See und brauchen keine Mauer.",
-        "basis": "Strabon 17.1.8: Länge etwa 30 Stadien, Schmalseiten (Landengen) etwa 7–8 Stadien. Länge der Mauer daraus abgeleitet (1350 m), Lage an der Küste grob. Verlauf nicht belegt.",
-        "dem_check_automatic": check,
+        "description": "Stadtmauer an den Schmalseiten (Westen und Osten), senkrecht zur Kanobos-Straße an deren Enden, vom Meer bis zum See. Die langen Seiten liegen laut Strabon 17.1.8 an Meer und See.",
+        "basis": "Strabon 17.1.8 (Schmalseiten 7–8 Stadien, Landengen zwischen Meer und See), Strabon 17.1.10 (Längsstraße bis zum Kanobischen Tor), Achilles Tatius 5.1 (Sonnentor und Mondtor an den Enden der Längsstraße), Achse 65°15' nach Ferro & Magli 2012. Genauer Mauerverlauf nicht belegt. Das heutige DEM zeigt an den Straßenenden kein Wasser (Verlandung), daher Länge nach Strabon (1350 m), mittig auf dem Tor (Annahme).",
+        "street_azimuth_deg": STREET_AZ,
+        "street_length_m": STREET_LEN,
+        "street_center_xy": [round(STREET_CENTER_S * math.sin(math.radians(STREET_AZ)), 1), round(STREET_CENTER_S * math.cos(math.radians(STREET_AZ)), 1)],
+        "wall_length_m_from_dem": check,
+        "strabo_short_side_m": [1240, 1420],
         "walls": walls,
-        "gates": [{"name": "Westtor (angenommen)", "x": -2650.0, "y": (walls[0]["y_coast"] + walls[0]["y_lake"]) / 2},
-                  {"name": "Osttor (angenommen)", "x": 2650.0, "y": (walls[1]["y_coast"] + walls[1]["y_lake"]) / 2}]
-        if len(walls) == 2 else [],
+        "gates": gates,
     }
     with open(os.path.join(DATA, "alexandria_stadtmauer_trace.json"), "w", encoding="utf-8") as f:
         json.dump(trace, f, ensure_ascii=False, indent=2)
 
     print("DEM:", asc, z.shape, meta["elevation_range_m"], "Heptastadion-Höhe", round(causeway_z, 2))
-    print("Mauer:", walls, "Prüfung DEM:", check)
+    print("Mauer:", walls)
 
 
 if __name__ == "__main__":
