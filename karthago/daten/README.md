@@ -17,3 +17,18 @@ Listed in `README.md`. Briefly: detail positions, street grid, trees and tree sp
 
 ## Assumptions in Stage C (not from the data set)
 Interior floor plans (Thermae sequence, courtyard houses, temple cella, kiosk, shipshed doors) are typological.
+
+## Real terrain source (found 17.12.2026)
+- `dem_copernicus_glo30_16m.asc`: Copernicus DEM GLO-30, tile N36 E010, sampled bilinearly on the model grid (201×201, 16 m, ±1600 m around the JSON origin). Values below 0 m set to 0.
+- Access: AWS bucket `copernicus-dem-30m`, no account needed. Licence: Copernicus DEM terms (free for public use); attribution "© DLR e.V. 2020 and © Airbus 2020" per Copernicus terms, to check on the Copernicus licence page.
+- Type: DSM (includes buildings and vegetation), 30 m native resolution, not a bare-earth DTM.
+- Comparison with the JSON (sampled values):
+
+| Point | JSON | Copernicus GLO-30 |
+|---|---|---|
+| Byrsa | 58 m | ~48 m |
+| Jebel Khawi | 62 m | ~8 m (the JSON peak is not confirmed at this location) |
+| Harbour | 0 m | ~6 m (quay and buildings) |
+| Coast | 0 m | ~11 m (sampled point is inland of the coastline; check) |
+
+- Not yet used by the build scripts. The Stage A–C models still use the placeholder DEM.
