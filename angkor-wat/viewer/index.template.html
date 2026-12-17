@@ -24,6 +24,8 @@ button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(-
 #loader.done{opacity:0;pointer-events:none}
 #lmsg{color:var(--muted)}
 @media (max-width:640px){#title{max-width:calc(100vw - 24px)}#opts{top:auto;bottom:62px;right:12px}}
+#motiv { position: fixed; left: 16px; bottom: 16px; max-width: min(90vw, 420px); }
+#opts .hint { font-size: 12px; opacity: .8; margin: 6px 0 0; }
 </style>
 </head>
 <body>
@@ -37,7 +39,9 @@ button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(-
 <div id="opts" class="panel">
   <label><input type="checkbox" id="tTrees" checked> Bäume / Trees</label>
   <label><input type="checkbox" id="tRoofs" checked> Dächer &amp; Decken / Roofs &amp; ceilings</label>
+  <p class="hint">Klick auf ein Relief zeigt sein Motiv / click a relief to see its scene.</p>
 </div>
+<div id="motiv" class="panel" hidden></div>
 <nav id="views" class="panel" aria-label="Ansichten"></nav>
 <div id="loader"><p id="lmsg">Lade Modell … / Loading model …</p></div>
 
@@ -68,7 +72,19 @@ const sun = new THREE.DirectionalLight(0xfff1dc, 2.2);   // Vormittagslicht: 48�
 sun.position.set(606, 743, 283);
 scene.add(sun);
 
-let trees = [], roofs = [];
+let trees = [], roofs = [], reliefs = [];
+// Motive nach Roveda 1999, Abschnitt 4.2 (siehe daten/QUELLEN_UND_ANNAHMEN.md)
+const MOTIV_LABEL = {
+  Kurukshetra: "Schlacht von Kurukshetra / Battle of Kurukshetra",
+  Lanka: "Schlacht von Lanka / Battle of Lanka",
+  Prozession: "Historische Prozession / Historical procession",
+  Himmel_Hoelle: "Himmel und Höllen / Heavens and hells",
+  Milchozean: "Quirlen des Milchozeans / Churning of the Ocean of Milk",
+  Vishnu_Asura: "Vishnu gegen die Asuras / Vishnu vs. the asuras (16. Jh.)",
+  Bana: "Krishna gegen Bana / Krishna vs. Bana",
+  Deva_Asura: "Devas gegen Asuras / Devas vs. asuras",
+};
+const WAND = { N: "Nordwand / north wall", S: "Südwand / south wall", E: "Ostwand / east wall", W: "Westwand / west wall" };
 function resize() {
   const w = innerWidth, h = innerHeight;
   renderer.setSize(w, h, false);
@@ -114,6 +130,7 @@ async function load() {
       if (o.isLight) o.visible = false;                 // Lichter kommen aus der Szene oben
       if (o.name.startsWith("Baum_")) trees.push(o);
       if (o.name.startsWith("Dach_") || o.name.startsWith("Decke_")) roofs.push(o);
+      if (o.name.startsWith("Relief_")) reliefs.push(o);
       if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; }
     });
     scene.add(gltf.scene);
@@ -123,6 +140,25 @@ async function load() {
     document.getElementById("loader").classList.add("done");
   }, err => { document.getElementById("lmsg").textContent = "Fehler beim Laden / Load error: " + err; });
 }
+// Klick auf ein Relief: Motiv anzeigen (nur bei Klick, nicht beim Ziehen)
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+let downAt = null;
+canvas.addEventListener("pointerdown", e => { downAt = [e.clientX, e.clientY]; });
+canvas.addEventListener("pointerup", e => {
+  if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) { downAt = null; return; }
+  downAt = null;
+  const r = canvas.getBoundingClientRect();
+  ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ptr, camera);
+  const box = document.getElementById("motiv");
+  const hit = ray.intersectObjects(reliefs, false)[0];
+  if (!hit) { box.hidden = true; return; }
+  // Name: Relief_<Wand>_<Flügel>_<Motiv>_<Nr>
+  const parts = hit.object.name.split("_");
+  const motiv = parts.slice(3, -1).join("_");
+  box.textContent = (WAND[parts[1]] || "") + " · " + (MOTIV_LABEL[motiv] || motiv) + " · Platte " + parts[parts.length - 1];
+  box.hidden = false;
+});
 load().catch(err => { document.getElementById("lmsg").textContent = "Fehler beim Laden / Load error: " + err; });
 
 (function loop(now) {

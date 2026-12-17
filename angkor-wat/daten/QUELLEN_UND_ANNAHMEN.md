@@ -82,6 +82,8 @@ Stufen B und C hatten drei Türme des Westgopura mit absoluten statt relativen K
   - Südwand: West = Prozession, Ost = Himmel und Höllen
   - Ostwand: Süd = Quirlen des Milchozeans, Nord = Vishnu gegen die Asuras
   - Nordwand: Ost = Bana, West = Deva gegen Asura
+- Richtungen geprüft: Wikipedia (en, „Angkor Wat“, Abruf 14.12.2026) nennt Westausrichtung, Westdamm als Haupteingang und dieselbe Wand-Zuordnung der Motive (W: Lanka und Kurukshetra, S: Prozession und Himmel/Höllen, E: Milchozean und Vishnu, N: Bana). Die Teilung in Flügel innerhalb einer Wand ist daraus nicht belegt (Annahme).
+- Viewer: Klick auf ein Relief zeigt Wand, Motiv und Plattennummer.
 - Widersprüche: Die Längen summieren sich zu rund 520 m, die WMF nennt 49 m Gesamtlänge. Die Quelle nennt die „Churning“-Szene an einer Stelle „unvollendet“, an anderer „aufgegeben“ (Ostseite), listet sie aber als vollständiges Paneel. Die Panelnummern innerhalb einer Wand fehlen.
 - Die Liste ist aus Auszügen der Dissertation per automatischer Zusammenfassung übernommen; vor der Verwendung im Modell im PDF prüfen.
 - WMF (https://wmf.org/node/13852): Gesamtlänge der Reliefs etwa 49 m; keine Wand- oder Panelangaben.
