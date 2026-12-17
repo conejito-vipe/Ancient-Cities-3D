@@ -35,6 +35,9 @@ N, STEP, X0, Y1 = 201, 10.0, -1000.0, 1000.0
 DEM = np.loadtxt(os.path.join(DATA, "babylon_10m_dem.asc"), skiprows=6)
 WATER_Z = 22.0
 CITY_WALL_CENTER = (-250.0, 350.0)   # ANNAHME, siehe city.json
+# Ischtar-Tor: Datensatz (-347,24 / 699,3) liegt im Umriss der Südburg. Verschoben vor die Südburg
+# an die Straßenachse (Prozessionsstraße), Südkante der Südburg bei y = 637 m.
+GATE_XY = (-310.0, 615.0)
 RIVER_X = -563.1
 
 
@@ -211,7 +214,7 @@ def build_structures():
     box("BAB_02_cella", cx, cy, hz(cx, cy) - 0.5, 40.0, 24.0, e["height_m"], e["azimuth_deg"], MATS[e["material_primary"]])
 
     # BAB_03 Ischtar-Tor: glasierte Türme mit Rosettenfries, Mittelteil
-    g = S["BAB_03"]; cx, cy = g["local_x_m"], g["local_y_m"]; az = g["azimuth_deg"]
+    g = S["BAB_03"]; cx, cy = GATE_XY; az = g["azimuth_deg"]
     L, W, H = g["length_m"], g["width_m"], g["height_m"]
     u = axis(az); v = np.array([-u[1], u[0]]); tw = 10.0
     rosette = bmesh.new(); gold = bmesh.new()
@@ -347,9 +350,12 @@ def make_world():
     bg.inputs[1].default_value = 0.35
 
 
+CAM_OVERRIDE = {"CAM_BAB_02_ISHTAR_GATE_PROCESSION": ((-300.0, 500.0, 38.0), (-310.0, 615.0, 38.0))}
+
+
 def build_cameras_and_sun():
     for c in J["camera_presets"]:
-        loc = Vector(c["location_local"]); tgt = Vector(c["target_local"])
+        loc, tgt = (Vector(x) for x in CAM_OVERRIDE.get(c["id"], (c["location_local"], c["target_local"])))
         cd = bpy.data.cameras.new(c["id"]); cd.lens = c["lens_mm"]
         ob = bpy.data.objects.new(c["id"], cd)
         bpy.context.collection.objects.link(ob)

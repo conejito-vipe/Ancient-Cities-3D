@@ -29,3 +29,8 @@ Glasurreliefs am Ischtar-Tor, Torbogen, Innenräume, Hofgliederung, Rampe am Ete
 - Zinnen: Höhe und Abstand (2 m breit, 5 m Raster, 1,6 m hoch) sind Annahmen.
 - Pigmentband auf Esagila: rotocker, 0,5 m, Farbe Annahme aus dem Datensatz (MAT_PLASTER_LIME, Pigmentbänder).
 - Konflikt im Datensatz: Ischtar-Tor (BAB_03) liegt im Umriss der Südburg (BAB_04). Modell übernimmt beide Koordinaten unverändert.
+
+## Entscheidung Ischtar-Tor (Stand 17.12.2026)
+- Datensatz: Ischtar-Tor (-347,24 / 699,3) liegt im Umriss der Südburg (Mitte -375,4 / 777, 280 × 190 m).
+- Modell: Tor vor die Südburg an die Straßenachse verschoben, Mitte (-310 / 615), Südkante der Südburg bei y = 637 m.
+- Die Datensatz-Koordinaten bleiben in diesem Dokument und in city.json erhalten. Verschiebung ist eine Annahme.

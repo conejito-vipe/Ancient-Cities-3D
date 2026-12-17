@@ -74,12 +74,16 @@
    "Das Gelände ist ein synthetisches 10-m-Raster, keine Vermessung."
   ],
   [
-   "Ishtar Gate lies inside the footprint of the Southern Palace in the data set; the gate is therefore hidden in close views.",
-   "Das Ischtar-Tor liegt im Datensatz innerhalb des Umrisses der Südburg; in Nahansichten ist das Tor deshalb verdeckt."
-  ],
-  [
    "Palms and poplars are procedural placeholders; glazed reliefs are rosette and band patterns, not animal figures.",
    "Palmen und Pappeln sind prozedurale Platzhalter; die Glasurreliefs zeigen Rosetten- und Bandmuster, keine Tierfiguren."
+  ],
+  [
+   "Ishtar Gate moved in front of the Southern Palace (x -310, y 615) to keep it visible; original data coordinates (-347, 699) lie inside the palace footprint.",
+   "Das Ischtar-Tor wurde vor die Südburg verschoben (x -310, y 615), damit es sichtbar ist; die Datensatz-Koordinaten (-347, 699) liegen im Umriss der Südburg."
   ]
+ ],
+ "banner": [
+  "Massing model with textures available: <a href=\"viewer/\">open the 3D viewer</a>. Details still in progress.",
+  "Massenmodell mit Texturen verfügbar: <a href=\"viewer/\">3D-Viewer öffnen</a>. Details noch in Arbeit."
  ]
 }
