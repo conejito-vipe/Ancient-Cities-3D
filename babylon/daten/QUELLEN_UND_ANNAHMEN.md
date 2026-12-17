@@ -34,3 +34,9 @@ Glasurreliefs am Ischtar-Tor, Torbogen, Innenräume, Hofgliederung, Rampe am Ete
 - Datensatz: Ischtar-Tor (-347,24 / 699,3) liegt im Umriss der Südburg (Mitte -375,4 / 777, 280 × 190 m).
 - Modell: Tor vor die Südburg an die Straßenachse verschoben, Mitte (-310 / 615), Südkante der Südburg bei y = 637 m.
 - Die Datensatz-Koordinaten bleiben in diesem Dokument und in city.json erhalten. Verschiebung ist eine Annahme.
+
+## Stufe B nachgezogen (17.12.2026)
+- Ischtar-Tor: Torspanne (45 m) quer zur Straße, Durchgang in Straßenrichtung. Azimut des Datensatzes (350) ist so als Längsachse der Torspanne nicht übernommen (Annahme).
+- Torbogen: Spitzbogen-Profil über 10 m lichte Weite, Scheitel 15 m. Form ist eine Annahme, kein Befund.
+- Südburg: zwei Innenmauern (je 5 m dick, 12 m hoch) teilen den Hof. Lage und Höhe sind Annahmen.
+- Rundgang im Viewer geprüft (headless, Chromium): Start, Gehen, keine JavaScript-Fehler.

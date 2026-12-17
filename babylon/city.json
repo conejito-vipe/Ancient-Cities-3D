@@ -10,17 +10,17 @@
   "Neubabylonisches Reich, ca. 605–562 v. Chr. (Nebukadnezar II.)"
  ],
  "summary": [
-  "Massing model with details and textures (stage B): terrain of the Euphrates plain, Etemenanki ziggurat with ramp, Esagila with crenellations and red pigment band, Ishtar Gate with glazed rosette friezes, Southern Palace, double city wall, Euphrates bridge, date palms and poplars. Walkable viewer in preparation.",
-  "Massenmodell mit Details und Texturen (Stufe B): Gelände der Euphratebene, Etemenanki mit Rampe, Esagila mit Zinnen und rotem Pigmentband, Ischtar-Tor mit glasierten Rosettenfriesen, Südburg, doppelte Stadtmauer, Euphrat-Brücke, Dattelpalmen und Pappeln. Begehbarer Viewer in Vorbereitung."
+  "Massing model with details, textures and a walkable viewer (stage B): Euphrates plain, Etemenanki ziggurat with ramp, Esagila with crenellations and red pigment band, Ishtar Gate with arched passage and glazed rosette friezes, Southern Palace with inner walls, double city wall, Euphrates bridge, date palms and poplars.",
+  "Massenmodell mit Details, Texturen und begehbarem Viewer (Stufe B): Euphratebene, Etemenanki mit Rampe, Esagila mit Zinnen und rotem Pigmentband, Ischtar-Tor mit Bogendurchgang und glasierten Rosettenfriesen, Südburg mit Innenmauern, doppelte Stadtmauer, Euphrat-Brücke, Dattelpalmen und Pappeln."
  ],
  "chips": [
   [
-   "Stage B: details, textures",
-   "Stufe B: Details, Texturen"
+   "Stage B: walkable viewer",
+   "Stufe B: begehbarer Viewer"
   ],
   [
-   "Viewer (preview)",
-   "Viewer (Vorschau)"
+   "Textures",
+   "Texturen"
   ],
   [
    "glTF + .blend",

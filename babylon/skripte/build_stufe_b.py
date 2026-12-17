@@ -214,7 +214,8 @@ def build_structures():
     box("BAB_02_cella", cx, cy, hz(cx, cy) - 0.5, 40.0, 24.0, e["height_m"], e["azimuth_deg"], MATS[e["material_primary"]])
 
     # BAB_03 Ischtar-Tor: glasierte Türme mit Rosettenfries, Mittelteil
-    g = S["BAB_03"]; cx, cy = GATE_XY; az = g["azimuth_deg"]
+    g = S["BAB_03"]; cx, cy = GATE_XY
+    az = g["azimuth_deg"] + 90   # Spannweite (45 m) quer zur Straße, Durchgang in Straßenrichtung (Datensatz: Azimut 350)
     L, W, H = g["length_m"], g["width_m"], g["height_m"]
     u = axis(az); v = np.array([-u[1], u[0]]); tw = 10.0
     rosette = bmesh.new(); gold = bmesh.new()
@@ -243,12 +244,37 @@ def build_structures():
         frieze(p, z_base, side * u, tw / 2, v, W)
     mesh_obj("BAB_03_rosetten", rosette, MATS[g["material_accent"]])
     mesh_obj("BAB_03_rosetten_gold", gold, MATS["RELIEF_GOLD"])
-    box("BAB_03_mitte", cx, cy, hz(cx, cy) - 0.5, L - 2 * tw, W, 16.0, az, MATS[g["material_accent"]])
+    # Mittelteil mit Durchgang: zwei Pfeiler, Bogen (Profil in u-z, über die Tiefe W extrudiert)
+    gz = hz(cx, cy) - 0.5
+    opening = 10.0            # lichte Weite des Durchgangs (entlang u)
+    pier = (L - 2 * tw - opening) / 2
+    for side in (-1, 1):
+        pp = np.array([cx, cy]) + side * (opening / 2 + pier / 2) * u
+        box(f"BAB_03_pfeiler{side}", pp[0], pp[1], gz, pier, W * 0.9, 16.0, az, MATS[g["material_accent"]])
+    arch_bm = bmesh.new()
+    arch = [(-5.0, 10.0), (-3.54, 13.54), (0.0, 15.0), (3.54, 13.54), (5.0, 10.0), (5.0, 16.0), (-5.0, 16.0)]
+    frame_pts = []
+    for a, z in arch:
+        frame_pts.append((a, z))
+    b0, b1 = -W * 0.45, W * 0.45
+    cc = np.array([cx, cy], float)
+    v0 = [arch_bm.verts.new(tuple(cc + a * u + b0 * v) + (z + gz,)) for a, z in frame_pts]
+    v1 = [arch_bm.verts.new(tuple(cc + a * u + b1 * v) + (z + gz,)) for a, z in frame_pts]
+    n_ = len(frame_pts)
+    arch_bm.faces.new(v0[::-1])
+    arch_bm.faces.new(v1)
+    for k in range(n_):
+        j = (k + 1) % n_
+        arch_bm.faces.new((v0[k], v0[j], v1[j], v1[k]))
+    mesh_obj("BAB_03_bogen", arch_bm, MATS[g["material_accent"]])
 
     # BAB_04 Südburg: Ringmauer mit Zinnen, Thronsaal-Block
     p = S["BAB_04"]; cx, cy = p["local_x_m"], p["local_y_m"]
     ring("BAB_04_mauer", cx, cy, p["length_m"], p["width_m"], 10.0, p["height_m"], p["azimuth_deg"], MATS[p["material_primary"]], seg=20.0, zinnen=True)
     box("BAB_04_thronsaal", cx, cy, hz(cx, cy) - 0.5, 60.0, 30.0, 16.0, p["azimuth_deg"], MATS[p["material_primary"]])
+    # zwei Innenmauern teilen die Anlage in Höfe (Abstand zum Thronsaal eingehalten)
+    for dx in (-45.0, 45.0):
+        box(f"BAB_04_innenmauer{dx:+.0f}", cx + dx, cy, hz(cx + dx, cy) - 0.5, 230.0, 5.0, 12.0, 0, MATS[p["material_primary"]])
 
     # BAB_05 Stadtbefestigung (Lage ANNAHME): innere Hauptmauer und äußere Vormauer, beide mit Zinnen
     w = S["BAB_05"]; cx, cy = CITY_WALL_CENTER
