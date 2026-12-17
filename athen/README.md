@@ -1,8 +1,9 @@
 # Athens (Athen)
 
-Status: in progress. Stage A (Gelände-Näherung, Akropolis, Unterstadt, Straßen als vereinfachte Volumen) gebaut; Viewer und Texturen folgen.
+Status: in progress. Stage B (Texturen, Details, Vegetation) gebaut; Viewer unter `viewer/` (Rundgang nicht im Headless-Test geprüft).
 
-Stage A build: `python3 athen/skripte/build_stufe_a.py build`, previews: `... render`.
+Builds: `python3 athen/skripte/build_stufe_b.py build` (dann `render`), Viewer: `python3 athen/skripte/build_viewer.py`.
+Stage A (`build_stufe_a.py`) bleibt als Vorstufe erhalten.
 
 All development of this city's model lives in this folder and is edited only here:
 
