@@ -1,0 +1,705 @@
+{
+  "meta": {
+    "title": "Antikes Babylon (Neubabylonisches Reich / Nebukadnezar II., ca. 605–562 v. Chr.) – 3D-Stadtmodell & Gesamtdatensatz (Ephesos-Standard)",
+    "epoch_focus": "Neubabylonisches Reich / Nebukadnezar II., ca. 605–562 v. Chr.",
+    "generated_date": "2026-12-05",
+    "description": "Vollständiger 3D-Datensatz für Antikes Babylon im Aufbau-Standard des Ephesos-Pakets (inkl. Glasur-Reliefs/Wandfassungen, Bauart, Ziegel-/Plattenmustern, Baustoffen, Gelände-Details, 10m-DEM-Metadaten, Praxis-Notizen und Prio-1–5-Quellen)."
+  },
+  "ephesus_3d_master": {
+    "project": "Antikes Babylon 3D-Stadtmodell Vollkompendium v3 (Bauwerke, Innen-/Detailmaße, Straßenachsen, PBR-Materialien, Licht & Kameras)",
+    "coordinate_system": {
+      "geographic": "WGS84 (EPSG:4326)",
+      "local_metric_origin": {
+        "name": "Babylon Zentralstadt / Heiligtum Esagila & Etemenanki-Zikkurat",
+        "lat": 32.5355,
+        "lon": 44.4275,
+        "elevation_m": 28.0,
+        "x_axis": "Ost (+X) / West (-X) in Metern",
+        "y_axis": "Nord (+Y) / Süd (-Y) in Metern",
+        "z_axis": "Höhe über Meeresspiegel (m ü. NN)"
+      }
+    },
+    "terrain_peaks": [
+      {
+        "name": "Etemenanki-Zikkurat (Stufenturm / Scheitelpunkt)",
+        "lat": 32.5364,
+        "lon": 44.4271,
+        "peak_elevation_m": 119.0,
+        "local_x_m": -37.54,
+        "local_y_m": 99.9
+      },
+      {
+        "name": "Südburg / Palast- & Terrassenhügel (Nebukadnezar II.)",
+        "lat": 32.5425,
+        "lon": 44.4235,
+        "peak_elevation_m": 44.0,
+        "local_x_m": -375.4,
+        "local_y_m": 777.0
+      },
+      {
+        "name": "Euphrat-Flussbett (Antikes Hauptbett / Ostarm)",
+        "lat": 32.537,
+        "lon": 44.4215,
+        "peak_elevation_m": 21.0,
+        "local_x_m": -563.1,
+        "local_y_m": 166.5
+      },
+      {
+        "name": "Mesopotamische Schwemmebene (Stadtgebiet Babylon)",
+        "lat": 32.5315,
+        "lon": 44.432,
+        "peak_elevation_m": 27.5,
+        "local_x_m": 422.32,
+        "local_y_m": -444.0
+      }
+    ],
+    "structures": [
+      {
+        "id": "BAB_01",
+        "name": "Etemenanki (Große Stufenzikkurat von Babylon)",
+        "zone": "Zentraler Tempelbezirk / Esagila-Areal",
+        "category": "Sakralbau / Zikkurat",
+        "lat": 32.5364,
+        "lon": 44.4271,
+        "elevation_m": 28.0,
+        "length_m": 91.5,
+        "width_m": 91.5,
+        "height_m": 91.0,
+        "azimuth_deg": 0,
+        "material_primary": "MAT_MUD_BRICK_BABYLON",
+        "material_accent": "MAT_GLAZED_BRICK_BABYLON",
+        "architectural_order": "Mesopotamische Stufenzikkurat (sieben gestufte Plattformen mit äußerer Doppeltreppenanlage & Gipfeltempel)",
+        "shape": "Quadratischer Sockel (ca. 91,5 x 91,5 m) mit gestuften Terrassen, Rampen-/Treppensystemen und bekrönendem Hochtempel",
+        "details": "Schräg gestellte Kanten/Ecken zur Himmelsrichtung; Kern aus Lehmziegeln mit gebranntem Ziegelmantel und Bitumen-/Kalkmörtel-Schutz.",
+        "local_x_m": -37.54,
+        "local_y_m": 99.9
+      },
+      {
+        "id": "BAB_02",
+        "name": "Esagila (Marduk-Tempelkomplex)",
+        "zone": "Südlich anschließend an Etemenanki",
+        "category": "Sakralbau / Tempelbezirk",
+        "lat": 32.535,
+        "lon": 44.4275,
+        "elevation_m": 28.0,
+        "length_m": 180.0,
+        "width_m": 140.0,
+        "height_m": 15.0,
+        "azimuth_deg": 0,
+        "material_primary": "MAT_MUD_BRICK_BABYLON",
+        "material_accent": "MAT_PLASTER_LIME_BABYLON",
+        "architectural_order": "Babylonische Hof- und Cella-Architektur mit dicken Lehmziegelmauern",
+        "shape": "Weitläufiger ummauerter Tempelbezirk mit Haupthöfen, Nebenräumen, Kultkammern und Vorhallen",
+        "details": "Wichtigstes religiöses Zentrum Babylons; weiß getünchte und farbig akzentuierte Hofmauern.",
+        "local_x_m": 0.0,
+        "local_y_m": -55.5
+      },
+      {
+        "id": "BAB_03",
+        "name": "Ischtar-Tor & Prozessionsstraße (Via Processionalis)",
+        "zone": "Nördlicher Zugang zum Palast- und Tempelbezirk",
+        "category": "Monumentaltor / Prozessionsweg",
+        "lat": 32.5418,
+        "lon": 44.4238,
+        "elevation_m": 29.0,
+        "length_m": 45.0,
+        "width_m": 26.0,
+        "height_m": 24.0,
+        "azimuth_deg": 350,
+        "material_primary": "MAT_GLAZED_BRICK_BABYLON",
+        "material_accent": "MAT_MUD_BRICK_BABYLON",
+        "architectural_order": "Neubabylonische Tor- und Bastionsarchitektur mit glasierter Ziegelverkleidung",
+        "shape": "Doppeltes Torwerk mit flankierenden Bastionstürmen und hochgezogenen Zinnen entlang der gepflasterten Prozessionsstraße",
+        "details": "Berühmt durch kobaltblaue glasierte Ziegel und Tierreliefs (Löwen, Stiere, Mischwesen/Mušḫuššu).",
+        "local_x_m": -347.24,
+        "local_y_m": 699.3
+      },
+      {
+        "id": "BAB_04",
+        "name": "Südburg, Palastbezirk & Terrassenanlagen",
+        "zone": "Nördlich des Tempelbezirks am Euphrat",
+        "category": "Palast / Residenz & Terrassen",
+        "lat": 32.5425,
+        "lon": 44.4235,
+        "elevation_m": 32.0,
+        "length_m": 280.0,
+        "width_m": 190.0,
+        "height_m": 22.0,
+        "azimuth_deg": 0,
+        "material_primary": "MAT_MUD_BRICK_BABYLON",
+        "material_accent": "MAT_GLAZED_BRICK_BABYLON",
+        "architectural_order": "Neubabylonischer Palastbau mit Hofgruppen, Thronsaal & Gewölbe-/Terrassenkonstruktionen",
+        "shape": "Befestigter Residenzkomplex aus mehreren Hofeinheiten, Thronsaaltrakt und erhöhten Terrassenstrukturen",
+        "details": "Kontrolliert die Prozessionsstraße und den Übergang zum Flussbereich.",
+        "local_x_m": -375.4,
+        "local_y_m": 777.0
+      },
+      {
+        "id": "BAB_05",
+        "name": "Doppelte Stadtbefestigung (Imgur-Enlil & Nimitti-Enlil)",
+        "zone": "Stadtumring von Babylon",
+        "category": "Festungsmauer / Stadtbefestigung",
+        "lat": 32.5465,
+        "lon": 44.425,
+        "elevation_m": 28.5,
+        "length_m": 1400.0,
+        "width_m": 1100.0,
+        "height_m": 16.0,
+        "azimuth_deg": 0,
+        "material_primary": "MAT_MUD_BRICK_BABYLON",
+        "material_accent": "MAT_FIRED_BRICK_BABYLON",
+        "architectural_order": "Mesopotamische Doppelmauer mit Wehrtürmen & vorgelagertem Graben",
+        "shape": "Mehrteiliger Mauerring mit innerer Hauptmauer, äußerer Vormauer, Bastionen und Toren",
+        "details": "So breit, dass oben Fahrbahnen/Streitwagenpassagen beschrieben wurden.",
+        "local_x_m": -234.62,
+        "local_y_m": 1221.0
+      },
+      {
+        "id": "BAB_06",
+        "name": "Euphrat-Brücke & Flusskai-Anlagen",
+        "zone": "Westlich der Paläste & Tempelbezirke",
+        "category": "Brücke & Wasserbau",
+        "lat": 32.537,
+        "lon": 44.4215,
+        "elevation_m": 24.0,
+        "length_m": 120.0,
+        "width_m": 14.0,
+        "height_m": 8.0,
+        "azimuth_deg": 90,
+        "material_primary": "MAT_FIRED_BRICK_BABYLON",
+        "material_accent": "MAT_EUPHRATES_WATER",
+        "architectural_order": "Babylonischer Brücken- und Uferbau mit stromlinienförmigen Pfeilern",
+        "shape": "Brückenverbindung mit gebrannten Ziegelpfeilern und Ufermauern über den Euphrat",
+        "details": "Verbindet Ost- und Westteil der Stadt; Kaimauern schützen vor Hochwasser.",
+        "local_x_m": -563.1,
+        "local_y_m": 166.5
+      }
+    ],
+    "detailed_substructures": {
+      "BAB_01": {
+        "building": "Etemenanki-Zikkurat",
+        "base_dimensions_m": [
+          91.5,
+          91.5
+        ],
+        "total_height_m": 91.0,
+        "stages_count": 7,
+        "modeling_notes": "Sieben abgetreppte Geschosse über quadratischem Grundriss mit zentraler und seitlicher Treppenführung zum oberen Heiligtum."
+      },
+      "BAB_03": {
+        "building": "Ischtar-Tor & Prozessionsstraße",
+        "gate_span_m": 45.0,
+        "facade_height_m": 24.0,
+        "glazed_relief_bands": true,
+        "modeling_notes": "Vorgelagerte Torbastionen mit blauer Glasur-Oberfläche, abgesetzten Reliefstreifen und gepflasterter Prozessionsstraße."
+      },
+      "BAB_04": {
+        "building": "Südburg & Palastterrassen",
+        "complex_dimensions_m": [
+          280.0,
+          190.0
+        ],
+        "modeling_notes": "Mehrere Höfe und massive Lehmziegel-Wände mit erhöhten Terrassenstufen und Zinnenbekrönung."
+      }
+    },
+    "road_axes": [
+      {
+        "id": "ROAD_PROCESSIONAL_WAY_BAB",
+        "name": "Prozessionsstraße (Ischtar-Tor -> Paläste -> Esagila/Etemenanki)",
+        "width_m": 18.0,
+        "material": "MAT_LIMESTONE_PAVING_BABYLON",
+        "waypoints_wgs84": [
+          [
+            32.5435,
+            44.4235,
+            29.0
+          ],
+          [
+            32.5418,
+            44.4238,
+            29.0
+          ],
+          [
+            32.5385,
+            44.4255,
+            28.5
+          ],
+          [
+            32.5355,
+            44.4275,
+            28.0
+          ]
+        ],
+        "waypoints_local": [
+          {
+            "x": -375.4,
+            "y": 888.0,
+            "z": 29.0,
+            "lat": 32.5435,
+            "lon": 44.4235
+          },
+          {
+            "x": -347.24,
+            "y": 699.3,
+            "z": 29.0,
+            "lat": 32.5418,
+            "lon": 44.4238
+          },
+          {
+            "x": -187.7,
+            "y": 333.0,
+            "z": 28.5,
+            "lat": 32.5385,
+            "lon": 44.4255
+          },
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 28.0,
+            "lat": 32.5355,
+            "lon": 44.4275
+          }
+        ]
+      },
+      {
+        "id": "ROAD_EUPHRATES_BRIDGE_AXIS_BAB",
+        "name": "Fluss- & Querachse über den Euphrat zum Zentralbezirk",
+        "width_m": 12.0,
+        "material": "MAT_FIRED_BRICK_BABYLON",
+        "waypoints_wgs84": [
+          [
+            32.537,
+            44.4198,
+            25.0
+          ],
+          [
+            32.537,
+            44.4215,
+            24.0
+          ],
+          [
+            32.5364,
+            44.4271,
+            28.0
+          ]
+        ],
+        "waypoints_local": [
+          {
+            "x": -722.64,
+            "y": 166.5,
+            "z": 25.0,
+            "lat": 32.537,
+            "lon": 44.4198
+          },
+          {
+            "x": -563.1,
+            "y": 166.5,
+            "z": 24.0,
+            "lat": 32.537,
+            "lon": 44.4215
+          },
+          {
+            "x": -37.54,
+            "y": 99.9,
+            "z": 28.0,
+            "lat": 32.5364,
+            "lon": 44.4271
+          }
+        ]
+      }
+    ],
+    "pbr_materials": [
+      {
+        "id": "MAT_MUD_BRICK_BABYLON",
+        "name": "Mesopotamischer Lehmziegel (Ocker-Sand / Luftgetrocknet)",
+        "usage": "Zikkurat-Kern, Esagila, Palastwände, Stadtbefestigung",
+        "base_color_hex": "#C8A478",
+        "base_color_rgb": [
+          0.784,
+          0.643,
+          0.471
+        ],
+        "roughness": 0.85,
+        "metallic": 0.0,
+        "subsurface_weight": 0.0,
+        "normal_notes": "Warmer Alluviallehm-Ton mit feinen Ziegel- und Mörtelfugen sowie leichter Erosion an Kanten."
+      },
+      {
+        "id": "MAT_GLAZED_BRICK_BABYLON",
+        "name": "Glasierte Ziegel (Kobaltblau / Türkis / Goldgelb – Ischtar-Tor)",
+        "usage": "Ischtar-Tor, Reliefbänder, repräsentative Palastfassaden",
+        "base_color_hex": "#1D4E89",
+        "base_color_rgb": [
+          0.114,
+          0.306,
+          0.537
+        ],
+        "roughness": 0.24,
+        "metallic": 0.0,
+        "subsurface_weight": 0.0,
+        "normal_notes": "Glänzende keramische Glasur über Ziegelreliefs mit blauer Grundfläche und goldenen/weißen Konturen."
+      },
+      {
+        "id": "MAT_FIRED_BRICK_BABYLON",
+        "name": "Gebrannter Ziegel mit Bitumen-/Kalkmörtel",
+        "usage": "Brückenpfeiler, Ufermauern, Entwässerungsrinnen, Sockelzonen",
+        "base_color_hex": "#9E563B",
+        "base_color_rgb": [
+          0.619,
+          0.337,
+          0.231
+        ],
+        "roughness": 0.74,
+        "metallic": 0.0,
+        "subsurface_weight": 0.0,
+        "normal_notes": "Rötlich-brauner gebrannter Tonziegel mit dunklen Bitumenfugen und Feuchtigkeitspatina in Flussnähe."
+      },
+      {
+        "id": "MAT_LIMESTONE_PAVING_BABYLON",
+        "name": "Kalkstein- & Ziegelpflaster der Prozessionsstraße",
+        "usage": "Prozessionsstraße, Tempelhöfe, Rampen",
+        "base_color_hex": "#D4C8B4",
+        "base_color_rgb": [
+          0.831,
+          0.784,
+          0.706
+        ],
+        "roughness": 0.66,
+        "metallic": 0.0,
+        "subsurface_weight": 0.0,
+        "normal_notes": "Großformatige Bodenplatten mit Fugenraster und leichter Abnutzung entlang der Prozessionsachse."
+      },
+      {
+        "id": "MAT_PLASTER_LIME_BABYLON",
+        "name": "Kalkputz & Polychrome Wandfassung",
+        "usage": "Innenräume, Tempelfassaden, Hofmauern",
+        "base_color_hex": "#E6DEC8",
+        "base_color_rgb": [
+          0.902,
+          0.871,
+          0.784
+        ],
+        "roughness": 0.68,
+        "metallic": 0.0,
+        "subsurface_weight": 0.02,
+        "normal_notes": "Heller Kalkputz mit feiner Körnung und Spuren roter/ockerfarbener Pigmentbänder."
+      },
+      {
+        "id": "MAT_EUPHRATES_WATER",
+        "name": "Euphrat-Flusswasser (Mesopotamien)",
+        "usage": "Euphrat-Lauf durch Babylon und Kanäle",
+        "base_color_hex": "#5A6552",
+        "base_color_rgb": [
+          0.353,
+          0.396,
+          0.322
+        ],
+        "roughness": 0.14,
+        "metallic": 0.0,
+        "subsurface_weight": 0.0,
+        "ior": 1.333,
+        "normal_notes": "Ruhiges bis leicht bewegtes Flusswasser mit leichten Strömungs- und Uferwellen."
+      }
+    ],
+    "lighting_presets": [
+      {
+        "id": "LIGHT_BAB_MORNING_EAST",
+        "name": "Mesopotamisches Morgenlicht über Zikkurat & Prozessionsstraße",
+        "time_of_day": "08:00 Uhr (ca. 32,54° N)",
+        "sun_elevation_deg": 32.0,
+        "sun_azimuth_deg": 105.0,
+        "color_temp_kelvin": 4700,
+        "sun_intensity_blender": 4.8,
+        "best_for": "Etemenanki-Stufen, Esagila, Ostfassaden"
+      },
+      {
+        "id": "LIGHT_BAB_GOLDEN_WEST",
+        "name": "Warmes Abendlicht über Euphrat, Palästen & Ischtar-Tor",
+        "time_of_day": "17:15 Uhr",
+        "sun_elevation_deg": 16.0,
+        "sun_azimuth_deg": 255.0,
+        "color_temp_kelvin": 3900,
+        "sun_intensity_blender": 4.0,
+        "best_for": "Ischtar-Tor-Glasur, Südburg, Euphrat-Ufer"
+      },
+      {
+        "id": "LIGHT_BAB_HIGH_SUN",
+        "name": "Klares Tageslicht über dem Stadtgebiet",
+        "time_of_day": "12:30 Uhr",
+        "sun_elevation_deg": 58.0,
+        "sun_azimuth_deg": 180.0,
+        "color_temp_kelvin": 5400,
+        "sun_intensity_blender": 5.3,
+        "best_for": "Gesamtübersicht über Tempelbezirk, Höfe und Straßenachsen"
+      }
+    ],
+    "camera_presets": [
+      {
+        "id": "CAM_BAB_01_ETEMENANKI_ESAGILA",
+        "name": "Kamera 01 – Etemenanki-Zikkurat & Esagila-Tempelbezirk",
+        "location_local": [
+          -160.0,
+          -140.0,
+          62.0
+        ],
+        "target_local": [
+          10.0,
+          60.0,
+          58.0
+        ],
+        "lens_mm": 28.0,
+        "description": "Blick auf die gestufte Zikkurat Etemenanki und den südlich anschließenden Esagila-Komplex."
+      },
+      {
+        "id": "CAM_BAB_02_ISHTAR_GATE_PROCESSION",
+        "name": "Kamera 02 – Ischtar-Tor & Prozessionsstraße",
+        "location_local": [
+          -335.0,
+          520.0,
+          38.0
+        ],
+        "target_local": [
+          -345.0,
+          700.0,
+          38.0
+        ],
+        "lens_mm": 32.0,
+        "description": "Ansicht entlang der Prozessionsstraße auf das glasierte Ischtar-Tor und den Palastbereich."
+      },
+      {
+        "id": "CAM_BAB_03_EUPHRATES_PALACE_OVERVIEW",
+        "name": "Kamera 03 – Euphrat-Achse, Südburg & Zikkurat im Überblick",
+        "location_local": [
+          -720.0,
+          260.0,
+          95.0
+        ],
+        "target_local": [
+          -120.0,
+          220.0,
+          48.0
+        ],
+        "lens_mm": 26.0,
+        "description": "Erhöhter Blick vom Flussbereich über Paläste, Prozessionsstraße und Zikkurat."
+      }
+    ],
+    "architectural_proportions": {
+      "column_orders": [
+        {
+          "order": "Mesopotamischer Pfeiler- & Ziegelwandbau (ohne klassische Säulenordnungen)",
+          "height_to_lower_diameter_ratio": "wand-/pfeilergebunden (Strebepfeiler & Pilastergliederung)",
+          "flutes": 0,
+          "entablature_height_ratio": "gestufte Zinnen-/Gesimsbänder ca. 1/5 bis 1/4 der Wandhöhe",
+          "locations_in_babylon": "Esagila-Höfe, Südburg-Trakte, Torbastionen"
+        }
+      ],
+      "street_furniture_props": [
+        {
+          "prop": "Relief-Tierfiguren (Löwen, Stiere, Mušḫuššu) an Ziegelwänden",
+          "dimensions_m": "Höhe ca. 1,2–2,2 m",
+          "placement": "Ischtar-Tor, Prozessionsstraßen-Wände"
+        },
+        {
+          "prop": "Stufen-Zinnen & Entwässerungsrinnen aus gebranntem Ziegel",
+          "dimensions_m": "variabel",
+          "placement": "Mauerkronen, Hofkanten, Straßenränder"
+        }
+      ]
+    },
+    "frescoes_and_wall_paintings": {
+      "overview": "In Babylon verbinden sich glasierte Ziegelreliefs (besonders am Ischtar-Tor und entlang der Prozessionsstraße) mit gekalkten und farbig akzentuierten Lehmziegelwänden in Tempeln und Palästen.",
+      "styles_and_techniques": [
+        {
+          "id": "BAB_GLAZE_01",
+          "name": "Glasierte Ziegelreliefs & Polychrome Wandfassungen",
+          "technique": "Geformte und glasierte Tonziegel-Module in kobaltblauer Glasur mit weißen, ockergelben und gelben Reliefkonturen sowie Kalkputzflächen",
+          "pigments": [
+            {
+              "name": "Kobalt-/Kupferblau (Glasur)",
+              "hex": "#1D4E89"
+            },
+            {
+              "name": "Gelbocker / Antimon-Gelb (Glasur/Pigment)",
+              "hex": "#D4A038"
+            },
+            {
+              "name": "Weißer Kalk-/Zinngrund",
+              "hex": "#EFECE4"
+            },
+            {
+              "name": "Eisenoxid-Rotbraun",
+              "hex": "#8F3D2E"
+            }
+          ],
+          "motifs": "Schreitende Löwen, Stiere, Drachen/Mischwesen, Rosetten- und Palmettenfriese",
+          "locations": "Ischtar-Tor, Prozessionsstraße, Palastfassaden",
+          "blender_shader_notes": "Kombination aus glänzendem Glasur-Shader (Roughness 0.20–0.28) für Reliefmodule und mattem Lehm-/Kalkputz (Roughness 0.72–0.85)."
+        }
+      ]
+    },
+    "mosaics": {
+      "overview": "Klassische Mosaik-Tesserae gehören in die spätere griechisch-römische Zeit; in Babylon übernehmen glasierte Ziegel-Kacheln, Kalksteinplatten und Kiesel-/Ziegelpflaster die flächige Muster- und Ornamentwirkung.",
+      "types": [
+        {
+          "id": "BAB_MOSAIC_01",
+          "name": "Modulares glasiertes Ziegel- und Pflastermuster",
+          "tessera_size_mm": "Ziegel-/Plattenmodule ca. 200–650 mm",
+          "materials": "Glasierte Tonziegel, gebrannte Ziegel und Kalksteinplatten",
+          "motifs": "Wiederholte Tierfriesbänder, geometrische Randleisten und gerasterte Straßen-/Hofplatten",
+          "locations": "Ischtar-Tor, Prozessionsstraße, Tempelhöfe"
+        }
+      ]
+    },
+    "construction_methods_bauart": {
+      "overview": "Neubabylonische Monumentalarchitektur basiert auf massiven Lehmziegel-Kernen und -Mauern, kombiniert mit gebrannten Ziegelverkleidungen, Bitumen-/Kalkmörtel, glasierten Ziegelfriesen und gestuften Zikkurat-Plattformen.",
+      "techniques": [
+        {
+          "name": "Lehmziegel-Mauerwerk mit gebranntem Ziegelmantel & Bitumen",
+          "description": "Luftgetrocknete Lehmziegel für den Kernbau, geschützt durch gebrannte Ziegelschalen sowie wasserabweisenden Bitumen- und Kalkmörtel in feuchten oder hoch beanspruchten Bereichen.",
+          "usage": "Etemenanki, Stadtbefestigung, Ufer- und Fundamentzonen"
+        },
+        {
+          "name": "Gestufte Zikkurat-Terrassen & Treppenrampen",
+          "description": "Mehrere übereinander gesetzte rechteckige Stufenplattformen mit äußeren Treppenläufen zum oberen Heiligtum.",
+          "usage": "Etemenanki-Zikkurat"
+        }
+      ]
+    },
+    "building_materials_baustoffe": [
+      {
+        "material": "Alluvialer Lehmziegel (Luftgetrocknet)",
+        "origin": "Euphrat-Schwemmland um Babylon",
+        "properties": "Massenbaustoff mit hoher thermischer Masse, gut formbar, witterungsempfindlich ohne Schutzschicht",
+        "use": "Zikkurat-Kerne, Palast- und Tempelmauern, Stadtmauern"
+      },
+      {
+        "material": "Gebrannter Tonziegel & Glasurziegel",
+        "origin": "Lokale Brennöfen im Raum Babylon",
+        "properties": "Hart, wasserbeständig (besonders gebrannt und glasiert), dekorativ",
+        "use": "Ischtar-Tor, Außenverkleidungen, Brücken, Entwässerung"
+      },
+      {
+        "material": "Bitumen & Kalkmörtel",
+        "origin": "Mesopotamische Bitumenquellen / Kalkvorkommen",
+        "properties": "Abdichtend und feuchtigkeitsabweisend",
+        "use": "Mörtelbett, Ufer- und Fundamentabdichtung"
+      },
+      {
+        "material": "Kalkstein & Zedernholz",
+        "origin": "Randzonen / Import (Libanon/Nordregion)",
+        "properties": "Kalkstein für Pflaster/Akzente; Zedernholz für Balken, Türen und Dachkonstruktionen",
+        "use": "Prozessionsstraße, Türstürze, Decken-/Dachbalken"
+      }
+    ],
+    "terrain_and_landscape_details": {
+      "geomorphology": "Flache mesopotamische Schwemmebene am Euphrat (ca. 24–32 m ü. NN) mit künstlich angelegten Tells/Plattformen für Zikkurat, Tempel und Paläste sowie dem Flusslauf im Westen.",
+      "hydrology_and_drainage": "Euphrat-Flusslauf, Stadtkanäle, Gräben entlang der Befestigungen sowie gebrannte Ziegel-Entwässerungsrinnen.",
+      "vegetation_and_ground_cover": "Dattelpalmen, Euphrat-Pappeln/Weiden und Ufervegetation entlang des Flusses und der Kanäle; offene Platz- und Straßenachsen in der Kernstadt.",
+      "heightmap_assets_note": "Zugehörige 10m-Höhendaten liegen als 'babylon_10m_dem.asc' und 'babylon_10m_heightmap_16bit.png' vor."
+    }
+  },
+  "dem_10m_metadata": {
+    "description": "Synthetisches/approximiertes 10m-Geländemodell für Antikes Babylon (Neubabylonisches Reich / Nebukadnezar II., ca. 605–562 v. Chr.) (lokales Raster + 16-bit Heightmap)",
+    "note": "Kein externer Original-GeoTIFF-Download erfolgt; direkt als .asc und 16-bit .png in demselben Verzeichnis nutzbar.",
+    "grid_shape_ny_nx": [
+      201,
+      201
+    ],
+    "step_m": 10.0,
+    "x_range_m": [
+      -1000.0,
+      1000.0
+    ],
+    "y_range_m": [
+      -1000.0,
+      1000.0
+    ],
+    "elevation_range_m": [
+      21.0,
+      119.0
+    ],
+    "water_level_reference_m": 22.0,
+    "blender_displacement_settings": {
+      "plane_size_x_m": 2000.0,
+      "plane_size_y_m": 2000.0,
+      "plane_center_xy_m": [
+        0.0,
+        0.0
+      ],
+      "displace_mid_level": 0.0,
+      "displace_strength_m": 98.0,
+      "base_z_offset_m": 21.0
+    }
+  },
+  "modeling_and_architecture_notes_markdown": "# Antikes Babylon 3D-Stadtmodell – Alle Hinweise & Hilfestellungen (Gesamtnotizen v4-Standard)\n\n## 1. Umgebung, Topografie & Vegetation (Environment)\n* **Euphrat-Schwemmebene & Tell-Erhebungen:** Babylon liegt in der flachen Schwemmebene am Euphrat (`ca. 21–32 m ü. NN`) mit künstlich erhöhten Podesten/Tells für Etemenanki, Esagila und die Paläste. Terrain sauber unter Sockel und Fundamente ziehen, damit keine Lücken entstehen.\n* **Flusslauf, Brücken & Kanäle:** Den Euphrat westlich der Kernstadt mit Ufermauern, Brückenpfeilern und Kanälen ausstatten; Wasserflächen exakt auf Flussniveau setzen.\n* **Mesopotamische Vegetation:** Dattelpalmen, Pappeln/Weiden und Ufergrün entlang des Flusses und der Kanäle platzieren; Prozessionsstraße und Tempelhöfe weitgehend offen und gepflastert halten.\n\n## 2. Lichtstimmung & Sonnenstand (ca. 32,54° N)\n* **Morgenlicht von Südost/Ost (`ca. 32°` Elevation, `105°` Azimut):** Betont die gestuften Terrassen von Etemenanki und den Esagila-Bezirk (`~4700 K`).\n* **Warmes Abendlicht über dem Euphrat (`ca. 16°` Elevation, `255°` Azimut):** Setzt warme Kontraste (`~3900 K`) an Ischtar-Tor, Palästen und Wasserflächen.\n\n## 3. Bauart, Baustoffe, Glasur-Reliefs & Flächenmuster\n* **Bauart:** Massive Lehmziegel-Kerne und -Mauern mit gebrannten Ziegelverkleidungen, Bitumen-/Kalkmörtel, glasierten Ziegelfriesen und siebenfach gestufter Zikkurat-Geometrie.\n* **Baustoffe:** Luftgetrocknete Lehmziegel, glasierte Tonziegel (Kobaltblau, Gelbocker, Weiß), gebrannte Ziegel, Bitumen/Kalkmörtel, Kalkstein und Zedernholz.\n* **Glasur-Reliefs & Flächenmuster:** Kobaltblaue glasierte Ziegelwände mit Relief-Tieren (Löwen, Stiere, Mischwesen) am Ischtar-Tor und entlang der Prozessionsstraße sowie gekalkte Lehmziegelwände und Plattenpflaster.\n\n## 4. Praxis-Tipps für den 3D-Aufbau\n* **Gestufte Zikkurat & Rampen:** Die sieben Stufen von Etemenanki als saubere gestapelte/abgetreppte Plattformen mit Treppenläufen aufbauen.\n* **Glasur- vs. Lehmziegel-Shader trennen:** Glänzende Glasurziegel des Ischtar-Tors klar von mattem Lehmziegel- und Putzwerk der übrigen Stadt absetzen.\n",
+  "source_research_prio_1_to_5": {
+    "PRIO_1_GELAENDE_DEM_UND_KUESTENLINIE": [
+      {
+        "gegenstand": "Topografie & Höhendaten Babylon / Euphrat-Ebene",
+        "fund": "OpenTopography (SRTM / Copernicus / ALOS-Referenzportal)",
+        "direktlink": "https://portal.opentopography.org/",
+        "dateiformat": "Web-Portal / Rasterdaten",
+        "aufloesung_massstab": "Regional / Schwemmland-Topografie (kein direkter GeoTIFF-Link in dieser Umgebung)",
+        "lizenz": "unbestätigt (Datensatz-Lizenz im Portal prüfen)",
+        "verlaesslichkeit": "mittel – Bekanntes Geodaten-Portal, ersetzt aber keinen direkten geprüften GeoTIFF-Download."
+      }
+    ],
+    "PRIO_2_PLAENE_UND_MASSE_DER_HAUPTBAUTEN": [
+      {
+        "gegenstand": "Architektur & Befunde Babylon",
+        "fund": "iDAI.objects / Arachne (Referenzdatenbank)",
+        "direktlink": "https://arachne.dainst.org/",
+        "dateiformat": "Web-Datenbank",
+        "aufloesung_massstab": "Objektabhängig",
+        "lizenz": "unbestätigt (Lizenz pro Medium prüfen)",
+        "verlaesslichkeit": "hoch – Wissenschaftliche Referenzdatenbank des DAI für archäologische Befunde und Objekte."
+      }
+    ],
+    "PRIO_3_KARTEN_UND_STADTPLAN": [
+      {
+        "gegenstand": "Grabungs- & Stadtplan-Kontext Babylon",
+        "fund": "iDAI.objects / Arachne",
+        "direktlink": "https://arachne.dainst.org/",
+        "dateiformat": "Web-Datenbank",
+        "aufloesung_massstab": "Objektabhängig",
+        "lizenz": "unbestätigt (Lizenz pro Medium prüfen)",
+        "verlaesslichkeit": "mittel – Liefert Literatur-/Objektnachweise, aber keinen direkten georeferenzierten GeoTIFF-Stadtplan."
+      }
+    ],
+    "PRIO_4_TEXTUREN_CC0_CC_BY": [
+      {
+        "gegenstand": "CC0-PBR-Texturen (Lehmziegel, Ziegel, Kalkstein, Wasser)",
+        "fund": "ambientCG",
+        "direktlink": "https://ambientcg.com/",
+        "dateiformat": "PBR-Maps (Color, Normal, Roughness, Displacement)",
+        "aufloesung_massstab": "Bis 2K–8K",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-PBR-Repositorium; Einzelpakete im Katalog auswählen."
+      },
+      {
+        "gegenstand": "CC0-PBR-Texturen",
+        "fund": "Poly Haven Textures",
+        "direktlink": "https://polyhaven.com/textures",
+        "dateiformat": "PBR-Maps",
+        "aufloesung_massstab": "Bis 8K+",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-PBR-Repositorium; Einzelpakete im Katalog auswählen."
+      }
+    ],
+    "PRIO_5_DETAILS_FUER_REALISMUS": [
+      {
+        "gegenstand": "CC0-Vegetation (Bäume / Palmen / Sträucher)",
+        "fund": "Poly Haven Models – Trees",
+        "direktlink": "https://polyhaven.com/models/nature/trees",
+        "dateiformat": "3D-Modelle",
+        "aufloesung_massstab": "Modellabhängig",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-3D-Baummodelle; genaue Arten im Katalog prüfen."
+      }
+    ],
+    "NICHT_GEFUNDEN_ODER_UNBESTAETIGT": [
+      "PRIO 1: Direkte verifizierte GeoTIFF-Downloads für Babylon.",
+      "PRIO 2 & 3: Vollständige georeferenzierte Bauaufnahmen/Einzelmaße aller 6 Bauten/Komplexe mit pauschal ausgewiesener CC-Lizenz."
+    ]
+  }
+}

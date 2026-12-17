@@ -6,57 +6,72 @@
   "Babylon"
  ],
  "period": [
-  "Neo-Babylonian, c. 605–562 BC (Nebuchadnezzar II)",
-  "Neubabylonisch, ca. 605–562 v. Chr. (Nebukadnezar II.)"
+  "Neo-Babylonian period, c. 605–562 BC (Nebuchadnezzar II)",
+  "Neubabylonisches Reich, ca. 605–562 v. Chr. (Nebukadnezar II.)"
  ],
  "summary": [
-  "Neo-Babylonian Babylon on the Euphrates with the ziggurat, temple, Ishtar Gate and city walls.",
-  "Das neubabylonische Babylon am Euphrat mit Zikkurat, Tempel, Ischtar-Tor und Stadtmauern."
+  "Massing model in progress (stage A): terrain of the Euphrates plain, Etemenanki ziggurat, Esagila, Ishtar Gate and processional way, Southern Palace, city wall, Euphrates bridge. Details, glazed reliefs and walkable viewer follow.",
+  "Massenmodell in Arbeit (Stufe A): Gelände der Euphratebene, Etemenanki-Zikkurat, Esagila, Ischtar-Tor und Prozessionsstraße, Südburg, Stadtmauer, Euphrat-Brücke. Details, Glasurreliefs und begehbarer Viewer folgen."
  ],
+ "chips": [
+  [
+   "Stage A: massing",
+   "Stufe A: Massenmodell"
+  ],
+  [
+   "Synthetic terrain",
+   "Synthetisches Gelände"
+  ],
+  [
+   "glTF + .blend",
+   "glTF + .blend"
+  ]
+ ],
+ "link": "babylon/",
  "structures": [
   [
    "BAB_01",
-   "Etemenanki",
-   "Etemenanki"
+   "Etemenanki (stepped ziggurat, stage A massing)",
+   "Etemenanki (Stufenzikkurat, Massenmodell Stufe A)"
   ],
   [
    "BAB_02",
-   "Esagila",
-   "Esagila"
+   "Esagila (temple precinct walls and cella)",
+   "Esagila (Tempelbezirk, Mauern und Cella)"
   ],
   [
    "BAB_03",
-   "Ishtar Gate and Processional Street",
-   "Ischtar-Tor und Prozessionsstraße"
+   "Ishtar Gate and processional way (towers, central block)",
+   "Ischtar-Tor und Prozessionsstraße (Türme, Mittelteil)"
   ],
   [
    "BAB_04",
-   "Southern Palace",
-   "Südburg"
+   "Southern Palace (ring wall, throne hall block)",
+   "Südburg (Ringmauer, Thronsaal-Block)"
   ],
   [
    "BAB_05",
-   "City walls",
-   "Stadtmauer"
+   "City walls (double ring, position assumed)",
+   "Stadtmauer (Doppelring, Lage angenommen)"
   ],
   [
    "BAB_06",
-   "Euphrates bridge",
-   "Euphrat-Brücke"
+   "Euphrates bridge (deck, piers)",
+   "Euphrat-Brücke (Fahrbahn, Pfeiler)"
   ]
  ],
  "notes": [
   [
-   "The DEM files are referenced in the data but were not delivered; the terrain is synthetic.",
-   "Die DEM-Dateien werden in den Daten referenziert, liegen aber nicht vor; das Gelände ist synthetisch."
+   "City wall coordinates in the data set lie north of the core; the modelled ring is an assumption.",
+   "Die Koordinaten der Stadtmauer im Datensatz liegen nördlich des Kerns; der modellierte Ring ist eine Annahme."
   ],
   [
-   "All dimensions are reconstructions; no verified plans are listed yet.",
-   "Alle Maße sind Rekonstruktionen; verifizierte Pläne sind bisher nicht aufgeführt."
+   "Southern Palace terrace: data gives 44 m peak, model uses 32 m terrace.",
+   "Südburg-Terrasse: Datensatz nennt 44 m Spitze, das Modell nutzt 32 m Terrasse."
   ],
   [
-   "The glazed reliefs of the Ishtar Gate are the largest single modelling item.",
-   "Die glasierten Reliefs des Ischtar-Tors sind der größte Einzelposten der Modellierung."
+   "Terrain is a synthetic 10 m grid, not a survey.",
+   "Das Gelände ist ein synthetisches 10-m-Raster, keine Vermessung."
   ]
  ]
 }

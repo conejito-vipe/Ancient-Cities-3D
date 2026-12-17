@@ -1,0 +1,21 @@
+# Babylon: Quellen und Annahmen (Stufe A)
+
+Stand: 17.12.2026
+
+## Datengrundlage
+- `babylon_alles_komplett_v5.json`: Projektdatensatz v5 (Bauwerke, Koordinaten, Materialien, Straßenachsen, Licht- und Kameravoreinstellungen). Maße und Koordinaten stammen aus dieser Datei und sind Rekonstruktionswerte, keine Vermessung.
+- Die Quellenliste der Datei (PRIO 1–5) enthält keine verifizierten Pläne oder GeoTIFFs. Die Lizenzen dort sind teils unbestätigt.
+
+## Gelände
+- `babylon_10m_dem.asc` und `babylon_10m_heightmap_16bit.png` sind synthetisch (`skripte/dem_synthetisch.py`). Kein Original-Raster. Höhen: Schwemmebene 27,5 m, Flussbett 21 m (bei x = -563,1), Südburg-Terrasse ca. 32 m.
+- Wasserspiegel 22 m.
+
+## Annahmen und Abweichungen in der Datensatz-JSON
+1. **Stadtmauer (BAB_05):** Die Koordinaten (-234,62 / 1221) liegen nördlich des Kerns, der Ring mit 1400 × 1100 m würde den Kern nicht umschließen. Im Modell liegt der Ring um (-250 / 350). Verlauf offen.
+2. **Südburg (BAB_04):** Gelände-Angabe 44 m (Peak), die Terrasse im Modell liegt bei 32 m. Ursache offen.
+3. **Etemenanki:** Datensatz-Angabe 119 m ist die Spitze (Basis 28 m + 91 m Höhe), nicht das Gelände.
+4. **Metadaten-Schlüssel:** Die JSON trägt intern noch den Schlüssel `ephesus_3d_master` (aus der Ephesos-Vorlage). Inhalt ist Babylon.
+5. **Achsen-Konvention:** `azimuth_deg` gilt als Richtung der Längsseite (L). Für Esagila und Südburg (Azimut 0) heißt das Nord-Süd.
+
+## Stufe A: nicht enthalten
+Glasurreliefs am Ischtar-Tor, Torbogen, Innenräume, Hofgliederung, Rampe am Etemenanki, Pflaster-Muster, Vegetation (Palmen, Pappeln), Mauertore, Viewer, Avatar.
