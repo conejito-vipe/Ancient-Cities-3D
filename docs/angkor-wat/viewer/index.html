@@ -27,14 +27,15 @@ button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(-
 </style>
 </head>
 <body>
-<canvas id="stage" aria-label="3D-Modell Angkor Wat, Stufe C"></canvas>
+<canvas id="stage" aria-label="3D-Modell Angkor Wat, Stufe D"></canvas>
 <div id="title" class="panel">
-  <h1>Angkor Wat · Stufe C</h1>
-  <p>Stufe C: Übersicht mit Details und Materialien. Rekonstruktion auf Basis der Projektdaten, keine Vermessung. Annahmen: <a href="../daten/QUELLEN_UND_ANNAHMEN.md">Quellen &amp; Annahmen</a>.</p>
+  <h1>Angkor Wat · Stufe D</h1>
+  <p>Stufe D: Übersicht mit Innenräumen (Gang der Galerie, Zelle des Heiligtums). Innenmaße sind Annahmen. Rekonstruktion auf Basis der Projektdaten, keine Vermessung. Annahmen: <a href="../daten/QUELLEN_UND_ANNAHMEN.md">Quellen &amp; Annahmen</a>.</p>
   <p>Reconstruction from project data, not a survey.</p>
 </div>
 <div id="opts" class="panel">
   <label><input type="checkbox" id="tTrees" checked> Bäume / Trees</label>
+  <label><input type="checkbox" id="tRoofs" checked> Dächer &amp; Decken / Roofs &amp; ceilings</label>
 </div>
 <nav id="views" class="panel" aria-label="Ansichten"></nav>
 <div id="loader"><p id="lmsg">Lade Modell … / Loading model …</p></div>
@@ -43,7 +44,7 @@ button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(-
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
-const VIEWS = {"Gesamt": {"label": "Gesamt / Overview", "p": [-420.0, 210.0, 340.0], "t": [20.0, 78.0, -0.0]}, "Zentrum": {"label": "Zentrum / Sanctuary", "p": [-200.0, 96.0, 170.0], "t": [0.0, 92.0, -0.0]}, "Westdamm": {"label": "Westdamm / Causeway", "p": [-360.0, 76.0, 18.0], "t": [-230.0, 72.0, -0.0]}};   // Positionen in glTF-Koordinaten (Y hoch), aus den Kameras der Datei
+const VIEWS = {"Gesamt": {"label": "Gesamt / Overview", "p": [-420.0, 210.0, 340.0], "t": [20.0, 78.0, -0.0]}, "Zentrum": {"label": "Zentrum / Sanctuary", "p": [-200.0, 96.0, 170.0], "t": [0.0, 92.0, -0.0]}, "Innen Galerie": {"label": "Innen: Galeriegang / Gallery", "p": [-30.0, 68.0, 84.5], "t": [-150.0, 68.0, 84.5]}, "Innen Zelle": {"label": "Innen: Zelle / Cella", "p": [-8.5, 80.2, -0.0], "t": [10.0, 80.2, -0.0]}, "Westdamm": {"label": "Westdamm / Causeway", "p": [-360.0, 76.0, 18.0], "t": [-230.0, 72.0, -0.0]}};   // Positionen in glTF-Koordinaten (Y hoch), aus den Kameras der Datei
 const canvas = document.getElementById("stage");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -66,7 +67,7 @@ const sun = new THREE.DirectionalLight(0xfff1dc, 2.2);   // Vormittagslicht: 48�
 sun.position.set(606, 743, 283);
 scene.add(sun);
 
-let trees = [];
+let trees = [], roofs = [];
 function resize() {
   const w = innerWidth, h = innerHeight;
   renderer.setSize(w, h, false);
@@ -100,6 +101,7 @@ for (const key of Object.keys(VIEWS)) {
   nav.appendChild(b);
 }
 document.getElementById("tTrees").addEventListener("change", e => { for (const t of trees) t.visible = e.target.checked; });
+document.getElementById("tRoofs").addEventListener("change", e => { for (const r of roofs) r.visible = e.target.checked; });
 
 // Modell laden: gzip + base64 (siehe build_viewer.py)
 async function load() {
@@ -110,10 +112,11 @@ async function load() {
     gltf.scene.traverse(o => {
       if (o.isLight) o.visible = false;                 // Lichter kommen aus der Szene oben
       if (o.name.startsWith("Baum_")) trees.push(o);
+      if (o.name.startsWith("Dach_") || o.name.startsWith("Decke_")) roofs.push(o);
       if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; }
     });
     scene.add(gltf.scene);
-    const start = (location.hash || "").slice(1);
+    const start = decodeURIComponent((location.hash || "").slice(1));
     goTo(VIEWS[start] ? start : Object.keys(VIEWS)[0], true);
     for (const b of nav.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.key === (VIEWS[start] ? start : Object.keys(VIEWS)[0])));
     document.getElementById("loader").classList.add("done");

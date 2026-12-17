@@ -1,4 +1,4 @@
-"""Baut den Angkor-Wat-Viewer: viewer/index.html und viewer/model.b64.txt (gzip + base64 der Stufe C).
+"""Baut den Angkor-Wat-Viewer: viewer/index.html und viewer/model.b64.txt (gzip + base64 der Stufe D).
 
 Aufruf: python3 skripte/build_viewer.py
 Kameras kommen aus daten/angkor_wat_daten_v5.json. Blender (x, y, z) wird nach glTF (x, z, -y) umgerechnet.
@@ -6,7 +6,7 @@ Kameras kommen aus daten/angkor_wat_daten_v5.json. Blender (x, y, z) wird nach g
 import base64, gzip, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
-GLB = os.path.join(ROOT, "modell", "angkor_wat_stufe_c.glb")
+GLB = os.path.join(ROOT, "modell", "angkor_wat_stufe_d.glb")
 TPL = os.path.join(ROOT, "viewer", "index.template.html")
 OUT_HTML = os.path.join(ROOT, "viewer", "index.html")
 OUT_B64 = os.path.join(ROOT, "viewer", "model.b64.txt")
@@ -19,6 +19,8 @@ cams = {c["id"]: c for c in J["camera_presets"]}
 VIEWS = {
     "Gesamt": {"label": "Gesamt / Overview", "p": gl([-420, -340, 210]), "t": gl([20, 0, 78])},
     "Zentrum": {"label": "Zentrum / Sanctuary", "p": gl([-200, -170, 96]), "t": gl([0, 0, 92])},
+    "Innen Galerie": {"label": "Innen: Galeriegang / Gallery", "p": gl([-30, -84.5, 68.0]), "t": gl([-150, -84.5, 68.0])},
+    "Innen Zelle": {"label": "Innen: Zelle / Cella", "p": gl([-8.5, 0.0, 80.2]), "t": gl([10.0, 0.0, 80.2])},
     "Westdamm": {"label": "Westdamm / Causeway", "p": gl(cams["CAM_AW_02_MOAT_CAUSEWAY_APPROACH"]["location_local"]),
                  "t": gl(cams["CAM_AW_02_MOAT_CAUSEWAY_APPROACH"]["target_local"])},
 }

@@ -51,8 +51,19 @@
 
 Die Texturen liegen als 512-px-Dateien in `modell/tex/`. Das Skript `prepare_textures.py` lädt die Originale neu und speichert den Zwischenstand unter `daten/texturen/_cache/` (nicht im Repo).
 
-## Nicht in Stufe C
-Echte Reliefmotive (Apsaras, Devatas, Friese), Innenräume, Treppen als Einzelstufen mit Profil, Stufe-2-Details an den Ecktürmen der Umfassung, Abgleich der Maße mit geprüften Quellen.
+## Stufe D: Innenräume (Annahmen, keine Quelle)
+Die Datei enthält keine Innenmaße. Die folgenden Maße sind frei gewählt und nicht belegt:
+- Äußere Galerie als begehbarer Gang: Außenwand 1,5 m, Gang 13 m breit, Innenwand 1,5 m, Durchgänge 4 m in der Mitte jeder Seite, Säulen im Gang alle 4,5 m (0,8 m stark).
+- Dach der Galerie (Gruppe `Dach_`, im Viewer ausblendbar).
+- Zelle im Hauptgeschoss des Heiligtums: Innenraum 20 x 20 m, Wände 2 m, Tür 2,5 m breit und 3,5 m hoch an der Westseite, Decke `Decke_Zelle` (im Viewer ausblendbar).
+
+## Korrektur
+Stufen B und C hatten drei Türme des Westgopura mit absoluten statt relativen Koordinaten. Sie standen über dem Heiligtum. Behoben in den Stufen B, C und D.
+
+## Nicht in Stufe D (offen)
+- Echte Reliefmotive (Apsaras, Devatas, Friese): Brauchen eine Bildquelle, deren Lizenz die Nutzung erlaubt. Die Reliefplatten sind weiterhin Platzhalter.
+- Innenräume aus Plänen: Grundrisse und Maße fehlen.
+- Stufe-2-Details an den Ecktürmen der Umfassung, Abgleich der Maße mit geprüften Quellen.
 
 ## German summary (Kurz)
 Stufe A: ebenes Gelände auf 65 m (das DEM der Datei ist nicht realistisch), Graben, Umfassung, Galerie, Zentralheiligtum, zwei Gopuras, Damm, Bibliotheken, Platzhalter-Bäume. Annahmen oben. Offen: Höhe des Zentralturms (143 vs. 130 m), Gelände, echte Pläne.

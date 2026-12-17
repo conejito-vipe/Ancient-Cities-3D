@@ -190,7 +190,8 @@ box("Gopura_W_Sued", gx0, gx1, gy0, -gate, GROUND, GROUND + s["height_m"], gpm)
 box("Gopura_W_Sturz", gx0, gx1, -gate, gate, GROUND + s["height_m"] - 4, GROUND + s["height_m"], gpm)  # ANNAHME Sturz
 for i, yy in enumerate([gy0 + 15, 0.0, gy1 - 15]):
     # ANNAHME: drei Türme (Datei) über dem Gopura, je 8 m, 8 m hoch
-    box(f"Gopura_W_Turm{i}", -11, 11, yy - 4, yy + 4, GROUND + s["height_m"], GROUND + s["height_m"] + 8, gpm)
+    gtx = (b3[0] + b3[1]) / 2   # Mitte des Westgopura (Fehler früherer Stufen: absolute Koordinaten)
+    box(f"Gopura_W_Turm{i}", gtx - 11, gtx + 11, yy - 4, yy + 4, GROUND + s["height_m"], GROUND + s["height_m"] + 8, gpm)
 
 # ------------------------------------------------------------------ Östlicher Gopura (AW_07)
 s = S["AW_07"]

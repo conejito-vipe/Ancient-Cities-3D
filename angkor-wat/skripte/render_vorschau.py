@@ -1,11 +1,11 @@
-"""Vorschau-Renderings. Aufruf: python3 skripte/render_vorschau.py -- [a|b|c] [SAMPLES]
-STUFE: a, b oder c (Standard c). Schreibt renderings/stufe_<x>_<ansicht>.png."""
+"""Vorschau-Renderings. Aufruf: python3 skripte/render_vorschau.py -- [a|b|c|d] [SAMPLES]
+STUFE: a, b, c oder d (Standard d). Schreibt renderings/stufe_<x>_<ansicht>.png."""
 import bpy, os, sys
 from mathutils import Vector
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 args = [a for a in sys.argv[sys.argv.index("--") + 1:]] if "--" in sys.argv else sys.argv[1:]
-STAGE = next((a for a in args if a in ("a", "b", "c")), "c")
+STAGE = next((a for a in args if a in ("a", "b", "c", "d")), "d")
 SAMPLES = next((int(a) for a in args if a.isdigit()), 24)
 BLEND = os.path.join(ROOT, "modell", f"angkor_wat_stufe_{STAGE}.blend")
 REND = os.path.join(ROOT, "renderings")

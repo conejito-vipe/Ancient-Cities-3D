@@ -10,8 +10,8 @@
   "Khmer-Reich, 12. Jh. n. Chr."
  ],
  "summary": [
-  "Khmer temple complex of Angkor Wat: stage C model with terrain, moat, enclosure, colonnaded galleries, relief panels, stepped sanctuary with 70° stairs and niches, gopuras, causeway with balustrades, CC0 textures, and a browser viewer.",
-  "Khmer-Tempelanlage Angkor Wat: Modellstufe C mit Gelände, Graben, Umfassung, Säulengalerien, Reliefplatten, gestuftem Heiligtum mit 70°-Treppen und Nischen, Gopuras, Damm mit Balustraden, CC0-Texturen und Browser-Viewer."
+  "Khmer temple complex of Angkor Wat: stage D model with terrain, moat, enclosure, a walkable colonnaded gallery, relief panels, a stepped sanctuary with an inner cella, 70° stairs, gopuras, causeway, CC0 textures, and a browser viewer.",
+  "Khmer-Tempelanlage Angkor Wat: Modellstufe D mit Gelände, Graben, Umfassung, begehbarem Säulengang, Reliefplatten, gestuftem Heiligtum mit innerer Zelle, 70°-Treppen, Gopuras, Damm, CC0-Texturen und Browser-Viewer."
  ],
  "structures": [],
  "notes": [
@@ -28,8 +28,12 @@
    "Lizenzen der aufgeführten Quellen sind unbestätigt."
   ],
   [
-   "Stage B uses flat terrain at 65 m; the synthetic DEM of the source file is not used. Assumptions: angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md.",
-   "Stufe B nutzt ebenes Gelände auf 65 m; das synthetische DEM der Quelldatei wird nicht verwendet. Annahmen: angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md."
+   "Stage D interiors (gallery corridor, cella) are assumptions without a source; no interior dimensions exist in the data file.",
+   "Die Innenräume der Stufe D (Galeriegang, Zelle) sind Annahmen ohne Quelle; die Datei enthält keine Innenmaße."
+  ],
+  [
+   "Real relief motifs are not included: they need a source with a licence that allows use.",
+   "Echte Reliefmotive fehlen: Sie brauchen eine Quelle mit passender Lizenz."
   ]
  ],
  "viewer": true
