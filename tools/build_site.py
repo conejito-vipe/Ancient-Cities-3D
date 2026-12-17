@@ -149,11 +149,38 @@ def overview(cities):
 <div style="color:var(--muted)">{tt(f["period"])}</div><p style="margin:0">{tt(f["summary"])}</p><ul class="chips">{chips}</ul>
 <a class="btn" href="{f["link"]}">{t("Open the 3D viewer →", "3D-Viewer öffnen →")}</a></div></section>
 <h2>{t("In progress", "In Arbeit")} ({len(wip)})</h2>
-<p class="lead" style="margin-top:-6px">{t("Planning stage: effort estimated and a research brief prepared. No 3D model yet.", "Planungsstand: Aufwand geschätzt und Rechercheauftrag vorbereitet. Noch kein 3D-Modell.")}</p>
+<p class="lead" style="margin-top:-6px">{t("Planning stage or first model stage built. Each area shows its status.", "Planungsstand oder erste Modellstufe gebaut. Jeder Bereich zeigt seinen Stand.")}</p>
 <div class="grid" style="margin-top:16px">{cards}</div>
 {sources_html()}
 <footer>{t("All models are reconstructions based on the listed data, not surveys. Source code and data:", "Alle Modelle sind Rekonstruktionen auf Basis der genannten Daten, keine Bauaufnahmen. Quellcode und Daten:")} <a href="{REPO_URL}">GitHub</a>.</footer></div>"""
     return page("Ancient Cities 3D", "Procedural 3D reconstructions of ancient cities: Ephesos (live) and eight more in progress.", body, 0)
+
+
+def has_viewer(slug):
+    return os.path.isfile(os.path.join(ROOT, slug, "viewer", "index.html"))
+
+
+def city_banner(c):
+    if has_viewer(c["slug"]):
+        return f'<div class="banner">{t("A first 3D model stage is built. Open the viewer below.", "Eine erste 3D-Modellstufe ist gebaut. Der Viewer ist unten verlinkt.")}</div>' \
+               f'<p style="margin-top:14px"><a class="btn" href="viewer/">{t("Open the 3D viewer →", "3D-Viewer öffnen →")}</a></p>'
+    return f'<div class="banner">{t("In progress: planning stage. There is no 3D model for this area yet.", "In Arbeit: Planungsstand. Für diesen Bereich gibt es noch kein 3D-Modell.")}</div>'
+
+
+def copy_city_viewers(cities):
+    """Each city's viewer/ (built index.html and model payload, no template) is published under docs/<slug>/viewer/."""
+    for c in cities:
+        src = os.path.join(ROOT, c["slug"], "viewer")
+        if not has_viewer(c["slug"]):
+            continue
+        dst = os.path.join(DOCS, c["slug"], "viewer")
+        shutil.rmtree(dst, ignore_errors=True)
+        os.makedirs(dst, exist_ok=True)
+        for name in os.listdir(src):
+            if name.endswith(".template.html") or name.startswith("."):
+                continue
+            path = os.path.join(src, name)
+            (shutil.copytree if os.path.isdir(path) else shutil.copyfile)(path, os.path.join(dst, name))
 
 
 def city_page(c):
@@ -167,7 +194,7 @@ def city_page(c):
     body = f"""<div class="wrap"><nav class="crumb"><a href="../">← {t("All cities", "Alle Städte")}</a></nav>
 <header class="top"><div><h1>{tt(c["name"])}</h1><p class="lead" style="margin-top:6px">{kind} · {tt(c["period"])}</p></div>
 <div style="display:flex;gap:10px;align-items:center">{status_pill(c["status"])}</div></header>
-<div class="banner">{t("In progress: planning stage. There is no 3D model for this area yet.", "In Arbeit: Planungsstand. Für diesen Bereich gibt es noch kein 3D-Modell.")}</div>
+{city_banner(c)}
 <p style="margin-top:18px">{tt(c["summary"])}</p>{struct}
 <h2>{t("Known data issues", "Bekannte Datenprobleme")}</h2><ul class="plain">{notes}</ul>
 <h2>{t("Next steps", "Nächste Schritte")}</h2><ol class="plain" style="padding-left:20px">
@@ -232,6 +259,7 @@ def main():
             os.remove(p)
     open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8").write(overview(cities))
     viewer()
+    copy_city_viewers(cities)
     for c in cities:
         if c["status"] == "live":
             continue

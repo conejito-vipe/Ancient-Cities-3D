@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Angkor Wat · 3D-Viewer</title>
+<style>
+:root{--bg:#f2f5f6;--fg:#14262d;--muted:#506770;--accent:#17697a;--panel:rgba(255,255,255,.93);--line:rgba(20,38,45,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1a1f;--fg:#e3eef1;--muted:#98acb4;--accent:#62bccb;--panel:rgba(21,35,41,.93);--line:rgba(227,238,241,.16)}}
+:root[data-theme=dark]{--bg:#0e1a1f;--fg:#e3eef1;--muted:#98acb4;--accent:#62bccb;--panel:rgba(21,35,41,.93);--line:rgba(227,238,241,.16)}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.panel{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#title{top:12px;left:12px;max-width:360px}
+#title h1{font-size:17px;margin:0}
+#title p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+#title a{color:var(--accent)}
+#opts{top:12px;right:12px;font-size:13px}
+#opts label{display:block;cursor:pointer}
+#views{bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:94vw}
+button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+#loader{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);transition:opacity .4s;z-index:5}
+#loader.done{opacity:0;pointer-events:none}
+#lmsg{color:var(--muted)}
+@media (max-width:640px){#title{max-width:calc(100vw - 24px)}#opts{top:auto;bottom:62px;right:12px}}
+</style>
+</head>
+<body>
+<canvas id="stage" aria-label="3D-Modell Angkor Wat, Stufe B"></canvas>
+<div id="title" class="panel">
+  <h1>Angkor Wat · Stufe B</h1>
+  <p>Übersichtsmodell mit mittlerem Detailgrad. Rekonstruktion auf Basis der Projektdaten, keine Vermessung. Annahmen: <a href="../daten/QUELLEN_UND_ANNAHMEN.md">Quellen &amp; Annahmen</a>.</p>
+  <p>Reconstruction from project data, not a survey.</p>
+</div>
+<div id="opts" class="panel">
+  <label><input type="checkbox" id="tTrees" checked> Bäume / Trees</label>
+</div>
+<nav id="views" class="panel" aria-label="Ansichten"></nav>
+<div id="loader"><p id="lmsg">Lade Modell … / Loading model …</p></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const VIEWS = __VIEWS__;   // Positionen in glTF-Koordinaten (Y hoch), aus den Kameras der Datei
+const canvas = document.getElementById("stage");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.95;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xa9bfd6);
+scene.fog = new THREE.Fog(0xa9bfd6, 1800, 7000);
+const camera = new THREE.PerspectiveCamera(45, 1, 1, 20000);
+const controls = new THREE.OrbitControls(camera, canvas);
+controls.enableDamping = true;
+controls.maxPolarAngle = Math.PI * 0.495;
+controls.minDistance = 20;
+controls.maxDistance = 5000;
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x665f50, 0.9));
+const sun = new THREE.DirectionalLight(0xfff1dc, 2.2);   // Vormittagslicht: 48° Höhe, 115° Azimut
+sun.position.set(606, 743, 283);
+scene.add(sun);
+
+let trees = [];
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+addEventListener("resize", resize); resize();
+
+// Ansicht wechseln: Kamera gleitet zur Zielposition
+let flight = null;
+function goTo(key, instant) {
+  const v = VIEWS[key]; if (!v) return;
+  const p = new THREE.Vector3(...v.p), t = new THREE.Vector3(...v.t);
+  if (instant) { camera.position.copy(p); controls.target.copy(t); controls.update(); return; }
+  flight = { t0: performance.now(), dur: 900, fromP: camera.position.clone(), toP: p, fromT: controls.target.clone(), toT: t };
+  for (const b of document.querySelectorAll("#views button")) b.setAttribute("aria-pressed", String(b.dataset.key === key));
+  location.hash = key;
+}
+function stepFlight(now) {
+  if (!flight) return;
+  const k = Math.min(1, (now - flight.t0) / flight.dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+  camera.position.lerpVectors(flight.fromP, flight.toP, e);
+  controls.target.lerpVectors(flight.fromT, flight.toT, e);
+  if (k >= 1) flight = null;
+}
+
+const nav = document.getElementById("views");
+for (const key of Object.keys(VIEWS)) {
+  const b = document.createElement("button");
+  b.type = "button"; b.dataset.key = key; b.textContent = VIEWS[key].label; b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", () => goTo(key, false));
+  nav.appendChild(b);
+}
+document.getElementById("tTrees").addEventListener("change", e => { for (const t of trees) t.visible = e.target.checked; });
+
+// Modell laden: gzip + base64 (siehe build_viewer.py)
+async function load() {
+  const b64 = (await (await fetch("model.b64.txt")).text()).trim();
+  const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+  const buf = await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  new THREE.GLTFLoader().parse(buf, "", gltf => {
+    gltf.scene.traverse(o => {
+      if (o.isLight) o.visible = false;                 // Lichter kommen aus der Szene oben
+      if (o.name.startsWith("Baum_")) trees.push(o);
+      if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; }
+    });
+    scene.add(gltf.scene);
+    const start = (location.hash || "").slice(1);
+    goTo(VIEWS[start] ? start : Object.keys(VIEWS)[0], true);
+    for (const b of nav.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.key === (VIEWS[start] ? start : Object.keys(VIEWS)[0])));
+    document.getElementById("loader").classList.add("done");
+  }, err => { document.getElementById("lmsg").textContent = "Fehler beim Laden / Load error: " + err; });
+}
+load().catch(err => { document.getElementById("lmsg").textContent = "Fehler beim Laden / Load error: " + err; });
+
+(function loop(now) {
+  requestAnimationFrame(loop);
+  stepFlight(now);
+  controls.update();
+  renderer.render(scene, camera);
+})(performance.now());
+</script>
+</body>
+</html>

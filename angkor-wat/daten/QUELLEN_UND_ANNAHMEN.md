@@ -24,8 +24,16 @@
 - Bäume: 320 Kugel-Platzhalter außerhalb des Grabens, nur Kulisse.
 - Licht: Sonne 48° Höhe, 115° Azimut, ca. 5300 K (aus der Datei).
 
-## Nicht in Stufe A
-Treppen (70°), Reliefs, Naga-Balustraden, Dvarapalas, Apsara-Nischen, PBR-Texturen (nur Grundfarben), Viewer.
+## Stufe B: zusätzliche Annahmen
+- Galerie-Säulen: 0,9 x 0,9 m, 11 m hoch, alle 4,5 m außen vor der Wand (1,5 m Abstand).
+- Dachring der Galerie mit 2 m Überstand, 0,8 m stark.
+- Treppen Zentralheiligtum: 70° (aus der Datei), Stufenhöhe 0,45 m, 6 m breit, an allen vier Seiten.
+- Gesimse an zwei Geschossen, Lotusknospen auf Hauptturm und Ecktürmen (Maße frei gewählt).
+- Dvarapalas: vier Figuren an den Enden der Westpassage, 0,7 x 0,7 x 2,0 m plus Kopf.
+- Naga-Balustraden: 2,5 m lang, 1,1 m hoch, alle 3 m, ±6,2 m zur Dammachse, nur westlich des Gopura.
+
+## Nicht in Stufe B
+Reliefs (Apsaras, Devatas, Friese), Apsara-Nischen, Innenräume, PBR-Texturen (nur Grundfarben aus der Datei), Stufe-2-Details an den Ecktürmen der Umfassung.
 
 ## German summary (Kurz)
 Stufe A: ebenes Gelände auf 65 m (das DEM der Datei ist nicht realistisch), Graben, Umfassung, Galerie, Zentralheiligtum, zwei Gopuras, Damm, Bibliotheken, Platzhalter-Bäume. Annahmen oben. Offen: Höhe des Zentralturms (143 vs. 130 m), Gelände, echte Pläne.

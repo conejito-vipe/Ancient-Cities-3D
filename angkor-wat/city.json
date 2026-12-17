@@ -10,8 +10,8 @@
   "Khmer-Reich, 12. Jh. n. Chr."
  ],
  "summary": [
-  "Khmer temple complex of Angkor Wat: stage A overview model (terrain, moat, enclosure, galleries, central sanctuary, gopuras, causeway). Details and viewer follow.",
-  "Khmer-Tempelanlage Angkor Wat: Übersichtsmodell Stufe A (Gelände, Graben, Umfassung, Galerien, Zentralheiligtum, Gopuras, Damm). Details und Viewer folgen."
+  "Khmer temple complex of Angkor Wat: stage B model (medium detail: terrain, moat, enclosure, galleries with colonnades, stepped sanctuary with 70° stairs, gopuras, causeway with balustrades) and a browser viewer.",
+  "Khmer-Tempelanlage Angkor Wat: Modellstufe B (mittlerer Detailgrad: Gelände, Graben, Umfassung, Galerien mit Säulen, gestuftes Heiligtum mit 70°-Treppen, Gopuras, Damm mit Balustraden) und Browser-Viewer."
  ],
  "structures": [],
  "notes": [
@@ -28,8 +28,8 @@
    "Lizenzen der aufgeführten Quellen sind unbestätigt."
   ],
   [
-   "Stage A uses flat terrain at 65 m; the synthetic DEM of the source file is not used. Assumptions: angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md.",
-   "Stufe A nutzt ebenes Gelände auf 65 m; das synthetische DEM der Quelldatei wird nicht verwendet. Annahmen: angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md."
+   "Stage B uses flat terrain at 65 m; the synthetic DEM of the source file is not used. Assumptions: angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md.",
+   "Stufe B nutzt ebenes Gelände auf 65 m; das synthetische DEM der Quelldatei wird nicht verwendet. Annahmen: angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md."
   ]
  ]
 }
