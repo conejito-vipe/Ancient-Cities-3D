@@ -243,14 +243,14 @@ addEventListener("resize", resize); resize();
 const btns = {}; let current = null, flight = null, hidden = [];
 const nav = $("views");
 $("bInfo").onclick = () => { const h = $("infoBox").hidden = !$("infoBox").hidden; $("bInfo").setAttribute("aria-expanded", String(!h));
-  if (!h && matchMedia("(max-width:760px)").matches && !nav.classList.contains("collapsed")) tgl.onclick(); };
+  if (!h && !nav.classList.contains("collapsed")) tgl.onclick(); };
 const tgl = document.createElement("button"); tgl.id = "bViews"; tgl.type = "button"; tgl.textContent = L("places") + " ▾";
 tgl.setAttribute("aria-expanded", "true");
 tgl.onclick = () => { const c = nav.classList.toggle("collapsed"); tgl.setAttribute("aria-expanded", String(!c)); tgl.textContent = L("places") + (c ? " ▴" : " ▾");
-  if (!c && matchMedia("(max-width:760px)").matches) { $("infoBox").hidden = true; $("bInfo").setAttribute("aria-expanded", "false"); } };
+  if (!c) { $("infoBox").hidden = true; $("bInfo").setAttribute("aria-expanded", "false"); } };
 nav.appendChild(tgl);
 const mobile = () => matchMedia("(max-width:760px)").matches;
-if (mobile()) { nav.classList.add("collapsed"); tgl.setAttribute("aria-expanded", "false"); tgl.textContent = L("places") + " ▴"; }
+{ nav.classList.add("collapsed"); tgl.setAttribute("aria-expanded", "false"); tgl.textContent = L("places") + " ▴"; }
 for (const [grp, items] of LIST) {
   const h = document.createElement("h2"); h.textContent = grp; nav.appendChild(h); navGroups.push([h, grp]);
   for (const [key, label] of items) {
