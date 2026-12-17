@@ -156,12 +156,13 @@ def overview(cities):
     return page("Ancient Cities 3D", "Procedural 3D reconstructions of ancient cities: Ephesos (live) and eight more in progress.", body, 0)
 
 
-def has_viewer(slug):
-    return os.path.isfile(os.path.join(ROOT, slug, "viewer", "index.html"))
+def has_viewer(c):
+    """Opt-in: a city publishes its viewer only with "viewer": true in its city.json and a built viewer/index.html."""
+    return c.get("viewer") is True and os.path.isfile(os.path.join(ROOT, c["slug"], "viewer", "index.html"))
 
 
 def city_banner(c):
-    if has_viewer(c["slug"]):
+    if has_viewer(c):
         return f'<div class="banner">{t("A first 3D model stage is built. Open the viewer below.", "Eine erste 3D-Modellstufe ist gebaut. Der Viewer ist unten verlinkt.")}</div>' \
                f'<p style="margin-top:14px"><a class="btn" href="viewer/">{t("Open the 3D viewer →", "3D-Viewer öffnen →")}</a></p>'
     return f'<div class="banner">{t("In progress: planning stage. There is no 3D model for this area yet.", "In Arbeit: Planungsstand. Für diesen Bereich gibt es noch kein 3D-Modell.")}</div>'
@@ -171,7 +172,7 @@ def copy_city_viewers(cities):
     """Each city's viewer/ (built index.html and model payload, no template) is published under docs/<slug>/viewer/."""
     for c in cities:
         src = os.path.join(ROOT, c["slug"], "viewer")
-        if not has_viewer(c["slug"]):
+        if not has_viewer(c):
             continue
         dst = os.path.join(DOCS, c["slug"], "viewer")
         shutil.rmtree(dst, ignore_errors=True)

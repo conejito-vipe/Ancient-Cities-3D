@@ -31,5 +31,6 @@
    "Stage B uses flat terrain at 65 m; the synthetic DEM of the source file is not used. Assumptions: angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md.",
    "Stufe B nutzt ebenes Gelände auf 65 m; das synthetische DEM der Quelldatei wird nicht verwendet. Annahmen: angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md."
   ]
- ]
+ ],
+ "viewer": true
 }
