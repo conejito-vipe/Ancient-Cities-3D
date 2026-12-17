@@ -232,7 +232,7 @@ def add_details():
     dk.box(x + p, y + q, b, 6.0, 0.4, 9.0, az)                    # Khazneh-Portal (Platzhalter)
     x, y, az = -1143.41, 888.0, 135
     b = ground(x, y); p, q = rot(0, -3.1, az)
-    dk.box(x + p, y + q, b, 7.0, 0.4, 9.0, az)                    # Ad-Deir-Portal
+    dk.box(x + p, y + q, b, 4.0, 0.4, 8.0, az)                    # Ad-Deir-Tür 4 x 8 m (ermakvagus, Wikipedia 8 m)
     x, y, az = -249.82, 77.7, 0
     b = ground(x, y)
     dk.box(x, y - 8.0, b + 3.0, 7.0, 0.4, 9.0, az)                # Qasr-Cella-Eingang
@@ -258,10 +258,9 @@ def add_details():
     x, y, az = -249.82, 77.7, 0
     b = ground(x, y)
     qc = Mesh()
-    for i in range(4):
-        pp = -9.0 + i * 6.0
-        qc.box(x + pp, y - 14.0, b + 16.7, 2.0, 2.0, 0.6, 0)         # Kapitell (Korinthisch vereinfacht)
-    qc.box(x, y, b + 22.3, 26.6, 26.6, 0.5, 0)                       # Stuckband
+    for pp in (-9.72, -4.0, 4.0, 9.72):
+        qc.box(x + pp, y - 14.8, b + 16.7, 2.0, 2.0, 0.6, 0)         # Kapitell (korinthisch vereinfacht)
+    qc.box(x, y, b + 22.3, 28.5, 28.2, 0.5, 0)                       # Stuckband
     qc.build("PET_Qasr_Detail", "putz")
 
     # Temenos-Tor (Hadrianstor), dreibogig. Lage laut Petra-Behörde: vor dem westlichen Eingang des Tempels (Qasr al-Bint).
@@ -378,9 +377,9 @@ def add_reliefs():
     # Qasr al-Bint: Gebälkfries und Eckpilaster
     x, y, az = -249.82, 77.7, 0
     b = ground(x, y)
-    rl.box(x, y - 16.2, b + 19.3, 26.0, 0.6, 0.8, 0)                 # Fries
-    for cx in (-13.0, 13.0):
-        for cy in (-13.0, 13.0):
+    rl.box(x, y - 14.1, b + 19.3, 27.9, 0.6, 0.8, 0)                 # Fries
+    for cx in (-13.95, 13.95):
+        for cy in (-13.81, 13.81):
             rl.box(x + cx, y + cy, b + 3.0, 1.0, 1.0, 19.0, 0)     # Eckpilaster
     # Königsgräber: Pilaster-Fries und Giebel (je Fassade eine Giebel-Platte)
     x0, y0, az = 393.95, 111.0, 270
@@ -395,6 +394,22 @@ def add_reliefs():
         pp, qq = rot(off, 9.2, az)
         rl.box(x + pp, y + qq, b + 6.0, 2.6, 0.5, 3.0, az)          # Nische
     rl.build("PET_Reliefs_Gliederung", "putz")
+
+    # Khazneh-Figuren (Madain Project): Dioskuren beidseits des Eingangs, Isis-Tyche an der Tholos,
+    # Amazonen und Victorien beidseits der Tholos. Form und Größe sind Platzhalter (Konfidenz C).
+    fg = Mesh()
+    x, y, az = 682.21, -699.3, 315
+    b = ground(x, y)
+    for u in (-4.5, 4.5):                                            # Dioskuren
+        p, q = rot(u, -3.6, az)
+        fg.box(x + p, y + q, b, 1.6, 1.2, 1.0, az)                   # Sockel
+        fg.cyl(x + p, y + q, b + 1.0, 0.5, 3.2, n=10)                 # Figur
+    p, q = rot(0, -7.4, az)
+    fg.cyl(x + p, y + q, b + 29.5, 0.5, 3.0, n=10)                    # Isis-Tyche vor der Tholos
+    for u in (-6.5, -11.0, 6.5, 11.0):                               # Amazonen und Victorien
+        p, q = rot(u, -3.6, az)
+        fg.cyl(x + p, y + q, b + 29.5, 0.45, 2.8, n=10)
+    fg.build("PET_01_Figuren", "sandstein")
 
 
 # ------------------------------------------------------------ Szene
@@ -434,7 +449,7 @@ def build_scene():
     p, q = rot(0, -3.0, az)                                          # Tholos vor die Fassade
     d.cyl(x + p, y + q, b + 47.0, 7.0, 7.0, n=18)                    # Tholos
     d.cyl(x + p, y + q, b + 54.0, 8.0, 0.8, n=18)
-    d.cyl(x + p, y + q, b + 55.0, 4.5, 4.0, n=16, cone=True)          # Urne (Höhe ca. 9 m über Tholos)
+    d.cyl(x + p, y + q, b + 55.0, 1.5, 3.0, n=16, cone=True)          # Urne 2-3 m (ermakvagus, Konfidenz C; v5 9 m unbelegt)
     d.build("PET_03_AdDeir", "sandstein")
 
     # PET_02 Theater: 45 Reihen, Stufe 0,55 m, Radius 12 bis 43,5 m (v5 85 x 65 m, Maße unbelegt)
@@ -458,11 +473,11 @@ def build_scene():
     b = ground(x, y)
     q_ = Mesh()
     q_.box(x, y, b, 32.0, 32.0, 3.0, az)                             # Podium
-    q_.box(x, y, b + 3.0, 26.0, 26.0, 20.0, az)                      # Cella
-    for i in range(4):                                              # vier Säulen der Vorhalle (Platzhalter)
-        p = -9.0 + i * 6.0
-        q_.cyl(x + p, y - 14.0, b + 3.0, 0.9, 14.0, n=12)
-    q_.box(x, y - 14.5, b + 17.0, 24.0, 1.4, 1.2, az)                 # Gebälk Vorhalle
+    q_.box(x, y, b + 3.0, 27.90, 27.62, 20.0, az)                    # Bau 27,90 x 27,62 m, 23 m hoch (Tashman 2023, S. 160)
+    COLS_Q = (-9.72, -4.0, 4.0, 9.72)                               # Joche 5,72 / 8 / 5,72 m (Tashman 2023, S. 160)
+    for p in COLS_Q:
+        q_.cyl(x + p, y - 14.8, b + 3.0, 0.9, 14.0, n=12)
+    q_.box(x, y - 14.8, b + 17.0, 22.0, 1.4, 1.2, az)                 # Gebälk Vorhalle
     q_.build("PET_04_QasrAlBint", "pflaster")
 
     # PET_05 Kolonnadenstraße: Polyline Theater -> Zentrum -> Qasr; 120 Säulen (60 je Seite), Fahrbahn 6 m + Gehwege

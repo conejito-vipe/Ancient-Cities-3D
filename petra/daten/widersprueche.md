@@ -29,3 +29,8 @@ Stand: 17.12.2026. Jede Zeile nennt Quelle und Vorschlag.
 | 23 | Gelände am Tor | flach, freistehend | Copernicus-DEM 30 m: Talboden um 874 m, ±60 m E-W nahezu flach; Felsen nur ca. +9 m im Norden. Das 30-m-Raster bildet Schluchtwände nicht ab. | Felsrahmen nur aus Fotos oder Vermessung; nicht erfunden |
 | 24 | Temenos-Tor Maße | 4 × 22 × 13,5 m (Platzhalter) | ca. 17 m hoch, dreibogig, Seitentürme (WHE); keine Breite und Bogenmaße in den Quellen | 17 m als Höhe übernehmen |
 | 25 | Temenos-Tor, Umsetzung 17.12.2026 | - | Nach Petra-Behörde (maßgeblich, Nutzer-Vorgabe): westlich vor dem Tempel bei (-283, 78). Höhe 17 m (WHE). Breite 14 m Platzhalter. | Umgesetzt, Breite offen |
+| 26 | Qasr al-Bint Grundriss | 32 × 32 m | Tashman 2023: 27,90 × 27,62 m (S. 160), dazu 32 × 32 m (S. 158, Anm. 24) | Umgesetzt: Bau 27,90 × 27,62 m auf Podium 32 × 32 m (Deutung als Podium ist Annahme) |
+| 27 | Qasr al-Bint Säulenjoche | gleichmäßig | 5,72 / 8 / 5,72 m (Tashman 2023) | umgesetzt |
+| 28 | Ad-Deir Urne | 9 m | 2–3 m (ermakvagus, Konfidenz C) | 3 m umgesetzt, Quelle schwach |
+| 29 | Ad-Deir Tür | 7 × 9 m (Platzhalter) | 4 × 8 m (ermakvagus; 8 m auch Wikipedia) | umgesetzt |
+| 30 | Khazneh Figuren | keine | Dioskuren unten, Isis-Tyche, Amazonen, Victorien oben (Madain) | als Platzhalter-Figuren umgesetzt, Maße offen |
