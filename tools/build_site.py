@@ -150,8 +150,8 @@ def sources_html():
 
 def overview(cities):
     live = [c for c in cities if c["status"] == "live"]
-    wip = [c for c in cities if c["status"] != "live"]
-    f = live[0]
+    f = live[0]                                    # featured city (Ephesos); further live cities appear as cards
+    wip = [c for c in cities if c is not f]
     chips = "".join(f"<li>{tt(c)}</li>" for c in f["chips"])
     cards = "".join(
         f"""<div class="card"><div class="row"><h3><a class="stretch" href="{c["slug"]}/">{tt(c["name"])}</a></h3>{status_pill(c["status"], c["slug"])}</div>
@@ -281,8 +281,9 @@ def main():
     open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8").write(overview(cities))
     viewer()
     copy_city_viewers(cities)
+    featured = next(c for c in cities if c["status"] == "live")
     for c in cities:
-        if c["status"] == "live":
+        if c is featured:                           # its page is the viewer under docs/<slug>/
             continue
         d = os.path.join(DOCS, c["slug"])
         os.makedirs(d, exist_ok=True)
