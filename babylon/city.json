@@ -84,11 +84,15 @@
   [
    "City wall ring is placed so that its north side runs through the Ishtar Gate (north edge at y = 615, centre -250/65). The gate is a passage in the wall, as the processional way requires. Position is an assumption; the data set coordinates (-234/1221) lie north of the gate.",
    "Die Stadtmauer ist so gelegt, dass ihre Nordseite durch das Ischtar-Tor läuft (Nordkante y = 615, Mitte -250/65). Das Tor ist ein Durchgang in der Mauer, wie es die Prozessionsstraße verlangt. Die Lage ist eine Annahme; die Datensatz-Koordinaten (-234/1221) liegen nördlich des Tors."
+  ],
+  [
+   "Sources and assumptions are logged in babylon/daten/QUELLEN_UND_ANNAHMEN.md (wall position, processional reliefs, DEM).",
+   "Quellen und Annahmen stehen in babylon/daten/QUELLEN_UND_ANNAHMEN.md (Stadtmauer-Lage, Prozessionsreliefs, DEM)."
   ]
  ],
  "banner": [
-  "Massing model with textures available: <a href=\"viewer/\">open the 3D viewer</a>. Details still in progress.",
-  "Massenmodell mit Texturen verfügbar: <a href=\"viewer/\">3D-Viewer öffnen</a>. Details noch in Arbeit."
+  "Stage C: massing model with textures and walkable viewer (<a href=\"viewer/\">open the 3D viewer</a>). Details still in progress. <a href=\"../\">Back to all cities</a>.",
+  "Stufe C: Massenmodell mit Texturen und begehbarem Viewer (<a href=\"viewer/\">3D-Viewer öffnen</a>). Details noch in Arbeit. <a href=\"../\">Zurück zur Übersicht</a>."
  ],
  "viewer": true
 }
