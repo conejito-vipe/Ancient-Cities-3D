@@ -181,6 +181,25 @@ def merge_objects():
         obs[0].name = ("Stadtmauer_" if pre == "CAR_06" else "") + f"{pre}_{mn}" + ("_Dach" if dach else "")   # Mauer-Schalter im Viewer
     print("zusammengefasst:", n0, "->", len(C_K.objects))
 
+
+def ering(name, cx, cy, a_in, b_in, a_out, b_out, z0, h, material, az_deg=0.0, seg=96):
+    """Elliptischer Ring (Halbachsen innen a_in/b_in, außen a_out/b_out), Unterkante z0, Höhe h, gedreht um az_deg."""
+    import bpy
+    ca, sa = math.cos(math.radians(az_deg)), math.sin(math.radians(az_deg))
+    v, f = [], []
+    for k in range(seg):
+        t = 2 * math.pi * k / seg
+        for a, b in ((a_in, b_in), (a_out, b_out)):
+            px, py = a * math.cos(t), b * math.sin(t)
+            for z in (z0, z0 + h):
+                v.append((cx + px * ca - py * sa, cy + px * sa + py * ca, z))
+    for k in range(seg):
+        i, j = 4 * k, 4 * ((k + 1) % seg)
+        f += [(i + 1, j + 1, j + 3, i + 3), (i, i + 2, j + 2, j), (i, j, j + 1, i + 1), (i + 2, i + 3, j + 3, j + 2)]
+    me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.update()
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+    return add(name, me, material)
+
 def segment(name, p, q, width, thick, material):
     L = math.hypot(q[0] - p[0], q[1] - p[1])
     ang = math.degrees(math.atan2(q[1] - p[1], q[0] - p[0]))

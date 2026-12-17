@@ -156,6 +156,26 @@ for k in range(steps):
 box("CAR_04_Scaenae", cx, cy + r_out + 2, z0, 40, 10, 14, s["azimuth_deg"], SAND)
 for k in range(8):
     cyl(f"CAR_04_Saeule_{k}", cx - 18 + k * 5.2, cy + r_out + 9, z0, 0.6, 12, MARB, 12)
+
+# ------------------------------------------------------------------ Amphitheater (eigener Bau, nicht im Datensatz)
+# Lage 36.856336 N, 10.314921 E und Außenachsen 156 x 128 m (Wikipedia "List of Roman amphitheatres"; Außenmaße auch AMVPPC);
+# Arena 64,66 x 36,70 m, Podium 2,5 m, 54 Joche (Wikipedia "Carthage amphitheatre"); drei Arkadengeschosse (AMVPPC).
+# Annahmen: Höhe 30 m (3 x 10 m), Hauptachse Ost-West, Cavea in 8 Ringen.
+AX, AY = -746.4, 357.8; az0 = hz(AX, AY)
+A_OUT, B_OUT, A_AR, B_AR, H_AM = 78.0, 64.0, 32.33, 18.35, 30.0
+box("CAR_04_Amphi_Arena", AX, AY, az0 - 0.3, 2 * A_AR, 2 * B_AR, 0.3, 0, mat("MAT_TERRAIN"))   # Arenaboden (rechteckig unter der Ellipse)
+L.ering("CAR_04_Amphi_Podium", AX, AY, A_AR, B_AR, A_AR + 1.0, B_AR + 1.0, az0, 2.5, SAND)
+for k in range(8):                                                   # Cavea: 8 Ringe, nach außen ansteigend
+    f0, f1 = k / 8, (k + 1) / 8
+    ai, bi = A_AR + 1 + (A_OUT - 4 - A_AR - 1) * f0, B_AR + 1 + (B_OUT - 4 - B_AR - 1) * f0
+    ao, bo = A_AR + 1 + (A_OUT - 4 - A_AR - 1) * f1, B_AR + 1 + (B_OUT - 4 - B_AR - 1) * f1
+    L.ering(f"CAR_04_Amphi_Cavea_{k}", AX, AY, ai, bi, ao, bo, az0, 2.5 + (H_AM - 4.5) * f1, SAND)
+L.ering("CAR_04_Amphi_Fassade", AX, AY, A_OUT - 4, B_OUT - 4, A_OUT, B_OUT, az0, H_AM, SAND)
+for k in range(54):                                                  # 54 Joche: Pfeilervorlagen an der Fassade
+    t = 2 * math.pi * k / 54
+    box(f"CAR_04_Amphi_Pfeiler_{k}", AX + (A_OUT + 0.4) * math.cos(t), AY + (B_OUT + 0.4) * math.sin(t), az0, 1.6, 0.8, H_AM,
+        math.degrees(math.atan2(A_OUT * math.sin(t), B_OUT * math.cos(t))) + 90, MARB)
+print("Amphitheater: 156 x 128 m, Arena 64,7 x 36,7 m, 54 Joche (Höhe 30 m angenommen)")
 print("CAR_04: Cavea offen (kein Innenraum), Bühnenwand")
 
 # ------------------------------------------------------------------ CAR_05 Tophet: Hofhäuser mit Räumen, Brunnen
@@ -270,6 +290,7 @@ hx, hy = S["CAR_02"]["local_x_m"], S["CAR_02"]["local_y_m"]
 dx0, dy0 = tf.w(0, -39); dx1, dy1 = tf.w(0, -25)
 VIEWS = [(cid, loc, tgt) for cid, loc, tgt, lens, inn in CAMS] + [
     ("HAFEN", [hx + 260, hy - 260, 130], [hx, hy, 0]),
+    ("AMPHI", [AX + 150, AY - 150, hz(AX, AY) + 90], [AX, AY, hz(AX, AY)]),
     ("TEMPELTUER", [dx0, dy0, top + 2.5], [dx1, dy1, top + 2.0]),
     ("STELE", [sx, sy - 2.2, sz + 1.0], [sx, sy, sz + 0.5])]
 with open(os.path.join(L.ROOT, "modell", "ansichten_stufe_c.json"), "w") as fh:

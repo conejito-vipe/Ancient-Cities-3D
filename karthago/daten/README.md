@@ -35,10 +35,13 @@ Research package `recherche/` (ZIP `karthago_recherche`, status 05.12.2026, over
 | CAR_02 harbour position | 329.6 / −732.6 m | 133.9 / −823.7 m (36.8456504 N, 10.3248036 E); the terrain there is 0.1 m, i.e. today's circular lagoon | Pleiades 836358555 "Carthage military harbor" (CC BY 3.0), read by the user on 17.12.2026 | B |
 | CAR_04 theatre position | −516.6 / 77.7 m | 554.2 / 525.1 m (36.8578491 N, 10.3295222 E), terrain 39.5 m | Pleiades 158203459 "Roman theater at Carthage" (CC BY 3.0) | B |
 | CAR_03 Baths position | 757.1 / 188.7 m | 1051.4 / 135.0 m (36.854321 N, 10.335104 E), terrain 1.8 m, on the coast | Wikipedia "Baths of Antoninus" (coordinates) | C |
+| Amphitheatre (new, not in the data set) | – | at −746.4 / 357.8 m (36.856336 N, 10.314921 E); outer axes 156 × 128 m; arena 64.66 × 36.70 m; podium 2.5 m; 54 bays; three arcade storeys | Wikipedia "List of Roman amphitheatres" and "Carthage amphitheatre"; AMVPPC (patrimoinedetunisie.com.tn) for the outer size and three storeys | C (arena C/D: no cited source on Wikipedia) |
 | CAR_02 Cothon basin radius | 150 m | 160 m (from about 8 ha) | Beulé, cited by Fantar 1993, p. 128 (via Wikipedia) | C |
 | CAR_02 basin depth | none (basin filled) | 3.7 m below the model sea plane, cut into the terrain | Goiran et al. 2025, p. 114 (3.2–3.7 m, reconstructed) | C |
 | CAR_02 shipsheds | 24 | 30 on the island + 140 on the edge | Ennabli 1992, p. 7 (island, measured); Beschaouch 1993, Lancel 2000 (edge, reconstructed) | B/C |
 | CAR_02 quay blocks | 64 blocks 14 × 12 × 3.5 m | continuous ring quay, texture with blocks 2.30 × 0.77 m | Ennabli 1992, p. 2 (2.30 × 2.20 × 0.75 m, measured) | B |
+
+Amphitheatre assumed: height 30 m (3 × 10 m), major axis east–west, cavea as 8 rising rings, bays as pilasters without openings.
 
 Harbour details still assumed: island radius 70 m, shipshed size 6 × 20 m, quay width 12 m and top at 3 m, rectangular harbour not modelled (the 520 × 340 m slab of the data set was removed because it filled the basin). The model sea plane is the present sea level; the ancient level was about 0.5–1 m lower (Goiran 2025, Ennabli 1992), not modelled.
 

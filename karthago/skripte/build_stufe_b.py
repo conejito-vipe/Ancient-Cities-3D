@@ -156,6 +156,25 @@ def decal(name, cx, cy, z0, w, d, h, material):
         uv.data[lp.index].uv = ((v.x - (cx - w / 2)) / w, (v.z - z0) / h)
     return ob
 
+
+def ering(name, cx, cy, a_in, b_in, a_out, b_out, z0, h, material, az_deg=0.0, seg=96):
+    """Elliptischer Ring (Halbachsen innen a_in/b_in, außen a_out/b_out), Unterkante z0, Höhe h, gedreht um az_deg."""
+    import bpy
+    ca, sa = math.cos(math.radians(az_deg)), math.sin(math.radians(az_deg))
+    v, f = [], []
+    for k in range(seg):
+        t = 2 * math.pi * k / seg
+        for a, b in ((a_in, b_in), (a_out, b_out)):
+            px, py = a * math.cos(t), b * math.sin(t)
+            for z in (z0, z0 + h):
+                v.append((cx + px * ca - py * sa, cy + px * sa + py * ca, z))
+    for k in range(seg):
+        i, j = 4 * k, 4 * ((k + 1) % seg)
+        f += [(i + 1, j + 1, j + 3, i + 3), (i, i + 2, j + 2, j), (i, j, j + 1, i + 1), (i + 2, i + 3, j + 3, j + 2)]
+    me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.update()
+    bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+    return add(name, me, material)
+
 def segment(name, p, q, width, thick, material):
     L = math.hypot(q[0] - p[0], q[1] - p[1])
     ang = math.degrees(math.atan2(q[1] - p[1], q[0] - p[0]))
@@ -240,6 +259,26 @@ box("CAR_04_Scaenae", cx, cy + r_out + 2, z0, 40, 10, 14, s["azimuth_deg"], SAND
 for k in range(8):
     cyl(f"CAR_04_Saeule_{k}", cx - 18 + k * 5.2, cy + r_out + 9, z0, 0.6, 12, MARB, 12)
 print("CAR_04: Cavea in 5 Stufen (Zylinder, vereinfacht), Bühnenwand mit Säulen")
+# ------------------------------------------------------------------ Amphitheater (eigener Bau, nicht im Datensatz)
+# Lage 36.856336 N, 10.314921 E und Außenachsen 156 x 128 m (Wikipedia "List of Roman amphitheatres"; Außenmaße auch AMVPPC);
+# Arena 64,66 x 36,70 m, Podium 2,5 m, 54 Joche (Wikipedia "Carthage amphitheatre"); drei Arkadengeschosse (AMVPPC).
+# Annahmen: Höhe 30 m (3 x 10 m), Hauptachse Ost-West, Cavea in 8 Ringen.
+AX, AY = -746.4, 357.8; az0 = hz(AX, AY)
+A_OUT, B_OUT, A_AR, B_AR, H_AM = 78.0, 64.0, 32.33, 18.35, 30.0
+box("CAR_04_Amphi_Arena", AX, AY, az0 - 0.3, 2 * A_AR, 2 * B_AR, 0.3, 0, mat("TERRAIN"))   # Arenaboden (rechteckig unter der Ellipse)
+ering("CAR_04_Amphi_Podium", AX, AY, A_AR, B_AR, A_AR + 1.0, B_AR + 1.0, az0, 2.5, SAND)
+for k in range(8):                                                   # Cavea: 8 Ringe, nach außen ansteigend
+    f0, f1 = k / 8, (k + 1) / 8
+    ai, bi = A_AR + 1 + (A_OUT - 4 - A_AR - 1) * f0, B_AR + 1 + (B_OUT - 4 - B_AR - 1) * f0
+    ao, bo = A_AR + 1 + (A_OUT - 4 - A_AR - 1) * f1, B_AR + 1 + (B_OUT - 4 - B_AR - 1) * f1
+    ering(f"CAR_04_Amphi_Cavea_{k}", AX, AY, ai, bi, ao, bo, az0, 2.5 + (H_AM - 4.5) * f1, SAND)
+ering("CAR_04_Amphi_Fassade", AX, AY, A_OUT - 4, B_OUT - 4, A_OUT, B_OUT, az0, H_AM, SAND)
+for k in range(54):                                                  # 54 Joche: Pfeilervorlagen an der Fassade
+    t = 2 * math.pi * k / 54
+    box(f"CAR_04_Amphi_Pfeiler_{k}", AX + (A_OUT + 0.4) * math.cos(t), AY + (B_OUT + 0.4) * math.sin(t), az0, 1.6, 0.8, H_AM,
+        math.degrees(math.atan2(A_OUT * math.sin(t), B_OUT * math.cos(t))) + 90, MARB)
+print("Amphitheater: 156 x 128 m, Arena 64,7 x 36,7 m, 54 Joche (Höhe 30 m angenommen)")
+
 
 # ------------------------------------------------------------------ CAR_05 Tophet und Wohnviertel
 s = S["CAR_05"]; cx, cy = s["local_x_m"], s["local_y_m"]; z0 = hz(cx, cy)

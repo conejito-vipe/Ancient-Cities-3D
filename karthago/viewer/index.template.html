@@ -136,7 +136,7 @@ body.walk #geo{bottom:46px}
 const VIEWS = __VIEWS__;
 const LIST = [
   ["Übersicht", [["Gesamtstadt", "Gesamtstadt und Meer"], ["Byrsa", "Byrsa und Häfen"]]],
-  ["Bauwerke", [["Hafen", "Kriegshafen (Cothon)"], ["Thermen", "Thermen und Küste"], ["Tempel", "Eshmun-Tempel, Eingang mit Stelen"], ["Stele", "Tophet, Stele AO 23538"]]],
+  ["Bauwerke", [["Hafen", "Kriegshafen (Cothon)"], ["Thermen", "Thermen und Küste"], ["Amphitheater", "Amphitheater"], ["Tempel", "Eshmun-Tempel, Eingang mit Stelen"], ["Stele", "Tophet, Stele AO 23538"]]],
   ["Innenräume", [["ThermenInnen", "Thermen, innen"], ["TempelInnen", "Eshmun-Tempel, Cella"], ["Hofhaus", "Hofhaus im Wohnviertel"]]]
 ];
 // Blockout-Körper, die nahe Ansichten verdecken würden
@@ -167,7 +167,7 @@ const TX = {
     places: "Places", loading: "Loading model", unpack: "Unpacking model …", build: "Building scene …", terrain: "Preparing terrain …", failed: "The model could not be loaded.", broken: "The model is damaged or unreadable.",
     cam: "Camera", tgt: "Target", look: "Heading", east: "East", north: "North", height: "Height", tilt: "Tilt", copy: "Copy position", copied: "Copied", pos: "Position:", dirs: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] }
 };
-const EN_LIST = { "Übersicht": "Overview", "Bauwerke": "Structures", "Innenräume": "Interiors", "Gesamtstadt": "Whole city and sea", "Byrsa": "Byrsa and harbours", "Hafen": "Military harbour (Cothon)", "Thermen": "Baths and coast", "Tempel": "Temple of Eshmun, entrance with stelae", "Stele": "Tophet, stele AO 23538", "ThermenInnen": "Baths, interior", "TempelInnen": "Temple of Eshmun, cella", "Hofhaus": "Courtyard house" };
+const EN_LIST = { "Übersicht": "Overview", "Bauwerke": "Structures", "Innenräume": "Interiors", "Gesamtstadt": "Whole city and sea", "Byrsa": "Byrsa and harbours", "Hafen": "Military harbour (Cothon)", "Thermen": "Baths and coast", "Amphitheater": "Amphitheatre", "Tempel": "Temple of Eshmun, entrance with stelae", "Stele": "Tophet, stele AO 23538", "ThermenInnen": "Baths, interior", "TempelInnen": "Temple of Eshmun, cella", "Hofhaus": "Courtyard house" };
 let LANG = document.documentElement.getAttribute("data-lang") === "de" ? "de" : "en";
 const L = k => TX[LANG][k];
 let lmsgFn = () => "", hintKey = "hintOrbit", persThird = true, navLabels = [], navGroups = [];

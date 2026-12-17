@@ -10,8 +10,8 @@
   "Punische und römische Zeit"
  ],
  "summary": [
-  "Carthage, stage C: walkable 3D model on Copernicus terrain with the Byrsa and the Eshmun temple, the circular military harbour (radius 160 m, 30 + 140 shipsheds), the Antonine Baths with interiors, theatre, Tophet with relief stelae from the Louvre, and the residential quarter.",
-  "Karthago, Stufe C: begehbares 3D-Modell auf Copernicus-Gelände mit Byrsa und Eshmun-Tempel, dem kreisrunden Kriegshafen (Radius 160 m, 30 + 140 Schiffshäuser), den Antoninus-Thermen mit Innenräumen, Theater, Tophet mit Reliefstelen aus dem Louvre und Wohnviertel."
+  "Carthage, stage C: walkable 3D model on Copernicus terrain with the Byrsa and the Eshmun temple, the circular military harbour (radius 160 m, 30 + 140 shipsheds), the Antonine Baths with interiors, theatre, amphitheatre (156 × 128 m), Tophet with relief stelae from the Louvre, and the residential quarter.",
+  "Karthago, Stufe C: begehbares 3D-Modell auf Copernicus-Gelände mit Byrsa und Eshmun-Tempel, dem kreisrunden Kriegshafen (Radius 160 m, 30 + 140 Schiffshäuser), den Antoninus-Thermen mit Innenräumen, Theater, Amphitheater (156 × 128 m), Tophet mit Reliefstelen aus dem Louvre und Wohnviertel."
  ],
  "structures": [
   [
@@ -55,8 +55,8 @@
    "Bilder: Stelen Louvre AO 23538 und AO 23981, Fotos Shonagon (CC0); Steintextur nach einem Foto von Carole Raddato (CC BY-SA 4.0). Übrige Texturen prozedural."
   ],
   [
-   "Assumptions: wall course, 200 m street grid, island radius, shipshed size, interiors and furniture, relief placement and size. Open: amphitheatre (position and 156 × 128 m known, not yet modelled), Byrsa height (the 62 m of the data set is not supported).",
-   "Annahmen: Mauerverlauf, 200-m-Straßenraster, Inselradius, Größe der Schiffshäuser, Innenräume und Möbel, Lage und Größe der Reliefs. Offen: Amphitheater (Lage und 156 × 128 m bekannt, noch nicht modelliert), Byrsa-Höhe (die 62 m der Datei sind nicht belegt)."
+   "Assumptions: wall course, 200 m street grid, island radius, shipshed size, interiors and furniture, relief placement and size, amphitheatre height (30 m) and orientation. Open: Byrsa height (the 62 m of the data set is not supported).",
+   "Annahmen: Mauerverlauf, 200-m-Straßenraster, Inselradius, Größe der Schiffshäuser, Innenräume und Möbel, Lage und Größe der Reliefs, Höhe (30 m) und Ausrichtung des Amphitheaters. Offen: Byrsa-Höhe (die 62 m der Datei sind nicht belegt)."
   ],
   [
    "<a href=\"viewer/\">Open the 3D viewer</a>. <a href=\"../\">Back to all cities</a>.",

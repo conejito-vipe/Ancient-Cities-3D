@@ -16,6 +16,7 @@ LABELS = [
     ("CAM_CAR_01_BYRSA_TO_HARBORS", "Byrsa", "Übersicht", "Byrsa und Häfen", "Byrsa and harbours"),
     ("HAFEN", "Hafen", "Bauwerke", "Kriegshafen (Cothon)", "Military harbour (Cothon)"),
     ("CAM_CAR_02_THERMAE_AND_COAST", "Thermen", "Bauwerke", "Thermen und Küste", "Baths and coast"),
+    ("AMPHI", "Amphitheater", "Bauwerke", "Amphitheater", "Amphitheatre"),
     ("TEMPELTUER", "Tempel", "Bauwerke", "Eshmun-Tempel, Eingang mit Stelen", "Temple of Eshmun, entrance with stelae"),
     ("STELE", "Stele", "Bauwerke", "Tophet, Stele AO 23538", "Tophet, stele AO 23538"),
     ("CAM_C_THERMEN_INNEN", "ThermenInnen", "Innenräume", "Thermen, innen", "Baths, interior"),
