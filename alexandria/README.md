@@ -37,3 +37,23 @@ Placing the viewer into the project site (`docs/alexandria/`) needs a change in 
 
 - Bau: `skripte/build_stufe_d.py` → `modell/alexandria_stufe_d.blend` / `.glb`, Renderings in `renderings/stufe_d/`.
 - Neu gegenüber C: Caesareum mit Obelisken, Timonium, Gymnasion, Paneion. Viewer nutzt Stufe D.
+
+## Stufe E (aktuell)
+
+- Bau: `skripte/build_stufe_e.py` → `modell/alexandria_stufe_e.blend` / `.glb`, Renderings in `renderings/stufe_e/`.
+- Texturen: `skripte/import_cc0_textures.py <Ordner mit ambientCG-Sets>` (Lizenz: `daten/texturen/LIZENZ.md`).
+- Viewer: `python3 skripte/build_viewer.py` (nutzt Stufe E).
+
+## Stand gegenüber dem Ephesos-Standard (17.12.2026)
+
+| Punkt | Ephesos | Alexandria |
+|---|---|---|
+| Bauwerke | ca. 30 | 24 nach Quelle (Strabon) plus Stadtmauer mit 2 Toren |
+| Gelände | DEM | Copernicus GLO-30 (echt) |
+| Texturen | CC0-Fotosets | CC0-Fotosets (ambientCG) |
+| Wohnhäuser | 4 Typen | 4 Typen |
+| Innenräume | Celsus, Odeon | Serapeion, Caesareum, Museion-Oikos |
+| Straßenmobiliar, Statuen | ja | Laternen, Statuen, Säulen an der Kanobos-Straße |
+| Rundgang mit Avatar | ja | ja |
+| Rücklink, Telefon-Layout | ja | ja (Headless geprüft) |
+| Offen | Test auf echten Geräten | Test auf echten Geräten; viele Maße angenommen (siehe `daten/quellen.md`) |

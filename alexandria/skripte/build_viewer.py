@@ -18,7 +18,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VIEW = os.path.join(HERE, "..", "viewer")
-GLB = os.path.join(HERE, "..", "modell", "alexandria_stufe_d.glb")
+GLB = os.path.join(HERE, "..", "modell", "alexandria_stufe_e.glb")
 TEMPLATE = os.path.join(VIEW, "index.template.html")
 
 # Ansichten in lokalen Metern (x Ost, y Nord, z Höhe). Umrechnung für glTF/three.js: (x, z, -y).
@@ -32,10 +32,25 @@ VIEWS_LOCAL = {
     "Serapeion": ((-1700, -1500, 120), (-2209, -2009, 25)),
     "Theater": ((-1350, -480, 28), (-1110, -390, 14)),         # Kamera 03
     "Kanobos": ((-1135, -523, 25), (-590, -272, 8)),          # Achse 65°15', Mitte (-409, -188)
-    "Caesareum": ((-1300, 700, 45), (-1300, 560, 12)),          # mit Obelisken (21 m)
+    "Caesareum": ((-1300, 700, 45), (-1300, 560, 14)),          # mit Obelisken (21 m)
     "Timonium": ((-760, 1330, 30), (-850, 1411, 4)),
     "Gymnasion": ((-60, -100, 60), (-233, -211, 4)),
     "Paneion": ((90, -330, 55), (-123, -452, 20)),
+    "SerapeionInnen": ((-2209, -2022, 26.0), (-2209, -1975, 29.0)),   # Kultbild
+    "CaesareumInnen": ((-1300, 556, 6.5), (-1300, 543, 7.5)),
+    "Museion": ((-60, 620, 45), (-150, 700, 4)),
+    "KoenigsTheater": ((-520, 1000, 40), (-520, 1110, 5)),
+    "Antirhodos": ((-420, 1380, 45), (-550, 1500, 4)),
+    "Kibotos": ((-2340, -60, 60), (-2470, 60, 0)),
+    "Lochias": ((120, 1480, 60), (250, 1650, 10)),
+    "Poseidion": ((-800, 990, 30), (-860, 1060, 6)),
+    "Emporion": ((-1480, 190, 50), (-1650, 270, 3)),
+    "Schiffshaeuser": ((-1880, 220, 35), (-1960, 340, 2)),
+    "Sema": ((-590, 110, 45), (-650, 180, 8)),
+    "Dikasterion": ((-230, -120, 40), (-319, -25, 8)),
+    "Hippodrom": ((2280, 640, 90), (2451, 843, 4)),
+    "Nekropolis": ((-2850, -1380, 50), (-3046, -1512, 10)),
+    "Mareotis": ((120, -1640, 50), (0, -1790, 2)),
     "Westtor": ((-2621, -1121, 40), (-2815, -1298, 10)),       # Mondtor am Westende der Straße
     "Osttor": ((1738, 890, 40), (1998, 921, 10)),              # Sonnentor / Kanobisches Tor
 }
@@ -53,8 +68,13 @@ LIST = [
     ["Übersicht", [["Gesamtstadt", "Gesamtstadt"], ["Stadtkern", "Stadtkern"], ["Hafen", "Hafen und Pharos-Blick"]]],
     ["Monumente", [["Pharos", "Pharos-Leuchtturm"], ["Koenigsviertel", "Königsviertel"], ["Serapeion", "Serapeion"],
                    ["Theater", "Theater Kom el-Dikka (spätantik)"], ["Kanobos", "Kanobos-Straße"],
-                   ["Caesareum", "Caesareum und Obelisken"], ["Gymnasion", "Gymnasion"], ["Paneion", "Paneion"]]],
-    ["Weitere Bauten", [["Heptastadion", "Heptastadion"], ["Timonium", "Timonium"], ["Westtor", "Mondtor (Westen)"], ["Osttor", "Sonnentor (Osten)"]]],
+                   ["Caesareum", "Caesareum und Obelisken"], ["Gymnasion", "Gymnasion"], ["Paneion", "Paneion"],
+                   ["Lochias", "Lochias und Königspalast"], ["Sema", "Sema (Grab Alexanders)"], ["Dikasterion", "Gerichtshof"],
+                   ["Hippodrom", "Hippodrom"], ["Museion", "Museion"], ["KoenigsTheater", "Theater am Königshafen"]]],
+    ["Innenräume", [["SerapeionInnen", "Serapeion, Kultbild"], ["CaesareumInnen", "Caesareum, Cella"]]],
+    ["Hafen und Handel", [["Poseidion", "Poseidion"], ["Emporion", "Emporion und Lagerhäuser"], ["Schiffshaeuser", "Schiffshäuser"],
+                          ["Mareotis", "Hafen am Mareotis-See"], ["Antirhodos", "Insel Antirhodos"], ["Kibotos", "Kibotos-Hafen"]]],
+    ["Weitere Bauten", [["Heptastadion", "Heptastadion"], ["Timonium", "Timonium"], ["Nekropolis", "Nekropolis"], ["Westtor", "Mondtor (Westen)"], ["Osttor", "Sonnentor (Osten)"]]],
 ]
 
 EN_LIST = {
@@ -62,17 +82,20 @@ EN_LIST = {
     "Gesamtstadt": "Whole city", "Stadtkern": "City centre", "Hafen": "Harbour and Pharos view",
     "Pharos": "Pharos lighthouse", "Koenigsviertel": "Royal quarter", "Serapeion": "Serapeion",
     "Theater": "Theatre of Kom el-Dikka (late antique)", "Kanobos": "Canopic Street", "Heptastadion": "Heptastadion",
-    "Westtor": "Gate of the Moon (west)", "Caesareum": "Caesareum and obelisks", "Gymnasion": "Gymnasium", "Paneion": "Paneion (hill of Pan)", "Timonium": "Timonium", "Osttor": "Gate of the Sun (east)",
+    "Westtor": "Gate of the Moon (west)", "Caesareum": "Caesareum and obelisks", "Gymnasion": "Gymnasium", "Paneion": "Paneion (hill of Pan)", "Timonium": "Timonium", "Innenräume": "Interiors", "Hafen und Handel": "Harbour and trade",
+    "SerapeionInnen": "Serapeion, cult statue", "CaesareumInnen": "Caesareum, cella", "Lochias": "Lochias and royal palace",
+    "Poseidion": "Poseidion", "Emporion": "Emporion and warehouses", "Schiffshaeuser": "Ship-sheds", "Sema": "Sema (tomb of Alexander)",
+    "Dikasterion": "Court of justice", "Hippodrom": "Hippodrome", "Nekropolis": "Necropolis", "Mareotis": "Harbour on Lake Mareotis", "Museion": "Museion", "KoenigsTheater": "Theatre by the royal harbour", "Antirhodos": "Antirhodos island", "Kibotos": "Kibotos harbour", "Osttor": "Gate of the Sun (east)",
 }
 
 INFO_DE = [
     "<b>Rekonstruktion nach Maßangaben aus der Projektdatei</b>, kein Bauplan. Monumente sind als Blöcke mit Details modelliert; Wohnhäuser und Palmen sind schematische Platzhalter.",
-    "Das Gelände basiert auf Copernicus GLO-30 (30 m, geglättet, Monumente auf Maßhöhe gesetzt). Die Kanobos-Straße ist 5,3 km lang (Strabon: 30 Stadien) mit der Achse 65° (Ferro & Magli 2012). Die Stadtmauer steht an den Straßenenden mit Sonnen- und Mondtor; Verlauf und Länge (Strabon: 7–8 Stadien) sind Annahmen. Das Theater Kom el-Dikka ist spätantik und liegt außerhalb des Zeitfensters. Caesareum mit den zwei Obelisken (21 m), Timonium, Gymnasion und Paneion folgen Strabon 17.1.9–10; ihre Lage ist geschätzt. Texturen sind prozedural erzeugt.",
+    "Das Gelände basiert auf Copernicus GLO-30 (30 m, geglättet, Monumente auf Maßhöhe gesetzt). Die Kanobos-Straße ist 5,3 km lang (Strabon: 30 Stadien) mit der Achse 65° (Ferro & Magli 2012). Die Stadtmauer steht an den Straßenenden mit Sonnen- und Mondtor; Verlauf und Länge (Strabon: 7–8 Stadien) sind Annahmen. Das Theater Kom el-Dikka ist spätantik und liegt außerhalb des Zeitfensters. Die 24 Bauten folgen Strabon 17.1.6–10; belegt sind u. a. Obelisken (21 m), Timonium-Esplanade (50 × 22 m) und Gymnasion-Portiken (über 1 Stadion), die Lage ist meist geschätzt. Serapeion, Caesareum und das Speisehaus des Museion sind innen begehbar (Kultbilder schematisch). Texturen: CC0 von ambientCG.",
     "Quellen: Projektdatensatz v5 (Lizenzen dort meist unbestätigt). Offene Punkte: alexandria/daten/korrekturen.md.",
 ]
 INFO_EN = [
     "<b>Reconstruction from the measurements in the project file</b>, not a building plan. Monuments are modelled as blocks with details; houses and palms are schematic placeholders.",
-    "The terrain is based on Copernicus GLO-30 (30 m, smoothed, monuments set to measured heights). The Canopic Street is 5.3 km long (Strabo: 30 stadia) on a 65° axis (Ferro & Magli 2012). The city wall stands at the street ends with the Gates of the Sun and Moon; its course and length (Strabo: 7–8 stadia) are assumptions. The Kom el-Dikka theatre is late antique and lies outside the time window. The Caesareum with its two obelisks (21 m), the Timonium, the Gymnasium and the Paneion follow Strabo 17.1.9–10; their positions are estimated. Textures are procedural.",
+    "The terrain is based on Copernicus GLO-30 (30 m, smoothed, monuments set to measured heights). The Canopic Street is 5.3 km long (Strabo: 30 stadia) on a 65° axis (Ferro & Magli 2012). The city wall stands at the street ends with the Gates of the Sun and Moon; its course and length (Strabo: 7–8 stadia) are assumptions. The Kom el-Dikka theatre is late antique and lies outside the time window. The 24 structures follow Strabo 17.1.6–10; sourced are e.g. the obelisks (21 m), the Timonium esplanade (50 × 22 m) and the Gymnasium porticoes (over one stadium); most positions are estimated. The Serapeion, the Caesareum and the Museion dining hall can be entered (cult statues schematic). Textures: CC0 from ambientCG.",
     "Sources: project dataset v5 (licences mostly unconfirmed there). Open points: alexandria/daten/korrekturen.md.",
 ]
 
@@ -128,7 +151,7 @@ def build_html():
 
     # Materialarten aus den Materialnamen (siehe skripte/build_stufe_b.py)
     t = replace_regex_once(t, r"const TEX = \{.*?\};[^\n]*",
-                           "const TEX = { marble: [2.2, 1], stone: [2.0, 1], granite: [2.0, 1], brick: [1.0, 1], tile: [1.4, 1], plaster: [2.5, 0.95], paving: [2.2, 1], terrain: [7, 1], boden: [2.0, 1] };   // [Kachelgröße in m, Stärke]")
+                           "const TEX = { marble: [2.5, 1], stone: [2.0, 1], granite: [1.5, 1], brick: [1.5, 1], tile: [1.5, 1], plaster: [2.5, 0.95], paving: [2.0, 1], terrain: [6, 1], boden: [2.0, 1] };   // [Kachelgröße in m, Stärke]")
     t = replace_regex_once(t, r"function kindOf\(n\) \{.*?\n\}", """function kindOf(n) {
   if (/^boden_|mosaik/i.test(n)) return "boden";
   if (/Gelaende|Umland/i.test(n)) return "terrain"; if (/Strasse|paving|pflaster/i.test(n)) return "paving";

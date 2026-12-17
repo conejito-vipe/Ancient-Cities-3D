@@ -38,6 +38,7 @@ FLAT = [  # (cx, cy, L, W, az, zt, margin, blend)
     (-1114.06, -399.6, 65, 55, 0, 11.0, 40, 60),          # ALX_05 Theater
     (-399.92, 488.4, 260, 190, 290, 7.0, 40, 60),         # ALX_03 Königsviertel
     (-3180.32, 1520.7, 60, 60, 0, 12.0, 0, 60),           # ALX_01 Pharos-Sockel
+    (-2470.0, 60.0, 160, 100, 0, -2.0, 0, 15),            # ALX_24 Kibotos: künstliches Hafenbecken (Strabon 17.1.10), Lage geschätzt
     # ALX_06 Kanobos-Straße: nicht mehr eingeebnet, die Straße folgt dem Gelände (5,3 km)
 ]
 CAUSEWAY = [(-1923.42, -11.1), (-2351.91, 599.4), (-2875.62, 1265.4)]

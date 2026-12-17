@@ -50,3 +50,15 @@ Sicherheitsgrad: **hoch** = Primärquelle oder wörtliche Angabe geprüft; **mit
 | Timonium | Mole mit Esplanade 50 × 22 m, rote Granitsäulen Ø 90 cm | Bengtsson, „Alexandria / Reconstructions“, nach Goddio, https://ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Egypt-Libya/Alexandria/AlexandriaReconstruction-Bengtsson2000.pdf | mittel | Molenlänge 280 m und Gebäude 20 × 12 m sind Annahmen |
 | Gymnasion | „Portiken länger als ein Stadion“, an der Längsstraße in der Stadtmitte | Strabon 17.1.10 | hoch (Mindestlänge) | Modell 200 × 110 m; Breite und Lage sind Annahmen |
 | Paneion | künstlicher Hügel in Form eines Pinienzapfens, Spiralweg, Blick über die ganze Stadt | Strabon 17.1.10 | hoch (Form) | Höhe 25 m und Durchmesser 140 m sind Annahmen |
+| Lochias mit Königspalast | Vorgebirge Lochias mit Palast; innere Paläste schließen an | Strabon 17.1.9 | hoch (Lage am Ostende des Großen Hafens) | Gebäude und Terrasse angenommen |
+| Antirhodos | Insel mit Königspalast und kleinem Hafen vor dem Theater | Strabon 17.1.9 | hoch (Existenz) | Lage grob nach Goddio-Plänen (nicht direkt geprüft), Maße angenommen |
+| Theater am Königshafen | „oberhalb des künstlichen Hafens das Theater“ | Strabon 17.1.9 | hoch (Existenz) | Radius 45 m, 18 Reihen angenommen |
+| Museion | Peripatos, Exedra mit Sitzen, großes Haus mit dem gemeinsamen Speisesaal der Gelehrten; Teil der Paläste | Strabon 17.1.8 | hoch (Bestandteile) | Anordnung und Maße angenommen |
+| Sema | Bezirk mit den Gräbern der Könige und Alexanders, Teil der Paläste | Strabon 17.1.8 | hoch (Existenz) | Form unbekannt, Modell schematisch |
+| Emporion, Lagerhäuser, Schiffshäuser | Reihenfolge am Hafen bis zum Heptastadion | Strabon 17.1.9 | hoch (Reihenfolge) | Maße angenommen |
+| Kibotos | künstlicher Hafen mit Schiffshäusern im Eunostos-Hafen, per Kanal mit dem See verbunden | Strabon 17.1.10 | hoch (Existenz) | Becken 160 × 100 m angenommen; Kanal nicht modelliert |
+| Gerichtshof (Dikasterion) | in der Stadtmitte, mit Hainen | Strabon 17.1.10 | hoch (Existenz) | Halle 80 × 40 m angenommen |
+| Hippodrom | an der Längsstraße hinter dem Kanobischen Tor | Strabon 17.1.10 | hoch (Lage relativ) | 450 × 70 m angenommen |
+| Nekropolis | Vorstadt im Westen mit Gärten, Gräbern und Einbalsamierungsstätten | Strabon 17.1.10 | hoch (Lage relativ) | 30 Grabbauten schematisch |
+| Hafen am Mareotis-See | Seehafen reicher als der Meerhafen | Strabon 17.1.7 | hoch (Existenz) | Kai, Molen, Speicher angenommen |
+| Kultbild des Serapis | Kolossalstatue im Serapeion (Bryaxis) | Clemens von Alexandria, Protreptikos 4.48 (Sekundär: Wikipedia „Serapeum of Alexandria“) | mittel | Form und Größe schematisch angenommen |

@@ -10,8 +10,8 @@
   "3. Jh. v. Chr. – 2. Jh. n. Chr."
  ],
  "summary": [
-  "Ptolemaic and Roman Alexandria with the Pharos, the Heptastadion, the 5.3 km Canopic Street, the city wall with the Gates of the Sun and Moon, the Caesareum with its obelisks, the Gymnasium and the Paneion. Stage D: real terrain (Copernicus GLO-30), textures and a walkable browser viewer.",
-  "Das ptolemäische und römische Alexandria mit Pharos, Heptastadion, 5,3 km langer Kanobos-Straße, Stadtmauer mit Sonnen- und Mondtor, Caesareum mit Obelisken, Gymnasion und Paneion. Stufe D: echtes Gelände (Copernicus GLO-30), Texturen und begehbarer Browser-Viewer."
+  "Walkable reconstruction of Ptolemaic and Roman Alexandria with 24 structures after Strabo, real terrain (Copernicus GLO-30), the 5.3 km Canopic Street, the city wall with the Gates of the Sun and Moon, enterable temples and an avatar for first- and third-person walks.",
+  "Begehbare Rekonstruktion des ptolemäischen und römischen Alexandria mit 24 Bauwerken nach Strabon, echtem Gelände (Copernicus GLO-30), 5,3 km langer Kanobos-Straße, Stadtmauer mit Sonnen- und Mondtor, begehbaren Tempeln und einem Avatar für Rundgänge in der 1. und 3. Person."
  ],
  "structures": [
   [
@@ -63,6 +63,76 @@
    "ALX_10",
    "Paneion",
    "Paneion"
+  ],
+  [
+   "ALX_11",
+   "Lochias and royal palace",
+   "Lochias und Königspalast"
+  ],
+  [
+   "ALX_12",
+   "Poseidion",
+   "Poseidion"
+  ],
+  [
+   "ALX_13",
+   "Emporion",
+   "Emporion"
+  ],
+  [
+   "ALX_14",
+   "Warehouses (apostaseis)",
+   "Lagerhäuser (Apostaseis)"
+  ],
+  [
+   "ALX_15",
+   "Ship-sheds (neoria)",
+   "Schiffshäuser (Neoria)"
+  ],
+  [
+   "ALX_16",
+   "Sema (tomb of Alexander)",
+   "Sema (Grab Alexanders)"
+  ],
+  [
+   "ALX_17",
+   "Court of justice",
+   "Gerichtshof"
+  ],
+  [
+   "ALX_18",
+   "Hippodrome",
+   "Hippodrom"
+  ],
+  [
+   "ALX_19",
+   "Necropolis",
+   "Nekropolis"
+  ],
+  [
+   "ALX_20",
+   "Harbour on Lake Mareotis",
+   "Hafen am Mareotis-See"
+  ],
+  [
+   "ALX_21",
+   "Museion",
+   "Museion"
+  ],
+  [
+   "ALX_22",
+   "Theatre by the royal harbour",
+   "Theater am Königshafen"
+  ],
+  [
+   "ALX_23",
+   "Antirhodos island",
+   "Insel Antirhodos"
+  ],
+  [
+   "ALX_24",
+   "Kibotos harbour",
+   "Kibotos-Hafen"
   ]
  ],
  "notes": [
@@ -81,11 +151,29 @@
   [
    "The Caesareum, Timonium, Gymnasium and Paneion follow Strabo 17.1.9–10; their positions are estimated. Sourced: obelisk height 21 m, Timonium esplanade 50 × 22 m, Gymnasium porticoes longer than one stadium.",
    "Caesareum, Timonium, Gymnasion und Paneion folgen Strabon 17.1.9–10; ihre Lage ist geschätzt. Belegt: Obeliskenhöhe 21 m, Timonium-Esplanade 50 × 22 m, Gymnasion-Portiken länger als ein Stadion."
+  ],
+  [
+   "Stage E adds 14 structures after Strabo 17.1.6–10, enterable interiors (Serapeion with cult statue, Caesareum, Museion dining hall), four house types and CC0 textures from ambientCG. Most positions and sizes are assumptions; see alexandria/daten/quellen.md.",
+   "Stufe E ergänzt 14 Bauten nach Strabon 17.1.6–10, begehbare Innenräume (Serapeion mit Kultbild, Caesareum, Speisehaus des Museion), vier Haustypen und CC0-Texturen von ambientCG. Lage und Maße sind meist angenommen; siehe alexandria/daten/quellen.md."
   ]
  ],
  "viewer": true,
  "banner": [
-  "Stage D: walkable model with terrain, textures and 10 structures (<a href=\"viewer/\">open the 3D viewer</a>). Sources and assumptions: alexandria/daten/quellen.md. <a href=\"../\">Back to all cities</a>.",
-  "Stufe D: begehbares Modell mit Gelände, Texturen und 10 Bauwerken (<a href=\"viewer/\">3D-Viewer öffnen</a>). Quellen und Annahmen: alexandria/daten/quellen.md. <a href=\"../\">Zurück zur Übersicht</a>."
+  "Stage E: walkable model with 24 structures, terrain and CC0 textures (<a href=\"viewer/\">open the 3D viewer</a>). Sources and assumptions: alexandria/daten/quellen.md. <a href=\"../\">Back to all cities</a>.",
+  "Stufe E: begehbares Modell mit 24 Bauwerken, Gelände und CC0-Texturen (<a href=\"viewer/\">3D-Viewer öffnen</a>). Quellen und Annahmen: alexandria/daten/quellen.md. <a href=\"../\">Zurück zur Übersicht</a>."
+ ],
+ "chips": [
+  [
+   "24 structures",
+   "24 Bauwerke"
+  ],
+  [
+   "Walk mode",
+   "Rundgang"
+  ],
+  [
+   "glTF + .blend",
+   "glTF + .blend"
+  ]
  ]
 }

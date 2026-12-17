@@ -64,3 +64,13 @@ Quellen und Sicherheitsgrade werden mit der Recherche (siehe `00_auftrag`-Paket)
 - Neu: Caesareum mit zwei Obelisken (ALX_07), Timonium (ALX_08), Gymnasion (ALX_09), Paneion (ALX_10). Lage nach Strabon 17.1.9–10 geschätzt; nur Obeliskenhöhe (21 m), Timonium-Esplanade (50 × 22 m) und die Mindestlänge der Gymnasion-Portiken (1 Stadion) sind belegt.
 - Das heutige Ufer liegt durch Aufschüttungen (Corniche) weiter nördlich als das antike; Caesareum und Timonium sind am heutigen Ufer ausgerichtet.
 - Viewer: Rücklink „← Übersicht“ ergänzt (Projektregel).
+
+## Stufe E (Ausbau auf Ephesos-Standard)
+
+- 14 weitere Bauten nach Strabon 17.1.6–10 (ALX_11 bis ALX_24), insgesamt 24. Lage meist nach Strabons Reihenfolge geschätzt, Maße meist angenommen (siehe `quellen.md`).
+- Begehbare Innenräume: Serapeion-Tempel mit Kultbild, Caesareum-Cella mit Statue, Speisehaus (Oikos) des Museion. Kultbilder schematisch.
+- Vier Haustypen: Ziegelhaus mit Ziegeldach, Putzhaus mit Flachdach, Hofhaus (Peristyl), zweigeschossiges Haus. Verteilung angenommen.
+- Texturen: CC0-Sets von ambientCG statt prozeduraler Muster (`daten/texturen/LIZENZ.md`).
+- Caesareum steht auf 2,5 m, weil das DEM dort eine Senke unter 0 m hat (Messfehler des Oberflächenmodells).
+- Kibotos: Becken im DEM auf −2 m eingetieft (`generate_dem.py`).
+- Getestet: Headless-Chromium am Desktop (alle Ansichten, Rundgang, keine JS-Fehler) und Telefon-Emulation (kein horizontales Scrollen, Rücklink sichtbar). Kein echtes Gerät.
