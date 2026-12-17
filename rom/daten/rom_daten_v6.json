@@ -4,7 +4,7 @@
     "epoch_focus": "Kaiserzeit, ca. 100–150 n. Chr.",
     "generated_date": "2026-12-05",
     "description": "Vollständiger 3D-Datensatz für Antikes Rom im Aufbau-Standard des Ephesos-Pakets (inkl. Fresken/Wandfassungen, Bauart, Mosaiken, Baustoffen, Gelände-Details, 10m-DEM-Metadaten, Praxis-Notizen und Prio-1–5-Quellen).",
-    "version_note": "v6 = v5 mit: Maxentiusbasilika entfernt; Caracalla-Thermen durch Trajansthermen ersetzt; Titusbogen-Maße aus Quelle; Oculus 9,1 m; Kolosseum Höhe 48 m und Arena 87 × 55 m; Trajansforum-Hof 120 × 91 m; Circus Maximus Breite 150 m; Gelände als Stützpunkt-Modell. v6b: Titusbogen-Tiefe 4,75 m; Pantheon-Portikus 34 × 13,6 m (MIT); Velarium 240 Masten (Encyclopaedia Romana); Trajansthermen-Fläche (Konflikt) und Höhe offen."
+    "version_note": "v6 = v5 mit: Maxentiusbasilika entfernt; Caracalla-Thermen durch Trajansthermen ersetzt; Titusbogen-Maße aus Quelle; Oculus 9,1 m; Kolosseum Höhe 48 m und Arena 87 × 55 m; Trajansforum-Hof 120 × 91 m; Circus Maximus Breite 150 m; Gelände als Stützpunkt-Modell. v6b: Titusbogen-Tiefe 4,75 m; Pantheon-Portikus 34 × 13,6 m (MIT); Velarium 240 Masten (Encyclopaedia Romana); Trajansthermen-Fläche (Konflikt) und Höhe offen. v6c: Trajansthermen 330 x 340 m (Wikipedia, Entscheidung)."
   },
   "ephesus_3d_master": {
     "project": "Antikes Rom 3D-Stadtmodell Vollkompendium v3 (Bauwerke, Innen-/Detailmaße, Straßenachsen, PBR-Materialien, Licht & Kameras)",
@@ -203,15 +203,15 @@
         "lat": 41.8918667,
         "lon": 12.4962806,
         "elevation_m": 9.0,
-        "length_m": null,
-        "width_m": null,
+        "length_m": 330.0,
+        "width_m": 340.0,
         "height_m": null,
         "azimuth_deg": null,
         "material_primary": "MAT_BRICK_OPUS_LATERICIUM",
         "material_accent": "MAT_MARBLE_COLORED_IMPERIAL",
         "architectural_order": "nicht belegt",
         "shape": "Thermenkomplex, Einweihung 1. Juli 109 n. Chr. (Baubeginn unter Domitian um 96)",
-        "details": "Fläche: Turismo Roma nennt ca. 60.000 m² (Oppischer Hügel); Wikipedia-Angabe 330 × 340 m ergibt ca. 112.000 m² (Konflikt, offen). Höhe des Gebäudes nicht belegt; Saalwände bis ca. 12 m (Turismo Roma). elevation_m ist ein Modellwert aus den Stützpunkten (ungeprüft).",
+        "details": "Fläche 330 × 340 m (Wikipedia, Entscheidung 17.12.2026). Abweichende Angabe Turismo Roma: ca. 60.000 m² (nicht übernommen). Höhe des Gebäudes nicht belegt; Saalwände bis ca. 12 m (Turismo Roma). elevation_m ist ein Modellwert aus den Stützpunkten (ungeprüft).",
         "local_x_m": 910.0,
         "local_y_m": -70.0
       }
@@ -290,11 +290,8 @@
         "attic_m": 4.4
       },
       "ROM_08_flaeche_m2": {
-        "turismo_roma": 60000,
-        "wikipedia_bbox_m": [
-          330,
-          340
-        ]
+        "gewaehlt": "Wikipedia 330 x 340 m",
+        "verworfen": "Turismo Roma ca. 60.000 m2"
       }
     },
     "road_axes": [
