@@ -1,0 +1,13 @@
+datum,uhrzeit_lokal,zeitzone,elevation_deg,azimut_deg_von_nord
+2026-03-20,08:15,UTC+3 (Asia/Amman),19.0,101.8
+2026-03-20,12:15,UTC+3 (Asia/Amman),58.7,165.1
+2026-03-20,16:45,UTC+3 (Asia/Amman),25.7,253.6
+2026-06-21,08:15,UTC+3 (Asia/Amman),31.3,79.4
+2026-06-21,12:15,UTC+3 (Asia/Amman),81.1,139.5
+2026-06-21,16:45,UTC+3 (Asia/Amman),35.6,278.5
+2026-09-22,08:15,UTC+3 (Asia/Amman),22.4,103.6
+2026-09-22,12:15,UTC+3 (Asia/Amman),59.7,172.1
+2026-09-22,16:45,UTC+3 (Asia/Amman),22.7,256.0
+2026-12-21,08:15,UTC+3 (Asia/Amman),7.5,122.8
+2026-12-21,12:15,UTC+3 (Asia/Amman),36.0,174.0
+2026-12-21,16:45,UTC+3 (Asia/Amman),9.7,235.4

@@ -15,3 +15,9 @@ Stand: 17.12.2026. Status: Planung, kein Modell.
 1. Recherche nach `recherche_auftrag.md` (Gebäude, Gelände, Materialien, Licht, Quellen).
 2. Echte Höhendaten für den Talkessel beschaffen und gegen die Bauten prüfen.
 3. Erst danach Blender-Skripte in `skripte/` anlegen.
+
+## Stand der Recherche (17.12.2026)
+- Gebäude PET_01 bis PET_06: erste Stufe fertig (`gebaeude/`).
+- Gelände: `gelaende.md`, DEM `petra_dem_cop30_10m.asc` (Copernicus).
+- Materialien: `materialien.md`. Vegetation: `vegetation.md`. Sonnenstand: `sonnenstand.csv`.
+- Quellen: `quellen.csv`. Widersprüche: `widersprueche.md`. Lücken: `luecken.md`.

@@ -1,0 +1,18 @@
+id,typ,titel,url,zugriff,konfidenz_bezug,anmerkung
+Q_PET_01,Enzyklopädie,Khazneh (Wikipedia EN),https://en.wikipedia.org/wiki/Khazneh,2026-12-17,PET_01 Volumen/Erosion/Datierung,nur Einstieg
+Q_PET_02,Sekundär,Petra rock-cut façades (Smarthistory),https://smarthistory.org/petra-rock-cut-facades,2026-12-17,PET_01 Maße,Zuordnung Abrufreihenfolge prüfen
+Q_PET_03,Amtlich,Petra Archaeological Park: Historical Location 1234/2 (Al-Khazneh),https://pdtra.gov.jo/EN/ListDetails/Historical_Location/1234/2,2026-12-17,PET_01 Datierung 60 v.–50 n. Chr.,Zuordnung Abrufreihenfolge prüfen
+Q_PET_04,Reiseführer,Petra Theatre (Lonely Planet),https://www.lonelyplanet.com/points-of-interest/petra-theatre/1446303,2026-12-17,PET_02 Sitzplätze/Reihen,Einstieg
+Q_PET_05,Sekundär,Theatre of Petra (World History Encyclopedia),https://www.worldhistory.org/image/8241/theatre-of-petra/,2026-12-17,PET_02 Datierung,Widerspruch Sitzzahl 4000
+Q_PET_06,Forschung (Brown),Theatron am Großen Tempel,https://webhelper.brown.edu/joukowsky/Petra/temple/theatron.html,2026-12-17,verworfen für PET_02,anderes Bauwerk
+Q_PET_07,Enzyklopädie,Ed-Deir Petra (Wikipedia EN),https://en.wikipedia.org/wiki/Ed-Deir,_Petra,2026-12-17,PET_03,Mitte 1. Jh.
+Q_PET_08,Amtlich,Ad Dair (Petra Archaeological Park),https://padc.pdtra.gov.jo/en/sitesdtls/39/Ad-Dair,2026-12-17,PET_03 Breite 47 m/Höhe 51 m,Datierung Rabel II.
+Q_PET_09,Enzyklopädie,Qasr al-Bint (Wikipedia EN),https://en.wikipedia.org/wiki/Qasr_al-Bint,2026-12-17,PET_04 Chronologie/Gottheiten,Einstieg
+Q_PET_10,Sekundär,Qasr al-Bint (Madain Project),https://madainproject.com/qasr_al_bint_(petra),2026-12-17,PET_04 Säulen/Podium,
+Q_PET_11,Sekundär,Decumanus (Petra) (Madain Project),https://madainproject.com/decumanus_(petra),2026-12-17,PET_05 Breite/Entwässerung,Jahreszahl-Fehler
+Q_PET_12,Amtlich,Colonnaded Street (Petra Archaeological Park),https://pdtra.gov.jo/EN/ListDetails/Historical_Location/1234/34,2026-12-17,PET_05 ca. 120 Säulen,
+Q_PET_13,Sekundär,Royal Tombs (Madain Project),https://madainproject.com/royal_tombs_(petra),2026-12-17,PET_06 Fassadenmaße,Geschosszahl widersprüchlich
+Q_PET_14,Daten,Copernicus DEM GLO-30 Kachel N30 E035,https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_E035_00_DEM/Copernicus_DSM_COG_10_N30_00_E035_00_DEM.tif,2026-12-17,Gelände,Copernicus-Lizenz (frei)
+Q_PET_15,Naturkunde,Flora of Petra (Petra National Trust, via friendsofsabbath.org),https://friendsofsabbath.org/Further_Research/Place%20of%20Safety/Petra%20National%20Trust/www.petranationaltrust.com/flora.html,2026-12-17,Vegetation/Klima,Spiegelseite
+Q_PET_16,Sekundär,Petra (Wikipedia EN) Stadtgeschichte,https://en.wikipedia.org/wiki/Petra,2026-12-17,allgemein,nicht ausgewertet
+Q_PET_17,Lizenz,ambientCG/Poly Haven (CC0),https://ambientcg.com/ ; https://polyhaven.com/textures,2026-12-17,Texturen,nicht erreichbar im Sandbox-Netz
