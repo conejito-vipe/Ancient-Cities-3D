@@ -67,6 +67,10 @@
   [
    "The Pantheon bounding box covers the rotunda only; the portico needs its own dimensions.",
    "Die Pantheon-Bounding-Box umfasst nur die Rotunde; der Portikus braucht eigene Maße."
+  ],
+  [
+   "Stage A blockout built: terrain from the anchored model, eight structures as volumes, roads, Tiber, cameras, sun.",
+   "Stufe A (Blockout) gebaut: Gelände aus dem Stützpunkt-Modell, acht Bauwerke als Volumen, Straßen, Tiber, Kameras, Sonne."
   ]
  ]
 }

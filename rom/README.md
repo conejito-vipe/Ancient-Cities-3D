@@ -1,6 +1,6 @@
 # Rome (Rom)
 
-Status: in progress (planning stage, no 3D model yet).
+Status: in progress. Stage A (blockout) built in `modell/`.
 
 All development of this city's model lives in this folder and is edited only here:
 
@@ -8,7 +8,7 @@ All development of this city's model lives in this folder and is edited only her
 |---|---|
 | `city.json` | Text for the overview page and the city page (English and German) |
 | `daten/` | Input data (JSON, DEM), with sources |
-| `modell/` | `.blend` and `.glb` files per stage |
+| `modell/` | `.blend` and `.glb` files per stage (stage A: blockout) |
 | `skripte/` | Blender build scripts (`bpy`) |
 | `viewer/` | Viewer sources (template, views, textures, model payload) |
 | `renderings/` | Preview renderings |

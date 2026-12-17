@@ -10,7 +10,7 @@ Overview and viewers: https://conejito-vipe.github.io/Ancient-Cities-3D/
 | Folder | City | Status |
 |---|---|---|
 | [`ephesos/`](ephesos/) | Ephesos (c. AD 130–160) | live, walkable viewer |
-| `rom/` | Rome | in progress (planning) |
+| `rom/` | Rome | in progress (stage A blockout) |
 | `athen/` | Athens | in progress (planning) |
 | `babylon/` | Babylon | in progress (planning) |
 | `karthago/` | Carthage | in progress (planning) |
