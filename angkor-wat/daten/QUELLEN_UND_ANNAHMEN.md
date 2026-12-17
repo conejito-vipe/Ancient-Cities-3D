@@ -87,12 +87,13 @@ Stufen B und C hatten drei Türme des Westgopura mit absoluten statt relativen K
 - Widersprüche: Die Längen summieren sich zu rund 520 m, die WMF nennt 49 m Gesamtlänge. Die Quelle nennt die „Churning“-Szene an einer Stelle „unvollendet“, an anderer „aufgegeben“ (Ostseite), listet sie aber als vollständiges Paneel. Die Panelnummern innerhalb einer Wand fehlen.
 - Die Liste ist aus Auszügen der Dissertation per automatischer Zusammenfassung übernommen; vor der Verwendung im Modell im PDF prüfen.
 - WMF (https://wmf.org/node/13852): Gesamtlänge der Reliefs etwa 49 m; keine Wand- oder Panelangaben.
-- Die Eckpavillons sind im Modell nicht vorhanden. Die Galeriewände bleiben mit Platzhalter-Reliefs, die Abfolge ist nicht belegt.
+- Eckpavillons (Stufe D, `Eckpavillon_SW`, `Eckpavillon_NW`): Die Nummern S.01–S.12 und N.01–N.12 stammen aus Roveda 1999 und sind als Platten mit Motivnamen im Modell. ANNAHME: Grundfläche 20 x 20 m, Höhe Galerie + 6 m, Lage an den westlichen Galerieecken; Verteilung je 6 Platten auf Westseite und Außenseite. Roveda nennt die Wand je Platte, nicht die Fläche; die Zuordnung zu den Flächen ist nicht belegt.
+- Galeriewände: Die Motive stehen an den Wänden (siehe oben), die Flügelgrenze in der Wandmitte ist Annahme.
 
 ## Nicht in Stufe D (offen)
 - Echte Anordnung der Reliefs an den Galeriewänden (welches Motiv an welcher Wand): Braucht Panelpläne oder Bauaufnahmen; die Roveda-Dissertation (Teil II) und der Galerieteil sind noch nicht eingesehen.
 - Innenräume aus Plänen: Grundrisse und Maße fehlen.
-- Stufe-2-Details an den Ecktürmen der Umfassung, Abgleich der Maße mit geprüften Quellen.
+- Details an den Ecktürmen der Umfassung (nicht modelliert), Abgleich der Maße mit geprüften Quellen.
 
 ## German summary (Kurz)
 Stufe A: ebenes Gelände auf 65 m (das DEM der Datei ist nicht realistisch), Graben, Umfassung, Galerie, Zentralheiligtum, zwei Gopuras, Damm, Bibliotheken, Platzhalter-Bäume. Annahmen oben. Offen: Höhe des Zentralturms (143 vs. 130 m), Gelände, echte Pläne.

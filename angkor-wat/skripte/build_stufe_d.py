@@ -356,6 +356,32 @@ for side, (ax, ay, horiz) in {"N": (0, 1, True), "S": (0, -1, True), "E": (1, 0,
             box(f"Relief_{side}_{half}_{motiv}_{t:.0f}", x0, x1, seg[0], seg[1], GROUND + 3, GROUND + 11, relief_m)
         t += 1
 
+# ------------------------------------------------------------------ Eckpavillons West (Roveda 1999, Nummern S.01–S.12 und N.01–N.12)
+# ANNAHME: 20 x 20 m Grundfläche, Höhe wie Galerie + 6 m, je an die westliche Ecke der Galerie gesetzt.
+# Roveda nennt die Platten mit Nummer, nicht die Wand. ANNAHME: je 6 Platten auf der Westseite und 6 auf der Außenseite.
+PAV_PANELS = {
+    "SW": [("S01", "Milchozean"), ("S02", "Krishna_Govardhana"), ("S03", "Rama_Marica"), ("S04", "Shiva_Pinienwald"),
+           ("S05", "Ravana_Kailasa"), ("S06", "Krishna_Knabe_Moerser"), ("S07", "Shiva_Kama"), ("S08", "Tod_Valin"),
+           ("S09", "Pralamba_Feuer"), ("S10", "Dvaravati_Wasserfest"), ("S11", "Shiva_Parvati"), ("S12", "Krishna_Opfer_Indra")],
+    "NW": [("N01", "Vishnu_Abstieg"), ("N02", "Krishna_Manipavarata"), ("N03", "Rama_Sugriva"), ("N04", "Akrura_Vision"),
+           ("N05", "Sita_Feuerprobe"), ("N06", "Viradha"), ("N07", "Rama_Pushpaka"), ("N08", "Sita_Hanuman"),
+           ("N09", "Rama_Vibhishana"), ("N10", "Sita_Svayamvara"), ("N11", "Krishna_Gopis"), ("N12", "Rama_Kabandha")],
+}
+for pk, (px, py, dy) in {"SW": (b2[0], b2[2], 1), "NW": (b2[0], b2[3], -1)}.items():
+    x0, x1 = px - 20, px
+    ya, yb = sorted((py, py + dy * 20))
+    box(f"Eckpavillon_{pk}", x0, x1, ya, yb, GROUND, GROUND + S["AW_02"]["height_m"] + 6, gm)
+    panels = PAV_PANELS[pk]
+    # Westseite: Platten S.01–S.06 bzw. N.01–N.06 entlang der Länge
+    for k, (nr, motiv) in enumerate(panels[:6]):
+        a = ya + 1.0 + k * 3.2
+        box(f"Relief_P{pk}_P_{motiv}_{nr}", x0 - 0.4, x0, a, a + 2.8, GROUND + 3, GROUND + 11, relief_m)
+    # Außenseite (Stirnseite am Galerie-Ende): Platten S.07–S.12 bzw. N.07–N.12
+    yf0, yf1 = (py - 0.4, py) if dy > 0 else (py, py + 0.4)
+    for k, (nr, motiv) in enumerate(panels[6:]):
+        a = x0 + 1.0 + k * 3.2
+        box(f"Relief_P{pk}_P_{motiv}_{nr}", a, a + 2.8, yf0, yf1, GROUND + 3, GROUND + 11, relief_m)
+
 # Nischen mit Devatas an den Geschossen des Hauptturms (Frame 1,6 m breit, Figur 0,6 x 0,6 x 2,0 m).
 # ANNAHME: je Geschoss eine Nische pro Seite, Maße aus der Datei (Devata 1,2 bis 2,5 m).
 niche_m = pbr("NISCHE_STUCK", "stuck", 2.0)
