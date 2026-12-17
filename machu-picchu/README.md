@@ -1,6 +1,6 @@
 # Machu Picchu (Machu Picchu)
 
-Status: in progress. Stage A (framework) built with real terrain (Copernicus GLO-30). Not yet reviewed in the viewer.
+Status: in progress. Stage B built (tapered walls, thatch roofs, 66 kancha houses, trees, 3 lighting presets). Not yet in the viewer; stage B is a preview-level model.
 
 All development of this city's model lives in this folder and is edited only here:
 
@@ -28,6 +28,20 @@ Contents:
 - 5 PBR materials from the data file, 1 sun (14:30 preset), 2 cameras from the data file
 
 Not in stage A: trapezoidal walls, roofs, sculpted rock, vegetation, frescoes, viewer.
+
+## Stage B
+
+Build: `python3 -I skripte/build_stufe_b.py` (needs `bpy`; `SAMPLES=n` sets render samples).
+
+Adds to stage A:
+- Walls lean inward by 4°, so each block is a tapered prism
+- Gabled thatch roofs on MP_03 and on 66 kancha houses in MP_05 (courtyards left open)
+- 12 terrace steps for MP_04 (was 8)
+- Procedural surface colour (noise + colour ramp) on all materials; base colour and roughness from the data file
+- 260 trees (trunk and crown, shared mesh) on slopes outside the central area
+- World light, an overview camera (added here, not in the data file), 3 renders at the lighting presets from the data file (morning, afternoon, golden ridge)
+
+Known issues: a dark ceiling-like band in the afternoon view (`renderings/stufe_b_kamera02_nachmittag.png`) is not yet explained; camera 02 is lifted 3 m above the data file's position because it sat inside the terrain. Not modelled: trapezoidal openings, sculpted rock, frescoes, fountain detail beyond the basins.
 
 ## Sources and limits
 
