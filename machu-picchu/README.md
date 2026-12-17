@@ -1,6 +1,6 @@
 # Machu Picchu (Machu Picchu)
 
-Status: in progress. Stage C built (details and CC0 materials on top of stage B). Not yet in the viewer; the model is at preview level, not survey-accurate.
+Status: in progress. Stage D built (sculpted outcrops, curved MP_02 wall, real openings, painted frames). Browser viewer published via `tools/build_site.py`. Preview level, not survey-accurate.
 
 All development of this city's model lives in this folder and is edited only here:
 
@@ -57,6 +57,22 @@ Adds to stage B:
 - A detail camera on the Intihuatana and an overview with the afternoon light.
 
 Not modelled: sculpted rock, frescoes beyond the pigment bands, trapezoidal wall openings cut into the masonry (they are added on the surface), the curved wall of MP_02 (still a block), viewer integration.
+
+## Stage D
+
+Build: `python3 -I skripte/build_stufe_d.py`, then `python3 -I skripte/baue_viewer.py` (viewer payload and page).
+
+Adds to stage C:
+- Curved MP_02 wall as a half ring (outer radius = half the stated length) with one door on the curve
+- Real openings: Boolean cut-outs (0.5 m pockets) for the windows and doors of MP_01, MP_02, MP_03, MP_07 and the 66 kancha houses
+- Red ochre painted frames around every opening (the double jamb motif from MP_WALL_01)
+- Two sculpted rock outcrops (MP_01, MP_07) under the sacred sites
+- Textures reduced to 512 px for the viewer; overview from the north-west so the afternoon light falls on the visible slopes
+- Detail camera on the Sun Temple (MP_02)
+
+Viewer: `viewer/index.html` with `viewer/model.b64.txt` (glTF payload, 3.2 MB). It loads three.js r128 from jsdelivr, like the Ephesos viewer. Views: overview, main plaza, Intihuatana, Sun Temple, view to Huayna Picchu.
+
+Still not modelled: carved steps and seats in the rock, frescoes beyond the painted frames and pigment bands, the terrain beyond the grid boundary (the model ends at the 1.6 × 1.8 km edge, which shows as a straight line in some views).
 
 ## Sources and limits
 
