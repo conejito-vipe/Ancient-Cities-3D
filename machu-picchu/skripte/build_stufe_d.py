@@ -330,6 +330,8 @@ link(bpy.data.objects.new("Gelaende", me))
 # ---------------------------------------------------------------- structures
 for s in J["structures"]:
     sid = s["id"]
+    if sid in ("MP_04", "MP_05"):  # terraces (MP_04) and houses (MP_05) are built separately below
+        continue
     x, y, h = s["local_x_m"], s["local_y_m"], s["height_m"]
     az = s["azimuth_deg"]
     base = ground(x, y)
