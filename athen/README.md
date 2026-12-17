@@ -1,8 +1,8 @@
 # Athens (Athen)
 
-Status: in progress. Stage B (Texturen, Details, Vegetation) gebaut; Viewer unter `viewer/` (Rundgang nicht im Headless-Test geprüft).
+Status: in progress. Stage B (Texturen, Details, Vegetation, Copernicus-DEM für das Gelände) gebaut; Viewer unter `viewer/` (Rundgang nicht im Headless-Test geprüft).
 
-Builds: `python3 athen/skripte/build_stufe_b.py build` (dann `render`), Viewer: `python3 athen/skripte/build_viewer.py`.
+Builds: `python3 athen/skripte/build_stufe_b.py build` (dann `render`), Viewer: `python3 athen/skripte/build_viewer.py`. DEM neu erzeugen: `python3 athen/skripte/make_dem_athen.py <Pfad/zur/Copernicus_DEM.tif>`.
 Stage A (`build_stufe_a.py`) bleibt als Vorstufe erhalten.
 
 All development of this city's model lives in this folder and is edited only here:

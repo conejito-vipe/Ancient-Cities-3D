@@ -1,5 +1,6 @@
 {
  "status": "wip",
+ "viewer": true,
  "kind": "city",
  "name": [
   "Athens",

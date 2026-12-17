@@ -4,11 +4,16 @@
 |---|---|---|---|
 | `athen_alles_komplett_v5.json` | Datensatz v5: Bauwerke (Lage, Maße, Höhe, Azimut), Straßen, PBR-Materialien, Licht- und Kamera-Voreinstellungen | Projektdatensatz "Antikes Athen v5" (Nutzer, 05.12.2026) | Aufbereitungsdaten, keine Befunde. Maße und Datierungen offen (siehe Recherche-Auftrag) |
 
-## Gelände: Näherung, kein DEM
+## Gelände: Copernicus DEM (GLO-30)
 
-Die im Datensatz genannten 10-m-Höhendaten (`athen_antike_3d_komplett_10m.asc`) liegen nicht vor. Stufe A nutzt deshalb eine **Näherung** aus den Höhenpunkten des Datensatzes (Akropolis 156 m, Areopag 115 m, Pnyx 147 m, Agora-Niveau 78 m) mit einem Plateau-Modell. Das ist keine Vermessung.
+| Datei | Inhalt | Quelle | Status |
+|---|---|---|---|
+| `athen_dem_10m.asc` | Geländehöhe in m ü. NN, 10-m-Raster wie Datensatz (x −1000…1200, y −900…1000 m, 221 × 191) | Copernicus DEM GLO-30, Kachel N37 E023 (`https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N37_00_E023_00_DEM/Copernicus_DSM_COG_10_N37_00_E023_00_DEM.tif`), erzeugt mit `skripte/make_dem_athen.py` | Stufe B nutzt es. Quelldatei nicht im Repo |
 
-Offen: freies, lizenzierbares DEM (z. B. Copernicus) beschaffen und in `skripte/build_stufe_a.py` (Funktion `height`) ersetzen.
+- Lizenz: Copernicus DEM, frei nutzbar mit Namensnennung ("© DLR e.V. 2020–2025 and © Airbus Defence and Space GmbH 2020–2025, provided under COPERNICUS by the European Union and ESA; all rights reserved").
+- Auflösung: 1 Bogensekunde (ca. 30 m), auf 10 m bilinear umgerechnet, mit 3×3-Medianfilter.
+- Grenzen: Es ist ein **Oberflächenmodell** (DSM). Moderne Bebauung ist enthalten, am stärksten in der Unterstadt. Der Median-Filter mindert das, entfernt es aber nicht vollständig. Bauplätze der Bauwerke übernehmen die Höhe aus dem Datensatz (Parthenon: DEM 155,1 m gegenüber Datensatz 155 m).
+- Stufe A nutzt weiter ihre eigene Näherung (`height` in `build_stufe_a.py`), unverändert.
 
 ## Texturen (Stufe B)
 
@@ -33,4 +38,5 @@ Polychromie (Ägyptisch Blau, Zinnober, Dachterrakotta) übernimmt die Hex-Werte
 ## Lizenzen
 
 - Projektdatensatz: vom Nutzer bereitgestellt.
-- Texturen: noch nicht eingebunden (Stufe A nutzt nur die Materialfarben und Rauheitswerte aus dem Datensatz).
+- Texturen: ambientCG, CC0 1.0 (siehe oben).
+- DEM: Copernicus DEM, frei mit Namensnennung (siehe oben).
