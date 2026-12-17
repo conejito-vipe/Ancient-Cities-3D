@@ -264,15 +264,17 @@ def add_details():
     qc.box(x, y, b + 22.3, 26.6, 26.6, 0.5, 0)                       # Stuckband
     qc.build("PET_Qasr_Detail", "putz")
 
-    # Hadrianstor (Temenos-Tor), dreibogig, Platzhalter-Lage am Ende der Straße (Madain: ca. 130 n. Chr.)
-    x, y = -215.0, 80.0
+    # Temenos-Tor (Hadrianstor), dreibogig. Lage laut Petra-Behörde: vor dem westlichen Eingang des Tempels (Qasr al-Bint).
+    # Höhe 17 m laut World History Encyclopedia. Breite 14 m ist Platzhalter (keine Quelle).
+    x, y = -283.0, 78.0
     b = ground(x, y)
     g = Mesh()
-    for yy in (-9.0, 9.0):
-        g.box(x, y + yy, b, 4.0, 4.0, 13.0, 0)                       # Pfeiler
-    g.box(x, y, b + 11.0, 4.0, 22.0, 2.5, 0)                        # Gebälk
-    for yy in (-6.0, 0.0, 6.0):
-        g.box(x, y + yy, b, 2.4, 3.0, 8.0, 0)                        # Bögen (vereinfacht)
+    for yy in (-7.0, 7.0):
+        g.box(x, y + yy, b, 3.0, 3.0, 14.0, 0)                       # Seitenpfeiler
+    g.box(x, y, b, 3.0, 3.0, 14.0, 0)                                # Mittelpfeiler (Mitteldurchgang)
+    g.box(x, y, b + 14.0, 3.0, 14.0, 3.0, 0)                         # Gebälk und Attika bis 17 m
+    for yy in (-3.5, 3.5):
+        g.box(x, y + yy, b, 2.4, 3.0, 9.0, 0)                        # Seitendurchgänge (vereinfacht)
     g.build("PET_Temenos_Tor", "pflaster")
 
     # Säulenkapitelle der Kolonnadenstraße (verknüpfte Kopien)
@@ -451,6 +453,7 @@ CAMS = {
     # name: (Kamera-Position, Ziel), lokal
     "CAM_01_KHAZNEH": ((682 + 30, -699 - 90, ground(682, -699) + 6), (682.21, -699.3, ground(682, -699) + 20)),
     "CAM_02_THEATER_KOLONNADE": ((365 - 40, -410 + 120, ground(365, -410) + 22), (0, 0, ground(0, 0) + 8)),
+    "CAM_04_TOR": ((-240, 40, ground(-240, 40) + 2), (-283, 78, ground(-283, 78) + 8)),
     "CAM_03_ADDEIR": ((-1143 + 30, 888 - 140, ground(-1143, 888) + 4), (-1143, 888, ground(-1143, 888) + 22)),
 }
 
@@ -477,7 +480,8 @@ def render_all():
     sc.view_settings.exposure = -0.5
     presets = [("CAM_01_KHAZNEH", (22.4, 103.6), "khazneh"),
                ("CAM_02_THEATER_KOLONNADE", (58.7, 165.1), "kolonnade"),
-               ("CAM_03_ADDEIR", (22.7, 256.0), "addeir")]
+               ("CAM_03_ADDEIR", (22.7, 256.0), "addeir"),
+               ("CAM_04_TOR", (58.7, 165.1), "tor")]
     only = os.environ.get("ONLY")
     for cam, (el, az), tag in presets:
         if only and tag != only:

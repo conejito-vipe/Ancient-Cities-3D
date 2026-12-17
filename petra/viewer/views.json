@@ -1,11 +1,128 @@
 {
- "Gesamtstadt":  {"p": [-900, -900, 1150], "t": [0, 0, 900], "de": "Gesamtstadt", "en": "Whole site"},
- "Talkessel":    {"p": [700, -1100, 1000], "t": [0, 0, 850], "de": "Talkessel von Süden", "en": "Valley from the south"},
- "Khazneh":      {"p": [712, -790, 1040], "t": [682, -699, 1060], "de": "Al-Khazneh", "en": "Al-Khazneh"},
- "AdDeir":       {"p": [-1110, 780, 1070], "t": [-1143, 888, 1080], "de": "Ad-Deir", "en": "Ad-Deir"},
- "Theater":      {"p": [290, -330, 960], "t": [365, -411, 1000], "de": "Felsentheater", "en": "Rock theatre"},
- "Kolonnade":    {"p": [-40, -180, 905], "t": [-120, 40, 890], "de": "Kolonnadenstraße", "en": "Colonnaded Street"},
- "Qasr":         {"p": [-170, 20, 900], "t": [-250, 78, 920], "de": "Qasr al-Bint", "en": "Qasr al-Bint"},
- "Koenigsgraeber": {"p": [330, 60, 960], "t": [394, 111, 975], "de": "Königsgräber", "en": "Royal Tombs"},
- "Tor":          {"p": [-190, 40, 900], "t": [-215, 80, 915], "de": "Temenos-Tor (Hadrianstor)", "en": "Temenos Gate (Hadrianic)"}
+ "Gesamtstadt": {
+  "p": [
+   -900,
+   -900,
+   1150
+  ],
+  "t": [
+   0,
+   0,
+   900
+  ],
+  "de": "Gesamtstadt",
+  "en": "Whole site"
+ },
+ "Talkessel": {
+  "p": [
+   700,
+   -1100,
+   1000
+  ],
+  "t": [
+   0,
+   0,
+   850
+  ],
+  "de": "Talkessel von Süden",
+  "en": "Valley from the south"
+ },
+ "Khazneh": {
+  "p": [
+   712,
+   -790,
+   1040
+  ],
+  "t": [
+   682,
+   -699,
+   1060
+  ],
+  "de": "Al-Khazneh",
+  "en": "Al-Khazneh"
+ },
+ "AdDeir": {
+  "p": [
+   -1110,
+   780,
+   1070
+  ],
+  "t": [
+   -1143,
+   888,
+   1080
+  ],
+  "de": "Ad-Deir",
+  "en": "Ad-Deir"
+ },
+ "Theater": {
+  "p": [
+   290,
+   -330,
+   960
+  ],
+  "t": [
+   365,
+   -411,
+   1000
+  ],
+  "de": "Felsentheater",
+  "en": "Rock theatre"
+ },
+ "Kolonnade": {
+  "p": [
+   -40,
+   -180,
+   905
+  ],
+  "t": [
+   -120,
+   40,
+   890
+  ],
+  "de": "Kolonnadenstraße",
+  "en": "Colonnaded Street"
+ },
+ "Qasr": {
+  "p": [
+   -170,
+   20,
+   900
+  ],
+  "t": [
+   -250,
+   78,
+   920
+  ],
+  "de": "Qasr al-Bint",
+  "en": "Qasr al-Bint"
+ },
+ "Koenigsgraeber": {
+  "p": [
+   330,
+   60,
+   960
+  ],
+  "t": [
+   394,
+   111,
+   975
+  ],
+  "de": "Königsgräber",
+  "en": "Royal Tombs"
+ },
+ "Tor": {
+  "p": [
+   -250,
+   -10,
+   905
+  ],
+  "t": [
+   -283,
+   78,
+   900
+  ],
+  "de": "Temenos-Tor (Hadrianstor)",
+  "en": "Temenos Gate (Hadrianic)"
+ }
 }
