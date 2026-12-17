@@ -56,4 +56,4 @@ Placing the viewer into the project site (`docs/alexandria/`) needs a change in 
 | Straßenmobiliar, Statuen | ja | Laternen, Statuen, Säulen an der Kanobos-Straße |
 | Rundgang mit Avatar | ja | ja |
 | Rücklink, Telefon-Layout | ja | ja (Headless geprüft) |
-| Offen | Test auf echten Geräten | Test auf echten Geräten; viele Maße angenommen (siehe `daten/quellen.md`) |
+| Offen | Test auf echten Geräten | Test auf echten Geräten; angenommene Maße sind mit `_RW` markiert (siehe `daten/quellen.md`) |

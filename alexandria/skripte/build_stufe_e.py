@@ -363,23 +363,31 @@ for side in (-1, 1):                                          # Säulenreihe au�
         inst(f"Saeule_Terrasse_{side}_{s_pos:.0f}", col_h5, C_V, x, y, 9.0)
 
 # ------------------------------------------------------------------ Serapeion
+# Maße nach Janssen (Templi Ptolemaei, Groningen; nach Rowe & Rees 1957): Bezirk ca. 174 × 77 m,
+# Serapis-Tempel 27,5 × 24,6 m, Säulenhallen aus grauem Granit, Säulen 7,10–7,15 m. Datei: 150 × 120 m, Tempel 60 × 40 m.
 sp = S["ALX_04"]
+sp["length_m"], sp["width_m"] = 174.0, 77.0
 sx, sy, sg = sp["local_x_m"], sp["local_y_m"], sp["elevation_m"]
-rect_prism("ALX_04_Serapeion_Podest", sx, sy, sp["length_m"], sp["width_m"], 0, sg, sg + 4, M_STONE)
-for k in range(4):                                             # Treppe nach Süden, 4 Stufen (Tiefe längs y, Breite längs x)
-    yk = sy - 60 - 1.2 * (4 - k) - 0.6
-    rect_prism(f"ALX_04_Treppe_{k + 1}", sx, yk, 1.2, 40, 0, sg, sg + k + 1, M_STONE)
-hollow("ALX_04_Serapeion_Tempel", sx, sy + 10, 40, 60, sg + 4, sp["height_m"] - 4 - 1.2, 2.0, "S", 8.0, 10.0, M_MARBLE, M_MARBLE)
-cult_statue("ALX_04_Serapis_Kultbild", sx, sy + 10 + 30 - 2 - 4, sg + 4.15, 1.2)   # Kultbild des Bryaxis, Form schematisch
-cx_t, cy_t = sx, sy + 10
-col_tem = proto("saeule_tem", circle(0, 0, 0.9, 8), 0.0, 12.5, M_MARBLE)   # Höhe 12,5 m bis zum Architrav
-peri = [(xo, yo) for xo in (-24, 24) for yo in (-34, -17, 0, 17, 34)] + [(xo, yo) for xo in (-24, 0, 24) for yo in (-34, 34)]
-for n, (xo, yo) in enumerate(sorted(set(peri))):
-    inst(f"Saeule_Peristyl_{n:02d}", col_tem, C_V, cx_t + xo, cy_t + yo, sg + 4)
-rect_prism("ALX_04_Architrav_Nord", cx_t, cy_t + 36, 52, 2.0, 90, sg + 16.5, sg + 18.0, M_MARBLE)
-rect_prism("ALX_04_Architrav_Sued", cx_t, cy_t - 36, 52, 2.0, 90, sg + 16.5, sg + 18.0, M_MARBLE)
-rect_prism("ALX_04_Architrav_West", cx_t - 26, cy_t, 74, 2.0, 0, sg + 16.5, sg + 18.0, M_MARBLE)
-rect_prism("ALX_04_Architrav_Ost", cx_t + 26, cy_t, 74, 2.0, 0, sg + 16.5, sg + 18.0, M_MARBLE)
+rect_prism("ALX_04_Serapeion_Bezirk", sx, sy, sp["length_m"], sp["width_m"], 0, sg - 4, sg + 4, M_STONE)
+for k in range(4):                                             # Treppe nach Süden (Lage angenommen)
+    yk = sy - 87 - 1.2 * (4 - k) - 0.6
+    rect_prism(f"ALX_04_Treppe_{k + 1}_RW", sx, yk, 1.2, 30, 0, sg, sg + k + 1, M_STONE)
+hollow("ALX_04_Serapeion_Tempel", sx, sy + 20, 24.6, 27.5, sg + 4, 14.0, 2.0, "S", 6.0, 9.0, M_MARBLE, M_MARBLE)
+cult_statue("ALX_04_Serapis_Kultbild_RW", sx, sy + 20 + 13.75 - 2 - 3.5, sg + 4.15, 0.9)   # Kultbild des Bryaxis, Form schematisch
+col_tem = proto("saeule_tem", circle(0, 0, 0.45, 10), 0.0, 7.1, M_GRANITE)   # Granitsäulen 7,1 m
+n_sc = 0
+inner_x, inner_y = sp["width_m"] / 2 - 8.0, sp["length_m"] / 2 - 8.0
+for yo in np.arange(-inner_y, inner_y + 0.1, 4.0):            # Säulenhallen an den Langseiten
+    for xo in (-inner_x, inner_x):
+        inst(f"Saeule_Serapeion_{n_sc:03d}", col_tem, C_V, sx + xo, sy + yo, sg + 4); n_sc += 1
+for xo in np.arange(-inner_x + 4.0, inner_x - 3.9, 4.0):      # und an den Schmalseiten
+    for yo in (-inner_y, inner_y):
+        inst(f"Saeule_Serapeion_{n_sc:03d}", col_tem, C_V, sx + xo, sy + yo, sg + 4); n_sc += 1
+for side in (-1, 1):                                           # Dächer der Hallen (Tiefe 8 m angenommen)
+    rect_prism(f"ALX_04_Halle_Dach_L{side}_RW", sx + side * (inner_x + 4), sy, sp["length_m"], 8.5, 0, sg + 11.1, sg + 11.7, M_TILE)
+    rect_prism(f"ALX_04_Halle_Dach_S{side}_RW", sx, sy + side * (inner_y + 4), 8.5, sp["width_m"], 0, sg + 11.1, sg + 11.7, M_TILE)
+    rect_prism(f"ALX_04_Halle_Rueckwand_L{side}_RW", sx + side * (sp["width_m"] / 2 - 0.6), sy, sp["length_m"], 1.2, 0, sg + 4, sg + 11.1, M_STONE)
+print("Serapeion: Granitsäulen", n_sc)
 # Obelisken entfernt: in der Quelle nicht belegt (Stufe B hatte Platzhalter)
 
 # ------------------------------------------------------------------ Theater Kom el-Dikka (spätantik, gekennzeichnet)
@@ -836,6 +844,18 @@ def render():
         bpy.ops.render.render(write_still=True)
         print("gerendert:", sc2.render.filepath)
 
+
+# Objekte mit angenommenen Maßen erhalten das Suffix _RW (Richtwert), wie im Rom-Modell; belegte Maße: siehe daten/quellen.md
+RW_PREFIX = ("ALX_03", "ALX_07_Caesareum", "ALX_08_Timonium_Mole", "ALX_08_Timonium_Bau", "ALX_08_Timonium_Dach", "ALX_09_Gymnasion_Hof",
+             "ALX_09_Gymnasion_Portikus", "ALX_09_Gymnasion_Rueckwand", "ALX_09_Gymnasion_Stirn", "ALX_10", "ALX_11", "ALX_12", "ALX_13",
+             "ALX_14", "ALX_15", "ALX_16", "ALX_17", "ALX_18", "ALX_19", "ALX_20", "ALX_21", "ALX_22", "ALX_23", "ALX_24",
+             "ALX_04_Serapeion_Tempel_Dach", "ALX_04_Serapeion_Tempel_Wand", "ALX_04_Serapeion_Tempel_Sturz", "ALX_05_Theater_Buehnenwand",
+             "Stadtmauer", "ALX_07_Obelisk_Sockel")
+n_rw = 0
+for o_ in list(bpy.data.objects):
+    if o_.name.startswith(RW_PREFIX) and not o_.name.endswith("_RW"):
+        o_.name = o_.name + "_RW"; n_rw += 1
+print("Richtwert-Objekte (_RW):", n_rw)
 
 if MODE == "build":
     os.makedirs(OUT, exist_ok=True)

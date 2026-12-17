@@ -74,3 +74,9 @@ Quellen und Sicherheitsgrade werden mit der Recherche (siehe `00_auftrag`-Paket)
 - Caesareum steht auf 2,5 m, weil das DEM dort eine Senke unter 0 m hat (Messfehler des Oberflächenmodells).
 - Kibotos: Becken im DEM auf −2 m eingetieft (`generate_dem.py`).
 - Getestet: Headless-Chromium am Desktop (alle Ansichten, Rundgang, keine JS-Fehler) und Telefon-Emulation (kein horizontales Scrollen, Rücklink sichtbar). Kein echtes Gerät.
+
+## Stufe E, Nachtrag (Quellenregel 17.12.2026: nur belegbare Quellen, Behörde hat Vorrang)
+
+- Serapeion auf belegte Maße umgestellt: Bezirk 174 × 77 m, Tempel 27,5 × 24,6 m, Granitsäulen 7,1 m (Janssen nach Rowe & Rees 1957). Vorher Dateiwerte 150 × 120 m und 60 × 40 m.
+- Kom el-Dikka: Behörde nennt „spätrömisch bis byzantinisch“ (Odeion); Kennzeichnung „spätantik“ bleibt.
+- Alle Objekte mit angenommenen Maßen tragen im Namen das Suffix `_RW` (Richtwert), wie im Rom-Modell (533 Objekte). Ohne `_RW` sind die Maße belegt oder stammen aus der Projektdatei.
