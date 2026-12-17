@@ -574,8 +574,19 @@ def sun_direction(el, az):
     return Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el)))
 
 
+# Sonnenstand 37.97 N, 23.73 E zur Äquinoktium (delta = 0) statt der Voreinstellungen im Datensatz.
+# Quelle: Recherche 2026-12-05, Q005 (astronomische Berechnung, Bezugszeit wie dort angegeben).
+# Die Voreinstellungen im Datensatz (z. B. 40/120, 62/180, 15/255) bleiben in der JSON unverändert.
+EQUINOX_SUN = {
+    "LIGHT_ATH_MORNING": (34.70, 122.71),   # 09:30
+    "LIGHT_ATH_MIDDAY": (51.96, 175.91),    # 12:15
+    "LIGHT_ATH_GOLDEN": (7.88, 263.80),     # 17:45
+}
+
+
 def set_sun(ob, preset):
-    d = sun_direction(preset["sun_elevation_deg"], preset["sun_azimuth_deg"])
+    el, az = EQUINOX_SUN.get(preset["id"], (preset["sun_elevation_deg"], preset["sun_azimuth_deg"]))
+    d = sun_direction(el, az)
     ob.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
     ob.data.color = LIGHT_RGB[preset["id"]]
     ob.data.energy = preset["sun_intensity_blender"] * 0.5
