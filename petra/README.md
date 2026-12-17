@@ -44,3 +44,9 @@ Shared tools live outside city folders: `tools/` (site build) and `site/` (page 
 - Ausrichtungen: Khazneh zum Siq-Ende (63°), Ad-Deir zur Wintersonnenwende-Abendsonne (242,5°), Qasr nach Norden.
 - Viewer: Rundgang (W A S D / Pfeiltasten / Tasten am Bildschirm), Boden folgt dem Gelände, Stufen begehbar, Wände blockieren.
 - Alle Belege: `daten/belege_details.md`, Abweichungen: `daten/widersprueche.md` Nr. 26–37.
+
+## Abschluss Stufe B (17.12.2026)
+- Viewer: Ansichtenliste kompakter (kein Scrollen nötig, zweispaltig bei niedrigen Fenstern; behebt einen schwarzen Bereich über der Liste), Handy-Layout ohne Überdeckung durch die Koordinaten-HUD.
+- Kameras „Talkessel“ und „Kolonnadenstraße“ lagen im Gelände und wurden anhand des DEM über das Gelände gelegt (Sichtlinie geprüft).
+- Gelände: Sand/Fels-Material nach geglätteter Neigung (2 Nachbarschaftsdurchläufe), weiche Schattierung statt Facetten.
+- Offen, weil ohne Quellen: Maße von Figuren/Reliefs, Abstände Tor–Tempel und Altar–Tempel, Kolonnadenlänge, Felsformen am Tor (siehe `daten/luecken.md`).

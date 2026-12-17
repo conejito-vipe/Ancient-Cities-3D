@@ -670,8 +670,18 @@ def build_scene():
     m = Mesh(); m.terrain(); ter = m.build("Gelaende", "gelaende", fix_normals=False)
     # Steilhänge als Fels: Flächen steiler als 18 Grad (30-m-DEM glättet Felswände) bekommen das Sandstein-Material (Fotos: Felswände um den Talkessel)
     ter.data.materials.append(MATS["sandstein"])
-    for poly in ter.data.polygons:
-        poly.material_index = 1 if abs(poly.normal.z) < 0.951 else 0
+    # Neigung über Nachbarflächen glätten (2 Durchläufe), damit die Grenze Sand/Fels keine Treppenmuster zeigt; weiche Schattierung
+    polys = ter.data.polygons
+    vpoly = {}
+    for poly in polys:
+        for v in poly.vertices:
+            vpoly.setdefault(v, []).append(poly.index)
+    nz = [abs(poly.normal.z) for poly in polys]
+    for _ in range(2):
+        nz = [sum(nz[j] for v in poly.vertices for j in vpoly[v]) / sum(len(vpoly[v]) for v in poly.vertices) for poly in polys]
+    for poly, z in zip(polys, nz):
+        poly.material_index = 1 if z < 0.951 else 0
+        poly.use_smooth = True
 
     build_khazneh()
     build_addeir()

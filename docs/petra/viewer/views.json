@@ -15,14 +15,14 @@
  },
  "Talkessel": {
   "p": [
-   700,
-   -1100,
-   1000
+   300,
+   -1250,
+   1230
   ],
   "t": [
+   -100,
    0,
-   0,
-   850
+   890
   ],
   "de": "Talkessel von Süden",
   "en": "Valley from the south"
@@ -71,14 +71,14 @@
  },
  "Kolonnade": {
   "p": [
-   -40,
-   -180,
-   905
+   20,
+   10,
+   915
   ],
   "t": [
-   -120,
-   40,
-   890
+   -140,
+   46,
+   885
   ],
   "de": "Kolonnadenstraße",
   "en": "Colonnaded Street"
