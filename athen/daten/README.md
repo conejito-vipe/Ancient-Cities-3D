@@ -36,6 +36,8 @@ Keine Textur ist eine Befundfotografie; sie stehen für den Materialcharakter.
 
 Polychromie (Ägyptisch Blau, Zinnober, Dachterrakotta) übernimmt die Hex-Werte aus dem Datensatz. Holz-, Olivenlaub-, Zypressen- und Macchia-Farben sind eigene Annahmen.
 
+Parthenon-Dach: Marmorziegel (Pentelischer Marmor), 8.957 Ziegel, 130 Antefixe. Quelle: Acropolis Museum, Seite „Parthenon antefix“ (theacropolismuseum.gr/en/parthenon-antefix), abgerufen 17.12.2026. Der Datensatz nennt Terrakotta als Alternative.
+
 ## Lizenzen
 
 - Projektdatensatz: vom Nutzer bereitgestellt.

@@ -384,9 +384,10 @@ def road(name, wps, width, coll):
 
 
 # ------------------------------------------------------------------ Bauten
-def temple(key, name, coll, n_long, n_short, m, r, col_h, cella_inset, inner=None, polychrom=False):
+def temple(key, name, coll, n_long, n_short, m, r, col_h, cella_inset, inner=None, polychrom=False, roof="ziegel"):
     """Peripteraler Tempel: dreistufiger Stylobat, Säulenumlauf, Gebälk, massive Cella, Satteldach.
-    polychrom=True: Triglyphen (blau) und Metopen (rot) auf den Längsseiten des Gebälks."""
+    polychrom=True: Triglyphen (blau) und Metopen (rot) auf den Längsseiten des Gebälks.
+    roof: Material des Daches. "marmor" für Marmorziegel (Parthenon, Belege siehe Doku)."""
     s = S[key]
     L, W, H = s["length_m"], s["width_m"], s["height_m"]
     P = Part(s["local_x_m"], s["local_y_m"], s["elevation_m"], theta_for(s["azimuth_deg"]))
@@ -414,7 +415,7 @@ def temple(key, name, coll, n_long, n_short, m, r, col_h, cella_inset, inner=Non
                 y0, y1 = (ext_y, ext_y + 0.06) if sy > 0 else (-ext_y - 0.06, -ext_y)
                 P.sel("blau").box(x - 0.3, x + 0.3, y0, y1, zc1 + 0.4, H - 0.4)     # Triglyphen
                 P.sel("rot").box(x + 0.35, x + 1.55, y0, y1, zc1 + 0.5, H - 0.5)    # Metopen
-    P.sel("ziegel")
+    P.sel(roof)
     hw = W / 2 - 0.5
     P.gable(-ext_x, ext_x, hw, H, H + hw * 0.30)
     return P.finish(name, coll)
@@ -636,7 +637,7 @@ def build():
 
     terrain(c_gel)
     temple("ATH_01", "ATH_01_Parthenon", c_akr, n_long=17, n_short=8, m=2.1, r=0.95,
-           col_h=10.4, cella_inset=6.1, polychrom=True)
+           col_h=10.4, cella_inset=6.1, polychrom=True, roof="marmor")
     propylaeen(c_akr)
     erechtheion(c_akr)
     theater(c_akr)
