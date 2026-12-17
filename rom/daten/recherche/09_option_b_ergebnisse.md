@@ -40,3 +40,11 @@ Nutzerentscheidung: Option B für alle vier offenen Punkte.
 - Trajansthermen, Gesamthöhe: Wikipedia („Baths of Trajan“, en) nennt nur die Grundfläche 330 × 340 m, keine Höhe für Wände, Gewölbe oder Kuppel. Bleibt unbelegt; Modell bei 12 m als `_RW`.
 - Circus Maximus, Höhe: ancientromelive.org („Circus Maximus“) nennt Sitzreihen bis 28 m Höhe, drei Seiten mit Steinsitzen. Modell (Wandhöhe 28 m, Basis 5 m, Oberkante 33 m) stimmt damit überein. Die Quelle gibt keine Außenwandhöhe.
 - Circus Maximus, Länge und Breite (Quellen widersprechen sich): Dionysius 621 × 118 m (Modell); ancientromelive nennt 545 × 80 m (Key Info) und 568 m Arenalänge (Platner/Ashby, Endzustand), Breite 150 m (Platner/Ashby, Tal vor dem Bau). Modell bleibt bei Dionysius.
+
+## Nachtrag 17.12.2026 (offene Punkte, zweite Runde)
+- Titusbogen: Wikipedia („Arch of Titus“) bestätigt 15,4 m Höhe, 13,5 m Breite, 4,75 m Tiefe; Bogen innen 8,3 m hoch, 5,36 m breit. Modell stimmt. Belegt.
+- Trajanssäule: Wikipedia („Trajan's Forum“) nennt 38 m (inkl. Sockel). Modell stimmt. Belegt.
+- Trajansforum, Platz: Wikipedia nennt 300 × 185 m für die Piazza (gesamte Anlage) und ca. 91 × 120 m für den offenen Platz. Modell nutzt 300 × 185 m. Belegt.
+- Trajansforum, Basilica Ulpia und Säulenhallen: keine Höhe in der Quelle. Modell (Basilika 20 m, Hallen 12 m) bleibt Richtwert `_RW`.
+- Trajansthermen, Gesamthöhe und Innenräume: keine Angabe in der Quelle. Richtwert `_RW`.
+- Materialfarben: keine weitere Quelle. Richtwerte bleiben (Kolosseum-Foto als einzige Farbprobe).
