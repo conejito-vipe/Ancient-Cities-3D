@@ -41,3 +41,5 @@ Stand: 17.12.2026. Jede Zeile nennt Quelle und Vorschlag.
 | 35 | Ad-Deir Ausrichtung | 135° (v5) | Wintersonnenwende-Abendsonne fällt ins Innere ([B13]), Azimut 242,5° | 242,5°, Konfidenz C |
 | 36 | Khazneh Innenraum | Platzhalter | Hauptkammer 12 × 12,5 × 12,9 m, Rückkammer 3,4 × 3,3 m, Seitenkammern 7 × 8,6 × 6,5 m, Vorhalle 14 × 6 m ([B5]) | umgesetzt |
 | 37 | Felsrahmen Nord | 18 m hinter dem Tempel | Altar und Platz liegen nördlich vor dem Tempel ([B10]); Fels jenseits des Wadi | Fels nach Norden verschoben, Konfidenz C |
+| 38 | Temenos-Tor Form | flacher Sturz, massive Attika, Türme 17 m | Foto (universes.art, Westseite): schlanke Pfeiler (ca. 2,1 m), Kämpfer ca. 11 m, drei Bögen; Felswände stehen im Hintergrund mit Abstand, nicht direkt am Tor | Bögen, Mittel 3,6 m / Seiten 2,5 m, Türme 13 m (C) |
+| 39 | Felswände im Talkessel | Sandhügel | Fotos zeigen steile Sandsteinwände; das 30-m-DEM glättet sie | Hänge steiler als 18° mit Sandstein-Material (nur Oberfläche, keine neue Form) |

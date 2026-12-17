@@ -190,16 +190,19 @@ const DOWN = new THREE.Vector3(0, -1, 0);
 const GN = 281, GSTEP = 10, GEXT = 1400;
 let hgrid = null;
 function collectMeshes() {
-  meshes = []; let terrain = null;
-  scene.traverse(o => { if (!o.isMesh) return; if (/Gelaende/.test(o.name) || /Gelaende/.test(o.parent && o.parent.name)) terrain = o; else meshes.push(o); });
-  if (terrain) {
+  meshes = []; const terrain = [];
+  scene.traverse(o => { if (!o.isMesh) return; if (/Gelaende/.test(o.name) || /Gelaende/.test(o.parent && o.parent.name)) terrain.push(o); else meshes.push(o); });
+  if (terrain.length) {                                               // Gelände kann aus mehreren Teilen bestehen (Sand, Fels)
     hgrid = new Float32Array(GN * GN).fill(NaN);
-    terrain.updateMatrixWorld(true);
-    const pos = terrain.geometry.attributes.position, v = new THREE.Vector3();
-    for (let i = 0; i < pos.count; i++) {
-      v.fromBufferAttribute(pos, i).applyMatrix4(terrain.matrixWorld);
-      const c = Math.round((v.x + GEXT) / GSTEP), r = Math.round((GEXT + v.z) / GSTEP);
-      if (c >= 0 && c < GN && r >= 0 && r < GN) hgrid[r * GN + c] = v.y;
+    const v = new THREE.Vector3();
+    for (const t of terrain) {
+      t.updateMatrixWorld(true);
+      const pos = t.geometry.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        v.fromBufferAttribute(pos, i).applyMatrix4(t.matrixWorld);
+        const c = Math.round((v.x + GEXT) / GSTEP), r = Math.round((GEXT + v.z) / GSTEP);
+        if (c >= 0 && c < GN && r >= 0 && r < GN) hgrid[r * GN + c] = v.y;
+      }
     }
   }
 }

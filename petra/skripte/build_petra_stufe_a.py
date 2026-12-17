@@ -581,40 +581,83 @@ def build_qasr():
     al.build("PET_04_Altar", "pflaster")
 
 
+def carve_solid(target, verts, faces):
+    """Boolesche Differenz mit einem beliebigen geschlossenen Körper."""
+    me = bpy.data.meshes.new("cutter"); me.from_pydata(verts, [], faces); me.update(); recalc_normals(me)
+    cut_ob = bpy.data.objects.new("cutter", me); bpy.context.collection.objects.link(cut_ob)
+    mod = target.modifiers.new("cut", "BOOLEAN"); mod.operation = "DIFFERENCE"; mod.solver = "EXACT"; mod.object = cut_ob
+    bpy.context.view_layer.objects.active = target
+    bpy.ops.object.modifier_apply(modifier=mod.name)
+    bpy.data.objects.remove(cut_ob); bpy.data.meshes.remove(me)
+
+
+def arch_solid(x, y, b, u0, z0, r, depth, az, n=16):
+    """Halbkreis-Bogen (Achse quer zur Wand) als geschlossener Körper: Mitte u0, Kämpferhöhe z0, Radius r."""
+    verts = []
+    for v in (-depth / 2, depth / 2):
+        for k in range(n + 1):
+            a = math.pi * k / n
+            uu, zz = u0 + r * math.cos(a), z0 + r * math.sin(a)
+            p, q = rot(uu, v, az)
+            verts.append((x + p, y + q, b + zz))
+    m = n + 1
+    faces = [tuple(range(m)), tuple(range(2 * m - 1, m - 1, -1))]
+    for k in range(n):
+        faces.append((k, k + 1, m + k + 1, m + k))
+    faces.append((n, 0, m, m + n))                                    # Unterseite (Kämpferlinie)
+    return verts, faces
+
+
 def build_gate():
     """Temenos-Tor am westlichen Ende der Kolonnadenstraße ([B12], WHE). 17 m breit ([B12]), 17 m hoch (WHE),
-    drei Durchgänge, der mittlere höher, vier Pfeiler auf profilierten Sockeln, Seitentürme, Holztüren.
-    Ostfassade mit vier vorspringenden Säulen und Fries ([B4]); je sieben Reliefs an den inneren Pilastern
-    des Mitteldurchgangs, nur Ostseite ([B12]). Bogen- und Turmmaße nicht belegt (C).
+    drei Bogendurchgänge, der mittlere höher, vier Pfeiler auf profilierten Sockeln, Seitentürme, Holztüren.
+    Ostfassade mit vier vorspringenden Säulen und Fries ([B4]); je sieben Reliefs an den inneren Pilastern des
+    Mitteldurchgangs, nur Ostseite ([B12]).
+    Proportionen nach Foto (universes.art, Westseite): Pfeiler ca. 2,1 m breit und bis zum Kämpfer ca. 11 m hoch
+    (Personen als Maßstab), Mitteldurchgang ca. 3,6 m, Seitendurchgänge ca. 2,5 m (Konfidenz C).
+    Turmmaße, Wandtiefe und Kämpferhöhe der Seitendurchgänge nicht belegt (C).
     """
     x, y = GATE_XY
     az = GATE_AZ
     b = ground(x, y)
+    D = 4.0                                                           # Wandtiefe (C)
+    wall = Mesh()
+    place_box(wall, x, y, b, 0, 0, 0.0, 17.0, D, 17.0, az)
+    wall_ob = wall.build("PET_Temenos_Tor", "pflaster")
+    c = Mesh()
+    place_box(c, x, y, b, 0, 0, -0.5, 3.6, D + 2, 11.5, az)          # Mitteldurchgang bis Kämpfer 11 m
+    for u in (-5.15, 5.15):
+        place_box(c, x, y, b, u, 0, -0.5, 2.5, D + 2, 7.5, az)        # Seitendurchgänge bis Kämpfer 7 m
+    carve(wall_ob, c)
+    v_, f_ = arch_solid(x, y, b, 0.0, 11.0, 1.8, D + 2, az)
+    carve_solid(wall_ob, v_, f_)
+    for u in (-5.15, 5.15):
+        v_, f_ = arch_solid(x, y, b, u, 7.0, 1.25, D + 2, az)
+        carve_solid(wall_ob, v_, f_)
+    tm = wall_ob.data
+    while tm.uv_layers:
+        tm.uv_layers.remove(tm.uv_layers[0])
+    auto_uv(tm, 0.25)
+
     g = Mesh()
-    for u in (-7.5, -3.5, 3.5, 7.5):                                  # vier Pfeiler (2 m breit) auf Sockeln
-        place_box(g, x, y, b, u, 0, 0.0, 2.6, 4.6, 1.0, az)           # Sockel
-        place_box(g, x, y, b, u, 0, 1.0, 2.0, 4.0, 11.0, az)
-    place_box(g, x, y, b, 0, 0, 10.0, 5.0, 4.0, 2.0, az)              # über Mitteldurchgang (Durchgang 10 m hoch, C)
-    for u in (-5.5, 5.5):
-        place_box(g, x, y, b, u, 0, 7.0, 2.0, 4.0, 5.0, az)           # über Seitendurchgängen (7 m hoch, C)
-    place_box(g, x, y, b, 0, 0, 12.0, 17.0, 4.4, 5.0, az)             # Gebälk und Attika bis 17 m
-    for u in (-10.0, 10.0):                                           # Seitentürme (WHE), Maße C
-        place_box(g, x, y, b, u, 0, 0.0, 3.0, 5.0, 17.0, az)
-    for u in (-7.5, -3.5, 3.5, 7.5):                                  # vier vorspringende Säulen an der Ostseite ([B4])
-        p, q = rot(u, -2.9, az)
+    for u in (-7.45, -2.85, 2.85, 7.45):                              # profilierte Sockel
+        place_box(g, x, y, b, u, 0, 0.0, 2.5, D + 0.6, 1.0, az)
+    for u in (-10.0, 10.0):                                           # Seitentürme (WHE), Höhe/Breite C
+        place_box(g, x, y, b, u, 0, 0.0, 3.0, D + 1.0, 13.0, az)
+    for u in (-7.45, -2.85, 2.85, 7.45):                              # vier vorspringende Säulen an der Ostseite ([B4])
+        p, q = rot(u, -D / 2 - 0.5, az)
         g.cyl(x + p, y + q, b + 1.0, 0.5, 10.0, n=12)
-        place_box(g, x, y, b, u, -2.9, 11.0, 1.4, 1.4, 0.7, az)       # verziertes Kapitell (vereinfacht)
-    place_box(g, x, y, b, 0, -2.6, 12.0, 17.0, 1.0, 1.2, az)          # Fries Ostseite ([B4])
-    g.build("PET_Temenos_Tor", "pflaster")
+        place_box(g, x, y, b, u, -D / 2 - 0.5, 11.0, 1.4, 1.4, 0.7, az)   # verziertes Kapitell (vereinfacht)
+    place_box(g, x, y, b, 0, -D / 2 - 0.4, 12.9, 17.0, 0.8, 1.0, az)  # Fries Ostseite ([B4])
+    g.build("PET_Temenos_Tor_Saeulen", "pflaster")
     rf = Mesh()                                                       # 7 Reliefs je Seite am Mitteldurchgang, Ostseite
-    for u in (-2.45, 2.45):
+    for u in (-1.75, 1.75):
         for k in range(7):
-            place_box(rf, x, y, b, u, -1.0, 1.4 + k * 1.25, 0.15, 1.0, 1.0, az)
+            place_box(rf, x, y, b, u, -D / 2 + 0.6, 1.4 + k * 1.3, 0.2, 1.0, 1.0, az)
     rf.build("PET_Temenos_Tor_Reliefs", "putz")
     pv = Mesh()                                                       # Pflaster des Bezirks: Tor -> Platz vor dem Tempel (C)
     pv.polyline_strip([GATE_XY, (-200.0, 80.0), (-249.82, 120.0)], 20.0, ground)
     pv.build("PET_Temenos_Pflaster", "pflaster")
-
 
 # ------------------------------------------------------------ Szene
 def clear():
@@ -624,7 +667,11 @@ def clear():
 def build_scene():
     setup_materials()
     # Gelände
-    m = Mesh(); m.terrain(); m.build("Gelaende", "gelaende", fix_normals=False)
+    m = Mesh(); m.terrain(); ter = m.build("Gelaende", "gelaende", fix_normals=False)
+    # Steilhänge als Fels: Flächen steiler als 18 Grad (30-m-DEM glättet Felswände) bekommen das Sandstein-Material (Fotos: Felswände um den Talkessel)
+    ter.data.materials.append(MATS["sandstein"])
+    for poly in ter.data.polygons:
+        poly.material_index = 1 if abs(poly.normal.z) < 0.951 else 0
 
     build_khazneh()
     build_addeir()
@@ -728,6 +775,8 @@ CAMS = {
     "CAM_02_THEATER_KOLONNADE": ((365 - 40, -410 + 120, ground(365, -410) + 22), (0, 0, ground(0, 0) + 8)),
     "CAM_03_ADDEIR": ((-1143.41 + 44 * math.sin(math.radians(242.5)), 888 + 44 * math.cos(math.radians(242.5)), ground(-1143, 888) + 12),
                       (-1143.41, 888.0, ground(-1143, 888) + 22)),
+    "CAM_08_TOR_WEST": ((-150 + 30 * math.sin(math.radians(287)), 46.6 + 30 * math.cos(math.radians(287)), ground(-150, 46.6) + 1.7),
+                        (-150 + 60 * math.sin(math.radians(107)), 46.6 + 60 * math.cos(math.radians(107)), ground(-150, 46.6) + 12)),
     "CAM_04_TOR": ((-150 + 40 * math.sin(math.radians(107)), 46.6 + 40 * math.cos(math.radians(107)), ground(-150, 46.6) + 6),
                    (-150.0, 46.6, ground(-150, 46.6) + 8)),
     "CAM_05_QASR_VON_NORD": ((-249.82, 165.0, ground(-249.82, 165.0) + 6), (-249.82, 77.7, ground(-249.82, 77.7) + 12)),
@@ -763,7 +812,8 @@ def render_all():
                ("CAM_04_TOR", (22.4, 103.6), "tor"),
                ("CAM_05_QASR_VON_NORD", (58.7, 165.1), "qasr_nord"),
                ("CAM_06_THEATER", (58.7, 165.1), "theater"),
-               ("CAM_07_KHAZNEH_INNEN", (22.4, 103.6), "khazneh_innen")]
+               ("CAM_07_KHAZNEH_INNEN", (22.4, 103.6), "khazneh_innen"),
+               ("CAM_08_TOR_WEST", (58.7, 165.1), "tor_west")]
     only = os.environ.get("ONLY")
     for cam, (el, az), tag in presets:
         if only and tag != only:
