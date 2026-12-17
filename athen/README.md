@@ -1,6 +1,6 @@
 # Athens (Athen)
 
-Status: in progress. Stage B (Texturen, Details, Vegetation, Copernicus-DEM für das Gelände) gebaut; Viewer unter `viewer/` (Rundgang nicht im Headless-Test geprüft).
+Status: live (since 17.12.2026). Stage A and B complete: textures, details, vegetation, Copernicus DEM terrain, Agora after ToposText (Tholos, Bouleuterion, Stoa of Attalos), marble roofs on Parthenon and Hephaisteion. Viewer under `viewer/`; walk mode not tested on a real device yet. Sources and decisions: `daten/README.md`.
 
 Builds: `python3 athen/skripte/build_stufe_b.py build` (dann `render`), Viewer: `python3 athen/skripte/build_viewer.py`. DEM neu erzeugen: `python3 athen/skripte/make_dem_athen.py <Pfad/zur/Copernicus_DEM.tif>`.
 Stage A (`build_stufe_a.py`) bleibt als Vorstufe erhalten.

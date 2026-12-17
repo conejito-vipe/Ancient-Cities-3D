@@ -1,5 +1,5 @@
 {
- "status": "wip",
+ "status": "live",
  "viewer": true,
  "kind": "city",
  "name": [
@@ -7,8 +7,8 @@
   "Athen"
  ],
  "period": [
-  "Recommended time slice: c. AD 140",
-  "Empfohlener Zeitschnitt: ca. 140 n. Chr."
+  "Time slice: c. AD 140",
+  "Zeitschnitt: ca. 140 n. Chr."
  ],
  "summary": [
   "Athens with Acropolis, Agora and Hadrianic buildings, all existing at the same time in the AD 140 slice.",

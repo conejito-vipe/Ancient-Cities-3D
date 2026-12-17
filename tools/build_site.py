@@ -176,6 +176,8 @@ def has_viewer(c):
 
 
 def city_banner(c):
+    if c["status"] == "live" and has_viewer(c):     # live: no work-in-progress banner, only the viewer button
+        return f'<p style="margin-top:14px"><a class="btn" href="viewer/">{t("Open the 3D viewer →", "3D-Viewer öffnen →")}</a></p>'
     if has_viewer(c):
         return f'<div class="banner">{t("A first 3D model stage is built. Open the viewer below.", "Eine erste 3D-Modellstufe ist gebaut. Der Viewer ist unten verlinkt.")}</div>' \
                f'<p style="margin-top:14px"><a class="btn" href="viewer/">{t("Open the 3D viewer →", "3D-Viewer öffnen →")}</a></p>'
@@ -204,6 +206,21 @@ def copy_city_viewers(cities):
             (shutil.copytree if os.path.isdir(path) else shutil.copyfile)(path, os.path.join(dst, name))
 
 
+def next_steps(c):
+    if c["status"] == "live":                       # live cities have no planning steps left
+        return ""
+    return f"""<h2>{t("Next steps", "Nächste Schritte")}</h2><ol class="plain" style="padding-left:20px">
+<li>{t("Verify the data with the prepared research brief: real terrain data, plans and dimensions, licences.", "Die Daten mit dem vorbereiteten Rechercheauftrag prüfen: echte Geländedaten, Pläne und Maße, Lizenzen.")}</li>
+<li>{t("Build terrain and structures with the Blender scripts and the building kit from the Ephesos pipeline.", "Gelände und Bauwerke mit den Blender-Skripten und dem Bauteil-Kit der Ephesos-Pipeline erstellen.")}</li>
+<li>{t("Publish a browser viewer in this area, with walk mode.", "Einen Browser-Viewer mit Rundgang in diesem Bereich veröffentlichen.")}</li></ol>"""
+
+
+def city_footer(c):
+    if c["status"] == "live":                       # live: point to the city's own sources and assumptions
+        return f'<footer>{t("Sources, licences and assumptions are listed in the", "Quellen, Lizenzen und Annahmen stehen im")} <a href="{REPO_URL}/tree/main/{c["slug"]}/daten">{t("data folder on GitHub", "Datenordner auf GitHub")}</a>.</footer>'
+    return f'<footer>{t("Sources are not verified yet. See the", "Die Quellen sind noch nicht verifiziert. Siehe die")} <a href="../#sources">{t("source overview", "Quellenübersicht")}</a>.</footer>'
+
+
 def city_page(c):
     if c.get("structures"):
         rows = "".join(f'<tr><td class="id">{E(i)}</td><td>{t(E(en), E(de))}</td></tr>' for i, en, de in c["structures"])
@@ -218,11 +235,8 @@ def city_page(c):
 {city_banner(c)}
 <p style="margin-top:18px">{tt(c["summary"])}</p>{struct}
 <h2>{t("Known data issues", "Bekannte Datenprobleme")}</h2><ul class="plain">{notes}</ul>
-<h2>{t("Next steps", "Nächste Schritte")}</h2><ol class="plain" style="padding-left:20px">
-<li>{t("Verify the data with the prepared research brief: real terrain data, plans and dimensions, licences.", "Die Daten mit dem vorbereiteten Rechercheauftrag prüfen: echte Geländedaten, Pläne und Maße, Lizenzen.")}</li>
-<li>{t("Build terrain and structures with the Blender scripts and the building kit from the Ephesos pipeline.", "Gelände und Bauwerke mit den Blender-Skripten und dem Bauteil-Kit der Ephesos-Pipeline erstellen.")}</li>
-<li>{t("Publish a browser viewer in this area, with walk mode.", "Einen Browser-Viewer mit Rundgang in diesem Bereich veröffentlichen.")}</li></ol>
-<footer>{t("Sources are not verified yet. See the", "Die Quellen sind noch nicht verifiziert. Siehe die")} <a href="../#sources">{t("source overview", "Quellenübersicht")}</a>.</footer></div>"""
+{next_steps(c)}
+{city_footer(c)}</div>"""
     return page(f'{c["name"][0]} | Ancient Cities 3D', c["summary"][0], body, 1)
 
 
