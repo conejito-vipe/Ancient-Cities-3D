@@ -369,12 +369,17 @@ sp = S["ALX_04"]
 sp["length_m"], sp["width_m"] = 174.0, 77.0
 sx, sy, sg = sp["local_x_m"], sp["local_y_m"], sp["elevation_m"]
 rect_prism("ALX_04_Serapeion_Bezirk", sx, sy, sp["length_m"], sp["width_m"], 0, sg - 4, sg + 4, M_STONE)
-for k in range(4):                                             # Treppe nach Süden (Lage angenommen)
-    yk = sy - 87 - 1.2 * (4 - k) - 0.6
-    rect_prism(f"ALX_04_Treppe_{k + 1}_RW", sx, yk, 1.2, 30, 0, sg, sg + k + 1, M_STONE)
+# Treppe nach Süden: Stufen 25 cm tief, 10,5 cm hoch (McKenzie u. a. 2004, Anm. 98); Lage und Breite angenommen
+N_ST = int(round(4.0 / 0.105))
+for k in range(N_ST):
+    yk = sy - 87 - 0.25 * (N_ST - k) + 0.125
+    rect_prism(f"ALX_04_Treppe_{k + 1:02d}_RW", sx, yk, 0.25, 30, 0, sg - 1.0, sg + 0.105 * (k + 1), M_STONE)
 hollow("ALX_04_Serapeion_Tempel", sx, sy + 20, 24.6, 27.5, sg + 4, 14.0, 2.0, "S", 6.0, 9.0, M_MARBLE, M_MARBLE)
 cult_statue("ALX_04_Serapis_Kultbild_RW", sx, sy + 20 + 13.75 - 2 - 3.5, sg + 4.15, 0.9)   # Kultbild des Bryaxis, Form schematisch
-col_tem = proto("saeule_tem", circle(0, 0, 0.45, 10), 0.0, 7.1, M_GRANITE)   # Granitsäulen 7,1 m
+# Granitsäulen nach Botti (McKenzie u. a. 2004, Anm. 94): Schaft 7,10 m, Durchmesser unten 0,98 / oben 0,90 m, gesamt 8,57 m
+col_tem = proto_multi("saeule_tem", [(rect_poly(0, 0, 1.3, 1.3, 0), 0.0, 0.6),
+                                     (circle(0, 0, 0.49, 12), 0.6, 4.15), (circle(0, 0, 0.45, 12), 4.15, 7.7),
+                                     (rect_poly(0, 0, 1.25, 1.25, 0), 7.7, 8.57)], M_GRANITE)
 n_sc = 0
 inner_x, inner_y = sp["width_m"] / 2 - 8.0, sp["length_m"] / 2 - 8.0
 for yo in np.arange(-inner_y, inner_y + 0.1, 4.0):            # Säulenhallen an den Langseiten
@@ -384,9 +389,9 @@ for xo in np.arange(-inner_x + 4.0, inner_x - 3.9, 4.0):      # und an den Schma
     for yo in (-inner_y, inner_y):
         inst(f"Saeule_Serapeion_{n_sc:03d}", col_tem, C_V, sx + xo, sy + yo, sg + 4); n_sc += 1
 for side in (-1, 1):                                           # Dächer der Hallen (Tiefe 8 m angenommen)
-    rect_prism(f"ALX_04_Halle_Dach_L{side}_RW", sx + side * (inner_x + 4), sy, sp["length_m"], 8.5, 0, sg + 11.1, sg + 11.7, M_TILE)
-    rect_prism(f"ALX_04_Halle_Dach_S{side}_RW", sx, sy + side * (inner_y + 4), 8.5, sp["width_m"], 0, sg + 11.1, sg + 11.7, M_TILE)
-    rect_prism(f"ALX_04_Halle_Rueckwand_L{side}_RW", sx + side * (sp["width_m"] / 2 - 0.6), sy, sp["length_m"], 1.2, 0, sg + 4, sg + 11.1, M_STONE)
+    rect_prism(f"ALX_04_Halle_Dach_L{side}_RW", sx + side * (inner_x + 4), sy, sp["length_m"], 8.5, 0, sg + 12.57, sg + 13.17, M_TILE)
+    rect_prism(f"ALX_04_Halle_Dach_S{side}_RW", sx, sy + side * (inner_y + 4), 8.5, sp["width_m"], 0, sg + 12.57, sg + 13.17, M_TILE)
+    rect_prism(f"ALX_04_Halle_Rueckwand_L{side}_RW", sx + side * (sp["width_m"] / 2 - 0.6), sy, sp["length_m"], 1.2, 0, sg + 4, sg + 12.57, M_STONE)
 print("Serapeion: Granitsäulen", n_sc)
 # Obelisken entfernt: in der Quelle nicht belegt (Stufe B hatte Platzhalter)
 
