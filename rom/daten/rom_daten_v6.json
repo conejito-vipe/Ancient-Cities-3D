@@ -4,7 +4,7 @@
     "epoch_focus": "Kaiserzeit, ca. 100–150 n. Chr.",
     "generated_date": "2026-12-05",
     "description": "Vollständiger 3D-Datensatz für Antikes Rom im Aufbau-Standard des Ephesos-Pakets (inkl. Fresken/Wandfassungen, Bauart, Mosaiken, Baustoffen, Gelände-Details, 10m-DEM-Metadaten, Praxis-Notizen und Prio-1–5-Quellen).",
-    "version_note": "v6 = v5 mit: Maxentiusbasilika entfernt; Caracalla-Thermen durch Trajansthermen ersetzt; Titusbogen-Maße aus Quelle; Oculus 9,1 m; Kolosseum Höhe 48 m und Arena 87 × 55 m; Trajansforum-Hof 120 × 91 m; Circus Maximus Breite 150 m; Gelände als Stützpunkt-Modell."
+    "version_note": "v6 = v5 mit: Maxentiusbasilika entfernt; Caracalla-Thermen durch Trajansthermen ersetzt; Titusbogen-Maße aus Quelle; Oculus 9,1 m; Kolosseum Höhe 48 m und Arena 87 × 55 m; Trajansforum-Hof 120 × 91 m; Circus Maximus Breite 150 m; Gelände als Stützpunkt-Modell. v6b: Titusbogen-Tiefe 4,75 m; Pantheon-Portikus 34 × 13,6 m (MIT); Velarium 240 Masten (Encyclopaedia Romana); Trajansthermen-Fläche (Konflikt) und Höhe offen."
   },
   "ephesus_3d_master": {
     "project": "Antikes Rom 3D-Stadtmodell Vollkompendium v3 (Bauwerke, Innen-/Detailmaße, Straßenachsen, PBR-Materialien, Licht & Kameras)",
@@ -183,7 +183,7 @@
         "lat": 41.8907,
         "lon": 12.4885,
         "elevation_m": 18.0,
-        "length_m": null,
+        "length_m": 4.75,
         "width_m": 13.5,
         "height_m": 15.4,
         "azimuth_deg": 115,
@@ -191,7 +191,7 @@
         "material_accent": null,
         "architectural_order": "Komposit / Gewölbebau",
         "shape": "Eintoriger Marmorbogen an der Via Sacra (um 81 n. Chr.)",
-        "details": "Höhe 15,4 m, Breite 13,5 m (Quelle). Innenbogen 8,3 m hoch, 5,36 m breit. Länge nicht belegt.",
+        "details": "Höhe 15,40 m, Breite 13,50 m, Tiefe 4,75 m, Bogen 8,30 × 5,36 m, Attika 4,40 m (Platner/Ashby 1929 via ancientromelive.org).",
         "local_x_m": 265.17,
         "local_y_m": -199.8
       },
@@ -203,15 +203,15 @@
         "lat": 41.8918667,
         "lon": 12.4962806,
         "elevation_m": 9.0,
-        "length_m": 330.0,
-        "width_m": 340.0,
+        "length_m": null,
+        "width_m": null,
         "height_m": null,
         "azimuth_deg": null,
         "material_primary": "MAT_BRICK_OPUS_LATERICIUM",
         "material_accent": "MAT_MARBLE_COLORED_IMPERIAL",
         "architectural_order": "nicht belegt",
         "shape": "Thermenkomplex, Einweihung 1. Juli 109 n. Chr. (Baubeginn unter Domitian um 96)",
-        "details": "Fläche ca. 330 × 340 m (Quelle). Höhe und Grundriss nicht belegt. elevation_m ist ein Modellwert aus den Stützpunkten (ungeprüft).",
+        "details": "Fläche: Turismo Roma nennt ca. 60.000 m² (Oppischer Hügel); Wikipedia-Angabe 330 × 340 m ergibt ca. 112.000 m² (Konflikt, offen). Höhe des Gebäudes nicht belegt; Saalwände bis ca. 12 m (Turismo Roma). elevation_m ist ein Modellwert aus den Stützpunkten (ungeprüft).",
         "local_x_m": 910.0,
         "local_y_m": -70.0
       }
@@ -230,7 +230,8 @@
         ],
         "arcades_per_story": 80,
         "tiers_count": 4,
-        "modeling_notes": "Elliptische Außenwand mit vier Geschossen; untere drei Geschosse mit Arkaden und Halbsäulen (Toskanisch, Ionisch, Korinthisch), oberstes Geschoss mit Pilastern, Konsolen und Mastlöchern."
+        "modeling_notes": "Elliptische Außenwand mit vier Geschossen; untere drei Geschosse mit Arkaden und Halbsäulen (Toskanisch, Ionisch, Korinthisch), oberstes Geschoss mit Pilastern, Konsolen und Mastlöchern.",
+        "velarium_masts": 240
       },
       "ROM_02": {
         "building": "Pantheon",
@@ -238,11 +239,12 @@
         "rotunda_apex_height_m": 43.3,
         "oculus_diameter_m": 9.1,
         "portico_dimensions_m": [
-          33.4,
-          15.8
+          34.0,
+          13.6
         ],
         "coffer_rings": 5,
-        "modeling_notes": "Strenger geometrischer Zusammenhang (Kugel mit Durchmesser 43,3 m passt in den Zylinderraum); Portikus mit Giebel und gestuften Entlastungsbögen in der Ziegelrotunde."
+        "modeling_notes": "Strenger geometrischer Zusammenhang (Kugel mit Durchmesser 43,3 m passt in den Zylinderraum); Portikus mit Giebel und gestuften Entlastungsbögen in der Ziegelrotunde.",
+        "portico_source": "MIT Pantheon-Seite (34 × 13,6 m). Wikipedia nennt 11,9 m Säulenhöhe, MIT 14 m: Konflikt, offen."
       },
       "ROM_05": {
         "building": "Circus Maximus",
@@ -280,9 +282,18 @@
         "building": "Titusbogen",
         "height_m": 15.4,
         "width_m": 13.5,
+        "depth_m": 4.75,
         "inner_arch_m": [
           8.3,
           5.36
+        ],
+        "attic_m": 4.4
+      },
+      "ROM_08_flaeche_m2": {
+        "turismo_roma": 60000,
+        "wikipedia_bbox_m": [
+          330,
+          340
         ]
       }
     },
