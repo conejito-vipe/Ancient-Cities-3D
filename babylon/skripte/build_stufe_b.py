@@ -34,11 +34,13 @@ MAT_SRC = {m["id"]: m for m in J["pbr_materials"]}
 N, STEP, X0, Y1 = 201, 10.0, -1000.0, 1000.0
 DEM = np.loadtxt(os.path.join(DATA, "babylon_10m_dem.asc"), skiprows=6)
 WATER_Z = 22.0
-CITY_WALL_CENTER = (-250.0, 65.0)   # ANNAHME: Nordkante des Rings (y=615) läuft durch das Ischtar-Tor, siehe city.json
+# Stadtmauer wie Stufe C: Nordseite durch das Ischtar-Tor (Koldewey 1914, Kap. VI), Nord-Süd 1600 m (Kap. XXV)
+WALL_NS = 1600.0
+CITY_WALL_CENTER = (-250.0, 615.0 - WALL_NS / 2)
 # Ischtar-Tor: Datensatz (-347,24 / 699,3) liegt im Umriss der Südburg. Verschoben vor die Südburg
 # an die Straßenachse (Prozessionsstraße), Südkante der Südburg bei y = 637 m.
 GATE_XY = (-310.0, 615.0)
-RIVER_X = -563.1
+from lage import RIVER_X, BRIDGE_X, SUEDBURG_XY   # Lagekorrekturen wie Stufe C, siehe lage.py
 
 
 def hz(x, y):
@@ -141,10 +143,11 @@ def ring(name, cx, cy, L, W, t, H, az, mat, seg=40.0, sink=0.5, zinnen=False, ga
     n = max(1, math.ceil(L / seg)); part = L / n
     # gap=(x, y, halb): Wandstücke entlang der langen Seiten, die die Toröffnung schneiden, entfallen
     gs = None if gap is None else float((np.array(gap[:2], float) - c) @ u)
+    gv = None if gap is None else float((np.array(gap[:2], float) - c) @ v)
     for side in (-1, 1):
         for k in range(n):
             s = -L / 2 + part * (k + 0.5)
-            if gs is not None and abs(s - gs) - part / 2 < gap[2]:
+            if gs is not None and abs(gv - side * W / 2) < 40.0 and abs(s - gs) - part / 2 < gap[2]:
                 continue
             p = c + s * u + side * (W / 2 - t / 2) * v
             piece(f"{name}_lang{side}_{k}", p, part, t, True)
@@ -192,7 +195,7 @@ def build_terrain():
 
 
 def build_water():
-    box("Euphrat_Wasser", RIVER_X, 0.0, WATER_Z - 0.05, 156.0, 2000.0, 0.1, 0, MATS["MAT_EUPHRATES_WATER"])
+    box("Euphrat_Wasser", RIVER_X, 0.0, WATER_Z - 0.05, 2000.0, 156.0, 0.1, 0, MATS["MAT_EUPHRATES_WATER"])   # Nord-Süd
 
 
 # ------------------------------------------------------------------ Bauwerke
@@ -273,7 +276,7 @@ def build_structures():
     mesh_obj("BAB_03_bogen", arch_bm, MATS[g["material_accent"]])
 
     # BAB_04 Südburg: Ringmauer mit Zinnen, Thronsaal-Block
-    p = S["BAB_04"]; cx, cy = p["local_x_m"], p["local_y_m"]
+    p = S["BAB_04"]; cx, cy = SUEDBURG_XY   # Lage verschoben, siehe lage.py
     ring("BAB_04_mauer", cx, cy, p["length_m"], p["width_m"], 10.0, p["height_m"], p["azimuth_deg"], MATS[p["material_primary"]], seg=20.0, zinnen=True)
     box("BAB_04_thronsaal", cx, cy, hz(cx, cy) - 0.5, 60.0, 30.0, 16.0, p["azimuth_deg"], MATS[p["material_primary"]])
     # zwei Innenmauern teilen die Anlage in Höfe (Abstand zum Thronsaal eingehalten)
@@ -282,11 +285,12 @@ def build_structures():
 
     # BAB_05 Stadtbefestigung (Lage ANNAHME): innere Hauptmauer und äußere Vormauer, beide mit Zinnen
     w = S["BAB_05"]; cx, cy = CITY_WALL_CENTER
-    ring("Stadtmauer_innen", cx, cy, w["length_m"], w["width_m"], 8.0, w["height_m"], 90, MATS[w["material_primary"]], seg=40.0, zinnen=True, gap=(GATE_XY[0], GATE_XY[1], 23.0))
-    ring("Stadtmauer_aussen", cx, cy, w["length_m"] + 44.0, w["width_m"] + 44.0, 6.0, 10.0, 90, MATS[w["material_accent"]], seg=40.0, zinnen=True, gap=(GATE_XY[0], GATE_XY[1], 23.0))
+    g = (GATE_XY[0], GATE_XY[1], 23.0); off2 = 2 * (7.2 + 3.72)   # Dicken und Abstand nach Koldewey Kap. XXV
+    ring("Stadtmauer_innen", cx, cy, w["length_m"], WALL_NS, 6.5, w["height_m"], 90, MATS[w["material_primary"]], seg=40.0, zinnen=True, gap=g)
+    ring("Stadtmauer_aussen", cx, cy, w["length_m"] + off2, WALL_NS + off2, 3.72, 10.0, 90, MATS[w["material_accent"]], seg=40.0, zinnen=True, gap=g)
 
     # BAB_06 Euphrat-Brücke: Widerlager und Mittelpfeiler, Fahrbahn
-    b = S["BAB_06"]; cx, cy = b["local_x_m"], b["local_y_m"]; mat = MATS[b["material_primary"]]
+    b = S["BAB_06"]; cx, cy = BRIDGE_X, b["local_y_m"]; mat = MATS[b["material_primary"]]
     for dx in (-60.0, 0.0, 60.0):
         box(f"BAB_06_pfeiler{dx:+.0f}", cx + dx, cy, 21.0 - 0.5, 6.0, b["width_m"], 26.0 - 21.0 + 0.5, 90, mat)
     box("BAB_06_fahrbahn", cx, cy, 25.0, b["length_m"], b["width_m"], 1.0, 90, mat)
@@ -347,6 +351,18 @@ def make_poplar(x, y, rnd):
     return mesh_obj(f"Baum_Pappel_{int(x)}_{int(y)}", bm, MATS["BAUM_BLATT"])
 
 
+def baum_frei(x, y):
+    """Kein Baum in der Südburg oder in der Stadtmauer."""
+    sx, sy = SUEDBURG_XY
+    if abs(x - sx) < 95 + 8 and abs(y - sy) < 140 + 8:
+        return False
+    cx, cy = CITY_WALL_CENTER
+    for half in (WALL_NS / 2, WALL_NS / 2 + 10.92):
+        if abs(abs(y - cy) - half) < 12 or abs(abs(x - cx) - (S["BAB_05"]["length_m"] / 2 + (half - WALL_NS / 2))) < 12:
+            return False
+    return True
+
+
 def build_trees():
     rnd = random.Random(7)
     # Dattelpalmen am Euphrat-Ufer (beidseits des Flussbetts)
@@ -354,18 +370,20 @@ def build_trees():
     while placed < 40:
         x = RIVER_X + rnd.choice((-1, 1)) * rnd.uniform(90, 170)
         y = rnd.uniform(-900, 900)
-        if hz(x, y) < WATER_Z + 2.0:
+        if hz(x, y) < WATER_Z + 2.0 or not baum_frei(x, y):
             continue
         make_palm(x, y, rnd); placed += 1
     # Palmen im Palastgarten (Umkreis der Südburg)
     for _ in range(10):
         a = rnd.uniform(0, 2 * math.pi); r = rnd.uniform(130, 210)
-        make_palm(-375.4 + r * math.cos(a), 777.0 + r * math.sin(a) * 0.7, rnd)
+        x, y = SUEDBURG_XY[0] + r * math.cos(a), SUEDBURG_XY[1] + r * math.sin(a) * 1.3
+        if hz(x, y) >= WATER_Z + 2.0 and baum_frei(x, y):
+            make_palm(x, y, rnd)
     # Pappeln/Weiden entlang des Flussufers
     for _ in range(25):
         x = RIVER_X + rnd.choice((-1, 1)) * rnd.uniform(70, 110)
         y = rnd.uniform(-900, 900)
-        if hz(x, y) < WATER_Z + 1.0:
+        if hz(x, y) < WATER_Z + 1.0 or not baum_frei(x, y):
             continue
         make_poplar(x, y, rnd)
 
@@ -380,7 +398,8 @@ def make_world():
     bg.inputs[1].default_value = 0.35
 
 
-CAM_OVERRIDE = {"CAM_BAB_02_ISHTAR_GATE_PROCESSION": ((-300.0, 500.0, 38.0), (-310.0, 615.0, 38.0))}
+CAM_OVERRIDE = {"CAM_BAB_02_ISHTAR_GATE_PROCESSION": ((-300.0, 500.0, 38.0), (-310.0, 615.0, 38.0)),
+                "CAM_BAB_03_EUPHRATES_PALACE_OVERVIEW": ((-900.0, 300.0, 110.0), (-420.0, 450.0, 30.0))}
 
 
 def build_cameras_and_sun():

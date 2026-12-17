@@ -80,4 +80,4 @@ Quelle: Robert Koldewey, *The Excavations at Babylon* (1914), Project Gutenberg 
 - Lösung (gewählt vom Nutzer): Euphrat und Brücke 60 m nach Westen (x = -623,1), Südburg-Mitte auf (-435 / 465). Ausdehnung x -530 bis -340, y 325 bis 605. Gelände (DEM) mit Terrasse an der neuen Stelle neu erzeugt. Alle Werte in `skripte/lage.py`.
 - Annahmen: genaue Lage und Abstände; Palmen im Umkreis der Burg.
 - Fehler behoben: Die Wasserfläche des Euphrat lag seit Stufe A Ost-West quer durch die Stadt (Länge und Breite vertauscht). Sie folgt jetzt dem Flussbett Nord-Süd.
-- Stufe B ist nicht neu gebaut und zeigt noch die alte Lage.
+- Stufe B am 17.12.2026 mit denselben Lagen neu gebaut (Mauer nach Koldewey ohne Türme, Südburg, Euphrat, Brücke, Wasserfläche Nord-Süd).
