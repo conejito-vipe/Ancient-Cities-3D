@@ -17,7 +17,7 @@ Overview and viewers: https://conejito-vipe.github.io/Ancient-Cities-3D/
 | `alexandria/` | Alexandria | in progress (planning) |
 | `petra/` | Petra | in progress (planning) |
 | `machu-picchu/` | Machu Picchu | in progress (planning) |
-| `angkor-wat/` | Angkor Wat | in progress (planning) |
+| `angkor-wat/` | Angkor Wat | in progress (stage A overview built) |
 
 ## Project rule: one folder per city
 

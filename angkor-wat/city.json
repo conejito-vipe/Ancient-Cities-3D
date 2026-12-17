@@ -10,8 +10,8 @@
   "Khmer-Reich, 12. Jh. n. Chr."
  ],
  "summary": [
-  "The Khmer temple complex of Angkor Wat; the data file also mentions Phnom Bakheng.",
-  "Die Khmer-Tempelanlage Angkor Wat; die Datendatei erwähnt auch Phnom Bakheng."
+  "Khmer temple complex of Angkor Wat: stage A overview model (terrain, moat, enclosure, galleries, central sanctuary, gopuras, causeway). Details and viewer follow.",
+  "Khmer-Tempelanlage Angkor Wat: Übersichtsmodell Stufe A (Gelände, Graben, Umfassung, Galerien, Zentralheiligtum, Gopuras, Damm). Details und Viewer folgen."
  ],
  "structures": [],
  "notes": [
@@ -26,6 +26,10 @@
   [
    "Licences of the listed sources are unconfirmed.",
    "Lizenzen der aufgeführten Quellen sind unbestätigt."
+  ],
+  [
+   "Stage A uses flat terrain at 65 m; the synthetic DEM of the source file is not used. Assumptions: angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md.",
+   "Stufe A nutzt ebenes Gelände auf 65 m; das synthetische DEM der Quelldatei wird nicht verwendet. Annahmen: angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md."
   ]
  ]
 }
