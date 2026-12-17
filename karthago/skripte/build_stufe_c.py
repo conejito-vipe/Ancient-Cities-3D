@@ -21,6 +21,17 @@ SAND, MARB, GRAN, PAVE, PLAS = (mat(k) for k in ["MAT_SANDSTONE_CARTHAGE", "MAT_
 MOSAIC, FRESCO = mat("MOSAIC"), mat("FRESCO")
 WATER = mat("MAT_MEDITERRANEAN_SEA_CARTHAGE")
 
+def liner(f, W, L, H, inset, door_w, z0, material):
+    """Fresko-Verkleidung dicht an der Innenseite einer Hüllenwand (Türöffnung im Süden frei)."""
+    hw, hl = W / 2 - inset, L / 2 - inset
+    h = H - 0.3
+    f.wall("Fresko_S_links", (-hw, -hl), (-door_w / 2, -hl), 0.05, h, z0 + 0.02, material)
+    f.wall("Fresko_S_rechts", (door_w / 2, -hl), (hw, -hl), 0.05, h, z0 + 0.02, material)
+    f.wall("Fresko_N", (-hw, hl), (hw, hl), 0.05, h, z0 + 0.02, material)
+    f.wall("Fresko_W", (-hw, -hl), (-hw, hl), 0.05, h, z0 + 0.02, material)
+    f.wall("Fresko_O", (hw, -hl), (hw, hl), 0.05, h, z0 + 0.02, material)
+
+
 # ------------------------------------------------------------------ Gelände & Meer (wie Stufe B)
 verts, faces = [], []
 for i in range(L.N):
@@ -57,6 +68,11 @@ tf.shell("CAR_01_Eshmun", 36, 50, 12, 1.0, MARB, door_w=6, door_h=4.0, roof=True
 tf.floor("CAR_01_Eshmun_Boden", 0, 0, 34, 48, top + 0.02, MOSAIC)
 tf.local_box("CAR_01_Eshmun_Kultsockel", 0, 12, 7, 6, 1.6, top + 0.15, MARB)
 tf.local_box("CAR_01_Eshmun_Altar", 0, -14, 3, 3, 1.2, top + 0.15, SAND)
+liner(tf, 36, 50, 12, 1.0 / 2 + 0.03, 6, top, FRESCO)
+tf.local_box("CAR_01_Eshmun_Statue_Koerper", 0, 12, 1.0, 0.6, 2.2, top + 1.75, MARB)
+cyl("CAR_01_Eshmun_Statue_Kopf", *tf.w(0, 12), top + 3.95, 0.3, 0.4, MARB, 16)
+for k, (px, py) in enumerate([(-1.0, -14), (0.0, -12), (1.0, -14)]):          # Weihgaben auf dem Altar
+    cyl(f"CAR_01_Eshmun_Weihgabe_{k}", *tf.w(px, py), top + 1.35, 0.15, 0.4, SAND, 12)
 for k in range(-2, 3):                                                     # Säulen vor der Front
     cyl(f"CAR_01_Tempelsaeule_{k}", cx - 40 + 21, cy + k * 10, top, 0.5, 10, MARB, 12)
 print("CAR_01: Forum, Statuensockel, Eshmun-Tempel mit Cella, Altar, Bodenmosaik")
@@ -70,6 +86,10 @@ kf = Frame(cx, cy, 0, 5.0)
 kf.shell("CAR_02_Kiosk", 16, 16, 9, 0.8, SAND, door_w=4, door_h=3.0, roof=True, mat_roof=SAND)
 kf.floor("CAR_02_Kiosk_Boden", 0, 0, 14.4, 14.4, 5.02, MOSAIC)
 kf.local_box("CAR_02_Kiosk_Podest", 0, 4, 4, 3, 1.0, 5.15, MARB)
+cyl("CAR_02_Kiosk_Tisch_Fuss", *kf.w(0, -3), 5.17, 0.06, 0.7, MARB, 8)
+cyl("CAR_02_Kiosk_Tisch_Platte", *kf.w(0, -3), 5.17 + 0.7, 0.6, 0.06, MARB, 16)
+for k, px in enumerate([-1.2, 1.2]):
+    cyl(f"CAR_02_Kiosk_Hocker_{k}", *kf.w(px, -3), 5.17, 0.2, 0.45, SAND, 12)
 R_COTHON = 150.0
 for k in range(64):
     a = 2 * math.pi * k / 64
@@ -81,6 +101,8 @@ for k in range(24):                                                        # 24 
     a = 2 * math.pi * k / 24
     f = Frame(cx + 105 * math.cos(a), cy + 105 * math.sin(a), math.degrees(a), 0.0)
     f.shell(f"CAR_02_Schiffshaus_{k}", 10, 14, 6, 0.5, SAND, door_w=4, door_h=3.2, roof=True, mat_roof=PLAS)
+    f.local_box(f"CAR_02_Schiffshaus_{k}_Boot", 0, 0, 2.2, 11, 0.9, 0.1, SAND)   # Rumpf, vereinfacht
+    f.local_box(f"CAR_02_Schiffshaus_{k}_Mast", 0, -1, 0.15, 0.15, 5.0, 0.9, SAND)
 print("CAR_02: Ringkai, 24 Schiffshäuser als Hüllen, Poller, Kiosk mit Innenboden")
 
 # ------------------------------------------------------------------ CAR_03 Thermen: Hülle mit Räumen
@@ -88,17 +110,26 @@ s = S["CAR_03"]; cx, cy = s["local_x_m"], s["local_y_m"]; z0 = hz(cx, cy)
 W, Lt, H = s["width_m"], s["length_m"], s["height_m"]
 th = Frame(cx, cy, s["azimuth_deg"], z0)
 th.shell("CAR_03_Thermen", W, Lt, H, 1.2, MARB, door_w=6, door_h=4.5, roof=False)
+liner(th, W, Lt, H, 1.2 / 2 + 0.03, 6, z0, FRESCO)
 # Stufenweises Dach (Dach-Objekte, im Viewer ausblendbar)
 box("CAR_03_Dach_Stufe1", cx, cy, z0 + H, W * 0.75, Lt * 0.85, 4.0, s["azimuth_deg"], MARB)
 box("CAR_03_Dach_Stufe2", cx, cy, z0 + H + 4.0, W * 0.5, Lt * 0.6, 3.0, s["azimuth_deg"], MARB)
 # Raumfolge in Längsrichtung (typologisch): Apodyterium, Frigidarium, Tepidarium, Caldarium
 for py in (-60, -25, 10):
-    th.partition(f"CAR_03_Trennwand_{py}", (-W / 2, py), (W / 2, py), 0.6, H - 2, z0, MARB, gap_w=4.0)
+    th.partition(f"CAR_03_Trennwand_{py}", (-W / 2, py), (W / 2, py), 0.6, H - 2, z0, FRESCO, gap_w=4.0)
 th.floor("CAR_03_Boden_Apodyterium", 0, -75, W - 2.4, 28, z0 + 0.02, MOSAIC)
 th.floor("CAR_03_Boden_Frigidarium", 0, -42.5, W - 2.4, 33, z0 + 0.02, MOSAIC)
 th.floor("CAR_03_Boden_Tepidarium", 0, -7.5, W - 2.4, 33, z0 + 0.02, MOSAIC)
 th.floor("CAR_03_Boden_Caldarium", 0, 50, W - 2.4, 78, z0 + 0.02, MOSAIC)
+th.local_box("CAR_03_Caldarium_Becken", 0, 50, 10, 6, 0.8, z0 + 0.17, MARB)     # Caldarium-Becken (Block)
 th.local_box("CAR_03_Frigidarium_Becken", 0, -42.5, 30, 16, 0.15, z0 + 0.02, WATER)
+for k, px in enumerate([-40, 40]):                                         # Labra (Waschbecken)
+    cyl(f"CAR_03_Labrum_{k}", *th.w(px, -42.5), z0 + 0.17, 1.2, 0.9, MARB, 24)
+    cyl(f"CAR_03_Labrum_Wasser_{k}", *th.w(px, -42.5), z0 + 0.95, 1.0, 0.02, WATER, 24)
+for k, px in enumerate([-44, 44]):                                         # Bänke in der Apodyterium
+    th.local_box(f"CAR_03_Bank_{k}", px, -75, 0.5, 18, 0.45, z0 + 0.17, SAND)
+for k, (px, py) in enumerate([(-50, -15), (-50, 5), (50, -15), (50, 5)]):  # Lampenständer
+    cyl(f"CAR_03_Lampenstaender_{k}", *th.w(px, py), z0 + 0.17, 0.12, 1.4, GRAN, 8)
 for px in (-42, 42):                                                       # Säulen im Frigidarium
     for py in (-38, -48):
         cyl(f"CAR_03_Saeule_{px}_{py}", *th.w(px, py), z0, 0.6, 12, MARB, 12)
@@ -136,6 +167,11 @@ for ix in range(4):
         f.floor(f"CAR_05_Haus_{ix}_{iy}_Hof", 0, -15, 30, 16, z0 + 0.02, PAVE)
         f.local_box(f"CAR_05_Haus_{ix}_{iy}_Brunnen", 8, -17, 1.8, 1.8, 0.3, z0 + 0.02, PLAS)
         cyl(f"CAR_05_Haus_{ix}_{iy}_Zisterne", *f.w(-8, -17), z0 - 0.5, 1.0, 1.0, GRAN, 12)
+        f.local_box(f"CAR_05_Haus_{ix}_{iy}_Bett", -8, 14, 1.2, 2.2, 0.5, z0 + 0.17, SAND)
+        f.local_box(f"CAR_05_Haus_{ix}_{iy}_Tisch", 7, 14, 1.0, 0.7, 0.75, z0 + 0.17, SAND)
+        for k, (px, py) in enumerate([(-11, 4), (-11, 8)]):                  # Vorratsgefäße (Amphoren)
+            cyl(f"CAR_05_Haus_{ix}_{iy}_Amphore_{k}", *f.w(px, py), z0 + 0.17, 0.35, 0.9, SAND, 16)
+        cyl(f"CAR_05_Haus_{ix}_{iy}_Herd", *f.w(6, -11), z0 + 0.17, 0.6, 0.9, PLAS, 16)
 for k in range(30):
     x = cx + rnd.uniform(-W5 / 2, W5 / 2) * 0.9; y = cy + rnd.uniform(-L5 / 2, L5 / 2) * 0.9
     box(f"CAR_05_Stele_{k}", x, y, hz(x, y), 0.5, 0.3, rnd.uniform(0.8, 3.5), 0, SAND)
@@ -205,6 +241,8 @@ CAMS.append(("CAM_C_THERMEN_INNEN", [ix, iy, z0 + 1.7], [tx, ty, z0 + 2.5], 24, 
 hx0 = S["CAR_05"]["local_x_m"] - S["CAR_05"]["width_m"] / 2 + 28; hy0 = S["CAR_05"]["local_y_m"] - S["CAR_05"]["length_m"] / 2 + 28
 f0 = Frame(hx0, hy0, 0, z0)
 ix2, iy2 = f0.w(0, -22); tx2, ty2 = f0.w(0, 12)
+tix, tiy = tf.w(0, -18); ttx, tty = tf.w(0, 12)
+CAMS.append(("CAM_C_TEMPEL_INNEN", [tix, tiy, top + 1.9], [ttx, tty, top + 2.2], 24, True))
 CAMS.append(("CAM_C_TOPHET_HOF", [ix2, iy2, z0 + 1.7], [tx2, ty2, z0 + 2.0], 24, True))
 for cid, loc, tgt, lens, interior in CAMS:
     cd = bpy.data.cameras.new(cid); cd.lens = lens; cd.clip_end = 8000

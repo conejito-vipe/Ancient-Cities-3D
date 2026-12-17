@@ -2,7 +2,7 @@
 
 Status: **Stage C (interiors, textures, details) built** from the user's data set.
 Stage A (backdrop) and B (details, textures) are kept for comparison.
-Not done: site integration (`tools/build_site.py` is shared), real DEM, sourced plans, detailed interior fittings.
+Not done: real DEM, sourced plans, relief and inscription art, sourced fittings. Site publication: opt-in not set (`city.json`).
 
 | Folder / file | Content |
 |---|---|
@@ -19,11 +19,14 @@ Not done: site integration (`tools/build_site.py` is shared), real DEM, sourced 
 - Thermae rooms in sequence: Apodyterium, Frigidarium (basin, 4 columns), Tepidarium, Caldarium, with mosaic floors and doorways
 - Courtyard houses: court, cistern, well, rear rooms; one house with fresco walls
 - Frescoes (procedural): red dado, ochre and Egyptian-blue fields, meander frieze
-- Harbour: 48 bollards on the ring quay
+- Harbour: 48 bollards on the ring quay, boats with masts in the shipsheds
+- Furniture (typological): Thermae benches, labra, lamp stands, basin; temple cult statue, altar with offerings; kiosk table and stools; houses with bed, table, amphorae, hearth
+- Frescoes: inner liners on the Thermae and temple walls, partitions of the Thermae, one courtyard house
 - All roofs are named "...Dach" and can be hidden in the viewer
+- Interior camera presets: Thermae, temple, Tophet courtyard
 
 ## Assumptions (not in the source data)
-- Floor plans of all interiors are typological, based on common Roman bath and Punic courtyard-house arrangements
+- Floor plans and furniture of all interiors are typological, based on common Roman bath and Punic courtyard-house arrangements
 - Positions of colonnades, statue bases, stelae, houses, shipsheds, mosaics, towers, trees
 - Street grid spacing 200 m, width 8 m; tree species and distribution
 - The theatre cavea stays open (no interior)
