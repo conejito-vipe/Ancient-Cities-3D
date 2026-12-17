@@ -110,11 +110,15 @@ Quelle: Maurice Glaize, *Les monuments du groupe d'Angkor* (1944), englische Onl
 - Maßstab aus Glaize (187 x 215 m): 289 x 335 px, also rund 0,645 m/px; Seitenverhältnis passt (1,159 gegen 1,150). Messgenauigkeit etwa ±1 px = ±0,65 m.
 - Galerieband (3. Umfassung): 13–15 px = 8,4–9,7 m tief. → Modell: 9 m.
 - Eckpavillons: an allen vier Ecken; Armbreite etwa 16 px = 10 m; Vorsprung über die Galerie-Außenkante etwa 13 px = 8,4 m. → Modell übernommen.
+- Lage des Heiligtums: Mitte (Terrasse und zweite Galerie) rund 146 px = 94 m von der Ostkante der Reliefgalerie, 121 m von der Westkante. Die Datei ergibt 75 m und 140 m. → Stufe D verschiebt die Galerie um 19 m nach Osten (Stufen A–C unverändert). Die Hofterrasse AW_05 ragt dadurch im Westen über die Galerie hinaus.
+- Gopuras der Nord- und Südgalerie: auf der Achse des Heiligtums (Plan), Vorsprung etwa 18 px = 12 m breit. → Modell: Durchgang an dieser Achse, Reliefs enden 6 m davor.
+- Flügellängen damit: Südgalerie West (Prozession) 96,5 m, Ost (Himmel und Höllen) 69,5 m; Glaize nennt 90 m und 60 m. Das Verhältnis passt, die Längen sind im Modell 6–9 m größer (Gopura- und Pavillonbreite nur auf ±1 px genau).
+- Die Commons-Kategorien „Reliefs of Angkor Wat by gallery“ ordnen die acht Motive denselben Galerieflügeln zu wie Roveda (Bestätigung der Wandzuordnung).
 
 ### Szenenfotos (eingebaut 17.12.2026)
 Vom Nutzer angehängt, Lizenzen auf den Commons-Seiten geprüft; Liste und Zuordnung: `daten/relief_foto/LIZENZEN.md`. Texturen: `skripte/prepare_relief_textures.py` (512 px).
-- Devas gegen Asuras: Foto „Agni on a Rhinoceros 0914“ (Gunther). ANNAHME: Agni auf dem Nashorn gehört zu den Göttern dieses Paneels; die Datei nennt das Paneel nicht.
-- Krishna gegen Bana: kein eigenes Foto, allgemeines Relieffoto.
+- Devas gegen Asuras: Foto „Agni on a Rhinoceros 0914“ (Gunther). Die Commons-Kategorie dieses Motivs gehört zu „N Gallery, W section. Battle between Devas and Asuras“ (bestätigt).
+- Krishna gegen Bana: Foto „Military Orchestra Angkor Wat 0912“ (Gunther, CC BY-SA 4.0) aus der Commons-Kategorie „N Gallery, E section“, als 1920-px-Vorschau geladen.
 - „Angkor Wat.- Battle of Devas and Asuras (4)“ (Leclercq) nicht verwendet: Das Bild zeigt Blockmauerwerk und Stil der Bayon-Reliefs; der Dateiname ist zweifelhaft.
 - Eckturm-Foto „Awatcornertower01“: zeigt einen Turm der oberen Terrasse, nicht der Umfassung; nicht verwendet.
 

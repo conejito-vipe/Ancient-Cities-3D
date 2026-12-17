@@ -20,6 +20,7 @@ FILES = {
     "milchozean": "milchozean_markalexander100_ccbysa30.jpg",
     "vishnu_asura": "vishnu_asura_gunther_ccbysa40.jpg",
     "deva_asura": "agni_nashorn_gunther_ccbysa40.jpg",
+    "bana": "bana_militaerorchester_gunther_ccbysa40.jpg",
 }
 SAND = np.array([0.62, 0.576, 0.494]) ** 0.5   # Sandstein-Farbe der Datei (wie relieffoto)
 N = 512

@@ -181,6 +181,11 @@ ring("Umfassung", b6, 6.0, GROUND, GROUND + s["height_m"], mat_of("MAT_LATERITE_
 # ------------------------------------------------------------------ Äußere Galerie (AW_02) mit Ecktürmen
 s = S["AW_02"]
 b2 = bounds(s["local_x_m"], s["local_y_m"], s["length_m"], s["width_m"], s["azimuth_deg"])
+# Plan EFEO 1929 (gemessen): Mitte des Heiligtums 94 m von der Galerie-Ostkante, 121 m von der Westkante.
+# Die Datei setzt die Galerie so, dass es 75 m sind. Stufe D verschiebt die Galerie deshalb nach Osten.
+SANCT_X = S["AW_01"]["local_x_m"]
+GAL_DX = (SANCT_X + 94.0) - b2[1]
+b2 = (b2[0] + GAL_DX, b2[1] + GAL_DX, b2[2], b2[3])
 gm = mat_of("MAT_SANDSTONE_ANGKOR_GREY")
 # Galerie: hohl, siehe Innenräume (Stufe D)
 # ANNAHME: vier Ecktürme, 14 m breit, 6 m über Galeriehöhe
@@ -287,7 +292,9 @@ def gal_range(side):
     if side in ("N", "S"): return b2[0] + 18.5, b2[1] - 18.5
     return b2[2] + 18.5, b2[3] - 18.5
 def gal_axis(side):
-    return (b2[0] + b2[1]) / 2 if side in ("N", "S") else (b2[2] + b2[3]) / 2
+    """Achse der Galerie-Gopuras: Nord/Süd auf der Achse des Heiligtums (Plan EFEO 1929), West/Ost mittig."""
+    return SANCT_X if side in ("N", "S") else (b2[2] + b2[3]) / 2
+GOP = 6.0   # halbe Breite der Gopura-Vorsprünge (Plan EFEO 1929: rund 12 m); hier enden die Reliefs
 def gal_box(name, side, a0, a1, d0, d1, z0, z1, mat):
     """Box entlang einer Galerieseite: a längs, d von der Außenkante nach innen."""
     if side == "N": box(name, a0, a1, b2[3] - d1, b2[3] - d0, z0, z1, mat)
@@ -358,14 +365,14 @@ MOTIV = {
 }
 # Szenenfotos je Motiv (daten/relief_foto/LIZENZEN.md); ohne eigenes Foto: allgemeines Relieffoto.
 MOTIV_TEX = {"Kurukshetra": "kurukshetra", "Lanka": "lanka", "Prozession": "prozession", "Himmel_Hoelle": "himmel_hoelle",
-             "Milchozean": "milchozean", "Vishnu_Asura": "vishnu_asura", "Deva_Asura": "deva_asura"}
+             "Milchozean": "milchozean", "Vishnu_Asura": "vishnu_asura", "Deva_Asura": "deva_asura", "Bana": "bana"}
 def relief_mat(motiv):
     k = MOTIV_TEX.get(motiv)
     return pbr(f"RELIEF_{k.upper()}", f"relief_{k}", 2.0, normal_strength=1.0) if k else relief_m
 RZ0, RZ1 = GROUND + 1.0, GROUND + 3.0
 for side in ("N", "S", "E", "W"):
     lo, hi = gal_range(side); ax = gal_axis(side); t = 0
-    for seg0, seg1 in ((lo, ax - 2), (ax + 2, hi)):
+    for seg0, seg1 in ((lo, ax - GOP), (ax + GOP, hi)):
         for a in np.arange(seg0, seg1 - 0.01, 4.5):
             a1 = min(a + 4.5, seg1)
             half = ("E" if a >= ax else "W") if side in ("N", "S") else ("N" if a >= ax else "S")

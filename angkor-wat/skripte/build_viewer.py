@@ -21,7 +21,7 @@ VIEWS = {
     "Zentrum": {"label": "Zentrum / Sanctuary", "p": gl([-200, -170, 96]), "t": gl([0, 0, 92])},
     "Innen Galerie": {"label": "Innen: Galeriegang / Gallery", "p": gl([-30, -88.7, 66.7]), "t": gl([-110, -88.7, 66.7])},
     "Innen Zelle": {"label": "Innen: Zelle / Cella", "p": gl([-4.0, 0.0, 79.7]), "t": gl([25.0, 0.0, 79.7])},   # Ziel >= 20 m (OrbitControls minDistance)
-    "Innen Pavillon": {"label": "Innen: Eckpavillon SW / Corner pavilion", "p": gl([-135.2, -97.0, 66.7]), "t": gl([-135.2, -70.0, 69.5])},
+    "Innen Pavillon": {"label": "Innen: Eckpavillon SW / Corner pavilion", "p": gl([-116.2, -97.0, 66.7]), "t": gl([-116.2, -70.0, 69.5])},
     "Westdamm": {"label": "Westdamm / Causeway", "p": gl(cams["CAM_AW_02_MOAT_CAUSEWAY_APPROACH"]["location_local"]),
                  "t": gl(cams["CAM_AW_02_MOAT_CAUSEWAY_APPROACH"]["target_local"])},
 }
