@@ -68,7 +68,17 @@ Stufen B und C hatten drei Türme des Westgopura mit absoluten statt relativen K
 
 ## Reliefabfolge (Recherche, nur Eckpavillons belegt)
 - Roveda, Vittorio: *Narrative Reliefs from the NW and SW Corner Pavilions of Angkor Wat, Part I*, Dissertation, SOAS London, 1999 (ProQuest 11015903). Nummerierung der Eckpavillon-Reliefs: SW S.1–S.12, NW N.1–N.12. Beispiel: S.1 „Churning of the Ocean of Milk“ am nördlichen Arm, Westwand. Die Arbeit ist urheberrechtlich geschützt; nur die Fakten werden genannt, keine Abbildungen übernommen.
-- Galerien der dritten Umfassung: Laut derselben Quelle wurden die großen Platten traditionell gegen den Uhrzeigersinn gelesen. Die „Churning“-Szene liegt in der östlichen Galerie, südlicher Flügel, und ist unvollendet. Panelnummern und Wandlängen fehlen in der abgerufenen Fassung.
+- Galerien der dritten Umfassung (Roveda, Abschnitt 4.2 „The large panels“): acht große Einzelpaneele, Längen als Schätzung der Quelle:
+  1. Westliche Galerie, Südflügel: Schlacht von Kurukshetra, ca. 50 m
+  2. Südliche Galerie, Westflügel: Historische Prozession, über 100 m
+  3. Südliche Galerie, Ostflügel: Himmel und Höllen, ca. 60 m
+  4. Östliche Galerie, Südflügel: Quirlen des Milchozeans, ca. 50 m
+  5. Östliche Galerie, Nordflügel: Sieg Vishnus über die Asuras, ca. 50 m (16. Jh.)
+  6. Nördliche Galerie, Ostflügel: Sieg Krishnas über den Asura Bana, ca. 60 m (16. Jh.)
+  7. Nördliche Galerie, Westflügel: Kampf zwischen Devas und Asuras, über 100 m
+  8. Westliche Galerie, Nordflügel: Schlacht von Lanka, ca. 50 m
+- Widersprüche: Die Längen summieren sich zu rund 520 m, die WMF nennt 49 m Gesamtlänge. Die Quelle nennt die „Churning“-Szene an einer Stelle „unvollendet“, an anderer „aufgegeben“ (Ostseite), listet sie aber als vollständiges Paneel. Die Panelnummern innerhalb einer Wand fehlen.
+- Die Liste ist aus Auszügen der Dissertation per automatischer Zusammenfassung übernommen; vor der Verwendung im Modell im PDF prüfen.
 - WMF (https://wmf.org/node/13852): Gesamtlänge der Reliefs etwa 49 m; keine Wand- oder Panelangaben.
 - Die Eckpavillons sind im Modell nicht vorhanden. Die Galeriewände bleiben mit Platzhalter-Reliefs, die Abfolge ist nicht belegt.
 
