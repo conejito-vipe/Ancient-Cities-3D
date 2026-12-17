@@ -90,6 +90,40 @@ Stufen B und C hatten drei Türme des Westgopura mit absoluten statt relativen K
 - Eckpavillons (Stufe D, `Eckpavillon_SW`, `Eckpavillon_NW`): Die Nummern S.01–S.12 und N.01–N.12 stammen aus Roveda 1999 und sind als Platten mit Motivnamen im Modell. ANNAHME: Grundfläche 20 x 20 m, Höhe Galerie + 6 m, Lage an den westlichen Galerieecken; Verteilung je 6 Platten auf Westseite und Außenseite. Roveda nennt die Wand je Platte, nicht die Fläche; die Zuordnung zu den Flächen ist nicht belegt.
 - Galeriewände: Die Motive stehen an den Wänden (siehe oben), die Flügelgrenze in der Wandmitte ist Annahme.
 
+## Quellenrecherche 17.12.2026 (noch nicht im Modell umgesetzt)
+
+### Glaize 1944 (Maße und Lage der Pavillon-Reliefs)
+Quelle: Maurice Glaize, *Les monuments du groupe d'Angkor* (1944), englische Online-Fassung: https://www.theangkorguide.com/text/part-two/angkorwat-to-angkorthom/angkorwat.htm. Urheberrecht am Text besteht (Glaize † 1964); nur Fakten übernommen.
+- Reliefgalerie (3. Umfassung): 187 x 215 m. Gang 2,45 m breit, mit Gewölbe; glatte Innenwand mit den Reliefs, außen Säulen, davor ein Seitenschiff mit Halbgewölbe auf Säulen. → Das Modell hat 13 m Gangbreite (Annahme) und ist damit zu breit.
+- Reliefs: 2 m hoch auf der Rückwand der Galerie, über 1.000 m² ohne die Eckpavillons. → Das Modell hat 8 m hohe Platten und ist damit zu hoch.
+- Einzellängen: Südgalerie, historische Prozession 90 m; Südgalerie, Ostteil (Himmel und Höllen) 60 m; Ostgalerie, Südteil (Milchozean) fast 50 m.
+- Zentralheiligtum: Kammer der Gottheit höchstens 5 m breit. → Das Modell hat 16 m lichte Weite (Annahme), also zu groß.
+- Hauptturm 42 m hoch, 62 m über dem Damm. Galerie der 2. Umfassung 100 x 115 m, 2,45 m breit.
+- Eckpavillons: kreuzförmiger Grundriss mit vier Armen, sich kreuzenden Schiffen und Treppen; Reliefs über den vier Türen und an den Wänden der Arme (meist über den Öffnungen). → Das Modell hat einen 20 x 20 m Block; die Kreuzform fehlt.
+- Lage der Pavillon-Reliefs (Glaize-Nummern, andere Zählung als Roveda):
+  - SW: 1 über Nordtür (Rama tötet Marica); 2 Nordarm, Ostwand (Govardhana); 3 Nordarm, Westwand (Milchozean); 4 Westarm, Nordwand (Ravana als Chamäleon); 5 über Westtür (Krishna mit dem Mörser); 6 Westarm, Südwand (Ravana schüttelt den Kailasa); 7 Südarm, Westwand (Shiva und Kama); 8 über Südtür (Pralamba, Feuer); 9 Südarm, Ostwand (Valin und Sugriva); 10 Ostarm, Südwand (nicht bestimmt); 11 über Osttür (Opfer für Indra); 12 Ostarm, Nordwand (Wasserfest Dvaravati).
+  - NW: 1 über Osttür (Rama und Sugriva); 2 Ostarm, Nordwand (Vishnu auf Ananta); 3 Ostarm, Südwand (Maniparvata); 4 Nordarm, Ostwand (Gespräch im Palast); 5 über Nordtür (Viradha); 6 Nordarm, Westwand (Feuerprobe Sitas); 7 Westarm, Nordwand (Pushpaka); 8 über Westtür (Vibhishana); 9 „Ostarm, Südwand“ laut Text (Sita und Hanuman; doppelt belegt, wohl Westarm); 10 Südarm, Ostwand (nicht bestimmt); 11 über Südtür (Kabandha); 12 „Südarm, Ostwand“ laut Text (Svayamvara; doppelt belegt, wohl Westwand).
+- Widerspruch Panellängen geklärt: Die 49 m der WMF-Seite gelten nur für das Milchozean-Relief (Glaize: fast 50 m). Die Summe von rund 520 m bei Roveda passt zu Glaize (über 1.000 m² bei 2 m Höhe).
+
+### Pläne
+- Commons, „Angkor Wat map(cs).svg“ (Podzemnik nach Markalexander100), CC BY-SA 3.0 / GFDL: schematischer Plan.
+- Commons, „Angkor wat plano v.png“ (3coma14), CC BY-SA 3.0 / GFDL: Skizze; der Autor schreibt selbst, Lage und Maße der Einzelteile seien nicht genau.
+- Finot, Goloubew, Marchal u. a.: *Le temple d'Angkor Vat*, Mémoires archéologiques EFEO II, 1929–1932, mit „Plan d'ensemble“ und „Plan du temple“; Scans bei der NYPL Digital Collections (https://digitalcollections.nypl.org/items/510d47d9-a889-a3d9-e040-e00a18064a99). Vermessener Plan, aber die Seite ist aus der Arbeitsumgebung nicht erreichbar, und der Rechtsstatus ist nicht geprüft (in den USA vermutlich gemeinfrei, in Frankreich nicht sicher).
+
+### Fotos je Szene (Wikimedia Commons, Lizenzen geprüft auf den Dateiseiten)
+| Motiv | Datei | Lizenz | Urheber |
+|---|---|---|---|
+| Kurukshetra | 008 Kurukshetra Warrior at Angkor Wat, Cambodia.jpg | CC BY 3.0 | Anandajoti |
+| Lanka | Angkor Wat - 101 Battle of Lanka (8580536367).jpg | CC BY 2.0 | Photo Dharma from Penang |
+| Prozession | Procession of Suryavarman II Angkor Wat 0873.jpg | CC BY-SA 4.0 | Michael Gunther |
+| Himmel und Höllen | Angkor Wat - Heaven and Hell1.jpg | CC BY 2.0 | Peter Pak |
+| Milchozean | Awatoceanofmilk01.JPG | CC BY-SA 3.0 / GFDL | Markalexander100 |
+| Vishnu gegen die Asuras | Vishnu Defeats the Asuras Angkor Wat 0903.jpg | CC BY-SA 4.0 | Michael Gunther |
+| Krishna gegen Bana | Agni on a Rhinoceros 0914.jpg (Ausschnitt der Bana-Szene, Zuordnung nach Szenenkenntnis, nicht durch die Datei belegt) | CC BY-SA 4.0 | Michael Gunther |
+| Devas gegen Asuras | Angkor Wat.- Battle of Devas and Asuras (4).jpg | CC BY-SA 4.0 / GFDL | Pierre André Leclercq |
+- Die Bilddateien selbst sind aus der Arbeitsumgebung nicht ladbar (upload.wikimedia.org antwortet mit HTTP 429). CC-BY-SA-Fotos verlangen, dass die daraus erzeugten Texturen ebenfalls unter CC BY-SA stehen.
+- Ecktürme: Commons „Awatcornertower01.JPG“ (CC BY-SA 3.0 / GFDL) zeigt einen Eckturm; Maße der Umfassungsecken nennt keine der Quellen. Glaize beschreibt an der äußeren Laterit-Umfassung keine Ecktürme, nur die Westgopura (235 m Kolonnade) und Gopuras auf den anderen Seiten.
+
 ## Nicht in Stufe D (offen)
 - Echte Anordnung der Reliefs an den Galeriewänden (welches Motiv an welcher Wand): Braucht Panelpläne oder Bauaufnahmen; die Roveda-Dissertation (Teil II) und der Galerieteil sind noch nicht eingesehen.
 - Innenräume aus Plänen: Grundrisse und Maße fehlen.
