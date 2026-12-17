@@ -8,6 +8,7 @@ docs/<city>/index.html     one area per city (placeholder page for cities in pro
 docs/ephesos/              the Ephesos viewer (built from ephesos/viewer/)
 """
 import html, json, os, shutil, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
@@ -26,7 +27,8 @@ def tt(pair):
 
 CSS = """
 :root{--bg:#f2f5f6;--fg:#14262d;--muted:#506770;--accent:#17697a;--accent-fg:#fff;--card:#fff;--line:rgba(20,38,45,.14);--wip:#8a5a00;--wip-bg:#fbefd2;--live:#0d5a43;--live-bg:#d6f1e6}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1a1f;--fg:#e3eef1;--muted:#98acb4;--accent:#62bccb;--accent-fg:#0a1418;--card:#152329;--line:rgba(227,238,241,.16);--wip:#f0c76a;--wip-bg:#3a2f12;--live:#7fe0b8;--live-bg:#10382b;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1a1f;--fg:#e3eef1;--muted:#98acb4;--accent:#62bccb;--accent-fg:#0a1418;--card:#152329;--line:rgba(227,238,241,.16);--wip:#f0c76a;--wip-bg:#3a2f12;--live:#7fe0b8;--live-bg:#10382b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1a1f;--fg:#e3eef1;--muted:#98acb4;--accent:#62bccb;--accent-fg:#0a1418;--card:#152329;--line:rgba(227,238,241,.16);--wip:#f0c76a;--wip-bg:#3a2f12;--live:#7fe0b8;--live-bg:#10382b;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -40,7 +42,7 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:.01em}
 h2{font-size:22px;margin:40px 0 14px}
 h3{font-size:19px}
 .lead{color:var(--muted);max-width:60ch;margin:10px 0 0}
-#lang{font:inherit;font-weight:500;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer}
+body{padding-top:52px}
 .pill{display:inline-block;font-size:12.5px;font-weight:600;border-radius:99px;padding:2px 10px;white-space:nowrap}
 .pill.live{color:var(--live);background:var(--live-bg)}
 .pill.wip{color:var(--wip);background:var(--wip-bg)}
@@ -76,9 +78,7 @@ nav.crumb{padding-top:22px;font-size:14px}
 @media (prefers-reduced-motion:reduce){a.card{transition:none}html{scroll-behavior:auto}}
 """
 
-HEAD_JS = """<script>(function(){var l;try{l=localStorage.getItem('ac3d-lang')}catch(e){}document.documentElement.setAttribute('data-lang',l==='de'?'de':'en');document.documentElement.lang=l==='de'?'de':'en'})();</script>"""
-FOOT_JS = """<script>(function(){var b=document.getElementById('lang');if(!b)return;function s(v){document.documentElement.setAttribute('data-lang',v);document.documentElement.lang=v;b.textContent=v==='en'?'Deutsch':'English';try{localStorage.setItem('ac3d-lang',v)}catch(e){}}
-s(document.documentElement.getAttribute('data-lang'));b.onclick=function(){s(document.documentElement.getAttribute('data-lang')==='en'?'de':'en')}})();</script>"""
+from site_ui import HEAD_JS, FOOT_JS, CTL_HTML, CTL_CSS
 
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">'
 
@@ -87,7 +87,8 @@ def page(title, desc, body, depth):
     return f"""<!doctype html>
 <html lang="en" data-lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
-{HEAD_JS}{FONTS}<style>{CSS}</style></head><body>
+{HEAD_JS}{FONTS}<style>{CSS}{CTL_CSS}</style></head><body>
+{CTL_HTML}
 {body}
 {FOOT_JS}</body></html>
 """
@@ -143,8 +144,7 @@ def overview(cities):
 <div class="meta">{tt(c["period"])}</div><p>{tt(c["summary"])}</p><span class="more">{t("Open area →", "Bereich öffnen →")}</span></a>"""
         for c in wip)
     body = f"""<div class="wrap"><header class="top"><div><h1>Ancient Cities 3D</h1>
-<p class="lead">{t("Procedural 3D reconstructions of ancient cities, built with Blender and shown in the browser. Every city has its own area.", "Prozedurale 3D-Rekonstruktionen antiker Städte, mit Blender erstellt und im Browser gezeigt. Jede Stadt hat ihren eigenen Bereich.")}</p></div>
-<button id="lang" type="button">Deutsch</button></header>
+<p class="lead">{t("Procedural 3D reconstructions of ancient cities, built with Blender and shown in the browser. Every city has its own area.", "Prozedurale 3D-Rekonstruktionen antiker Städte, mit Blender erstellt und im Browser gezeigt. Jede Stadt hat ihren eigenen Bereich.")}</p></div></header>
 <section class="feature"><div class="art">{ART}</div><div class="body"><span>{status_pill("live")}</span><h2 style="margin:0">{tt(f["name"])}</h2>
 <div style="color:var(--muted)">{tt(f["period"])}</div><p style="margin:0">{tt(f["summary"])}</p><ul class="chips">{chips}</ul>
 <a class="btn" href="{f["link"]}">{t("Open the 3D viewer →", "3D-Viewer öffnen →")}</a></div></section>
@@ -166,7 +166,7 @@ def city_page(c):
     kind = t("Ancient city", "Antike Stadt") if c["kind"] == "city" else t("Ancient site", "Antike Stätte")
     body = f"""<div class="wrap"><nav class="crumb"><a href="../">← {t("All cities", "Alle Städte")}</a></nav>
 <header class="top"><div><h1>{tt(c["name"])}</h1><p class="lead" style="margin-top:6px">{kind} · {tt(c["period"])}</p></div>
-<div style="display:flex;gap:10px;align-items:center">{status_pill(c["status"])}<button id="lang" type="button">Deutsch</button></div></header>
+<div style="display:flex;gap:10px;align-items:center">{status_pill(c["status"])}</div></header>
 <div class="banner">{t("In progress: planning stage. There is no 3D model for this area yet.", "In Arbeit: Planungsstand. Für diesen Bereich gibt es noch kein 3D-Modell.")}</div>
 <p style="margin-top:18px">{tt(c["summary"])}</p>{struct}
 <h2>{t("Known data issues", "Bekannte Datenprobleme")}</h2><ul class="plain">{notes}</ul>
@@ -176,6 +176,12 @@ def city_page(c):
 <li>{t("Publish a browser viewer in this area, with walk mode.", "Einen Browser-Viewer mit Rundgang in diesem Bereich veröffentlichen.")}</li></ol>
 <footer>{t("Sources are not verified yet. See the", "Die Quellen sind noch nicht verifiziert. Siehe die")} <a href="../#sources">{t("source overview", "Quellenübersicht")}</a>.</footer></div>"""
     return page(f'{c["name"][0]} | Ancient Cities 3D', c["summary"][0], body, 1)
+
+
+VIEWER_CTL_CSS = """
+.ctl{--ctl-bg:var(--panel);top:max(12px,env(safe-area-inset-top,0px));left:50%;right:auto;transform:translateX(-50%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media (max-width:760px){.ctl{top:calc(max(8px,env(safe-area-inset-top,0px)) + 46px);left:auto;right:max(8px,env(safe-area-inset-right,0px));transform:none}}
+"""
 
 
 def viewer():
@@ -190,7 +196,9 @@ def viewer():
         out = out.replace(a, b)
     rep('<div class="trow"><div><h1>Ephesos</h1>', '<div class="trow"><a id="bBack" href="../" title="All cities / Alle Städte" aria-label="All cities / Alle Städte">←</a><div><h1>Ephesos</h1>')
     rep("#bInfo[aria-expanded=", "#bBack{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);color:var(--muted);text-decoration:none;font:600 15px/1 Inter,sans-serif}\n#bBack:hover{color:var(--accent);border-color:var(--accent)}\n#bInfo[aria-expanded=")
-    rep("Materialien sind vereinfacht.</p></div>", 'Materialien sind vereinfacht.</p><p class="note">Quellen: Projektdatensatz v5, Texturen von ambientCG (CC0). Details: <a href="../#sources">Quellenübersicht</a>.</p></div>')
+    rep('<meta name="viewport"', HEAD_JS + '\n<meta name="viewport"')
+    rep("</style>\n\n<canvas", CTL_CSS + VIEWER_CTL_CSS + "</style>\n\n" + CTL_HTML + "\n<canvas")
+    out = out.rstrip() + "\n" + FOOT_JS + "\n"
     dst = os.path.join(DOCS, "ephesos")
     os.makedirs(dst, exist_ok=True)
     open(os.path.join(dst, "index.html"), "w", encoding="utf-8").write('<meta charset="utf-8">\n' + out)

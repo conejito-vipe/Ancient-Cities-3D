@@ -1,9 +1,11 @@
 <!doctype html>
 <html lang="en" data-lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Angkor Wat | Ancient Cities 3D</title><meta name="description" content="The Khmer temple complex of Angkor Wat; the data file also mentions Phnom Bakheng.">
-<script>(function(){var l;try{l=localStorage.getItem('ac3d-lang')}catch(e){}document.documentElement.setAttribute('data-lang',l==='de'?'de':'en');document.documentElement.lang=l==='de'?'de':'en'})();</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"><style>
+<script>(function(){var d=document.documentElement,l,t;try{l=localStorage.getItem('ac3d-lang');t=localStorage.getItem('ac3d-theme')}catch(e){}
+l=l==='de'?'de':'en';d.setAttribute('data-lang',l);d.lang=l;if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})();</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"><style>
 :root{--bg:#f2f5f6;--fg:#14262d;--muted:#506770;--accent:#17697a;--accent-fg:#fff;--card:#fff;--line:rgba(20,38,45,.14);--wip:#8a5a00;--wip-bg:#fbefd2;--live:#0d5a43;--live-bg:#d6f1e6}
-@media (prefers-color-scheme:dark){:root{--bg:#0e1a1f;--fg:#e3eef1;--muted:#98acb4;--accent:#62bccb;--accent-fg:#0a1418;--card:#152329;--line:rgba(227,238,241,.16);--wip:#f0c76a;--wip-bg:#3a2f12;--live:#7fe0b8;--live-bg:#10382b;color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1a1f;--fg:#e3eef1;--muted:#98acb4;--accent:#62bccb;--accent-fg:#0a1418;--card:#152329;--line:rgba(227,238,241,.16);--wip:#f0c76a;--wip-bg:#3a2f12;--live:#7fe0b8;--live-bg:#10382b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1a1f;--fg:#e3eef1;--muted:#98acb4;--accent:#62bccb;--accent-fg:#0a1418;--card:#152329;--line:rgba(227,238,241,.16);--wip:#f0c76a;--wip-bg:#3a2f12;--live:#7fe0b8;--live-bg:#10382b;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -17,7 +19,7 @@ h1{font-size:clamp(28px,5vw,42px);letter-spacing:.01em}
 h2{font-size:22px;margin:40px 0 14px}
 h3{font-size:19px}
 .lead{color:var(--muted);max-width:60ch;margin:10px 0 0}
-#lang{font:inherit;font-weight:500;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer}
+body{padding-top:52px}
 .pill{display:inline-block;font-size:12.5px;font-weight:600;border-radius:99px;padding:2px 10px;white-space:nowrap}
 .pill.live{color:var(--live);background:var(--live-bg)}
 .pill.wip{color:var(--wip);background:var(--wip-bg)}
@@ -51,10 +53,18 @@ footer{color:var(--muted);font-size:14px;padding:36px 0 48px}
 nav.crumb{padding-top:22px;font-size:14px}
 @media (max-width:720px){.feature{grid-template-columns:1fr}.feature .art{min-height:140px}}
 @media (prefers-reduced-motion:reduce){a.card{transition:none}html{scroll-behavior:auto}}
+
+.ctl{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:50;display:flex;align-items:center;gap:2px;padding:3px;border-radius:99px;background:var(--ctl-bg,var(--card));border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.ctl button{display:grid;place-items:center;width:34px;height:30px;border:0;border-radius:99px;background:none;color:var(--muted);cursor:pointer;padding:0;opacity:.6}
+.ctl button svg{display:block;border-radius:2px}
+.ctl button[aria-pressed=true]{opacity:1;background:var(--line);color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.ctl button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ctl i{width:1px;height:18px;background:var(--line);margin:0 3px}
 </style></head><body>
+<div class="ctl" role="group" aria-label="Language and theme / Sprache und Darstellung"><button type="button" data-l="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 15 10" width="20" height="14" aria-hidden="true"><rect width="15" height="3.4" fill="#111"/><rect y="3.3" width="15" height="3.4" fill="#d00"/><rect y="6.6" width="15" height="3.4" fill="#fc0"/></svg></button><button type="button" data-l="en" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 19 10" width="20" height="14" aria-hidden="true"><rect width="19" height="10" fill="#fff"/><rect y="0.00" width="19" height="0.77" fill="#b22234"/><rect y="1.54" width="19" height="0.77" fill="#b22234"/><rect y="3.08" width="19" height="0.77" fill="#b22234"/><rect y="4.62" width="19" height="0.77" fill="#b22234"/><rect y="6.16" width="19" height="0.77" fill="#b22234"/><rect y="7.70" width="19" height="0.77" fill="#b22234"/><rect y="9.24" width="19" height="0.77" fill="#b22234"/><rect width="8" height="5.4" fill="#3c3b6e"/><circle cx="1.2" cy="1.0" r=".3" fill="#fff"/><circle cx="3.1" cy="1.0" r=".3" fill="#fff"/><circle cx="5.0" cy="1.0" r=".3" fill="#fff"/><circle cx="6.9" cy="1.0" r=".3" fill="#fff"/><circle cx="1.2" cy="2.5" r=".3" fill="#fff"/><circle cx="3.1" cy="2.5" r=".3" fill="#fff"/><circle cx="5.0" cy="2.5" r=".3" fill="#fff"/><circle cx="6.9" cy="2.5" r=".3" fill="#fff"/><circle cx="1.2" cy="4.0" r=".3" fill="#fff"/><circle cx="3.1" cy="4.0" r=".3" fill="#fff"/><circle cx="5.0" cy="4.0" r=".3" fill="#fff"/><circle cx="6.9" cy="4.0" r=".3" fill="#fff"/></svg></button><i></i><button type="button" data-t="light" title="Hell / Light" aria-label="Hell / Light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg></button><button type="button" data-t="dark" title="Dunkel / Dark" aria-label="Dunkel / Dark"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z" fill="currentColor"/></svg></button></div>
 <div class="wrap"><nav class="crumb"><a href="../">← <span lang="en">All cities</span><span lang="de">Alle Städte</span></a></nav>
 <header class="top"><div><h1><span lang="en">Angkor Wat</span><span lang="de">Angkor Wat</span></h1><p class="lead" style="margin-top:6px"><span lang="en">Ancient site</span><span lang="de">Antike Stätte</span> · <span lang="en">Khmer Empire, 12th century AD</span><span lang="de">Khmer-Reich, 12. Jh. n. Chr.</span></p></div>
-<div style="display:flex;gap:10px;align-items:center"><span class="pill wip"><span lang="en">In progress</span><span lang="de">In Arbeit</span></span><button id="lang" type="button">Deutsch</button></div></header>
+<div style="display:flex;gap:10px;align-items:center"><span class="pill wip"><span lang="en">In progress</span><span lang="de">In Arbeit</span></span></div></header>
 <div class="banner"><span lang="en">In progress: planning stage. There is no 3D model for this area yet.</span><span lang="de">In Arbeit: Planungsstand. Für diesen Bereich gibt es noch kein 3D-Modell.</span></div>
 <p style="margin-top:18px"><span lang="en">The Khmer temple complex of Angkor Wat; the data file also mentions Phnom Bakheng.</span><span lang="de">Die Khmer-Tempelanlage Angkor Wat; die Datendatei erwähnt auch Phnom Bakheng.</span></p>
 <h2><span lang="en">Known data issues</span><span lang="de">Bekannte Datenprobleme</span></h2><ul class="plain"><li><span lang="en">The synthetic terrain has about 70 m relief although the real site is very flat.</span><span lang="de">Das synthetische Gelände hat etwa 70 m Relief, obwohl das reale Gelände sehr flach ist.</span></li><li><span lang="en">The height of 132 m for Phnom Bakheng is unverified; the file versions (v5/v4/v3) are inconsistent.</span><span lang="de">Die Höhe von 132 m für Phnom Bakheng ist unbestätigt; die Dateiversionen (v5/v4/v3) sind uneinheitlich.</span></li><li><span lang="en">Licences of the listed sources are unconfirmed.</span><span lang="de">Lizenzen der aufgeführten Quellen sind unbestätigt.</span></li></ul>
@@ -63,5 +73,10 @@ nav.crumb{padding-top:22px;font-size:14px}
 <li><span lang="en">Build terrain and structures with the Blender scripts and the building kit from the Ephesos pipeline.</span><span lang="de">Gelände und Bauwerke mit den Blender-Skripten und dem Bauteil-Kit der Ephesos-Pipeline erstellen.</span></li>
 <li><span lang="en">Publish a browser viewer in this area, with walk mode.</span><span lang="de">Einen Browser-Viewer mit Rundgang in diesem Bereich veröffentlichen.</span></li></ol>
 <footer><span lang="en">Sources are not verified yet. See the</span><span lang="de">Die Quellen sind noch nicht verifiziert. Siehe die</span> <a href="../#sources"><span lang="en">source overview</span><span lang="de">Quellenübersicht</span></a>.</footer></div>
-<script>(function(){var b=document.getElementById('lang');if(!b)return;function s(v){document.documentElement.setAttribute('data-lang',v);document.documentElement.lang=v;b.textContent=v==='en'?'Deutsch':'English';try{localStorage.setItem('ac3d-lang',v)}catch(e){}}
-s(document.documentElement.getAttribute('data-lang'));b.onclick=function(){s(document.documentElement.getAttribute('data-lang')==='en'?'de':'en')}})();</script></body></html>
+<script>(function(){var d=document.documentElement,c=document.querySelector('.ctl');if(!c)return;
+function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function mark(){c.querySelectorAll('[data-l]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.l===d.getAttribute('data-lang')))});c.querySelectorAll('[data-t]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===d.getAttribute('data-theme')))})}
+c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+if(b.dataset.l){d.setAttribute('data-lang',b.dataset.l);d.lang=b.dataset.l;st('ac3d-lang',b.dataset.l);if(window.ac3dLang)window.ac3dLang(b.dataset.l)}
+if(b.dataset.t){d.setAttribute('data-theme',b.dataset.t);st('ac3d-theme',b.dataset.t);if(window.ac3dTheme)window.ac3dTheme(b.dataset.t)}mark()});
+mark();if(window.ac3dLang)window.ac3dLang(d.getAttribute('data-lang'))})();</script></body></html>
