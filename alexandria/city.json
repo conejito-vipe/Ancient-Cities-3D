@@ -10,8 +10,8 @@
   "3. Jh. v. Chr. – 2. Jh. n. Chr."
  ],
  "summary": [
-  "Ptolemaic and Roman Alexandria with the Pharos, the Heptastadion and the Canopic Street.",
-  "Das ptolemäische und römische Alexandria mit Pharos, Heptastadion und Kanobos-Straße."
+  "Ptolemaic and Roman Alexandria with the Pharos, the Heptastadion and the Canopic Street. Stage B: terrain, sea, monuments with details, textures and a browser viewer.",
+  "Das ptolemäische und römische Alexandria mit Pharos, Heptastadion und Kanobos-Straße. Stufe B: Gelände, Meer, Monumente mit Details, Texturen und Browser-Viewer."
  ],
  "structures": [
   [
@@ -47,8 +47,8 @@
  ],
  "notes": [
   [
-   "The DEM (±2200 m) is too small: the Pharos, the western end of the Heptastadion and Lake Mareotis lie outside; the terrain is synthetic.",
-   "Das DEM (±2200 m) ist zu klein: Pharos, westliches Ende des Heptastadions und der Mareotis-See liegen außerhalb; das Gelände ist synthetisch."
+   "The DEM is now ±3500 m (synthetic, 20 m mesh); the coastline is an approximation and the terrain is not measured.",
+   "Das DEM ist jetzt ±3500 m (synthetisch, 20-m-Raster); die Küstenlinie ist eine Näherung, das Gelände nicht gemessen."
   ],
   [
    "The theatre of Kom el-Dikka is late antique and outside the time window.",
@@ -57,6 +57,11 @@
   [
    "The width of the Canopic Street conflicts in the file (30 m vs. 24 m).",
    "Die Breite der Kanobos-Straße widerspricht sich in der Datei (30 m bzw. 24 m)."
+  ],
+  [
+   "Houses and palms are schematic placeholders; the city wall is not modelled.",
+   "Wohnhäuser und Palmen sind schematische Platzhalter; die Stadtmauer ist nicht modelliert."
   ]
- ]
+ ],
+ "viewer": true
 }
