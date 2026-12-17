@@ -12,6 +12,10 @@ DEM = np.loadtxt(os.path.join(ROOT, "daten", "dem_copernicus_glo30_16m.asc"), sk
 N, STEP, X0, Y1 = DEM.shape[0], 16.0, -1600.0, 1600.0
 MATS = {m["id"]: m for m in J["pbr_materials"]}
 S = {s["id"]: s for s in J["structures"]}
+# Belegte Mindestmaße (Recherche-ZIP 02_bauten/bauten_masse.csv, CAR_03, Konfidenz C, Wikipedia "Baths of Antoninus"):
+# Hauptblock > 200 m x > 100 m, Gewölbe > 29 m. Ersetzt die Werte 180 x 120 x 26 aus der Ausgangsdatei.
+S["CAR_03"]["length_m"] = 200.0
+S["CAR_03"]["height_m"] = 29.0
 
 # Textur-Sets (siehe make_textures.py) und Kachelgröße in m
 TEXSETS = {"MAT_SANDSTONE_CARTHAGE": ("sandstone", 6.0), "MAT_MARBLE_CARTHAGE": ("marble", 4.0),

@@ -31,7 +31,8 @@ Terrain: real Copernicus GLO-30 (DSM) since 17.12.2026, all stages rebuilt. Not 
 - Positions of colonnades, statue bases, stelae, houses, shipsheds, mosaics, towers, trees
 - Street grid spacing 200 m, width 8 m; tree species and distribution
 - The theatre cavea stays open (no interior)
-- Dimensions of the six structures: unverified (see `daten/README.md`)
+- Dimensions of the six structures: unverified except CAR_03 Thermae (see `daten/README.md`, section "Sourced dimensions")
+- Cothon ring radius 150 m, quay block size, 200 m street grid: assumptions, not sourced
 
 ## Rebuild
     python3 skripte/make_textures.py

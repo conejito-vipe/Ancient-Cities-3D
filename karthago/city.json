@@ -47,12 +47,12 @@
  ],
  "notes": [
   [
-   "No sourced dimensions yet; the terrain is synthetic.",
-   "Noch keine belegten Maße; das Gelände ist synthetisch."
+   "Terrain: real Copernicus GLO-30 DSM (30 m, resampled to 16 m). Only the Thermae dimensions are sourced (Wikipedia, confidence C); all other dimensions are unverified.",
+   "Gelände: echtes Copernicus-GLO-30-DSM (30 m, auf 16 m umgerechnet). Nur die Thermenmaße sind belegt (Wikipedia, Konfidenz C); alle übrigen Maße sind unbestätigt."
   ],
   [
-   "Only two street axes; the wall and the Cothon have no geometry data.",
-   "Nur zwei Straßenachsen; für Stadtmauer und Cothon fehlen Geometriedaten."
+   "Only two street axes in the data; the wall is a rectangle, the Cothon ring (radius 150 m) and the 200 m street grid are assumptions. La Malga cisterns are not modelled.",
+   "Nur zwei Straßenachsen in den Daten; die Mauer ist ein Rechteck, der Cothon-Ring (Radius 150 m) und das 200-m-Straßenraster sind Annahmen. Die Zisternen von La Malga sind nicht modelliert."
   ],
   [
    "The theatre location and the Byrsa height (58 m vs. 62 m in the file) need checking.",

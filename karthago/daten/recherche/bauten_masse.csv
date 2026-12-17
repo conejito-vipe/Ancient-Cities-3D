@@ -1,0 +1,10 @@
+Bauwerk_ID,Bauteil,Laenge_m,Breite_m,Hoehe_m,Flaeche_Volumen,Messart,Konfidenz,Quelle
+CAR_01,Byrsa-Plateau / Eshmun-Tempel / Forum,nicht gefunden,nicht gefunden,nicht gefunden,nicht gefunden,nicht gefunden,D,nicht gefunden
+CAR_02,Rechteckiges Hafenbecken (Handelshafen),400,150,nicht gefunden,nicht gefunden,rekonstruiert (Annahme),C,"Hurst & Stager (1978), S. 338-340"
+CAR_02,Cothon (kreisförmiges Becken) & Zentralinsel,nicht gefunden,nicht gefunden,nicht gefunden,nicht gefunden,nicht gefunden,D,nicht gefunden
+CAR_03,Antoninus-Pius-Thermen Gesamtkomplex,>200,>100,>29 (Gewölbe),ca. 35.000 m²,rekonstruiert / Literaturangabe,C,Wikipedia: Baths of Antoninus (Zugriff 2026-12-05)
+CAR_04,Theater & Amphitheater,nicht gefunden,nicht gefunden,nicht gefunden,nicht gefunden,nicht gefunden,D,nicht gefunden
+CAR_05,Tophet & Magon-Viertel,nicht gefunden,nicht gefunden,nicht gefunden,nicht gefunden,nicht gefunden,D,nicht gefunden
+CAR_06,Zisternen von La Malga (Gesamtanlage),127,102,nicht gefunden,12.945 m² / 50.000-60.000 m³,Literaturangabe,C,Wikipedia: Cisterns of La Malga (Zugriff 2026-12-05)
+CAR_06,Zisternen von La Malga (Einzelkammer),102,7.4,7 (ohne Gewölbe),nicht gefunden,Literaturangabe,C,Wikipedia: Cisterns of La Malga (Zugriff 2026-12-05)
+CAR_06,Punische Stadtmauer & Straßenraster,nicht gefunden,nicht gefunden,nicht gefunden,nicht gefunden,nicht gefunden,D,nicht gefunden
