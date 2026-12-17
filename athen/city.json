@@ -62,8 +62,8 @@
    "Der Titel der Datendatei nennt ca. 430 v. Chr., aber Olympieion (vollendet 131/132 n. Chr.) und Hadriansbibliothek (um 132 n. Chr.) sind jünger; daher der Zeitschnitt 140 n. Chr."
   ],
   [
-   "The terrain is a Copernicus GLO-30 surface model (DSM, includes modern buildings), resampled to 10 m; Bouleuterion and Tholos are mentioned without dimensions.",
-   "Das Gelände ist ein Copernicus-GLO-30-Oberflächenmodell (DSM mit moderner Bebauung), auf 10 m umgerechnet; Bouleuterion und Tholos werden ohne Maße erwähnt."
+   "The terrain is a Copernicus GLO-30 surface model (DSM), resampled to 10 m and smoothed in the lower city. Bouleuterion (22.5 x 17.5 m) and Tholos (diameter over 18 m, interior columns removed under Hadrian) have sourced dimensions; their positions and heights are assumptions. Eridanos ran largely covered in antiquity and is not modelled.",
+   "Das Gelände ist ein Copernicus-GLO-30-Oberflächenmodell (DSM), auf 10 m umgerechnet und in der Unterstadt geglättet. Bouleuterion (22,5 x 17,5 m) und Tholos (Durchmesser über 18 m, Innensäulen unter Hadrian entfernt) haben belegte Maße; Lage und Höhen sind Annahmen. Der Eridanos lief in der Antike überwiegend überdeckt und ist nicht modelliert."
   ],
   [
    "The Parthenon has a gabled roof, not a hipped roof, covered in marble tiles (8,957 tiles and 130 antefixes in Pentelic marble, Acropolis Museum).",

@@ -6,9 +6,9 @@ Eingabe: Kachel Copernicus_DSM_COG_10_N37_00_E023_00_DEM.tif (1 Bogensekunde, WG
 Aufruf:  python3 athen/skripte/make_dem_athen.py <pfad/zur/tif>
 Ausgabe: athen/daten/athen_dem_10m.asc (ESRI ASCII, Raster wie Datensatz: x -1000..1200, y -900..1000, 10 m)
 
-Hinweis: Copernicus DEM ist ein Oberflächenmodell. Moderne Bebauung ist enthalten. Ein 3x3-Medianfilter
-mindert Gebäudespitzen, entfernt sie aber nicht vollständig. Die Bauplätze werden in der Modellbildung
-ohnehin auf die Basishöhen der Bauwerke gesetzt.
+Hinweis: Copernicus DEM ist ein Oberflächenmodell. Moderne Bebauung ist enthalten. Ein 3x3-Median (Quelle)
+und ein 7x7-Median in der Unterstadt (unter 118 m) mindern Gebäudespitzen. Die Bauplätze übernehmen ohnehin
+die Basishöhen der Bauwerke.
 Umrechnung wie im Datensatz: 1 Grad Breite = 111 320 m, 1 Grad Länge = 111 320 m * cos(37.9715°).
 Bezugspunkt (0,0): Parthenon 37.9715 N, 23.7267 E.
 """
@@ -46,6 +46,12 @@ def main(tif):
     tc, tr = fc - ci, fr - ri
     z = (med[ri, ci] * (1 - tc) * (1 - tr) + med[ri, ci + 1] * tc * (1 - tr)
          + med[ri + 1, ci] * (1 - tc) * tr + med[ri + 1, ci + 1] * tc * tr)
+    # Unterstadt: moderne Bebauung im DSM mit 7x7-Median (ca. 70 m) glätten.
+    # Akropolis-Fels (über 118 m) bleibt unverändert, damit Plateau und Felskante erhalten bleiben.
+    zp = np.pad(z, 3, mode="edge")
+    win = np.stack([zp[i:i + z.shape[0], j:j + z.shape[1]] for i in range(7) for j in range(7)])
+    zs = np.median(win, axis=0)
+    z = np.where((z > 118.0) | (zs > 118.0), z, zs)
     z = z[::-1]                                         # ESRI-ASCII: Nord zuerst
     out = "athen/daten/athen_dem_10m.asc"
     with open(out, "w", encoding="ascii") as f:

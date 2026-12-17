@@ -511,6 +511,26 @@ def polyline_sides(wps, spacing_frac=(0.25, 0.75), offset=6.0):
     return out
 
 
+def agora_rundbauten(coll):
+    """Tholos und Bouleuterion (Richtwerte). Maße belegt, Lage innerhalb der Agora und Höhen sind Annahmen.
+    Tholos: Durchmesser > 18 m, c. 470 v. Chr., sechs Innensäulen (von Hadrian entfernt, 117-138 n. Chr.), Ziegeldach.
+    Bouleuterion (spätes 5. Jh. v. Chr.): 17,5 x 22,5 m. Quellen: siehe daten/README.md."""
+    ax, ay = S["ATH_04"]["local_x_m"], S["ATH_04"]["local_y_m"]
+    # Tholos (Mitte bei ax-40, ay-10; Radius 9 m)
+    tx, ty = ax - 40.0, ay - 10.0
+    T = Part(tx, ty, float(height(np.array(tx), np.array(ty))), 0.0)
+    T.sel("marmor").cyl(0, 0, 9.0, 0.0, 4.0, n=24)
+    T.sel("ziegel").cone(0, 0, 9.6, 4.0, 7.5, n=24)
+    ob = T.finish("ATH_RW_Tholos", coll)
+    # Bouleuterion (Mitte bei ax+40, ay+20; 22,5 m x 17,5 m, Traufhöhe 7 m, Firsthöhe 9,5 m)
+    bx, by = ax + 40.0, ay + 20.0
+    B = Part(bx, by, float(height(np.array(bx), np.array(by))), 0.0)
+    B.sel("marmor").box(-11.25, 11.25, -8.75, 8.75, 0.0, 7.0)
+    B.sel("ziegel").gable(-11.25, 11.25, 8.75, 7.0, 9.5)
+    ob += B.finish("ATH_RW_Bouleuterion", coll)
+    return ob
+
+
 def details(coll):
     """Hermen an der Panathenäischen Straße, Statuenbasen, Krene (Brunnenhaus) an der Agora."""
     P = Part()
@@ -644,8 +664,9 @@ def build():
     temple("ATH_06", "ATH_06_Olympieion", c_unt, n_long=20, n_short=8, m=2.0, r=1.1,
            col_h=15.0, cella_inset=11.0, inner=8.0)
     temple("ATH_07", "ATH_07_Hephaisteion", c_unt, n_long=13, n_short=6, m=1.3, r=0.6,
-           col_h=6.4, cella_inset=3.8)
+           col_h=6.4, cella_inset=3.8, roof="marmor")  # Marmorziegel, Dinsmoor 1976 S. 223, 242
     agora_platz(c_unt)
+    agora_rundbauten(c_unt)
     agora = S["ATH_04"]
     stoa_attalos(c_unt, agora["local_x_m"], agora["local_y_m"])
     hadrianbibliothek(c_unt)

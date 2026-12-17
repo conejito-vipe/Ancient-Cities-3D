@@ -43,3 +43,19 @@ Parthenon-Dach: Marmorziegel (Pentelischer Marmor), 8.957 Ziegel, 130 Antefixe. 
 - Projektdatensatz: vom Nutzer bereitgestellt.
 - Texturen: ambientCG, CC0 1.0 (siehe oben).
 - DEM: Copernicus DEM, frei mit Namensnennung (siehe oben).
+
+## Recherche-Punkte: Stand 17.12.2026
+
+| Punkt | Entscheidung | Quelle / Konfidenz |
+|---|---|---|
+| Bouleuterion (spätes 5. Jh. v. Chr.) | Modelliert als `ATH_RW_Bouleuterion`: 22,5 × 17,5 m, Traufe 7 m, First 9,5 m. Lage innerhalb der Agora ist Annahme, Höhe geschätzt | Maße: Wikipedia „Bouleuterion“ (Konfidenz mittel). Lage und Höhe: Annahme |
+| Tholos (c. 470 v. Chr.) | Modelliert als `ATH_RW_Tholos`: Radius 9 m, massiver Drum, Kegeldach aus Ziegeln. Keine Innensäulen (von Hadrian entfernt, 117–138 n. Chr.) | Durchmesser > 18 m, sechs Innensäulen, Entfernung unter Hadrian: greeceathensaegeaninfo.com (Konfidenz niedrig bis mittel). Lage und Höhe: Annahme |
+| Hephaisteion-Dach | Marmorziegel | Dinsmoor 1976, S. 223 und 242 (Pentelischer und Parischer Marmor; Konfidenz hoch) |
+| Parthenon-Dach | Marmorziegel, 8.957 Stück, 130 Antefixe | Acropolis Museum, Seite „Parthenon antefix“ (Konfidenz hoch) |
+| Olympieion-Dach | Terrakotta (Datensatz). Nicht belegt | keine Quelle gefunden |
+| Eridanos | Nicht modelliert. Der Bach lief in der Antike überwiegend überdeckt (Ziegeltunnel seit der Klassik, Monastiraki) | Wikipedia „Eridanos (Athens)“ (Konfidenz mittel) |
+| Ilissos, Klepsydra-Quelle, Wasserleitungen | Nicht modelliert: keine belegte Lage | Recherche-Paket: NICHT GEFUNDEN |
+| Macchia und Baumarten | Prozedural (Oliven, Zypressen, Macchia). Keine CC0-Modelle eingebunden. Feige und Pinie nicht gebaut | Typen: Recherche-Paket. Polyhaven-Katalog als Alternative, nicht übernommen |
+| Pläne und Bilder (Arachne u. a.) | Nicht verwendet: Lizenz nicht bestätigt | `03_plaene_bilder/plaene_lizenzen.csv` |
+| Sonnenstand | Äquinoktium-Werte der Recherche (Q005) statt der Datensatz-Voreinstellungen | Recherche 2026-12-05 |
+| DEM-Unterstadt | 7×7-Median (ca. 70 m) unter 118 m, Akropolis-Fels unverändert | `make_dem_athen.py` |
