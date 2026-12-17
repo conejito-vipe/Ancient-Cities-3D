@@ -47,6 +47,8 @@ WALLS = json.load(open(os.path.join(DATA, "alexandria_stadtmauer_trace.json"), e
 # ------------------------------------------------------------------ Daten
 J = json.load(open(os.path.join(DATA, "alexandria_alles_komplett_v5.json"), encoding="utf-8"))["ephesus_3d_master"]
 S = {s["id"]: s for s in J["structures"]}
+# Heptastadion-Breite: Wikipedia nennt 200 m (ohne Quelle), Datei 180 m. Auf 200 m gesetzt; siehe daten/quellen.md
+S["ALX_02"]["width_m"] = 200.0
 MAT_RGB = {m["id"]: m["base_color_rgb"] for m in J["pbr_materials"]}
 LIGHTS = {l["id"]: l for l in J["lighting_presets"]}
 CAMS = {c["id"]: c for c in J["camera_presets"]}

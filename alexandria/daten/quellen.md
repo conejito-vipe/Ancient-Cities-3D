@@ -7,7 +7,7 @@ Sicherheitsgrad: **hoch** = Primärquelle oder wörtliche Angabe geprüft; **mit
 | Schmalseiten der Stadt (Landengen) | 7–8 Stadien (ca. 1,3–1,4 km) | Strabon 17.1.8, https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Strabo/17A1*.html | hoch | Längsseiten ca. 30 Stadien |
 | Heptastadion-Name | „Sieben Stadien“ Länge | Strabon 17.1, Anm. 35 (Editor) | hoch | Name, keine Maßangabe im Text |
 | Heptastadion-Länge | 1260 m (Infobox), „1200 m“ (Textpassage) | https://en.wikipedia.org/wiki/Heptastadion | mittel | Wikipedia-Angaben ohne Quellenbezug zu den Maßen |
-| Heptastadion-Breite | 200 m (laut Wikipedia-Text) | dieselbe | niedrig | ohne Quellenangabe; Modell nutzt 180 m (Dateiwert, unbelegt) |
+| Heptastadion-Breite | 200 m (laut Wikipedia-Text) | dieselbe | niedrig | ohne Quellenangabe; Modell nutzt seit 17.12.2026 200 m (vorher 180 m, Dateiwert) |
 | Heptastadion-Bau | 3. Jh. v. Chr., evtl. Ptolemaios I. | dieselbe | mittel | |
 | Kanobos-Straße Länge | keine Angabe | Strabon 17.1.10 (Text und Anm. 44) | hoch (für „keine Angabe“) | Die Datei nennt 1200 m und 3900 m; beide Werte passen zu den Heptastadion-Angaben oben (1200 m / 3900 ft), nicht zur Kanobos-Straße. Hypothese, nicht belegt |
 | Pharos Höhe | 103–118 m (moderne Schätzungen), 162 m (Idrisi) | https://en.wikipedia.org/wiki/Lighthouse_of_Alexandria | mittel | Höhe nicht gesichert |
