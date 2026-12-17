@@ -563,6 +563,19 @@ if os.environ.get("RENDER", "1") == "1":
         scene.render.filepath = os.path.join(RENDER, fn)
         bpy.ops.render.render(write_still=True)
 
+# ---------------------------------------------------------------- face orientation and culling
+# Boolean cuts and mixed winding can leave faces pointing inwards; the browser then culls them.
+# Recompute outward normals for every object except the open terrain grid, and show both sides in the viewer.
+for ob in bpy.data.objects:
+    if ob.type == "MESH" and ob.name != "Gelaende":
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.to_mesh(ob.data)
+        bm.free()
+for mt in bpy.data.materials:
+    mt.use_backface_culling = False
+
 # ---------------------------------------------------------------- save and export
 os.makedirs(MODELL, exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(MODELL, "machu_picchu_stufe_d.blend"))
