@@ -44,6 +44,7 @@ Quellen und Sicherheitsgrade werden mit der Recherche (siehe `00_auftrag`-Paket)
 - **Quellen:** Strabon 17.1 (penelope.uchicago.edu), Wikipedia Lighthouse of Alexandria und Serapeum of Alexandria, Copernicus GLO-30 (copernicus-dem-30m.s3.amazonaws.com).
 - **Kanobos-Länge** (1200 m vs. ca. 3900 m): Strabon nennt keine Länge; die Werte passen zum Heptastadion (1200 m / 3900 ft), vermutlich Verwechslung. Ungeklärt.
 - **Heptastadion:** Länge 1260 m (Wikipedia, mittel). Breite: Modell nutzt 200 m (Wikipedia, ohne Quellenangabe, niedrig); Datei hatte 180 m.
+- **Kom el-Dikka (Bericht Majcherek 2006, PAM XVIII, S. 29–40 geprüft):** Der Bericht nennt keine Theatermaße und datiert das Theater nicht. Die dort genannten spätantiken Hörsäle (5.–frühes 6. Jh.) liegen an der Portikus und sind nicht das Theater. Die Datierung des Theaters bleibt auf Wikipedia (4. Jh.) gestützt.
 - **Kom el-Dikka:** Bau 4. Jh. n. Chr. (Wikipedia nach Hemeda 2013), bleibt als SPAETANTIK gekennzeichnet. Ein Vorgänger-Odeion des 2. Jh. wird nur auf einer Beschilderung genannt (niedrig). Maße korrigiert: Cavea 33 m statt ca. 68 m, 13 statt 10 Reihen, Orchestra 6 m. Stufenhöhe 0,4 m und Bühnenwand sind Annahmen.
 - **Pharos-Höhe** 103–118 m (Schätzungen), nicht gesichert.
 - Vollständige Liste mit Sicherheitsgraden: `daten/quellen.md`.
