@@ -26,3 +26,9 @@ Shared tools live outside city folders: `tools/` (site build) and `site/` (page 
 Stage A (`build_stufe_a.py`) is kept as the rough model. The viewer template `viewer/index.template.html` is a copy of the Ephesos viewer template, adapted by `build_viewer.py`.
 
 Placing the viewer into the project site (`docs/alexandria/`) needs a change in the shared `tools/build_site.py`. That is outside this folder and not done here.
+
+## Stufe C
+
+- Gelände: `skripte/generate_dem.py` liest `daten/quellen/dem_n31e029.tif` (Copernicus GLO-30) und schreibt DEM, Metadaten und Stadtmauer-Trace.
+- Bau: `skripte/build_stufe_c.py` → `modell/alexandria_stufe_c.blend` / `.glb`, Renderings in `renderings/stufe_c/`.
+- Viewer: `skripte/build_viewer.py` nutzt Stufe C. Maßangaben und offene Punkte siehe `daten/korrekturen.md`.

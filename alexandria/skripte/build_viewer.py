@@ -18,7 +18,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VIEW = os.path.join(HERE, "..", "viewer")
-GLB = os.path.join(HERE, "..", "modell", "alexandria_stufe_b.glb")
+GLB = os.path.join(HERE, "..", "modell", "alexandria_stufe_c.glb")
 TEMPLATE = os.path.join(VIEW, "index.template.html")
 
 # Ansichten in lokalen Metern (x Ost, y Nord, z Höhe). Umrechnung für glTF/three.js: (x, z, -y).
@@ -59,12 +59,12 @@ EN_LIST = {
 
 INFO_DE = [
     "<b>Rekonstruktion nach Maßangaben aus der Projektdatei</b>, kein Bauplan. Monumente sind als Blöcke mit Details modelliert; Wohnhäuser und Palmen sind schematische Platzhalter.",
-    "Das Gelände ist ein synthetisches 10-m-Raster (im Modell 20 m). Die Küstenlinie ist eine Näherung. Das Theater Kom el-Dikka ist spätantik und liegt außerhalb des Zeitfensters. Die Stadtmauer ist nicht modelliert. Texturen sind prozedural erzeugt.",
+    "Das Gelände basiert auf Copernicus GLO-30 (30 m, geglättet, Monumente auf Maßhöhe gesetzt). Die Stadtmauer ist eine Annahme (Strabon 17.1.8: Schmalseiten ca. 1,35 km), Tore sind angenommen. Das Theater Kom el-Dikka ist spätantik und liegt außerhalb des Zeitfensters. Texturen sind prozedural erzeugt.",
     "Quellen: Projektdatensatz v5 (Lizenzen dort meist unbestätigt). Offene Punkte: alexandria/daten/korrekturen.md.",
 ]
 INFO_EN = [
     "<b>Reconstruction from the measurements in the project file</b>, not a building plan. Monuments are modelled as blocks with details; houses and palms are schematic placeholders.",
-    "The terrain is a synthetic 10 m grid (20 m in the model). The coastline is an approximation. The Kom el-Dikka theatre is late antique and lies outside the time window. The city wall is not modelled. Textures are procedural.",
+    "The terrain is based on Copernicus GLO-30 (30 m, smoothed, monuments set to measured heights). The city wall is an assumption (Strabo 17.1.8: short sides about 1.35 km), gates are assumed. The Kom el-Dikka theatre is late antique and lies outside the time window. Textures are procedural.",
     "Sources: project dataset v5 (licences mostly unconfirmed there). Open points: alexandria/daten/korrekturen.md.",
 ]
 
@@ -129,8 +129,7 @@ def build_html():
   if (/granit/i.test(n)) return "granite"; if (/stone|kalkstein|^Mat_/i.test(n)) return "stone"; return null;
 }""")
 
-    t = t.replace('tMauer: "Stadtmauer (angenommen)"', 'tMauer: "Stadtmauer (nicht modelliert)"')
-    t = t.replace('tMauer: "City wall (assumed)"', 'tMauer: "City wall (not modelled)"')
+    t = t.replace('tMauer: "Stadtmauer (angenommen)"', 'tMauer: "Stadtmauer (angenommen)"')
 
     # Verbleibende Ephesos-Bezeichnungen (Titel, Kommentare, Ortsnamen) auf Alexandria umstellen
     t = t.replace("Ephesos", "Alexandria")

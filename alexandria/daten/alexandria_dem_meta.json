@@ -1,6 +1,8 @@
 {
-  "description": "Synthetisches 10-m-Geländemodell für Alexandria (Näherung aus den Punkthöhen der Projektdatei, kein realer Höhendatensatz).",
-  "generator": "alexandria/skripte/generate_dem.py",
+  "description": "Gelände aus Copernicus DEM GLO-30, geglättet (Gauß ca. 80 m), mit Wasserflächen und eingeebneten Bauflächen.",
+  "source": "Copernicus DEM GLO-30, Kachel N31_00_E029_00, https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N31_00_E029_00_DEM/",
+  "licence": "Copernicus-Nutzungsbedingungen (frei, Nennung 'Copernicus DEM' angeben)",
+  "dsm_note": "Oberflächenmodell; Gebäude und Vegetation sind durch die Glättung nur grob enthalten.",
   "grid_shape_ny_nx": [
     601,
     701
@@ -14,17 +16,35 @@
     -3000.0,
     3000.0
   ],
-  "anchor": "Knoten (Zellmitte), lokales Koordinatensystem wie in der Projektdatei",
+  "anchor": "Knoten, lokales System der Projektdatei (Ursprung 31,2001° N, 29,9187° O)",
   "elevation_range_m": [
     -2.0,
-    18.0
+    29.64
   ],
-  "water_level_reference_m": 0.5,
   "sea_floor_m": -2.0,
-  "lake_floor_m": -0.8,
-  "note": "Erweitert gegenüber v5 (±2200 m) auf ±3500 m x und ±3000 m y, damit Pharos, Heptastadion-Westende und Mareotis-See im Gelände liegen.",
-  "open_points": [
-    "Realer Höhendatensatz (z. B. Copernicus GLO-30) fehlt; Küstenlinie und Hafen sind Näherungen.",
-    "Pharos-Insel: Die Projektdatei nennt 120 m als Inselhöhe; hier 6 m, da 110 m der Turmhöhe entsprechen (siehe daten/korrekturen.md)."
+  "lake_floor_m": -1.0,
+  "water_level_reference_m": 0.5,
+  "causeway_z_m": 1.4,
+  "flattened_structures": [
+    [
+      -2209.08,
+      -2009.1
+    ],
+    [
+      -1114.06,
+      -399.6
+    ],
+    [
+      -399.92,
+      488.4
+    ],
+    [
+      -3180.32,
+      1520.7
+    ],
+    [
+      0.0,
+      0.0
+    ]
   ]
 }

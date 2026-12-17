@@ -10,8 +10,8 @@
   "3. Jh. v. Chr. – 2. Jh. n. Chr."
  ],
  "summary": [
-  "Ptolemaic and Roman Alexandria with the Pharos, the Heptastadion and the Canopic Street. Stage B: terrain, sea, monuments with details, textures and a browser viewer.",
-  "Das ptolemäische und römische Alexandria mit Pharos, Heptastadion und Kanobos-Straße. Stufe B: Gelände, Meer, Monumente mit Details, Texturen und Browser-Viewer."
+  "Ptolemaic and Roman Alexandria with the Pharos, the Heptastadion, the Canopic Street and the city wall (assumed). Stage C: real terrain (Copernicus GLO-30), monuments with details, textures and a browser viewer.",
+  "Das ptolemäische und römische Alexandria mit Pharos, Heptastadion, Kanobos-Straße und Stadtmauer (angenommen). Stufe C: echtes Gelände (Copernicus GLO-30), Monumente mit Details, Texturen und Browser-Viewer."
  ],
  "structures": [
   [
@@ -47,8 +47,8 @@
  ],
  "notes": [
   [
-   "The DEM is now ±3500 m (synthetic, 20 m mesh); the coastline is an approximation and the terrain is not measured.",
-   "Das DEM ist jetzt ±3500 m (synthetisch, 20-m-Raster); die Küstenlinie ist eine Näherung, das Gelände nicht gemessen."
+   "The terrain is Copernicus GLO-30 (30 m, smoothed to 80 m, monuments set to measured heights). The coastline is derived from the DEM sea level.",
+   "Das Gelände ist Copernicus GLO-30 (30 m, auf 80 m geglättet, Monumente auf Maßhöhe). Die Küstenlinie folgt dem Meeresniveau im DEM."
   ],
   [
    "The theatre of Kom el-Dikka is late antique and outside the time window.",
@@ -61,6 +61,10 @@
   [
    "Houses and palms are schematic placeholders; the city wall is not modelled.",
    "Wohnhäuser und Palmen sind schematische Platzhalter; die Stadtmauer ist nicht modelliert."
+  ],
+  [
+   "The city wall is an assumption from Strabo 17.1.8 (short sides about 1.35 km); its line and the two gates are not documented.",
+   "Die Stadtmauer ist eine Annahme aus Strabon 17.1.8 (Schmalseiten ca. 1,35 km); Verlauf und zwei Tore sind nicht belegt."
   ]
  ],
  "viewer": true

@@ -1,0 +1,40 @@
+{
+  "description": "Angenommener Verlauf der Stadtmauer an den Schmalseiten (Westen und Osten). Die langen Seiten liegen laut Strabon 17.1.8 an Meer und See und brauchen keine Mauer.",
+  "basis": "Strabon 17.1.8: Länge etwa 30 Stadien, Schmalseiten (Landengen) etwa 7–8 Stadien. Länge der Mauer daraus abgeleitet (1350 m), Lage an der Küste grob. Verlauf nicht belegt.",
+  "dem_check_automatic": [
+    {
+      "x": -2650.0,
+      "y_coast": 110.0,
+      "y_lake": -3000.0
+    },
+    {
+      "x": 2650.0,
+      "y_coast": 1490.0,
+      "y_lake": 1380.0
+    }
+  ],
+  "walls": [
+    {
+      "x": -2650.0,
+      "y_coast": 150.0,
+      "y_lake": -1200.0
+    },
+    {
+      "x": 2650.0,
+      "y_coast": 150.0,
+      "y_lake": -1200.0
+    }
+  ],
+  "gates": [
+    {
+      "name": "Westtor (angenommen)",
+      "x": -2650.0,
+      "y": -525.0
+    },
+    {
+      "name": "Osttor (angenommen)",
+      "x": 2650.0,
+      "y": -525.0
+    }
+  ]
+}

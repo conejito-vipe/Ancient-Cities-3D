@@ -16,9 +16,9 @@ Die Modellierung in Stufe A verwendet die unten genannten Entscheidungen.
 
 ## Offen (nicht geklärt, in Stufe A nur als Näherung)
 
-- **Küstenlinie:** Die Küste ist eine Näherung (y ≈ 700 m). Realer Höhendatensatz fehlt (z. B. Copernicus GLO-30).
+- **Küstenlinie:** Aus dem Copernicus-DEM abgeleitet (Meeresniveau 0 m), Näherung.
 - **Heptastadion-Breite 180 m:** Aus der Datei übernommen, nicht belegt. Quelle prüfen.
-- **Stadtmauer:** Im Namen von ALX_06 erwähnt, aber kein Datensatz. In Stufe A nicht gebaut.
+- **Stadtmauer:** Verlauf ist Annahme (Strabon 17.1.8), Tore angenommen. Siehe `daten/alexandria_stadtmauer_trace.json`.
 - **Serapeion:** Lage und Podesthöhe nach Grabungsplänen prüfen. Obelisken sind Platzhalter (3 × 3 m, 18 m).
 - **Königsviertel:** Vier Hallenblöcke sind Platzhalter, keine belegten Grundrisse.
 - **Theater Kom el-Dikka:** Cavea als massiver Halbring, nicht gestuft. Für Stufe B mit Sitzstufen neu aufbauen.
@@ -34,3 +34,12 @@ Quellen und Sicherheitsgrade werden mit der Recherche (siehe `00_auftrag`-Paket)
 - Theater: Sitzreihen sind als zehn Stufen modelliert, weiterhin spätantik gekennzeichnet.
 - Serapeion-Treppe, Peristyl und Architrav sind Näherungen ohne Quelle.
 - Stadtmauer bleibt ungebaut.
+
+## Stufe C (echtes Gelände, Stadtmauer, Maßkorrekturen)
+
+- **Gelände:** Copernicus GLO-30 (Kachel N31_00_E029_00, DSM, ca. 30 m), Rohdatei in `daten/quellen/dem_n31e029.tif`. Geglättet (Gauß 80 m), Meer = 0 m, Mareotis-See leicht negativ. Monumente werden auf die Maßhöhe der Datei gesetzt, weil das DSM Gebäude mitmisst (Theater 34 m statt 11 m).
+- **Pharos:** Mittleres Achteck 16,4 m Breite (Quelle: Wikipedia, nach Idrisi/Ausgrabungsangaben, Sicherheitsgrad mittel); Turmkopf Durchmesser 8,7 m (vorher 7 m falsch). Höhe 103–118 m (Schätzungen) bleibt offen.
+- **Serapeion:** Obelisken aus Stufe B entfernt; die Quelle nennt keine Obelisken. Pompeius-Säule (298–302 n. Chr.) liegt außerhalb des Zeitfensters und ist nicht gebaut.
+- **Stadtmauer:** Schmalseiten 2 × 1,35 km (Strabon 17.1.8), 7 m hoch, 2,5 m dick, Ecktürme und Torturm angenommen. Verlauf nicht belegt.
+- **Quellen:** Strabon 17.1 (penelope.uchicago.edu), Wikipedia Lighthouse of Alexandria und Serapeum of Alexandria, Copernicus GLO-30 (copernicus-dem-30m.s3.amazonaws.com).
+- **Offen:** Kanobos-Länge (1200 m vs. ca. 3900 m), Heptastadion-Breite 180 m, Kom el-Dikka-Datierung (Quelle nicht abgerufen).
