@@ -62,10 +62,6 @@
  ],
  "notes": [
   [
-   "City wall coordinates in the data set lie north of the core; the modelled ring is an assumption.",
-   "Die Koordinaten der Stadtmauer im Datensatz liegen nördlich des Kerns; der modellierte Ring ist eine Annahme."
-  ],
-  [
    "Southern Palace terrace: data gives 44 m peak, model uses 32 m terrace.",
    "Südburg-Terrasse: Datensatz nennt 44 m Spitze, das Modell nutzt 32 m Terrasse."
   ],
@@ -84,6 +80,10 @@
   [
    "Palms and poplars are procedural placeholders; glazed reliefs are rosette and band patterns, not animal figures.",
    "Palmen und Pappeln sind prozedurale Platzhalter; die Glasurreliefs zeigen Rosetten- und Bandmuster."
+  ],
+  [
+   "City wall ring is placed so that its north side runs through the Ishtar Gate (north edge at y = 615, centre -250/65). The gate is a passage in the wall, as the processional way requires. Position is an assumption; the data set coordinates (-234/1221) lie north of the gate.",
+   "Die Stadtmauer ist so gelegt, dass ihre Nordseite durch das Ischtar-Tor läuft (Nordkante y = 615, Mitte -250/65). Das Tor ist ein Durchgang in der Mauer, wie es die Prozessionsstraße verlangt. Die Lage ist eine Annahme; die Datensatz-Koordinaten (-234/1221) liegen nördlich des Tors."
   ]
  ],
  "banner": [

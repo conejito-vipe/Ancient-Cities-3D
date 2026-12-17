@@ -11,7 +11,7 @@ Stand: 17.12.2026
 - Wasserspiegel 22 m.
 
 ## Annahmen und Abweichungen in der Datensatz-JSON
-1. **Stadtmauer (BAB_05):** Die Koordinaten (-234,62 / 1221) liegen nördlich des Kerns, der Ring mit 1400 × 1100 m würde den Kern nicht umschließen. Im Modell liegt der Ring um (-250 / 350). Verlauf offen.
+1. **Stadtmauer (BAB_05):** Die Koordinaten (-234,62 / 1221) liegen nördlich des Kerns, der Ring mit 1400 × 1100 m würde den Kern nicht umschließen. Im Modell liegt der Ring um (-250 / 65), Nordseite durch das Ischtar-Tor (y = 615). Verlauf außerhalb des Tores offen.
 2. **Südburg (BAB_04):** Gelände-Angabe 44 m (Peak), die Terrasse im Modell liegt bei 32 m. Ursache offen.
 3. **Etemenanki:** Datensatz-Angabe 119 m ist die Spitze (Basis 28 m + 91 m Höhe), nicht das Gelände.
 4. **Metadaten-Schlüssel:** Die JSON trägt intern noch den Schlüssel `ephesus_3d_master` (aus der Ephesos-Vorlage). Inhalt ist Babylon.
@@ -47,3 +47,5 @@ Glasurreliefs am Ischtar-Tor, Torbogen, Innenräume, Hofgliederung, Rampe am Ete
 - Mauerhöhe der Prozessionsmauern 9 m, Abstand zur Straßenachse 10.5 m, Mauerstärke 2.5 m. Annahme, keine Quelle.
 - Tierreliefs (Löwe, Stier, Mušḫuššu): schematische Polygon-Silhouetten, ca. 1.6 m hoch, Abstand 7 m. Keine Nachbildung authentischer Darstellungen. Ersetzbar, sobald eine belegte Vorlage vorliegt.
 - Kamera-Ansichten "Prozession" und "Prozession oben" sind Viewer- und Renderansichten, keine Quelle.
+
+- Stadtmauer-Lage (Stufe B/C): Nordseite des Rings läuft durch das Ischtar-Tor. Begründung: Das Tor ist ein Durchgang in der Stadtmauer, die Prozessionsstraße führt hindurch. Ring-Mitte (-250 / 65) ist eine Annahme. Wandstücke im Torbereich (±23 m) entfallen.

@@ -43,7 +43,7 @@ MAT_SRC = {m["id"]: m for m in J["pbr_materials"]}
 N, STEP, X0, Y1 = 201, 10.0, -1000.0, 1000.0
 DEM = np.loadtxt(os.path.join(DATA, "babylon_10m_dem.asc"), skiprows=6)
 WATER_Z = 22.0
-CITY_WALL_CENTER = (-250.0, 350.0)   # ANNAHME, siehe city.json
+CITY_WALL_CENTER = (-250.0, 65.0)   # ANNAHME: Nordkante des Rings (y=615) läuft durch das Ischtar-Tor, siehe city.json
 # Ischtar-Tor: Datensatz (-347,24 / 699,3) liegt im Umriss der Südburg. Verschoben vor die Südburg
 # an die Straßenachse (Prozessionsstraße), Südkante der Südburg bei y = 637 m.
 GATE_XY = (-310.0, 615.0)
@@ -125,7 +125,7 @@ def box(name, cx, cy, z0, L, W, H, az, mat):
     return prism(name, rect_pts(cx, cy, L, W, az), z0, H, mat)
 
 
-def ring(name, cx, cy, L, W, t, H, az, mat, seg=40.0, sink=0.5, zinnen=False):
+def ring(name, cx, cy, L, W, t, H, az, mat, seg=40.0, sink=0.5, zinnen=False, gap=None):
     """Hohler Rechteckring. Lange Seiten entlang L, Stücke höchstens seg lang, je auf dem Gelände.
     zinnen=True setzt auf jedes Stück Zinnen (ein Sammelmesh pro Ring)."""
     u = axis(az)
@@ -149,9 +149,13 @@ def ring(name, cx, cy, L, W, t, H, az, mat, seg=40.0, sink=0.5, zinnen=False):
                 add_prism(merl, rect_pts(mp[0], mp[1], 2.0, t * 0.8, am), z + H, 1.6)
 
     n = max(1, math.ceil(L / seg)); part = L / n
+    # gap=(x, y, halb): Wandstücke entlang der langen Seiten, die die Toröffnung schneiden, entfallen
+    gs = None if gap is None else float((np.array(gap[:2], float) - c) @ u)
     for side in (-1, 1):
         for k in range(n):
             s = -L / 2 + part * (k + 0.5)
+            if gs is not None and abs(s - gs) - part / 2 < gap[2]:
+                continue
             p = c + s * u + side * (W / 2 - t / 2) * v
             piece(f"{name}_lang{side}_{k}", p, part, t, True)
     n = max(1, math.ceil((W - 2 * t) / seg)); part = (W - 2 * t) / n
@@ -288,8 +292,8 @@ def build_structures():
 
     # BAB_05 Stadtbefestigung (Lage ANNAHME): innere Hauptmauer und äußere Vormauer, beide mit Zinnen
     w = S["BAB_05"]; cx, cy = CITY_WALL_CENTER
-    ring("Stadtmauer_innen", cx, cy, w["length_m"], w["width_m"], 8.0, w["height_m"], 90, MATS[w["material_primary"]], seg=40.0, zinnen=True)
-    ring("Stadtmauer_aussen", cx, cy, w["length_m"] + 44.0, w["width_m"] + 44.0, 6.0, 10.0, 90, MATS[w["material_accent"]], seg=40.0, zinnen=True)
+    ring("Stadtmauer_innen", cx, cy, w["length_m"], w["width_m"], 8.0, w["height_m"], 90, MATS[w["material_primary"]], seg=40.0, zinnen=True, gap=(GATE_XY[0], GATE_XY[1], 23.0))
+    ring("Stadtmauer_aussen", cx, cy, w["length_m"] + 44.0, w["width_m"] + 44.0, 6.0, 10.0, 90, MATS[w["material_accent"]], seg=40.0, zinnen=True, gap=(GATE_XY[0], GATE_XY[1], 23.0))
 
     # BAB_06 Euphrat-Brücke: Widerlager und Mittelpfeiler, Fahrbahn
     b = S["BAB_06"]; cx, cy = b["local_x_m"], b["local_y_m"]; mat = MATS[b["material_primary"]]
