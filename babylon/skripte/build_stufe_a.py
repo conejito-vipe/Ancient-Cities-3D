@@ -31,7 +31,8 @@ MAT_SRC = {m["id"]: m for m in J["pbr_materials"]}
 N, STEP, X0, Y1 = 201, 10.0, -1000.0, 1000.0
 DEM = np.loadtxt(os.path.join(DATA, "babylon_10m_dem.asc"), skiprows=6)
 WATER_Z = 22.0
-CITY_WALL_CENTER = (-250.0, 350.0)   # ANNAHME: Mauerring um den Kern, Datensatz-Koordinaten passen nicht (siehe city.json)
+WALL_NS = 1600.0   # Nord-Süd-Länge nach Koldewey Kap. XXV, wie Stufe C
+CITY_WALL_CENTER = (-250.0, 615.0 - WALL_NS / 2)   # ANNAHME: Nordseite durch das Ischtar-Tor, wie Stufe C (siehe city.json)
 
 
 def hz(x, y):
@@ -175,8 +176,8 @@ def build_structures():
 
     # BAB_05 Stadtbefestigung: innere Hauptmauer und äußere Vormauer (Lage ANNAHME)
     w = S["BAB_05"]; cx, cy = CITY_WALL_CENTER
-    ring("BAB_05_innen", cx, cy, w["length_m"], w["width_m"], 8.0, w["height_m"], 90, MATS[w["material_primary"]], seg=40.0)
-    ring("BAB_05_aussen", cx, cy, w["length_m"] + 44.0, w["width_m"] + 44.0, 6.0, 10.0, 90, MATS[w["material_accent"]], seg=40.0)
+    ring("BAB_05_innen", cx, cy, w["length_m"], WALL_NS, 6.5, w["height_m"], 90, MATS[w["material_primary"]], seg=40.0)
+    ring("BAB_05_aussen", cx, cy, w["length_m"] + 21.84, WALL_NS + 21.84, 3.72, 10.0, 90, MATS[w["material_accent"]], seg=40.0)
 
     # BAB_06 Euphrat-Brücke: Pfeiler an den Ufern und in der Mitte, Fahrbahn
     b = S["BAB_06"]; cx, cy = b["local_x_m"], b["local_y_m"]; mat = MATS[b["material_primary"]]

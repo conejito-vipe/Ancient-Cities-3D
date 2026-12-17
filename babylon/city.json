@@ -78,16 +78,20 @@
    "Palmen und Pappeln sind prozedurale Platzhalter; die Glasurreliefs zeigen Rosetten- und Bandmuster."
   ],
   [
-   "City wall ring is placed so that its north side runs through the Ishtar Gate (north edge at y = 615, centre -250/65). The gate is a passage in the wall, as the processional way requires. Position is an assumption; the data set coordinates (-234/1221) lie north of the gate.",
-   "Die Stadtmauer ist so gelegt, dass ihre Nordseite durch das Ischtar-Tor läuft (Nordkante y = 615, Mitte -250/65). Das Tor ist ein Durchgang in der Mauer, wie es die Prozessionsstraße verlangt. Die Lage ist eine Annahme; die Datensatz-Koordinaten (-234/1221) liegen nördlich des Tors."
-  ],
-  [
    "Sources and assumptions are logged in babylon/daten/QUELLEN_UND_ANNAHMEN.md (wall position, processional reliefs, DEM).",
    "Quellen und Annahmen stehen in babylon/daten/QUELLEN_UND_ANNAHMEN.md (Stadtmauer-Lage, Prozessionsreliefs, DEM)."
   ],
   [
    "Relief panels use photos from Wikimedia Commons of the reconstruction in the Pergamon Museum: lions on the processional way (Mary Harrsch, CC BY 2.0), aurochs and mušḫuššu on the Ishtar Gate (Osama Shukir Muhammed Amin, CC BY-SA 4.0). The processional walls also have a red cornice, pilasters every 14 m and rosette rows. Walking directions and panel sizes are assumptions.",
    "Die Relieftafeln zeigen Fotos von Wikimedia Commons der Rekonstruktion im Pergamonmuseum: Löwen an der Prozessionsstraße (Mary Harrsch, CC BY 2.0), Stiere und Mušḫuššu am Ischtar-Tor (Osama Shukir Muhammed Amin, CC BY-SA 4.0). Die Prozessionsmauern haben außerdem eine rote Kranzleiste, Pilaster alle 14 m und Rosettenreihen. Laufrichtungen und Tafelgrößen sind Annahmen."
+  ],
+  [
+   "City wall after Koldewey, The Excavations at Babylon (1914), ch. XXV: double wall with a 7.2 m gap; main wall 6.5 m thick with towers 9.5 m wide every 18.1 m (alternately 11.4 m and 8.06 m deep); second wall 3.72 m thick with towers 5.1 m wide every 20.5 m. North side runs through the Ishtar Gate (ch. VI: the gate was joined to the inner town wall). North–south length 1600 m (eastern wall 1.5–1.7 km), east–west 1400 m from the data set (assumption). Towers are placed on the outer side (assumption). The Southern Palace from the data set lies north of the gate and so outside the wall; historically it lay inside (open point).",
+   "Stadtmauer nach Koldewey, The Excavations at Babylon (1914), Kap. XXV: Doppelmauer mit 7,2 m Zwischenraum; Hauptmauer 6,5 m dick mit Türmen 9,5 m breit alle 18,1 m (abwechselnd 11,4 m und 8,06 m tief); zweite Mauer 3,72 m dick mit Türmen 5,1 m breit alle 20,5 m. Die Nordseite läuft durch das Ischtar-Tor (Kap. VI: Das Tor war mit der inneren Stadtmauer verbunden). Nord-Süd-Länge 1600 m (Ostmauer 1,5–1,7 km), Ost-West 1400 m aus dem Datensatz (Annahme). Türme stehen an der Außenseite (Annahme). Die Südburg aus dem Datensatz liegt nördlich des Tors und damit außerhalb der Mauer; historisch lag sie innerhalb (offener Punkt)."
+  ],
+  [
+   "Surface articulation: buttresses every 6 m on the Esagila enclosure and every 8 m on the Southern Palace (assumption, typical Neo-Babylonian niche-and-buttress walls). Brick bond (bricks 0.33 m, courses 0.11 m) is procedural in the renderings; the viewer uses brick and clay textures.",
+   "Oberflächengliederung: Wandvorlagen alle 6 m an der Esagila-Umfassung und alle 8 m an der Südburg (Annahme, typische neubabylonische Nischengliederung). Der Ziegelverband (Ziegel 0,33 m, Lagen 0,11 m) ist in den Renderings prozedural; der Viewer nutzt Ziegel- und Lehmtexturen."
   ]
  ],
  "banner": [

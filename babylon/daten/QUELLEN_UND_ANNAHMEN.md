@@ -59,3 +59,16 @@ Glasurreliefs am Ischtar-Tor, Torbogen, Innenräume, Hofgliederung, Rampe am Ete
 - Zuordnung: Löwen an die Prozessionsstraße, Stiere und Mušḫuššu an das Tor (wie im Pergamonmuseum). Die schematischen Silhouetten sind ersetzt.
 - Annahmen: Laufrichtung der Löwen zum Ischtar-Tor, der Tiere am Tor zum Durchgang; Tafelgrößen (Löwe 3,0 × 2,0 m, Tor 3,6 × 2,6–2,7 m), Abstand 7 m, Höhe über Boden.
 - Fehler behoben: Die zweite Prozessionsmauer jedes Abschnitts stand 6 m statt 10,5 m von der Achse (überschriebene Variable in der Rosetten-Schleife).
+
+## Stadtmauer nach Koldewey und Oberflächenmuster (17.12.2026)
+
+Quelle: Robert Koldewey, *The Excavations at Babylon* (1914), Project Gutenberg Nr. 71398 (https://gutenberg.org/ebooks/71398), Kap. VI und XXV.
+
+- Kap. VI: Das Ischtar-Tor war mit der inneren Stadtmauer verbunden (Homera, Nimitti-Bel). Bestätigt die Lage der Nordseite durch das Tor.
+- Kap. XXV: Doppelmauer, Zwischenraum 7,2 m. Westliche (stadtseitige) Mauer 6,5 m dick, Türme 9,4–9,7 m breit, Abstand 18,1 m, abwechselnd 11,4 m und 8,06 m tief. Östliche Mauer 3,72 m dick, Türme 5,1 m breit, Abstand 20,5 m, 5,8 m tief. Länge der Ostmauer rund 1,5–1,7 km.
+- Umsetzung: Hauptmauer 6,5 m, Türme 9,5 m breit alle 18,1 m; zweite Mauer 3,72 m in 7,2 m Abstand, Türme 5,1 m alle 20,5 m. Nord-Süd-Länge 1600 m (Mitte -250 / -185), Ost-West 1400 m aus dem Datensatz.
+- Annahmen: Türme springen nach außen vor; Mauerhöhen 16 m (Datensatz) und 10 m; Ost-West-Länge; Rechteckform. Koldewey beschreibt nur die Ostmauer.
+- Offener Widerspruch: Die Südburg (Datensatz -375 / 777) liegt nördlich des Tors und damit außerhalb der Mauer. Nach Koldewey lag sie innerhalb, südwestlich des Tors.
+- Stufe A nutzt dieselbe Mauerlage und dieselben Dicken (ohne Türme).
+- Oberflächenmuster: Wandvorlagen alle 6 m (Esagila, 2,0 × 0,8 m) und alle 8 m (Südburg, 3,0 × 1,2 m), Annahme nach typischer neubabylonischer Nischengliederung. Ziegelverband in den Renderings prozedural: Ziegel 0,33 m (Koldewey: 32–33 cm), Lage 0,11 m (Annahme).
+- Fehler behoben: Die Torlücke wurde in beiden langen Mauerseiten ausgeschnitten, also auch in der Südmauer. Jetzt nur noch auf der Torseite.

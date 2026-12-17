@@ -43,7 +43,10 @@ MAT_SRC = {m["id"]: m for m in J["pbr_materials"]}
 N, STEP, X0, Y1 = 201, 10.0, -1000.0, 1000.0
 DEM = np.loadtxt(os.path.join(DATA, "babylon_10m_dem.asc"), skiprows=6)
 WATER_Z = 22.0
-CITY_WALL_CENTER = (-250.0, 65.0)   # ANNAHME: Nordkante des Rings (y=615) läuft durch das Ischtar-Tor, siehe city.json
+# Stadtmauer: Nordseite durch das Ischtar-Tor (y = 615; Koldewey Kap. VI: Tor war mit der inneren Stadtmauer verbunden).
+# Nord-Süd-Länge 1600 m nach Koldewey Kap. XXV (Ostmauer 1,5–1,7 km), Ost-West 1400 m aus dem Datensatz (ANNAHME).
+WALL_NS = 1600.0
+CITY_WALL_CENTER = (-250.0, 615.0 - WALL_NS / 2)
 # Ischtar-Tor: Datensatz (-347,24 / 699,3) liegt im Umriss der Südburg. Verschoben vor die Südburg
 # an die Straßenachse (Prozessionsstraße), Südkante der Südburg bei y = 637 m.
 GATE_XY = (-310.0, 615.0)
@@ -143,6 +146,26 @@ def photo_obj(name, bm, motiv):
     return ob
 
 
+def vorlagen(bm, cx, cy, L, W, az, step, bw, depth, H, sink=0.5, gap=None, depth2=None):
+    """Wandvorlagen oder Türme an der Außenseite eines Mauerrechtecks (Außenfläche bei ±W/2 bzw. ±L/2).
+    step = Abstand, bw = Breite entlang der Mauer, depth = Vorsprung, H = Höhe. gap=(x, y, r): dort keine."""
+    u = axis(az); v = np.array([-u[1], u[0]]); c = np.array([cx, cy], float)
+    def frei(p):
+        return gap is None or float(np.linalg.norm(p - np.array(gap[:2]))) > gap[2]
+    k = 0
+    for side in (-1, 1):
+        for laenge, quer, a, b in ((L, W, u, v), (W, L, v, u)):
+            s_ = -laenge / 2 + step / 2
+            while s_ < laenge / 2:
+                d = depth if (depth2 is None or k % 2 == 0) else depth2   # depth2: abwechselnd kleinere Türme
+                k += 1
+                p = c + s_ * a + side * (quer / 2 + d / 2) * b
+                if frei(p):
+                    pts = rect_pts(p[0], p[1], bw, d, az) if a is u else rect_pts(p[0], p[1], d, bw, az)
+                    add_prism(bm, pts, hz(p[0], p[1]) - sink, H)
+                s_ += step
+
+
 def rect_pts(cx, cy, L, W, az):
     u = axis(az)
     v = np.array([-u[1], u[0]])
@@ -196,10 +219,12 @@ def ring(name, cx, cy, L, W, t, H, az, mat, seg=40.0, sink=0.5, zinnen=False, ga
     n = max(1, math.ceil(L / seg)); part = L / n
     # gap=(x, y, halb): Wandstücke entlang der langen Seiten, die die Toröffnung schneiden, entfallen
     gs = None if gap is None else float((np.array(gap[:2], float) - c) @ u)
+    gv = None if gap is None else float((np.array(gap[:2], float) - c) @ v)
     for side in (-1, 1):
         for k in range(n):
             s = -L / 2 + part * (k + 0.5)
-            if gs is not None and abs(s - gs) - part / 2 < gap[2]:
+            # Lücke nur in der Mauerseite, auf der das Tor liegt
+            if gs is not None and abs(gv - side * W / 2) < 40.0 and abs(s - gs) - part / 2 < gap[2]:
                 continue
             p = c + s * u + side * (W / 2 - t / 2) * v
             piece(f"{name}_lang{side}_{k}", p, part, t, True)
@@ -271,6 +296,9 @@ def build_structures():
     ring("BAB_02_mauer", cx, cy, e["length_m"], e["width_m"], 6.0, e["height_m"], e["azimuth_deg"], MATS[e["material_accent"]], seg=1e9, zinnen=True)
     ring("BAB_02_pigmentband", cx, cy, e["length_m"] + 0.4, e["width_m"] + 0.4, 6.4, 0.5, e["azimuth_deg"], MATS["PIGMENT_ROT"], seg=1e9, sink=-(e["height_m"] - 0.5))
     box("BAB_02_cella", cx, cy, hz(cx, cy) - 0.5, 40.0, 24.0, e["height_m"], e["azimuth_deg"], MATS[e["material_primary"]])
+    bm = bmesh.new()   # Vorlagen alle 6 m (Nischengliederung, ANNAHME), unter dem Pigmentband
+    vorlagen(bm, cx, cy, e["length_m"], e["width_m"], e["azimuth_deg"], 6.0, 2.0, 0.8, e["height_m"] - 1.0)
+    mesh_obj("BAB_02_vorlagen", bm, MATS[e["material_accent"]])
 
     # BAB_03 Ischtar-Tor: glasierte Türme mit Rosettenfries, Mittelteil
     g = S["BAB_03"]; cx, cy = GATE_XY
@@ -343,14 +371,29 @@ def build_structures():
     p = S["BAB_04"]; cx, cy = p["local_x_m"], p["local_y_m"]
     ring("BAB_04_mauer", cx, cy, p["length_m"], p["width_m"], 10.0, p["height_m"], p["azimuth_deg"], MATS[p["material_primary"]], seg=20.0, zinnen=True)
     box("BAB_04_thronsaal", cx, cy, hz(cx, cy) - 0.5, 60.0, 30.0, 16.0, p["azimuth_deg"], MATS[p["material_primary"]])
+    bm = bmesh.new()   # Vorlagen alle 8 m (Nischengliederung, ANNAHME)
+    vorlagen(bm, cx, cy, p["length_m"], p["width_m"], p["azimuth_deg"], 8.0, 3.0, 1.2, p["height_m"] - 1.0)
+    mesh_obj("BAB_04_vorlagen", bm, MATS[p["material_primary"]])
     # zwei Innenmauern teilen die Anlage in Höfe (Abstand zum Thronsaal eingehalten)
     for dx in (-45.0, 45.0):
         box(f"BAB_04_innenmauer{dx:+.0f}", cx + dx, cy, hz(cx + dx, cy) - 0.5, 230.0, 5.0, 12.0, 0, MATS[p["material_primary"]])
 
     # BAB_05 Stadtbefestigung (Lage ANNAHME): innere Hauptmauer und äußere Vormauer, beide mit Zinnen
     w = S["BAB_05"]; cx, cy = CITY_WALL_CENTER
-    ring("Stadtmauer_innen", cx, cy, w["length_m"], w["width_m"], 8.0, w["height_m"], 90, MATS[w["material_primary"]], seg=40.0, zinnen=True, gap=(GATE_XY[0], GATE_XY[1], 23.0))
-    ring("Stadtmauer_aussen", cx, cy, w["length_m"] + 44.0, w["width_m"] + 44.0, 6.0, 10.0, 90, MATS[w["material_accent"]], seg=40.0, zinnen=True, gap=(GATE_XY[0], GATE_XY[1], 23.0))
+    # Maße nach Koldewey, The Excavations at Babylon (1914), Kap. XXV: Doppelmauer, Zwischenraum 7,2 m;
+    # Hauptmauer 6,5 m dick, Türme 9,5 m breit alle 18,1 m, abwechselnd 11,4 m und 8,06 m tief;
+    # zweite Mauer 3,72 m dick, Türme 5,1 m breit alle 20,5 m, 5,8 m tief. Türme springen nach außen vor (ANNAHME).
+    L1, W1 = w["length_m"], WALL_NS
+    off2 = 2 * (7.2 + 3.72)
+    g = (GATE_XY[0], GATE_XY[1], 23.0); gt = (GATE_XY[0], GATE_XY[1], 30.0)
+    ring("Stadtmauer_innen", cx, cy, L1, W1, 6.5, w["height_m"], 90, MATS[w["material_primary"]], seg=40.0, zinnen=True, gap=g)
+    ring("Stadtmauer_aussen", cx, cy, L1 + off2, W1 + off2, 3.72, 10.0, 90, MATS[w["material_accent"]], seg=40.0, zinnen=True, gap=g)
+    bm = bmesh.new()
+    vorlagen(bm, cx, cy, L1, W1, 90, 18.1, 9.5, 11.4 - 6.5, w["height_m"] + 4.0, gap=gt, depth2=8.06 - 6.5)
+    mesh_obj("Stadtmauer_tuerme", bm, MATS[w["material_primary"]])
+    bm = bmesh.new()
+    vorlagen(bm, cx, cy, L1 + off2, W1 + off2, 90, 20.5, 5.1, 5.8 - 3.72, 13.0, gap=gt)
+    mesh_obj("Stadtmauer_tuerme_aussen", bm, MATS[w["material_accent"]])
 
     # BAB_06 Euphrat-Brücke: Widerlager und Mittelpfeiler, Fahrbahn
     b = S["BAB_06"]; cx, cy = b["local_x_m"], b["local_y_m"]; mat = MATS[b["material_primary"]]
@@ -549,6 +592,7 @@ CAM_OVERRIDE = {"CAM_BAB_02_ISHTAR_GATE_PROCESSION": ((-300.0, 500.0, 38.0), (-3
 
 EXTRA_CAMS = [
     {"id": "CAM_PROZESSION", "location_local": [-247.0, 470.0, 31.0], "target_local": [-223.0, 415.0, 31.0], "lens_mm": 28.0},
+    {"id": "CAM_STADTMAUER", "location_local": [-170.0, 700.0, 45.0], "target_local": [-300.0, 615.0, 30.0], "lens_mm": 30.0},
     {"id": "CAM_PROZESS_OBEN", "location_local": [-150.0, 330.0, 330.0], "target_local": [-170.0, 330.0, 0.0], "lens_mm": 35.0},
 ]
 
@@ -598,8 +642,36 @@ def build():
     print("Stufe C gebaut:", len(bpy.data.objects), "Objekte")
 
 
+def ziegelverband():
+    """Prozeduraler Ziegelverband (Läuferverband) für alle *BRICK*-Materialien, nur im Rendering.
+    Ziegel 0,33 m lang, Lage 0,11 m (ANNAHME nach Standardformat), Fuge 1,5 cm."""
+    for m in bpy.data.materials:
+        if "BRICK" not in m.name or not m.use_nodes:
+            continue
+        nt = m.node_tree; b = nt.nodes.get("Principled BSDF")
+        if b is None or b.inputs["Base Color"].is_linked:
+            continue
+        base = tuple(b.inputs["Base Color"].default_value)
+        tc = nt.nodes.new("ShaderNodeTexCoord"); sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+        add = nt.nodes.new("ShaderNodeMath"); add.operation = "ADD"
+        comb = nt.nodes.new("ShaderNodeCombineXYZ"); br = nt.nodes.new("ShaderNodeTexBrick")
+        nt.links.new(tc.outputs["Object"], sep.inputs[0])
+        nt.links.new(sep.outputs["X"], add.inputs[0]); nt.links.new(sep.outputs["Y"], add.inputs[1])
+        nt.links.new(add.outputs[0], comb.inputs["X"]); nt.links.new(sep.outputs["Z"], comb.inputs["Y"])
+        nt.links.new(comb.outputs[0], br.inputs["Vector"])
+        br.inputs["Scale"].default_value = 1.0
+        br.inputs["Brick Width"].default_value = 0.33
+        br.inputs["Row Height"].default_value = 0.11
+        br.inputs["Mortar Size"].default_value = 0.015
+        br.inputs["Color1"].default_value = base
+        br.inputs["Color2"].default_value = tuple(x * 0.85 for x in base[:3]) + (1.0,)
+        br.inputs["Mortar"].default_value = tuple(x * 0.6 for x in base[:3]) + (1.0,)
+        nt.links.new(br.outputs["Color"], b.inputs["Base Color"])
+
+
 def render():
     bpy.ops.wm.open_mainfile(filepath=BLEND)
+    ziegelverband()
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -615,6 +687,7 @@ def render():
         ("CAM_BAB_03_EUPHRATES_PALACE_OVERVIEW", "LIGHT_BAB_HIGH_SUN", "03_Euphrat_Uebersicht"),
         ("CAM_PROZESSION", "LIGHT_BAB_GOLDEN_WEST", "04_Prozessionsstrasse"),
         ("CAM_PROZESS_OBEN", "LIGHT_BAB_HIGH_SUN", "05_Prozessionsstrasse_Oben"),
+        ("CAM_STADTMAUER", "LIGHT_BAB_HIGH_SUN", "06_Stadtmauer_Tor"),
     ]
     only = os.environ.get("ONLY")
     for cam, light, tag in jobs:
