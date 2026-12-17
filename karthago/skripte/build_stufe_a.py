@@ -1,0 +1,177 @@
+"""Karthago, Stufe A (Kulisse): Gelände, Küste, 6 Hauptbauten als Volumen, Straßenachsen,
+Stadtmauer, Basis-PBR, Sonne und Kameras aus der Quelldatei.
+Aufruf (Blender 5.x / bpy):
+    python3 -I skripte/build_stufe_a.py build modell
+    python3 -I skripte/build_stufe_a.py render renderings/stufe_a
+Vereinfachungen und Platzhalter siehe daten/README.md."""
+import bpy, bmesh, json, math, os, sys
+import numpy as np
+from mathutils import Matrix, Vector
+
+MODE, OUT = sys.argv[-2], sys.argv[-1]
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.join(HERE, "..")
+J = json.load(open(os.path.join(ROOT, "daten", "karthago_alles_komplett_v5.json")))["ephesus_3d_master"]
+DEM = np.loadtxt(os.path.join(ROOT, "daten", "dem_platzhalter_16m.asc"), skiprows=6)
+N, STEP, X0, Y1 = DEM.shape[0], 16.0, -1600.0, 1600.0
+MATS = {m["id"]: m for m in J["pbr_materials"]}
+S = {s["id"]: s for s in J["structures"]}
+
+
+def hz(x, y):
+    """Geländehöhe per Bilinear-Interpolation am Punkt (lokal, m)."""
+    fj = min(max((x - X0) / STEP, 0), N - 1.001)
+    fi = min(max((Y1 - y) / STEP, 0), N - 1.001)
+    i, j = int(fi), int(fj); a, b = fi - i, fj - j
+    return float((DEM[i, j] * (1 - a) * (1 - b) + DEM[i + 1, j] * a * (1 - b)
+                  + DEM[i, j + 1] * (1 - a) * b + DEM[i + 1, j + 1] * a * b))
+
+
+# ------------------------------------------------------------------ Szene & Material
+bpy.ops.wm.read_factory_settings(use_empty=True)
+coll = bpy.context.scene.collection
+C_K = bpy.data.collections.new("Karthago_StufeA"); coll.children.link(C_K)
+
+
+def mat(mid):
+    if mid in bpy.data.materials: return bpy.data.materials[mid]
+    m = MATS[mid]; md = bpy.data.materials.new(mid); md.use_nodes = True
+    bsdf = md.node_tree.nodes["Principled BSDF"]
+    bsdf.inputs["Base Color"].default_value = (*m["base_color_rgb"], 1.0)
+    bsdf.inputs["Roughness"].default_value = m["roughness"]
+    bsdf.inputs["Metallic"].default_value = m["metallic"]
+    if "ior" in m:
+        try: bsdf.inputs["IOR"].default_value = m["ior"]
+        except Exception: pass
+    return md
+
+
+def add(name, me, material):
+    me.materials.append(material)
+    ob = bpy.data.objects.new(name, me); C_K.objects.link(ob); return ob
+
+
+def box(name, cx, cy, z0, dx, dy, dz, az_deg, material):
+    """Quader: dx = Breite (lokal X), dy = Länge (lokal Y), Drehung um Z, Fuß bei z0."""
+    bm = bmesh.new()
+    M = Matrix.Translation((cx, cy, z0 + dz / 2)) @ Matrix.Rotation(math.radians(az_deg), 4, "Z") \
+        @ Matrix.Diagonal((dx, dy, dz, 1))
+    bmesh.ops.create_cube(bm, size=1.0, matrix=M)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    return add(name, me, material)
+
+
+def segment(name, p, q, width, thick, material):
+    """Straßensegment zwischen zwei Punkten (x, y, z)."""
+    L = math.hypot(q[0] - p[0], q[1] - p[1])
+    ang = math.degrees(math.atan2(q[1] - p[1], q[0] - p[0]))
+    cx, cy = (p[0] + q[0]) / 2, (p[1] + q[1]) / 2
+    z = (p[2] + q[2]) / 2
+    # Länge liegt auf lokal Y; Drehung so, dass sie der Richtung p->q folgt
+    return box(name, cx, cy, z - thick * 0.5, width, L, thick, ang - 90, material)
+
+
+# ------------------------------------------------------------------ Gelände
+verts, faces = [], []
+for i in range(N):
+    for j in range(N):
+        verts.append((X0 + STEP * j, Y1 - STEP * i, float(DEM[i, j])))
+for i in range(N - 1):
+    for j in range(N - 1):
+        k = i * N + j
+        faces.append((k, k + 1, k + N + 1, k + N))
+me = bpy.data.meshes.new("Gelaende"); me.from_pydata(verts, [], faces); me.update()
+for p in me.polygons: p.use_smooth = True
+add("Gelaende", me, mat("MAT_SANDSTONE_CARTHAGE"))
+
+# Meer: Ebene knapp unter 0 m, damit sie nicht mit dem Gelände flackert
+bm = bmesh.new()
+bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=N * STEP / 2)
+me = bpy.data.meshes.new("Meer"); bm.to_mesh(me); bm.free()
+for v in me.vertices: v.co.z = -0.2
+add("Meer", me, mat("MAT_MEDITERRANEAN_SEA_CARTHAGE"))
+
+# ------------------------------------------------------------------ Hauptbauten (Volumen)
+def struct_box(sid, mid, extra=""):
+    s = S[sid]
+    cx, cy = s["local_x_m"], s["local_y_m"]
+    z0 = hz(cx, cy)
+    ob = box(f"{sid}_{s['name'][:24]}", cx, cy, z0, s["width_m"], s["length_m"], s["height_m"],
+             s["azimuth_deg"], mat(mid))
+    print(f"{sid}: Fuß {z0:.1f} m, Quelle Höhe {s['elevation_m']} m, Volumen {s['width_m']}x{s['length_m']}x{s['height_m']}{extra}")
+    return ob
+
+
+struct_box("CAR_01", "MAT_SANDSTONE_CARTHAGE")                     # Byrsa-Zitadelle
+struct_box("CAR_03", "MAT_MARBLE_CARTHAGE")                        # Antoninus-Pius-Thermen
+struct_box("CAR_04", "MAT_SANDSTONE_CARTHAGE")                     # Theater (Volumen, ohne Cavea)
+struct_box("CAR_05", "MAT_SANDSTONE_CARTHAGE")                     # Tophet / Viertel
+
+# CAR_02 Häfen: Kai als Rechteck, Zentralinsel als Zylinder (vereinfacht, kein Cothon-Ring)
+s = S["CAR_02"]; cx, cy = s["local_x_m"], s["local_y_m"]
+box("CAR_02_Kai", cx, cy, -0.5, s["width_m"], s["length_m"], 1.5, s["azimuth_deg"], mat("MAT_SANDSTONE_CARTHAGE"))
+bm = bmesh.new()
+bmesh.ops.create_cone(bm, cap_ends=True, segments=32, radius1=70.0, radius2=70.0, depth=3.0,
+                      matrix=Matrix.Translation((cx, cy, 1.5)))
+me = bpy.data.meshes.new("CAR_02_Insel"); bm.to_mesh(me); bm.free()
+add("CAR_02_Insel", me, mat("MAT_SANDSTONE_CARTHAGE"))
+print("CAR_02: Kai und Insel vereinfacht, kein Hafenring")
+
+# CAR_06 Stadtmauer: Rechteck um den Ursprung, Außenmaße 850 (X) x 1100 (Y), 4 m dick, 12 m hoch
+s = S["CAR_06"]; W, L, T, HW = s["width_m"], s["length_m"], 4.0, s["height_m"]
+for nm, cx, cy, dx, dy in [("Mauer_N", 0, L / 2, W, T), ("Mauer_S", 0, -L / 2, W, T),
+                           ("Mauer_O", W / 2, 0, T, L), ("Mauer_W", -W / 2, 0, T, L)]:
+    box(f"CAR_06_{nm}", cx, cy, hz(cx, cy) - 1.0, dx, dy, HW + 1.0, 0, mat("MAT_SANDSTONE_CARTHAGE"))
+print("CAR_06: Stadtmauer als Rechteck, Verlauf angenommen")
+
+# ------------------------------------------------------------------ Straßen
+for rid in J["road_axes"]:
+    pts = [(w["x"], w["y"], hz(w["x"], w["y"]) + 0.2) for w in rid["waypoints_local"]]
+    for k in range(len(pts) - 1):
+        segment(f"{rid['id']}_{k}", pts[k], pts[k + 1], rid["width_m"], 0.4, mat("MAT_LIMESTONE_PAVING_CARTHAGE"))
+print("Straßen: 2 Achsen, Raster (Cardo/Decumanus) nicht in Quelldaten, nicht gebaut")
+
+# ------------------------------------------------------------------ Licht & Kameras
+L_NOON = next(l for l in J["lighting_presets"] if l["id"] == "LIGHT_CAR_MEDITERRANEAN_NOON")
+sun_d = bpy.data.lights.new("Sonne", "SUN")
+sun_d.energy = L_NOON["sun_intensity_blender"]; sun_d.color = (1.0, 0.95, 0.9)
+sun = bpy.data.objects.new("Sonne", sun_d); C_K.objects.link(sun)
+el, az = math.radians(L_NOON["sun_elevation_deg"]), math.radians(L_NOON["sun_azimuth_deg"])
+d = Vector((math.sin(az) * math.cos(el), math.cos(az) * math.cos(el), math.sin(el)))
+sun.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
+
+# Himmel (Welt) – ohne Welt wäre der Hintergrund schwarz
+wd = bpy.data.worlds.new("Himmel"); wd.use_nodes = True
+bg = wd.node_tree.nodes["Background"]; bg.inputs[0].default_value = (0.55, 0.72, 0.85, 1.0); bg.inputs[1].default_value = 1.0
+bpy.context.scene.world = wd
+
+for c in J["camera_presets"]:
+    cd = bpy.data.cameras.new(c["id"]); cd.lens = c["lens_mm"]; cd.clip_end = 8000
+    loc = list(c["location_local"])
+    # Kamera liegt in Quelldatei im Byrsa-Block (Dach bei 80 m): auf 95 m anheben
+    if c["id"] == "CAM_CAR_01_BYRSA_TO_HARBORS":
+        loc[2] = max(loc[2], hz(loc[0], loc[1]) + S["CAR_01"]["height_m"] + 15.0)
+        print("CAM_CAR_01: Quellposition im Block, angehoben auf", loc[2], "m")
+    co = bpy.data.objects.new(c["id"], cd); co.location = loc; C_K.objects.link(co)
+    co.rotation_euler = (Vector(c["target_local"]) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+
+scn = bpy.context.scene
+scn.camera = bpy.data.objects["CAM_CAR_03_OVERVIEW_CITY_SEA"]
+scn.view_settings.view_transform = "AgX"
+scn.render.engine = "CYCLES"; scn.cycles.device = "CPU"
+
+# ------------------------------------------------------------------ Ausgabe
+if MODE == "build":
+    os.makedirs(OUT, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "karthago_stufe_a.blend"))
+    bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, "karthago_stufe_a.glb"), export_format="GLB",
+                              export_apply=False, export_yup=True)
+    print("fertig:", OUT, "Objekte:", len(bpy.data.objects))
+elif MODE == "render":
+    os.makedirs(OUT, exist_ok=True)
+    scn.cycles.samples = 24; scn.render.resolution_x = 1600; scn.render.resolution_y = 900
+    for c in J["camera_presets"]:
+        scn.camera = bpy.data.objects[c["id"]]
+        scn.render.filepath = os.path.join(OUT, f"{c['id']}.png")
+        bpy.ops.render.render(write_still=True)
+        print("render:", c["id"])
