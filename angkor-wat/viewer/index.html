@@ -27,21 +27,26 @@ button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(-
 #motiv { position: fixed; left: 16px; bottom: 16px; max-width: min(90vw, 420px); }
 #opts .hint { font-size: 12px; opacity: .8; margin: 6px 0 0; }
 @media (max-width:640px){
-  #views{left:8px;right:8px;bottom:8px;transform:none;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  #views{left:8px;right:8px;bottom:62px;transform:none;max-width:none;display:grid;grid-template-columns:1fr 1fr;gap:4px}
   #views button{font-size:13px;padding:6px 4px}
-  #opts{top:auto;bottom:178px;left:8px;right:8px;font-size:12.5px}
-  #motiv{bottom:178px;left:8px;right:8px;max-width:none;font-size:13px}
-  #title p{font-size:12px}
+  #opts{top:auto;bottom:236px;left:8px;right:8px;font-size:12.5px}
+  #motiv{bottom:236px;left:8px;right:8px;max-width:none;font-size:13px}
+  #title p{font-size:11px}
+  #title .desc{display:none}
+  #opts .hint{display:none}
 }
+#title .back{margin:0 0 6px;font-size:13px}
+#title .back a{font-weight:600}
 </style>
 </head>
 <body>
 <canvas id="stage" aria-label="3D-Modell Angkor Wat, Stufe D"></canvas>
 <div id="title" class="panel">
+  <p class="back"><a href="../../">← Übersicht / Overview</a></p>
   <h1>Angkor Wat · Stufe D</h1>
-  <p>Stufe D: Übersicht mit Innenräumen (Gang der Galerie, Zelle des Heiligtums). Gang 2,45 m, Reliefs 2 m hoch, Kammer 5 m nach Glaize (1944); Galerietiefe und Eckpavillons nach dem Plan der EFEO (1929); weitere Innenmaße sind Annahmen. Rekonstruktion auf Basis der Projektdaten, keine Vermessung. Annahmen: <a href="../daten/QUELLEN_UND_ANNAHMEN.md">Quellen &amp; Annahmen</a>.</p>
-  <p>Reconstruction from project data, not a survey.</p>
-  <p>Relieffotos / relief photos (Wikimedia Commons): Allie Caulfield (CC BY 2.0), Anandajoti (CC BY 3.0), Photo Dharma (CC BY 2.0), Peter Pak (CC BY 2.0), Michael Gunther (CC BY-SA 4.0), Markalexander100 (CC BY-SA 3.0); bearbeitet / modified. <a href="../daten/relief_foto/LIZENZEN.md">Lizenzen</a>.</p>
+  <p class="desc">Stufe D: Übersicht mit Innenräumen (Gang der Galerie, Zelle des Heiligtums). Gang 2,45 m, Reliefs 2 m hoch, Kammer 5 m nach Glaize (1944); Galerietiefe und Eckpavillons nach dem Plan der EFEO (1929); weitere Innenmaße sind Annahmen. Rekonstruktion auf Basis der Projektdaten, keine Vermessung. Annahmen: <a href="https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md">Quellen &amp; Annahmen</a>.</p>
+  <p class="desc">Reconstruction from project data, not a survey.</p>
+  <p>Relieffotos / relief photos (Wikimedia Commons): Allie Caulfield (CC BY 2.0), Anandajoti (CC BY 3.0), Photo Dharma (CC BY 2.0), Peter Pak (CC BY 2.0), Michael Gunther (CC BY-SA 4.0), Markalexander100 (CC BY-SA 3.0); bearbeitet / modified. <a href="https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/angkor-wat/daten/relief_foto/LIZENZEN.md">Lizenzen</a>.</p>
 </div>
 <div id="opts" class="panel">
   <label><input type="checkbox" id="tTrees" checked> Bäume / Trees</label>
