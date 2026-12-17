@@ -2,16 +2,17 @@
 
 Status: **Stage C (interiors, textures, details) built** from the user's data set.
 Stage A (backdrop) and B (details, textures) are kept for comparison.
-Not done: real DEM, sourced plans, relief and inscription art, sourced fittings. Site publication: opt-in not set (`city.json`).
+Terrain: real Copernicus GLO-30 (DSM) since 17.12.2026, all stages rebuilt. Not done: sourced plans, relief and inscription art (no verified licensed image yet), sourced fittings. Site publication: opt-in not set (`city.json`).
 
 | Folder / file | Content |
 |---|---|
 | `city.json` | Text for the overview page and the city page (English and German) |
 | `daten/` | Input data (JSON, placeholder DEM), see `daten/README.md` |
 | `modell/` | `karthago_stufe_a`, `_b`, `_c` as `.blend` and `.glb` (C is current) |
-| `skripte/` | `make_dem.py`, `make_textures.py`, `karthago_lib.py` (shared helpers), `build_stufe_a.py`, `build_stufe_b.py`, `build_stufe_c.py` |
+| `skripte/` | `make_textures.py`, `karthago_lib.py` (shared helpers), `build_stufe_a.py`, `build_stufe_b.py`, `build_stufe_c.py`, `vergleich_dem.py` (placeholder vs. Copernicus), `make_dem.py` (old placeholder, no longer used) |
 | `tex/` | Procedural PBR textures (colour, normal, roughness), 512 px, seamless; fresco set added in C |
-| `renderings/` | Preview renders per stage, incl. interior cameras, and a viewer check |
+| `renderings/` | Preview renders per stage (rebuilt with the Copernicus terrain), incl. interior cameras |
+| `daten/vergleich_dem.md` | Comparison of JSON, placeholder and Copernicus heights at the structures and peaks |
 | `viewer/index.html` | Standalone three.js viewer for Stage C, with a roof toggle ("Dächer") |
 
 ## Stage C: what it adds
@@ -33,7 +34,6 @@ Not done: real DEM, sourced plans, relief and inscription art, sourced fittings.
 - Dimensions of the six structures: unverified (see `daten/README.md`)
 
 ## Rebuild
-    python3 skripte/make_dem.py
     python3 skripte/make_textures.py
     python3 -I skripte/build_stufe_c.py build modell
     python3 -I skripte/build_stufe_c.py render renderings/stufe_c

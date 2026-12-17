@@ -12,7 +12,7 @@ MODE, OUT = sys.argv[-2], sys.argv[-1]
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
 J = json.load(open(os.path.join(ROOT, "daten", "karthago_alles_komplett_v5.json")))["ephesus_3d_master"]
-DEM = np.loadtxt(os.path.join(ROOT, "daten", "dem_platzhalter_16m.asc"), skiprows=6)
+DEM = np.loadtxt(os.path.join(ROOT, "daten", "dem_copernicus_glo30_16m.asc"), skiprows=6)
 N, STEP, X0, Y1 = DEM.shape[0], 16.0, -1600.0, 1600.0
 MATS = {m["id"]: m for m in J["pbr_materials"]}
 S = {s["id"]: s for s in J["structures"]}

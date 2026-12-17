@@ -1,5 +1,5 @@
 """Erzeugt ein PLATZHALTER-Geländemodell (ESRI ASCII) aus den Gipfelpunkten der Quelldatei.
-Aufruf: python3 make_dem.py
+Aufruf: python3 make_dem.py  (ERSATZ: die Bauskripte nutzen seit 17.12.2026 dem_copernicus_glo30_16m.asc)
 Die Datei ist KEIN gemessenes DEM. Gipfel (Byrsa, Jebel Khawi) und Küste (Höhe 0) werden
 mit Gauß-Glocken interpoliert. Ersetzen, sobald ein echtes DEM (z. B. Copernicus) vorliegt."""
 import json, os
