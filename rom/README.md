@@ -1,6 +1,6 @@
 # Rome (Rom)
 
-Status: in progress. Stage A (blockout) built in `modell/`.
+Status: in progress. Stages A (blockout) and B (details) built in `modell/`.
 
 All development of this city's model lives in this folder and is edited only here:
 
