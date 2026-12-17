@@ -306,6 +306,47 @@ def add_details():
         bpy.context.collection.objects.link(o)
         count += 1
 
+def add_cliffs():
+    """Felsrahmen nördlich von Qasr al-Bint und Temenos-Tor. Form und Höhe nach Fotos (Wikimedia Commons, CC BY-SA 3.0,
+    'Qasr al-Bint 03'): Fels steht direkt hinter dem Tempel und überragt ihn um etwa das Zwei- bis Dreifache seiner Höhe.
+    Geschätzt, nicht vermessen (Konfidenz C). Höhe 40 m über Gelände, Randabfall, Unregelmäßigkeit per Zufall (fest, seed 5).
+    """
+    rng = np.random.default_rng(5)
+    x0, x1, y0, y1, H = -340.0, -150.0, 112.0, 150.0, 40.0
+    nx, ny = 24, 8
+    xs = np.linspace(x0, x1, nx); ys = np.linspace(y0, y1, ny)
+    noise = rng.random((ny, nx))
+    top = np.zeros((ny, nx)); base = np.zeros((ny, nx))
+    for j, y in enumerate(ys):
+        for i, x in enumerate(xs):
+            edge = min(x - x0, x1 - x, y - y0, y1 - y) / 25.0
+            t = min(1.0, max(0.0, edge))
+            g = ground(x, y)
+            top[j, i] = g + H * t * (0.7 + 0.3 * noise[j, i])
+            base[j, i] = g - 3.0
+    m = Mesh()
+    idx_t = np.arange(nx * ny).reshape(ny, nx)
+    verts = [(float(xs[i]), float(ys[j]), float(top[j, i])) for j in range(ny) for i in range(nx)]
+    verts += [(float(xs[i]), float(ys[j]), float(base[j, i])) for j in range(ny) for i in range(nx)]
+    faces = []
+    off = nx * ny
+    for j in range(ny - 1):
+        for i in range(nx - 1):
+            a = idx_t[j, i]; b = idx_t[j, i + 1]; c = idx_t[j + 1, i + 1]; d = idx_t[j + 1, i]
+            faces.append((a, b, c, d))
+            faces.append((a + off, d + off, c + off, b + off))
+    for i in range(nx - 1):                                            # Seitenflächen Nord und Süd
+        for j in (0, ny - 1):
+            a = idx_t[j, i]; b = idx_t[j, i + 1]
+            faces.append((a, a + off, b + off, b))
+    for j in range(ny - 1):                                            # Seitenflächen West und Ost
+        for i in (0, nx - 1):
+            a = idx_t[j, i]; b = idx_t[j + 1, i]
+            faces.append((a, b, b + off, a + off))
+    m._add(verts, faces)
+    m.build("PET_Felsrahmen_Nord", "sandstein")
+
+
 # ------------------------------------------------------------ Szene
 def clear():
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -453,6 +494,7 @@ CAMS = {
     # name: (Kamera-Position, Ziel), lokal
     "CAM_01_KHAZNEH": ((682 + 30, -699 - 90, ground(682, -699) + 6), (682.21, -699.3, ground(682, -699) + 20)),
     "CAM_02_THEATER_KOLONNADE": ((365 - 40, -410 + 120, ground(365, -410) + 22), (0, 0, ground(0, 0) + 8)),
+    "CAM_05_QASR_VON_SUED": ((-330, -60, ground(-330, -60) + 4), (-250, 110, ground(-250, 110) + 30)),
     "CAM_04_TOR": ((-240, 40, ground(-240, 40) + 2), (-283, 78, ground(-283, 78) + 8)),
     "CAM_03_ADDEIR": ((-1143 + 30, 888 - 140, ground(-1143, 888) + 4), (-1143, 888, ground(-1143, 888) + 22)),
 }
@@ -481,7 +523,8 @@ def render_all():
     presets = [("CAM_01_KHAZNEH", (22.4, 103.6), "khazneh"),
                ("CAM_02_THEATER_KOLONNADE", (58.7, 165.1), "kolonnade"),
                ("CAM_03_ADDEIR", (22.7, 256.0), "addeir"),
-               ("CAM_04_TOR", (58.7, 165.1), "tor")]
+               ("CAM_04_TOR", (58.7, 165.1), "tor"),
+               ("CAM_05_QASR_VON_SUED", (58.7, 165.1), "qasr_sued")]
     only = os.environ.get("ONLY")
     for cam, (el, az), tag in presets:
         if only and tag != only:
@@ -513,6 +556,7 @@ if __name__ == "__main__":
         clear()
         build_scene()
         add_details()
+        add_cliffs()
         add_lights()
         add_cams()
         point_sun(103.6, 22.4)

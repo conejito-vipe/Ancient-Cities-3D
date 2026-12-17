@@ -29,3 +29,8 @@ Shared tools live outside city folders: `tools/` (site build) and `site/` (page 
 ## Texturen (17.12.2026)
 - Materialien jetzt CC0 von Poly Haven (`skripte/lade_polyhaven.py`, 512 px). Quellen: `daten/quellen.csv`, Q_PET_18 bis Q_PET_22.
 - `skripte/texturen.py` (prozedural) bleibt als Ersatz, wird nicht mehr genutzt.
+
+## Umgebung nach Fotos (17.12.2026)
+- Felsrahmen nördlich von Qasr al-Bint (`PET_Felsrahmen_Nord`, 40 m über Gelände, Form und Höhe geschätzt). Quelle: Foto Commons "Qasr al-Bint 03" (CC BY-SA 3.0), siehe `daten/fotoquellen.csv`.
+- Temenos-Tor steht westlich des Tempels, Höhe 17 m. Breite 14 m ist Platzhalter.
+- Der Fels im Gelände ist nicht vermessen. Das Copernicus-Raster bildet Felswände nicht ab.
