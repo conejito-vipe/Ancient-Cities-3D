@@ -15,4 +15,8 @@ Q_PET_13,Sekundär,Royal Tombs (Madain Project),https://madainproject.com/royal_
 Q_PET_14,Daten,Copernicus DEM GLO-30 Kachel N30 E035,https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_E035_00_DEM/Copernicus_DSM_COG_10_N30_00_E035_00_DEM.tif,2026-12-17,Gelände,Copernicus-Lizenz (frei)
 Q_PET_15,Naturkunde,Flora of Petra (Petra National Trust, via friendsofsabbath.org),https://friendsofsabbath.org/Further_Research/Place%20of%20Safety/Petra%20National%20Trust/www.petranationaltrust.com/flora.html,2026-12-17,Vegetation/Klima,Spiegelseite
 Q_PET_16,Sekundär,Petra (Wikipedia EN) Stadtgeschichte,https://en.wikipedia.org/wiki/Petra,2026-12-17,allgemein,nicht ausgewertet
-Q_PET_17,Lizenz,ambientCG/Poly Haven (CC0),https://ambientcg.com/ ; https://polyhaven.com/textures,2026-12-17,Texturen,nicht erreichbar im Sandbox-Netz
+Q_PET_18,Textur CC0,Red Sandstone Wall (Poly Haven),https://polyhaven.com/a/red_sandstone_wall,2026-12-17,Material sandstein,CC0 1k JPG 512 px
+Q_PET_19,Textur CC0,Old Sandstone 02 (Poly Haven),https://polyhaven.com/a/old_sandstone_02,2026-12-17,Material sandstein_band,CC0
+Q_PET_20,Textur CC0,Red Sandstone Pavement (Poly Haven),https://polyhaven.com/a/red_sandstone_pavement,2026-12-17,Material pflaster,CC0
+Q_PET_21,Textur CC0,White Plaster Rough 01 (Poly Haven),https://polyhaven.com/a/white_plaster_rough_01,2026-12-17,Material putz,CC0
+Q_PET_22,Textur CC0,Sand 01 (Poly Haven),https://polyhaven.com/a/sand_01,2026-12-17,Material gelaende,CC0

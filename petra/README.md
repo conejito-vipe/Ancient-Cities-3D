@@ -25,3 +25,7 @@ Shared tools live outside city folders: `tools/` (site build) and `site/` (page 
 ## Entscheidungen (17.12.2026)
 - Gelände: Copernicus DEM GLO-30 gilt, bestätigt vom Nutzer („wir halten uns an die Quellen“). v5-Höhen sind Referenz, siehe `daten/widersprueche.md` Nr. 1.
 - Viewer öffentlich über GitHub Pages (Projektregel: Öffentlichkeit).
+
+## Texturen (17.12.2026)
+- Materialien jetzt CC0 von Poly Haven (`skripte/lade_polyhaven.py`, 512 px). Quellen: `daten/quellen.csv`, Q_PET_18 bis Q_PET_22.
+- `skripte/texturen.py` (prozedural) bleibt als Ersatz, wird nicht mehr genutzt.
