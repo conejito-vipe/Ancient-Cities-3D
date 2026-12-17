@@ -45,6 +45,13 @@ def fz(cx, cy, wx, wy):
     return max(hz(a, b) for a in gx for b in gy)
 
 
+def fz_min(cx, cy, wx, wy):
+    """Niedrigste Geländehöhe unter dem Fußabdruck (Talboden, für die Rennbahn)."""
+    gx = np.linspace(cx - wx / 2, cx + wx / 2, 9)
+    gy = np.linspace(cy - wy / 2, cy + wy / 2, 9)
+    return min(hz(a, b) for a in gx for b in gy)
+
+
 def material(mid):
     m = bpy.data.materials.new(mid)
     m.use_nodes = True
@@ -204,7 +211,7 @@ box("Basilica_Ulpia_RW", x, y + 92, fz(x, y + 92, 117, 55), 117.0, 55.0, 20.0, "
 
 # Circus Maximus: 621 × 118 m, Wandhöhe 28 m, Wandstärke 20 m
 x, y = local("ROM_05")
-stadium("Circus_Maximus", x, y, fz(x, y, 621, 118), 621.0, 118.0, 20.0, 28.0, "MAT_TRAVERTINE_ROMAN")
+stadium("Circus_Maximus", x, y, fz_min(x, y, 621, 118), 621.0, 118.0, 20.0, 28.0, "MAT_TRAVERTINE_ROMAN")
 
 # Palatin: Palastkomplex 210 × 160 m, Höhe 24 m (aus JSON, nicht belegt)
 x, y = local("ROM_06")
