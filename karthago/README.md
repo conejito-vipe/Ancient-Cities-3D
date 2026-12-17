@@ -8,7 +8,8 @@ Status: **Stage A (backdrop) built** from the user's data set. Detail stages (B 
 | `daten/` | Input data (JSON, placeholder DEM), see `daten/README.md` |
 | `modell/` | `karthago_stufe_a.blend` and `.glb` |
 | `skripte/` | `make_dem.py` (placeholder terrain), `build_stufe_a.py` (Blender 5.x, `bpy`) |
-| `renderings/stufe_a/` | Preview renders of the three camera presets |
+| `renderings/stufe_a/` | Preview renders of the three camera presets, and a viewer screenshot |
+| `viewer/index.html` | Standalone three.js viewer for Stage A (loads `../modell/karthago_stufe_a.glb`). Not yet wired into the site build (`tools/build_site.py` is shared). |
 
 ## Stage A contents
 - Terrain from the placeholder DEM, sea plane at −0.2 m
