@@ -156,6 +156,10 @@ ring("Umfassung", b6, 6.0, GROUND, GROUND + s["height_m"], mat_of("MAT_LATERITE_
 # ------------------------------------------------------------------ Äußere Galerie (AW_02) mit Ecktürmen
 s = S["AW_02"]
 b2 = bounds(s["local_x_m"], s["local_y_m"], s["length_m"], s["width_m"], s["azimuth_deg"])
+# Plan EFEO 1929 (gemessen): Galerie 19 m nach Osten gegenueber der Datei (wie Stufe D).
+SANCT_X = S["AW_01"]["local_x_m"]
+GAL_DX = (SANCT_X + 94.0) - b2[1]
+b2 = (b2[0] + GAL_DX, b2[1] + GAL_DX, b2[2], b2[3])
 gm = mat_of("MAT_SANDSTONE_ANGKOR_GREY")
 ring("Galerie", b2, 18.0, GROUND, GROUND + s["height_m"], gm)
 # ANNAHME: vier Ecktürme, 14 m breit, 6 m über Galeriehöhe
