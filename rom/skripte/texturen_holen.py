@@ -19,6 +19,7 @@ SETS = {
     "MAT_MARBLE_COLORED_IMPERIAL": "Marble012",
     "MAT_BASALT_SELCIO_PAVEMENT": "PavingStones141",
     "MAT_PLASTER_ROMAN": "Plaster001",
+    "GELAENDE_GROUND": "Ground037",   # nur im Viewer (Gelände-Textur), Blender-Modell nutzt MAT_BASALT
 }
 KIND = {"Color": "color", "NormalGL": "normal", "Roughness": "rough"}
 

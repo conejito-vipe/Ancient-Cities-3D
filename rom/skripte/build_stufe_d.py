@@ -263,7 +263,16 @@ box("Titusbogen_Attika", x, y, h0 + 8.3, 13.5, 4.75, 7.1, "MAT_MARBLE_WHITE_CARR
 
 # Trajansthermen: 330 × 340 m, Saalwand-Richtwert 12 m (Gesamthöhe nicht belegt, RW)
 x, y = local("ROM_08")
-box("Trajansthermen_RW", x, y, fz(x, y, 330, 340), 330.0, 340.0, 12.0, "MAT_BRICK_OPUS_LATERICIUM")
+# Trajansthermen: Außenwand 4 m, Innenhalle mit Säulenraster (30 m, Höhe 10 m, RW); Gesamthöhe nicht belegt
+x, y = local("ROM_08")
+tz = fz(x, y, 330, 340)
+TW = 4.0
+box("Trajansthermen_Wand_N_RW", x, y + 170 - TW / 2, tz, 330.0, TW, 12.0, "MAT_BRICK_OPUS_LATERICIUM")
+box("Trajansthermen_Wand_S_RW", x, y - 170 + TW / 2, tz, 330.0, TW, 12.0, "MAT_BRICK_OPUS_LATERICIUM")
+box("Trajansthermen_Wand_W_RW", x - 165 + TW / 2, y, tz, TW, 340.0 - 2 * TW, 12.0, "MAT_BRICK_OPUS_LATERICIUM")
+box("Trajansthermen_Wand_O_RW", x + 165 - TW / 2, y, tz, TW, 340.0 - 2 * TW, 12.0, "MAT_BRICK_OPUS_LATERICIUM")
+box("Trajansthermen_Boden_RW", x, y, tz, 330.0 - 2 * TW, 340.0 - 2 * TW, 0.3, "MAT_BRICK_OPUS_LATERICIUM")
+
 
 # Kameras und Sonne aus der JSON
 for cam in J["camera_presets"]:
@@ -356,7 +365,16 @@ for k in range(24):
 
 # Palatin: Aula Regia 40 × 32 m, Höhe 20 m (RW) als Volumen im Palastkomplex
 x, y = local("ROM_06")
-box("Palatin_AulaRegia_RW", x, y, fz(x, y, 40, 32), 40.0, 32.0, 20.0, "MAT_PLASTER_ROMAN")
+pz = fz(x, y, 40, 32)
+PT = 2.0   # Aula Regia: Wände 2 m, Boden, zwei Säulenreihen (RW)
+box("AulaRegia_Wand_N_RW", x, y + 16 - PT / 2, pz, 40.0, PT, 20.0, "MAT_PLASTER_ROMAN")
+box("AulaRegia_Wand_S_RW", x, y - 16 + PT / 2, pz, 40.0, PT, 20.0, "MAT_PLASTER_ROMAN")
+box("AulaRegia_Wand_W_RW", x - 20 + PT / 2, y, pz, PT, 32.0 - 2 * PT, 20.0, "MAT_PLASTER_ROMAN")
+box("AulaRegia_Wand_O_RW", x + 20 - PT / 2, y, pz, PT, 32.0 - 2 * PT, 20.0, "MAT_PLASTER_ROMAN")
+box("AulaRegia_Boden_RW", x, y, pz, 40.0 - 2 * PT, 32.0 - 2 * PT, 0.3, "MAT_PLASTER_ROMAN")
+for k in range(6):
+    for side in (-1, 1):
+        cyl(f"AulaRegia_Saeule_{side:+d}_{k}_RW", x - 12.5 + k * 5.0, y + side * 8.0, pz + 0.3, 0.5, 14.0, "MAT_MARBLE_WHITE_CARRARA", n=8)
 
 # Bäume: Pinien (Kegel) entlang Palatin und Circus (Platzierung Richtwert)
 import random
@@ -412,6 +430,13 @@ bx, by, bz = x, y + 92, fz(x, y + 92, 117, 55)
 for k in range(9):
     for side in (-1, 1):
         cyl(f"Basilica_Saeule_{side:+d}_{k}_RW", bx - 48 + k * 12, by + side * 14, bz + 0.3, 0.8, 17.0, "MAT_MARBLE_WHITE_CARRARA", n=8)
+
+# Trajansthermen: Säulenraster der Innenhalle (30 m, Höhe 10 m, RW)
+x, y = local("ROM_08")
+tz = fz(x, y, 330, 340)
+for ix in range(-4, 5):
+    for iy in range(-5, 6):
+        cyl(f"Trajansthermen_Saeule_{ix:+d}_{iy:+d}_RW", x + ix * 30.0, y + iy * 30.0, tz + 0.3, 1.2, 10.0, "MAT_MARBLE_WHITE_CARRARA", n=8)
 
 # Normalen einheitlich nach außen (Innenflächen ausgenommen, ihre Richtung ist gesetzt)
 import bmesh

@@ -29,3 +29,8 @@ Bekannte Punkte im Blockout:
 - Basilica Ulpia: Vollkörper ersetzt durch vier Wände (3 m), Boden und zwei Säulenreihen (je 9, Höhe 17 m). Kein Dach (Schnitt).
 - Erzeugt mit `rom/skripte/build_stufe_d.py`. Die Innenkuppel hat nach innen zeigende Normalen und wird nicht neu berechnet.
 - Viewer: `rom/viewer/` (Skript `rom/skripte/build_viewer.py`, Vorlage aus der Viewer-Vorlage der Projektfamilie). Texturen: ambientCG (CC0) als `tex/tex_<art>.jpg`.
+
+## Stufe D (Nachtrag)
+- Palatin: Aula Regia als offener Schnitt (Wände 2 m, Boden, zwei Säulenreihen zu je 6, Höhe 14 m, RW).
+- Trajansthermen: Außenwand 4 m, Innenhalle mit Säulenraster 30 m (9 × 11 Säulen, Höhe 10 m, RW). Gesamthöhe weiter nicht belegt.
+- Viewer-Gelände-Textur: ambientCG Ground037 (CC0), nur im Viewer; das Blender-Modell behält MAT_BASALT_SELCIO_PAVEMENT.

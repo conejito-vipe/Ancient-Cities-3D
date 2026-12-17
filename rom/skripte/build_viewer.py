@@ -34,6 +34,7 @@ TEX_MAP = {
     "marble": "MAT_MARBLE_WHITE_CARRARA",
     "paving": "MAT_BASALT_SELCIO_PAVEMENT",
     "plaster": "MAT_PLASTER_ROMAN",
+    "terrain": "GELAENDE_GROUND",   # CC0, ambientCG Ground037; nur im Viewer
 }
 
 # Gelände-Höhe aus dem Stützpunkt-DEM (wie in den Bauskripten)
@@ -75,6 +76,8 @@ def views_local():
         "Trajansthermen": ((610, -370, hz(910, -70) + 200), (910, -70, hz(910, -70) + 5)),
         "KolosseumArena": ((572 - 35, -255, fz(572, -255, 87, 55) + 2), (602, -250, fz(572, -255, 87, 55) + 14)),
         "PantheonInnen": ((-696.08, 663.1, hz(-696, 677) + 1.7), (-696.08, 683.1, hz(-696, 677) + 25)),
+        "PalatinInnen": ((182.31 - 15, -377.4, fz(182.31, -377.4, 40, 32) + 2), (182.31 + 10, -377.4, fz(182.31, -377.4, 40, 32) + 10)),
+        "ThermenInnen": ((910 - 120, -70, fz(910, -70, 330, 340) + 2), (910 - 60, -70, fz(910, -70, 330, 340) + 8)),
         "BasilicaInnen": ((-141, 460, fz(-91, 458, 117, 55) + 2), (-51, 458, fz(-91, 458, 117, 55) + 10)),
     }
     for key, cid in [("Forum", "CAM_ROM_01_FORUM_PALATINE"), ("Kolosseum", "CAM_ROM_02_COLOSSEUM"),
@@ -96,7 +99,8 @@ LIST = [
     ["Monumente", [["Kolosseum", "Kolosseum"], ["KolosseumArena", "Kolosseum, Arena"], ["Pantheon", "Pantheon"],
                    ["PantheonInnen", "Pantheon, Innenraum"], ["Trajansforum", "Trajansforum"],
                    ["BasilicaInnen", "Basilica Ulpia, Innenraum"]]],
-    ["Weitere Bauten", [["Palatin", "Palatin"], ["Titusbogen", "Titusbogen"], ["Trajansthermen", "Trajansthermen"]]],
+    ["Weitere Bauten", [["Palatin", "Palatin"], ["PalatinInnen", "Palatin, Aula Regia (innen)"], ["Titusbogen", "Titusbogen"],
+                        ["Trajansthermen", "Trajansthermen"], ["ThermenInnen", "Trajansthermen, Innenhalle"]]],
 ]
 
 EN_LIST = {
@@ -105,16 +109,17 @@ EN_LIST = {
     "Kolosseum": "Colosseum", "KolosseumArena": "Colosseum, arena", "Pantheon": "Pantheon",
     "PantheonInnen": "Pantheon, interior", "Trajansforum": "Trajan's Forum",
     "BasilicaInnen": "Basilica Ulpia, interior", "Palatin": "Palatine", "Titusbogen": "Arch of Titus",
-    "Trajansthermen": "Baths of Trajan",
+    "Trajansthermen": "Baths of Trajan", "PalatinInnen": "Palatine, Aula Regia (interior)",
+    "ThermenInnen": "Baths of Trajan, interior hall",
 }
 
 INFO_DE = [
-    "<b>Rekonstruktion nach Maßangaben aus der Projektdatei</b>, kein Bauplan. Acht Wahrzeichen sind als Volumen mit Details modelliert; Innenräume gibt es für Pantheon, Kolosseum-Arena und Basilica Ulpia. Wohnhäuser fehlen.",
+    "<b>Rekonstruktion nach Maßangaben aus der Projektdatei</b>, kein Bauplan. Acht Wahrzeichen sind als Volumen mit Details modelliert; Innenräume gibt es für Pantheon, Kolosseum-Arena, Basilica Ulpia, Aula Regia und die Thermen-Innenhalle. Wohnhäuser fehlen.",
     "Das Gelände beruht auf einem Stützpunkt-Modell (Copernicus GLO-30 ist ein Oberflächenmodell mit Gebäuden und dient nur als Vergleich). Innenräume und unbelegte Maße sind Richtwerte und im Objektnamen mit _RW markiert. Texturen von ambientCG (CC0).",
     "Quellen: Recherche-Paket v5 im Projekt (Maße mit Quellen, Unsicherheiten markiert). Details: <a href='../#sources'>Quellenübersicht</a>.",
 ]
 INFO_EN = [
-    "<b>Reconstruction from measurements in the project file</b>, not a building plan. Eight landmarks are modelled as volumes with details; interiors exist for the Pantheon, the Colosseum arena and the Basilica Ulpia. Houses are missing.",
+    "<b>Reconstruction from measurements in the project file</b>, not a building plan. Eight landmarks are modelled as volumes with details; interiors exist for the Pantheon, the Colosseum arena, the Basilica Ulpia, the Aula Regia and the baths' interior hall. Houses are missing.",
     "The terrain rests on a control-point model (Copernicus GLO-30 is a surface model with buildings and serves only as a comparison). Interiors and unsourced dimensions are estimates, marked _RW in the object names. Textures from ambientCG (CC0).",
     "Sources: research package v5 in the project (dimensions with sources, uncertainties marked). Details: <a href='../#sources'>source overview</a>.",
 ]
@@ -163,6 +168,8 @@ def build_html():
     t = replace_once(t, "<title>Ephesos 3D</title>", "<title>Rom 3D</title>")
     t = replace_once(t, "<h1>Ephesos</h1>", "<h1>Rom</h1>")
     t = replace_once(t, "<h2>Ephesos</h2>", "<h2>Rom</h2>")
+    t = replace_once(t, '<div class="trow"><div><h1>Rom</h1>',
+                     '<div class="trow"><a href="../" aria-label="Zurück zur Übersicht" title="Zurück zur Übersicht" style="font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap;margin-right:10px">← Übersicht</a><div><h1>Rom</h1>')
     t = replace_regex_once(t, r"const VIEWS = __VIEWS__;", "const VIEWS = " + json.dumps(views_json(), ensure_ascii=False) + ";")
     t = replace_regex_once(t, r"const LIST = \[.*?\n\];", "const LIST = " + json.dumps(LIST, ensure_ascii=False) + ";")
     t = replace_regex_once(t, r"const HIDE = \{.*?\};", "const HIDE = {};")

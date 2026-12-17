@@ -83,6 +83,10 @@
   [
    "Stage D (interiors, Richtwerte marked _RW): Pantheon dome with oculus, Colosseum arena and four tiers, Basilica Ulpia nave (no roof, section). Browser viewer published (opt-in).",
    "Stufe D (Innenräume, Richtwerte mit _RW): Pantheon-Kuppel mit Oculus, Kolosseum-Arena und vier Ränge, Basilica-Ulpia-Schiff (ohne Dach, Schnitt). Browser-Viewer veröffentlicht (Opt-in)."
+  ],
+  [
+   "Stage D extended: Aula Regia on the Palatine and the Baths of Trajan interior hall (open section, column grid, RW). Viewer has a back link and a CC0 ground texture.",
+   "Stufe D erweitert: Aula Regia auf dem Palatin und Innenhalle der Trajansthermen (offener Schnitt, Säulenraster, RW). Viewer mit Rücklink und CC0-Gelände-Textur."
   ]
  ],
  "viewer": true
