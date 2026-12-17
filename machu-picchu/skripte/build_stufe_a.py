@@ -1,10 +1,10 @@
 """Machu Picchu, stage A (framework). Builds the scene in Blender (bpy), saves the .blend and exports the .glb.
 
-Contents: approximate terrain, 7 structures as blocks, 2 road axes, 8 terrace steps,
+Contents: terrain (Copernicus GLO-30, resampled), 7 structures as blocks, 2 road axes, 8 terrace steps,
 16 fountain basins, 5 PBR materials, 2 cameras, 1 sun.
 NOT in stage A: trapezoidal walls, roofs, sculpted rock, vegetation, frescoes.
 
-Input:  ../daten/machu_picchu_alles_komplett_v5.json, ../daten/machu_picchu_dem_naeherung_10m.asc
+Input:  ../daten/machu_picchu_alles_komplett_v5.json, ../daten/machu_picchu_dem_cop30_10m.asc (Copernicus GLO-30, see lade_dem_copernicus.py)
 Output: ../modell/machu_picchu_stufe_a.blend, ../modell/machu_picchu_stufe_a.glb
 Run:    python3 -I build_stufe_a.py   (needs the bpy module)
 
@@ -24,7 +24,7 @@ Z0 = 2020.0
 STEP, X0, Y1 = 10.0, -800.0, 900.0
 
 J = json.load(open(os.path.join(DATA, "machu_picchu_alles_komplett_v5.json")))["ephesus_3d_master"]
-DEM = np.loadtxt(os.path.join(DATA, "machu_picchu_dem_naeherung_10m.asc"), skiprows=6)
+DEM = np.loadtxt(os.path.join(DATA, "machu_picchu_dem_cop30_10m.asc"), skiprows=6)
 NY, NX = DEM.shape
 
 
@@ -158,7 +158,7 @@ for c in J["camera_presets"]:
     aim(cam, loc, tgt)
     cams[c["id"]] = cam
 
-scene.camera = cams["CAM_MP_01_CLASSIC_RIDGE_VIEW"]
+scene.camera = cams["CAM_MP_02_INTIHUATANA_PLAZA"]
 
 # ---------------------------------------------------------------- render preview
 os.makedirs(RENDER, exist_ok=True)
@@ -166,7 +166,7 @@ scene.render.engine = "CYCLES"
 scene.cycles.device = "CPU"
 scene.cycles.samples = int(os.environ.get("SAMPLES", 24))
 scene.render.resolution_x, scene.render.resolution_y = 960, 540
-scene.render.filepath = os.path.join(RENDER, "vorschau_stufe_a_kamera01.png")
+scene.render.filepath = os.path.join(RENDER, "vorschau_stufe_a_kamera02.png")
 if os.environ.get("RENDER", "1") == "1":
     bpy.ops.render.render(write_still=True)
 

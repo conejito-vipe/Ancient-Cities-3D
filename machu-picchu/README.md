@@ -1,6 +1,6 @@
 # Machu Picchu (Machu Picchu)
 
-Status: in progress. Stage A (framework) built, not yet reviewed. Terrain is an approximation.
+Status: in progress. Stage A (framework) built with real terrain (Copernicus GLO-30). Not yet reviewed in the viewer.
 
 All development of this city's model lives in this folder and is edited only here:
 
@@ -17,10 +17,10 @@ Shared tools live outside city folders: `tools/` (site build) and `site/` (page 
 
 ## Stage A (framework)
 
-Build: `python3 -I skripte/erzeuge_dem_naeherung.py`, then `python3 -I skripte/build_stufe_a.py` (needs the `bpy` module).
+Build: `python3 -I skripte/lade_dem_copernicus.py <tile.tif>` (once, see sources), then `python3 -I skripte/build_stufe_a.py` (needs the `bpy` module).
 
 Contents:
-- Terrain: approximate 10 m grid, 161 × 181 points, 2020–3082 m ü. NN
+- Terrain: Copernicus GLO-30 resampled to 10 m, 161 × 181 points, approx. 1857–2750 m ü. NN
 - 7 structures (MP_01–MP_07) as blocks with the stated footprint, height and azimuth
 - 8 terrace steps for MP_04 (simplified)
 - 16 fountain basins for MP_06
@@ -32,5 +32,7 @@ Not in stage A: trapezoidal walls, roofs, sculpted rock, vegetation, frescoes, v
 ## Sources and limits
 
 - Input: `daten/machu_picchu_alles_komplett_v5.json` (user-supplied, 17.12.2026). The JSON's root key is `ephesus_3d_master` (copied from the Ephesos file); it holds the Machu Picchu data.
-- Terrain: `daten/machu_picchu_dem_naeherung_10m.asc` is NOT a real DEM. It is interpolated from the peak, structure and waypoint elevations in the JSON (inverse-distance, power 2). The referenced heightmap files were not delivered. A real DEM (e.g. Copernicus GLO-30 via OpenTopography) is still open.
+- Terrain: `daten/machu_picchu_dem_cop30_10m.asc` is resampled from Copernicus DEM GLO-30 (tile `Copernicus_DSM_COG_10_S14_00_W073_00_DEM.tif`, https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_S14_00_W073_00_DEM/Copernicus_DSM_COG_10_S14_00_W073_00_DEM.tif, listed at https://registry.opendata.aws/copernicus-dem). Free for the general public under the Copernicus licence; the full licence text was not read and should be checked before publication.
+- GLO-30 is a surface model (includes trees and buildings), not a bare-earth terrain. Its minimum (1857 m) is below the 2020 m in the data file, so the river valley differs from the JSON.
+- `daten/machu_picchu_dem_naeherung_10m.asc` and `skripte/erzeuge_dem_naeherung.py` are an earlier fallback built from the JSON anchor points; no longer used.
 - Structure dimensions and heights are reconstruction values from the data file, not survey data.
