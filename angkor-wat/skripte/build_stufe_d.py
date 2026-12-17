@@ -184,9 +184,7 @@ b2 = bounds(s["local_x_m"], s["local_y_m"], s["length_m"], s["width_m"], s["azim
 gm = mat_of("MAT_SANDSTONE_ANGKOR_GREY")
 # Galerie: hohl, siehe Innenräume (Stufe D)
 # ANNAHME: vier Ecktürme, 14 m breit, 6 m über Galeriehöhe
-# Westecken: kreuzförmige Eckpavillons (siehe unten, Glaize 1944), daher nur zwei Ecktürme im Osten.
-for i, (px, py) in enumerate([(b2[1], b2[2]), (b2[1], b2[3])]):
-    box(f"Galerie_Eckturm{i}", px - 7, px + 7, py - 7, py + 7, GROUND, GROUND + s["height_m"] + 6, gm)
+# Ecken: kreuzförmige Eckpavillons an allen vier Ecken (Plan EFEO 1929, siehe unten); keine Ecktürme mehr.
 
 # ------------------------------------------------------------------ Zentralheiligtum (AW_01)
 s = S["AW_01"]; cx, cy, e = s["local_x_m"], s["local_y_m"], s["elevation_m"]
@@ -279,15 +277,15 @@ def inst(name, me, loc, scale, coll=None, rot=0.0):
 
 # Galerie nach Glaize 1944: glatte Innenwand mit Reliefs, Gang 2,45 m, außen eine Säulenreihe,
 # davor ein Seitenschiff mit Halbgewölbe auf Säulen. Abstände d von der Außenkante b2 nach innen:
-# Seitenschiff-Säulen d=0,6; Hauptsäulen d=2,6; Gang d=3,05..5,5 (2,45 m); Reliefwand d=5,5..7,5.
-# ANNAHME: Seitenschiff 2 m breit, Säulen 0,9 m und alle 3 m, Höhen (Seitenschiff 4 m, Gang 9 m),
-# Wanddicke 2 m. Die Datei nennt 14 m Galeriehöhe; das Modell bleibt darunter (siehe Quellen-Notiz).
-GAL = dict(aisle=0.6, pillar=2.6, nave0=3.05, nave1=5.5, wall1=7.5, h_aisle=4.0, h_nave=9.0)
+# Seitenschiff-Säulen d=0,6; Hauptsäulen d=3,1; Gang d=3,55..6,0 (2,45 m); Reliefwand d=6,0..9,0.
+# Gesamttiefe 9 m nach dem Plan EFEO 1929 (Bandbreite 8,4–9,7 m gemessen, Maßstab aus 187 x 215 m).
+# ANNAHME: Aufteilung der 9 m auf Seitenschiff (2,5 m) und Wand (3 m), Säulen 0,9 m und alle 3 m,
+# Höhen (Seitenschiff 4 m, Gang 9 m). Die Datei nennt 14 m Galeriehöhe; das Modell bleibt darunter (siehe Quellen-Notiz).
+GAL = dict(aisle=0.6, pillar=3.1, nave0=3.55, nave1=6.0, wall1=9.0, h_aisle=4.0, h_nave=9.0)
 def gal_range(side):
-    """Längsbereich je Seite: Westecken 15 m frei (Pavillons), Ostecken 7,5 m (Ecktürme)."""
-    if side in ("N", "S"): return b2[0] + 15.0, b2[1] - 7.5
-    if side == "W": return b2[2] + 15.0, b2[3] - 15.0
-    return b2[2] + 7.5, b2[3] - 7.5
+    """Längsbereich je Seite: an allen Ecken 18,5 m frei (Eckpavillons)."""
+    if side in ("N", "S"): return b2[0] + 18.5, b2[1] - 18.5
+    return b2[2] + 18.5, b2[3] - 18.5
 def gal_axis(side):
     return (b2[0] + b2[1]) / 2 if side in ("N", "S") else (b2[2] + b2[3]) / 2
 def gal_box(name, side, a0, a1, d0, d1, z0, z1, mat):
@@ -358,6 +356,12 @@ MOTIV = {
     ("E", "S"): "Milchozean", ("E", "N"): "Vishnu_Asura",
     ("N", "E"): "Bana", ("N", "W"): "Deva_Asura",
 }
+# Szenenfotos je Motiv (daten/relief_foto/LIZENZEN.md); ohne eigenes Foto: allgemeines Relieffoto.
+MOTIV_TEX = {"Kurukshetra": "kurukshetra", "Lanka": "lanka", "Prozession": "prozession", "Himmel_Hoelle": "himmel_hoelle",
+             "Milchozean": "milchozean", "Vishnu_Asura": "vishnu_asura", "Deva_Asura": "deva_asura"}
+def relief_mat(motiv):
+    k = MOTIV_TEX.get(motiv)
+    return pbr(f"RELIEF_{k.upper()}", f"relief_{k}", 2.0, normal_strength=1.0) if k else relief_m
 RZ0, RZ1 = GROUND + 1.0, GROUND + 3.0
 for side in ("N", "S", "E", "W"):
     lo, hi = gal_range(side); ax = gal_axis(side); t = 0
@@ -366,14 +370,16 @@ for side in ("N", "S", "E", "W"):
             a1 = min(a + 4.5, seg1)
             half = ("E" if a >= ax else "W") if side in ("N", "S") else ("N" if a >= ax else "S")
             motiv = MOTIV[(side, half)]
-            gal_box(f"Relief_{side}_{half}_{motiv}_{t}", side, a, a1, GAL["nave1"] - 0.15, GAL["nave1"], RZ0, RZ1, relief_m)
+            gal_box(f"Relief_{side}_{half}_{motiv}_{t}", side, a, a1, GAL["nave1"] - 0.15, GAL["nave1"], RZ0, RZ1, relief_mat(motiv))
             t += 1
 
 # ------------------------------------------------------------------ Eckpavillons West (Glaize 1944)
 # Glaize: kreuzförmiger Grundriss mit vier Armen, sich kreuzenden Schiffen, Türen an den Armenden; Reliefs über
 # den vier Türen und an den Wänden der Arme. Lage der 12 Platten je Pavillon nach Glaize (Nummern G01–G12).
-# ANNAHME: Mitte auf der Gangachse der beiden Galerien (d = 4,3 m), Arme 8 m breit, 10 m ab Mitte, Wände 1 m,
-# Türen 2,5 x 3,5 m, Wandhöhe 8 m, Turm 6 x 6 m bis 16 m. Platten an Seitenwänden 4 m lang, über Türen 5 m.
+# Plan EFEO 1929 (gemessen, ±0,7 m): Arme rund 10 m breit, ragen rund 8,4 m über die Galerie-Außenkante hinaus;
+# Pavillons an allen vier Ecken (Reliefs nur an den beiden westlichen, Glaize).
+# ANNAHME: Mitte auf der Gangachse (d = 4,78 m), Arme 13,2 m ab Mitte, Wände 1 m, Türen 2,5 x 3,5 m,
+# Wandhöhe 8 m, Turm 6 x 6 m bis 16 m. Platten an Seitenwänden 4 m lang, über Türen 5 m.
 # Zwei NW-Platten sind im Text doppelt belegt (G09 und G12); ihre Lage ist hier angenommen (siehe Quellen-Notiz).
 PAV = {
     "SW": [("G01", "Rama_Marica", "N", None), ("G02", "Krishna_Govardhana", "N", "E"), ("G03", "Milchozean", "N", "W"),
@@ -386,7 +392,7 @@ PAV = {
            ("G10", "Unbestimmt", "S", "E"), ("G11", "Rama_Kabandha", "S", None), ("G12", "Sita_Svayamvara", "S", "W")],
 }
 DIRV = {"N": (0, 1), "S": (0, -1), "E": (1, 0), "W": (-1, 0)}
-PW, PL, PT, PH = 4.0, 10.0, 1.0, 8.0          # halbe Armbreite, Armlänge ab Mitte, Wanddicke, Wandhöhe
+PW, PL, PT, PH = 5.0, 13.2, 1.0, 8.0          # halbe Armbreite, Armlänge ab Mitte, Wanddicke, Wandhöhe
 DOOR = 1.25
 def rbox(name, c, u0, u1, v0, v1, z0, z1, mat, arm):
     """Box in Arm-Koordinaten: u entlang des Arms (ab Mitte), v quer (positiv = links der Armrichtung)."""
@@ -398,7 +404,9 @@ def side_v(arm, wall):
     """Querlage v der Innenfläche einer Seitenwand (wall = Himmelsrichtung der Wand)."""
     dx, dy = DIRV[arm]; lx, ly = -dy, dx; wx, wy = DIRV[wall]
     return (PW - PT) if (lx * wx + ly * wy) > 0 else -(PW - PT)
-for pk, (px, py) in {"SW": (b2[0] + 4.3, b2[2] + 4.3), "NW": (b2[0] + 4.3, b2[3] - 4.3)}.items():
+PD = (GAL["nave0"] + GAL["nave1"]) / 2
+for pk, (px, py) in {"SW": (b2[0] + PD, b2[2] + PD), "NW": (b2[0] + PD, b2[3] - PD),
+                     "SE": (b2[1] - PD, b2[2] + PD), "NE": (b2[1] - PD, b2[3] - PD)}.items():
     c = (px, py)
     for arm in ("N", "S", "E", "W"):
         rbox(f"Eckpavillon_{pk}_{arm}_L", c, PW - PT, PL, PW - PT, PW, GROUND, GROUND + PH, gm, arm)
@@ -409,7 +417,7 @@ for pk, (px, py) in {"SW": (b2[0] + 4.3, b2[2] + 4.3), "NW": (b2[0] + 4.3, b2[3]
         rbox(f"Dach_Eckpavillon_{pk}_{arm}", c, PW - PT, PL, -PW, PW, GROUND + PH, GROUND + PH + 0.8, gm, arm)
     box(f"Dach_Eckpavillon_{pk}_Mitte", px - PW, px + PW, py - PW, py + PW, GROUND + PH, GROUND + PH + 0.8, gm)
     box(f"Eckpavillon_{pk}_Turm", px - 3, px + 3, py - 3, py + 3, GROUND + PH + 0.8, GROUND + 16, gm)
-    for nr, motiv, arm, wall in PAV[pk]:
+    for nr, motiv, arm, wall in PAV.get(pk, []):
         name = f"Relief_P{pk}_P_{motiv}_{nr}"
         if wall is None:      # über der Tür, Innenseite der Stirnwand
             rbox(name, c, PL - PT - 0.15, PL - PT, -2.5, 2.5, GROUND + 4.0, GROUND + 6.0, relief_m, arm)

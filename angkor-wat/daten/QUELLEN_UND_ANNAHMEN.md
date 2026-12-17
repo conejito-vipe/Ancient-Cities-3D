@@ -52,10 +52,9 @@
 Die Texturen liegen als 512-px-Dateien in `modell/tex/`. Das Skript `prepare_textures.py` lädt die Originale neu und speichert den Zwischenstand unter `daten/texturen/_cache/` (nicht im Repo).
 
 ## Stufe D: Innenräume (seit 17.12.2026 nach Glaize 1944, Rest Annahme)
-- Galerie (Querschnitt, von außen nach innen): Seitenschiff mit Säulen 0,7 m (ANNAHME 2 m breit, 4 m hoch), Hauptsäulen 0,9 m alle 3 m (ANNAHME), Gang 2,45 m (Glaize), Reliefwand 2 m stark (ANNAHME), Wandhöhe 9 m (ANNAHME; die Datei nennt 14 m Galeriehöhe, das passt nicht zu einem 2,45 m breiten Gang). Durchgang 4 m an der Achse jeder Seite.
+- Galerie (Querschnitt, von außen nach innen): Gesamttiefe 9 m (Plan EFEO 1929, gemessen 8,4–9,7 m). Darin: Seitenschiff mit Säulen 0,7 m (ANNAHME 2,5 m breit, 4 m hoch), Hauptsäulen 0,9 m alle 3 m (ANNAHME), Gang 2,45 m (Glaize), Reliefwand 3 m stark (ANNAHME, Rest der 9 m), Wandhöhe 9 m (ANNAHME; die Datei nennt 14 m Galeriehöhe, das passt nicht zu einem 2,45 m breiten Gang). Durchgang 4 m an der Achse jeder Seite.
 - Reliefs: 2 m hoch (Glaize), Unterkante 1 m über dem Boden (ANNAHME), auf der Gangseite der Reliefwand.
-- Eckpavillons SW und NW: kreuzförmig (Glaize); Maße ANNAHME (Arme 8 m breit, 10 m ab Mitte, Wände 1 m, Höhe 8 m, Türen 2,5 x 3,5 m, Turm bis 16 m). Platten nach Glaize-Lage; Höhe 4–6 m ANNAHME.
-- An den Westecken stehen die Pavillons, an den Ostecken bleiben die Ecktürme (14 m, ANNAHME).
+- Eckpavillons an allen vier Ecken (Plan EFEO 1929), kreuzförmig (Glaize). Arme rund 10 m breit und rund 8,4 m über die Galerie-Außenkante hinaus (Plan, gemessen). ANNAHME: Wände 1 m, Höhe 8 m, Türen 2,5 x 3,5 m, Turm bis 16 m. Reliefplatten nur in SW und NW, Lage nach Glaize; Höhe 4–6 m ANNAHME.
 - Zelle im Hauptgeschoss: lichte Weite 5 m (Glaize: höchstens 5 m), Außenmaß 24 m wie bisher, daher Wände 9,5 m (ANNAHME). Tür 2,5 x 3,5 m im Westen (ANNAHME). Decke `Decke_Zelle` im Viewer ausblendbar.
 
 ## Korrektur
@@ -105,6 +104,19 @@ Quelle: Maurice Glaize, *Les monuments du groupe d'Angkor* (1944), englische Onl
   - SW: 1 über Nordtür (Rama tötet Marica); 2 Nordarm, Ostwand (Govardhana); 3 Nordarm, Westwand (Milchozean); 4 Westarm, Nordwand (Ravana als Chamäleon); 5 über Westtür (Krishna mit dem Mörser); 6 Westarm, Südwand (Ravana schüttelt den Kailasa); 7 Südarm, Westwand (Shiva und Kama); 8 über Südtür (Pralamba, Feuer); 9 Südarm, Ostwand (Valin und Sugriva); 10 Ostarm, Südwand (nicht bestimmt); 11 über Osttür (Opfer für Indra); 12 Ostarm, Nordwand (Wasserfest Dvaravati).
   - NW: 1 über Osttür (Rama und Sugriva); 2 Ostarm, Nordwand (Vishnu auf Ananta); 3 Ostarm, Südwand (Maniparvata); 4 Nordarm, Ostwand (Gespräch im Palast); 5 über Nordtür (Viradha); 6 Nordarm, Westwand (Feuerprobe Sitas); 7 Westarm, Nordwand (Pushpaka); 8 über Westtür (Vibhishana); 9 „Ostarm, Südwand“ laut Text (Sita und Hanuman; doppelt belegt, wohl Westarm); 10 Südarm, Ostwand (nicht bestimmt); 11 über Südtür (Kabandha); 12 „Südarm, Ostwand“ laut Text (Svayamvara; doppelt belegt, wohl Westwand).
 - Widerspruch Panellängen geklärt: Die 49 m der WMF-Seite gelten nur für das Milchozean-Relief (Glaize: fast 50 m). Die Summe von rund 520 m bei Roveda passt zu Glaize (über 1.000 m² bei 2 m Höhe).
+
+### Plan der EFEO 1929 (Messung)
+- Quelle: *Le temple d'Angkor Vat*, Mémoires archéologiques EFEO II, Paris: G. van Oest 1929, Tafel B „Plan du temple d'Angkor Vat“; Scan der NYPL Digital Collections (https://digitalcollections.nypl.org/items/510d47d9-a889-a3d9-e040-e00a18064a99), vom Nutzer bereitgestellt (490 x 760 px). Rechtsstatus nicht geprüft; der Plan liegt deshalb nicht im Repo, nur die gemessenen Werte.
+- Maßstab aus Glaize (187 x 215 m): 289 x 335 px, also rund 0,645 m/px; Seitenverhältnis passt (1,159 gegen 1,150). Messgenauigkeit etwa ±1 px = ±0,65 m.
+- Galerieband (3. Umfassung): 13–15 px = 8,4–9,7 m tief. → Modell: 9 m.
+- Eckpavillons: an allen vier Ecken; Armbreite etwa 16 px = 10 m; Vorsprung über die Galerie-Außenkante etwa 13 px = 8,4 m. → Modell übernommen.
+
+### Szenenfotos (eingebaut 17.12.2026)
+Vom Nutzer angehängt, Lizenzen auf den Commons-Seiten geprüft; Liste und Zuordnung: `daten/relief_foto/LIZENZEN.md`. Texturen: `skripte/prepare_relief_textures.py` (512 px).
+- Devas gegen Asuras: Foto „Agni on a Rhinoceros 0914“ (Gunther). ANNAHME: Agni auf dem Nashorn gehört zu den Göttern dieses Paneels; die Datei nennt das Paneel nicht.
+- Krishna gegen Bana: kein eigenes Foto, allgemeines Relieffoto.
+- „Angkor Wat.- Battle of Devas and Asuras (4)“ (Leclercq) nicht verwendet: Das Bild zeigt Blockmauerwerk und Stil der Bayon-Reliefs; der Dateiname ist zweifelhaft.
+- Eckturm-Foto „Awatcornertower01“: zeigt einen Turm der oberen Terrasse, nicht der Umfassung; nicht verwendet.
 
 ### Pläne
 - Commons, „Angkor Wat map(cs).svg“ (Podzemnik nach Markalexander100), CC BY-SA 3.0 / GFDL: schematischer Plan.
