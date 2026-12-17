@@ -433,6 +433,9 @@ def build_processional_reliefs():
     pts = [PROC_START] + PROC_MID + [PROC_END]
     walls = bmesh.new()
     figs = bmesh.new()
+    cornice = bmesh.new()    # Kranzleiste oben, rote Pigmentlinie
+    pilast = bmesh.new()     # Pilaster (Wandvorlagen) im Rhythmus von 14 m
+    rosett = bmesh.new()     # Rosettenreihe über jedem Relief
     rnd_idx = 0
     for k in range(len(pts) - 1):
         p = np.array(pts[k], float); q = np.array(pts[k + 1], float)
@@ -444,6 +447,14 @@ def build_processional_reliefs():
             mid = (p + q) / 2 + off
             z_base = hz(mid[0], mid[1]) - 0.5
             add_prism(walls, rect_pts(mid[0], mid[1], L, WALL_T, az), z_base, WALL_H)
+            add_prism(cornice, rect_pts(mid[0], mid[1], L, WALL_T + 0.5, az), z_base + WALL_H - 0.5, 0.5)
+            inner = -side * nrm
+            s_p = 7.0
+            while s_p < L - 3.0:
+                c = p + dn * s_p + off + inner * (WALL_T / 2 + 0.5)
+                zc = hz(c[0], c[1]) - 0.5
+                add_prism(pilast, rect_pts(c[0], c[1], 2.2, 1.0, az), zc, WALL_H - 0.6)
+                s_p += 14.0
             # Innenseite zeigt zur Straße: -side * nrm
             inner = -side * nrm
             s_pos = FIG_STEP / 2
@@ -454,9 +465,18 @@ def build_processional_reliefs():
                 zb = hz(c[0], c[1]) - 0.5
                 face = c + inner * (WALL_T / 2 - 0.02)   # Innenfläche der Mauer
                 add_fig(figs, fig, np.array([face[0], face[1], 0.0]), dn, inner, zb + 0.6, FIG_HEIGHT / 2.0, 0.15)
+                for band in (0.0, 1.0):
+                    for t in (-1.2, 0.0, 1.2):
+                        q = face + dn * t + inner * 0.12
+                        zr = zb + WALL_H - 2.2 - band * 1.0
+                        pos = Matrix.Translation((q[0], q[1], zr)) @ rot_to(inner)
+                        bmesh.ops.create_cone(rosett, cap_ends=True, segments=8, radius1=0.3, radius2=0.3, depth=0.12, matrix=pos)
                 s_pos += FIG_STEP
     mesh_obj("Prozessionsmauer", walls, MATS["MAT_GLAZED_BRICK_BABYLON"])
     mesh_obj("Prozessionsreliefs", figs, MATS["RELIEF_LOEWE"])
+    mesh_obj("Prozessionskranz", cornice, MATS["PIGMENT_ROT"])
+    mesh_obj("Prozessionspilaster", pilast, MATS["MAT_GLAZED_BRICK_BABYLON"])
+    mesh_obj("Prozessionsrosetten", rosett, MATS["RELIEF_GOLD"])
 
 
 # ------------------------------------------------------------------ Licht und Kameras

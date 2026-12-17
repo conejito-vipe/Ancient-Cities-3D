@@ -49,3 +49,5 @@ Glasurreliefs am Ischtar-Tor, Torbogen, Innenräume, Hofgliederung, Rampe am Ete
 - Kamera-Ansichten "Prozession" und "Prozession oben" sind Viewer- und Renderansichten, keine Quelle.
 
 - Stadtmauer-Lage (Stufe B/C): Nordseite des Rings läuft durch das Ischtar-Tor. Begründung: Das Tor ist ein Durchgang in der Stadtmauer, die Prozessionsstraße führt hindurch. Ring-Mitte (-250 / 65) ist eine Annahme. Wandstücke im Torbereich (±23 m) entfallen.
+- Detailpass Prozessionsmauer: Kranzleiste (rote Pigmentlinie), Pilaster alle 14 m (2,2 × 1,0 m), zwei Rosettenreihen über jedem Relief. Alle Maße und Muster sind Annahmen (typologisch, keine Vermessung).
+- Reliefbilder aus Fotos: geprüft, aber nicht eingebaut. Die Berliner Relieffotos sind urheberrechtlich geschützt (bpk / Staatliche Museen zu Berlin). Ein Commons-Foto (AO 21118) hat keine verifizierte Lizenz. Solange keine freie Lizenz belegt ist, bleiben die Reliefs schematisch.

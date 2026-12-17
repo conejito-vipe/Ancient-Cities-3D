@@ -74,10 +74,6 @@
    "Das Ischtar-Tor wurde vor die Südburg verschoben (x -310, y 615), damit es sichtbar ist; die Datensatz-Koordinaten (-347, 699) liegen im Umriss der Südburg."
   ],
   [
-   "Processional reliefs are schematic silhouettes of lion, bull and mušḫuššu, not reproductions. Wall height (9 m) and placement along the road are assumptions.",
-   "Die Prozessionsreliefs sind schematische Silhouetten von Löwe, Stier und Mušḫuššu, keine Nachbildungen. Mauerhöhe (9 m) und Lage an der Straße sind Annahmen."
-  ],
-  [
    "Palms and poplars are procedural placeholders; glazed reliefs are rosette and band patterns, not animal figures.",
    "Palmen und Pappeln sind prozedurale Platzhalter; die Glasurreliefs zeigen Rosetten- und Bandmuster."
   ],
@@ -88,6 +84,10 @@
   [
    "Sources and assumptions are logged in babylon/daten/QUELLEN_UND_ANNAHMEN.md (wall position, processional reliefs, DEM).",
    "Quellen und Annahmen stehen in babylon/daten/QUELLEN_UND_ANNAHMEN.md (Stadtmauer-Lage, Prozessionsreliefs, DEM)."
+  ],
+  [
+   "Processional way walls have a red cornice line, pilasters every 14 m and rosette rows above each relief. Reliefs stay schematic silhouettes; photo textures of the Berlin reliefs are not used (copyright not cleared).",
+   "Die Prozessionsmauern haben eine rote Kranzleiste, Pilaster alle 14 m und Rosettenreihen über jedem Relief. Die Reliefs bleiben schematische Silhouetten; Fotos der Berliner Reliefs werden nicht verwendet (Urheberrecht nicht geklärt)."
   ]
  ],
  "banner": [
