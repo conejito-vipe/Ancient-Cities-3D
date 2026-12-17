@@ -1,0 +1,719 @@
+{
+  "meta": {
+    "title": "Machu Picchu (Inka-Zitadelle / Llaqta, ca. 1450–1530 n. Chr.) – 3D-Stadtmodell & Gesamtdatensatz (Ephesos-Standard)",
+    "epoch_focus": "Inka-Zitadelle / Llaqta, ca. 1450–1530 n. Chr.",
+    "generated_date": "2026-12-05",
+    "description": "Vollständiger 3D-Datensatz für Machu Picchu im Aufbau-Standard des Ephesos-Pakets (inkl. Fresken/Wandfassungen, Bauart, Mosaiken, Baustoffen, Gelände-Details, 10m-DEM-Metadaten, Praxis-Notizen und Prio-1–5-Quellen)."
+  },
+  "ephesus_3d_master": {
+    "project": "Machu Picchu 3D-Stadtmodell Vollkompendium v3 (Bauwerke, Innen-/Detailmaße, Straßenachsen, PBR-Materialien, Licht & Kameras)",
+    "coordinate_system": {
+      "geographic": "WGS84 (EPSG:4326)",
+      "local_metric_origin": {
+        "name": "Hauptplatz (Hanan / Hurin Plaza) & Intihuatana-Sektor",
+        "lat": -13.1631,
+        "lon": -72.545,
+        "elevation_m": 2430.0,
+        "x_axis": "Ost (+X) / West (-X) in Metern",
+        "y_axis": "Nord (+Y) / Süd (-Y) in Metern",
+        "z_axis": "Höhe über Meeresspiegel (m ü. NN)"
+      }
+    },
+    "terrain_peaks": [
+      {
+        "name": "Huayna Picchu (Wayna Pikchu, Nordgipfel)",
+        "lat": -13.1583,
+        "lon": -72.5468,
+        "peak_elevation_m": 2693.0,
+        "local_x_m": -195.11,
+        "local_y_m": 532.8
+      },
+      {
+        "name": "Intihuatana-Hügel (Heiliger Bezirk)",
+        "lat": -13.1628,
+        "lon": -72.5453,
+        "peak_elevation_m": 2445.0,
+        "local_x_m": -32.52,
+        "local_y_m": 33.3
+      },
+      {
+        "name": "Machu Picchu Montaña (Südgipfel)",
+        "lat": -13.1705,
+        "lon": -72.5472,
+        "peak_elevation_m": 3082.0,
+        "local_x_m": -238.47,
+        "local_y_m": -821.4
+      },
+      {
+        "name": "Urubamba-Flusstal (Vilcanota, tief eingeschnitten)",
+        "lat": -13.155,
+        "lon": -72.5435,
+        "peak_elevation_m": 2020.0,
+        "local_x_m": 162.59,
+        "local_y_m": 899.1
+      }
+    ],
+    "structures": [
+      {
+        "id": "MP_01",
+        "name": "Intihuatana-Heiligtum & Heiliger Platz",
+        "zone": "Hanan (Oberer Sektor)",
+        "category": "Zeremonialanlage / Steinmonolith",
+        "lat": -13.1628,
+        "lon": -72.5453,
+        "elevation_m": 2445.0,
+        "length_m": 28.0,
+        "width_m": 22.0,
+        "height_m": 6.5,
+        "azimuth_deg": 25,
+        "material_primary": "MAT_GRANITE_ASHLAR_INCA",
+        "material_accent": "MAT_GRANITE_RUBBLE_MORTAR",
+        "architectural_order": "Inka-Steinbearbeitung (fein geschliffener Granit auf Terrassenstufen)",
+        "shape": "Abgestufte Fels- und Mauerterrasse mit zentralem rituellen Granit-Monolithen (Intihuatana)",
+        "details": "Präzise Ausrichtung zu Sonnenständen und umgebenden Berggipfeln.",
+        "local_x_m": -32.52,
+        "local_y_m": 33.3
+      },
+      {
+        "id": "MP_02",
+        "name": "Sonnentempel (Torreón)",
+        "zone": "Hanan / Westlicher Felsvorsprung",
+        "category": "Sakralbau / Turm",
+        "lat": -13.1634,
+        "lon": -72.5458,
+        "elevation_m": 2436.0,
+        "length_m": 10.5,
+        "width_m": 7.2,
+        "height_m": 6.2,
+        "azimuth_deg": 45,
+        "material_primary": "MAT_GRANITE_ASHLAR_INCA",
+        "material_accent": "MAT_GRANITE_RUBBLE_MORTAR",
+        "architectural_order": "Inka-Quaderbau (gekrümmte Polygonal-/Quaderwand über natürlichem Felsblock)",
+        "shape": "Halbkreisförmiger/gebogener Turmgrundriss auf einem Felsmassiv; darunter das Königsgrab (Royal Tomb)",
+        "details": "Trapezförmige Fenster und Nischen; mörtellose Passfugen.",
+        "local_x_m": -86.72,
+        "local_y_m": -33.3
+      },
+      {
+        "id": "MP_03",
+        "name": "Tempel der Drei Fenster (Templo de las Tres Ventanas)",
+        "zone": "Heiliger Platz / Ostseite",
+        "category": "Sakralbau / Halle",
+        "lat": -13.1629,
+        "lon": -72.5449,
+        "elevation_m": 2438.0,
+        "length_m": 11.0,
+        "width_m": 4.8,
+        "height_m": 4.5,
+        "azimuth_deg": 270,
+        "material_primary": "MAT_GRANITE_ASHLAR_INCA",
+        "material_accent": "MAT_THATCH_GRASS_ROOF",
+        "architectural_order": "Inka-Steinbau mit großen Trapezöffnungen",
+        "shape": "Rechteckiger Hallenbau mit massiver Mauer, drei großen trapezförmigen Öffnungen zum Platz und steilem Satteldach aus Ichu-Gras",
+        "details": "Charakteristische Inka-Trapezform bei Türen, Nischen und Fenstern (erdbebensicher).",
+        "local_x_m": 10.84,
+        "local_y_m": 22.2
+      },
+      {
+        "id": "MP_04",
+        "name": "Agrarterrassen-System (Andenes)",
+        "zone": "Süd- und Westhänge der Zitadelle",
+        "category": "Terrassenbau / Landwirtschaft & Hangstabilisierung",
+        "lat": -13.1642,
+        "lon": -72.5452,
+        "elevation_m": 2410.0,
+        "length_m": 260.0,
+        "width_m": 140.0,
+        "height_m": 3.5,
+        "azimuth_deg": 15,
+        "material_primary": "MAT_GRANITE_RUBBLE_MORTAR",
+        "material_accent": "MAT_ANDEAN_TERRACE_GRASS",
+        "architectural_order": "Inka-Terrassenmauerwerk (leicht nach innen geneigte Trocken-/Stützmauern mit Drainage)",
+        "shape": "Zahlreiche gestaffelte Hangterrassen mit hervorstehenden Trittsteinen (Klettersteine) in den Mauern",
+        "details": "Drainageschichten aus Kies und Steinen verhindern Hangrutschungen bei Starkregen.",
+        "local_x_m": -21.68,
+        "local_y_m": -122.1
+      },
+      {
+        "id": "MP_05",
+        "name": "Wohn- & Handwerkerviertel (Kancha-Ensembles)",
+        "zone": "Hurin & Wohnsektoren",
+        "category": "Wohnbebauung / Kancha",
+        "lat": -13.1636,
+        "lon": -72.5446,
+        "elevation_m": 2425.0,
+        "length_m": 130.0,
+        "width_m": 95.0,
+        "height_m": 4.2,
+        "azimuth_deg": 10,
+        "material_primary": "MAT_GRANITE_RUBBLE_MORTAR",
+        "material_accent": "MAT_THATCH_GRASS_ROOF",
+        "architectural_order": "Inka-Kancha-Gehöfte mit Giebel- und Walmdächern aus Gras/Stroh",
+        "shape": "Gruppen eingeschossiger rechteckiger Räume (oft mit Giebelwänden aus Stein) um gemeinsame Innenhöfe",
+        "details": "Giebeldreiecke aus Mauerwerk tragen Holzsparren und dicke Grasdächer.",
+        "local_x_m": 43.36,
+        "local_y_m": -55.5
+      },
+      {
+        "id": "MP_06",
+        "name": "Brunnenkaskade (16 rituelle Quellen & Wasserkanal)",
+        "zone": "Entlang des Westhangs zwischen Hanan und Hurin",
+        "category": "Wasserbau / Kultquellen",
+        "lat": -13.1632,
+        "lon": -72.5455,
+        "elevation_m": 2432.0,
+        "length_m": 85.0,
+        "width_m": 12.0,
+        "height_m": 3.0,
+        "azimuth_deg": 180,
+        "material_primary": "MAT_GRANITE_ASHLAR_INCA",
+        "material_accent": "MAT_GRANITE_RUBBLE_MORTAR",
+        "architectural_order": "Inka-Wasserbau mit geschliffenen Steinbecken und Ausgüssen",
+        "shape": "Gestufte Reihe von 16 steinernen Brunnenkammern mit Wasserrinnen entlang des abfallenden Hangs",
+        "details": "Gespeist durch einen ca. 749 m langen Hangkanal von der Quelle am Machu Picchu Montaña.",
+        "local_x_m": -54.2,
+        "local_y_m": -11.1
+      },
+      {
+        "id": "MP_07",
+        "name": "Tempel des Kondors & Südöstlicher Sektor",
+        "zone": "Südöstlicher Hang unterhalb des Hauptplatzes",
+        "category": "Zeremonial- & Felsbau",
+        "lat": -13.1638,
+        "lon": -72.5444,
+        "elevation_m": 2418.0,
+        "length_m": 34.0,
+        "width_m": 24.0,
+        "height_m": 5.5,
+        "azimuth_deg": 320,
+        "material_primary": "MAT_GRANITE_ASHLAR_INCA",
+        "material_accent": "MAT_GRANITE_RUBBLE_MORTAR",
+        "architectural_order": "Inka-Fels- & Quaderbau",
+        "shape": "Kombination aus bearbeitetem Naturfels (Kondor-Flügel/Kopf) und angrenzenden Steinräumen/Kammern",
+        "details": "Typisches Zusammenspiel von anstehendem Granitfels und geschichtetem Mauerwerk.",
+        "local_x_m": 65.04,
+        "local_y_m": -77.7
+      }
+    ],
+    "detailed_substructures": {
+      "MP_01": {
+        "building": "Intihuatana-Heiligtum",
+        "terrace_dimensions_m": [
+          28.0,
+          22.0
+        ],
+        "modeling_notes": "Gestufte Steinplattformen und bearbeitete Felsflächen mit dem zentralen Monolithen."
+      },
+      "MP_02": {
+        "building": "Sonnentempel (Torreón)",
+        "dimensions_m": [
+          10.5,
+          7.2
+        ],
+        "modeling_notes": "Gebogene Quaderwand auf unregelmäßigem Naturfels; darunter Kammer/Grab mit feinem Mauerwerk."
+      },
+      "MP_03": {
+        "building": "Tempel der Drei Fenster",
+        "hall_dimensions_m": [
+          11.0,
+          4.8
+        ],
+        "window_count": 3,
+        "trapezoidal_taper": true,
+        "modeling_notes": "Massive Granitmauer mit drei großen trapezförmigen Öffnungen und hohem Gras-Satteldach."
+      }
+    },
+    "road_axes": [
+      {
+        "id": "ROAD_INCA_CENTRAL_PATH_MP",
+        "name": "Zentraler Stufen- & Platzweg (Hurin -> Hauptplatz -> Intihuatana)",
+        "width_m": 2.4,
+        "material": "MAT_GRANITE_ASHLAR_INCA",
+        "waypoints_wgs84": [
+          [
+            -13.164,
+            -72.5448,
+            2418.0
+          ],
+          [
+            -13.1633,
+            -72.5451,
+            2430.0
+          ],
+          [
+            -13.1628,
+            -72.5453,
+            2445.0
+          ]
+        ],
+        "waypoints_local": [
+          {
+            "x": 21.68,
+            "y": -99.9,
+            "z": 2418.0,
+            "lat": -13.164,
+            "lon": -72.5448
+          },
+          {
+            "x": -10.84,
+            "y": -22.2,
+            "z": 2430.0,
+            "lat": -13.1633,
+            "lon": -72.5451
+          },
+          {
+            "x": -32.52,
+            "y": 33.3,
+            "z": 2445.0,
+            "lat": -13.1628,
+            "lon": -72.5453
+          }
+        ]
+      },
+      {
+        "id": "ROAD_INCA_TERRACE_STAIRS_MP",
+        "name": "Terrassen- & Hangtreppen (Sektor-Verbindungen)",
+        "width_m": 1.8,
+        "material": "MAT_GRANITE_ASHLAR_INCA",
+        "waypoints_wgs84": [
+          [
+            -13.1645,
+            -72.5453,
+            2402.0
+          ],
+          [
+            -13.1638,
+            -72.5452,
+            2416.0
+          ],
+          [
+            -13.1633,
+            -72.5451,
+            2430.0
+          ]
+        ],
+        "waypoints_local": [
+          {
+            "x": -32.52,
+            "y": -155.4,
+            "z": 2402.0,
+            "lat": -13.1645,
+            "lon": -72.5453
+          },
+          {
+            "x": -21.68,
+            "y": -77.7,
+            "z": 2416.0,
+            "lat": -13.1638,
+            "lon": -72.5452
+          },
+          {
+            "x": -10.84,
+            "y": -22.2,
+            "z": 2430.0,
+            "lat": -13.1633,
+            "lon": -72.5451
+          }
+        ]
+      }
+    ],
+    "pbr_materials": [
+      {
+        "id": "MAT_GRANITE_ASHLAR_INCA",
+        "name": "Fein bearbeiteter Inka-Granit (Quader / Monolith)",
+        "usage": "Sonnentempel, Tempel der Drei Fenster, Intihuatana, Portale",
+        "base_color_hex": "#8B8A84",
+        "base_color_rgb": [
+          0.545,
+          0.541,
+          0.518
+        ],
+        "roughness": 0.48,
+        "metallic": 0.0,
+        "normal_notes": "Hell- bis mittelgrauer Granit mit Quarz-, Feldspat- und Biotit-Körnung sowie feinen Passfugen.",
+        "subsurface_weight": 0.0
+      },
+      {
+        "id": "MAT_GRANITE_RUBBLE_MORTAR",
+        "name": "Inka-Bruchstein-/Terrassenmauerwerk",
+        "usage": "Agrarterrassen, Kancha-Wände, Stützmauern",
+        "base_color_hex": "#76736B",
+        "base_color_rgb": [
+          0.463,
+          0.451,
+          0.42
+        ],
+        "roughness": 0.78,
+        "metallic": 0.0,
+        "normal_notes": "Geschichtete Granitsteine mit leichtem Bewuchs und Moos/Flechten in feuchten Hanglagen.",
+        "subsurface_weight": 0.0
+      },
+      {
+        "id": "MAT_THATCH_GRASS_ROOF",
+        "name": "Dichtes Gras-/Strohdach (Ichu / Hochlandgras)",
+        "usage": "Steile Satteldächer über Kancha-Bauten und Tempeln",
+        "base_color_hex": "#A88B52",
+        "base_color_rgb": [
+          0.659,
+          0.545,
+          0.322
+        ],
+        "roughness": 0.88,
+        "metallic": 0.0,
+        "normal_notes": "Faserige, geschichtete Dachdeckung in Stroh-/Goldbraun mit dunklerer Verwitterung.",
+        "subsurface_weight": 0.0
+      },
+      {
+        "id": "MAT_ANDEAN_TERRACE_GRASS",
+        "name": "Andines Terrassengrün & Nebelwald-Flora",
+        "usage": "Agrarterrassen und steile Berghänge",
+        "base_color_hex": "#4E6B38",
+        "base_color_rgb": [
+          0.306,
+          0.42,
+          0.22
+        ],
+        "roughness": 0.84,
+        "metallic": 0.0,
+        "normal_notes": "Frisches Berggrün auf den Terrassen, dichtere Gehölze und Sträucher an den steilen Flanken.",
+        "subsurface_weight": 0.0
+      },
+      {
+        "id": "MAT_GRANITE_BEDROCK_MP",
+        "name": "Anstehender Anden-Granitfels & Hangschutt",
+        "usage": "Bergrücken, Huayna Picchu, Machu Picchu Montaña, Felskerne",
+        "base_color_hex": "#696A64",
+        "base_color_rgb": [
+          0.412,
+          0.416,
+          0.392
+        ],
+        "roughness": 0.86,
+        "metallic": 0.0,
+        "subsurface_weight": 0.0,
+        "normal_notes": "Rauer Gebirgsgranit mit Spalten, Moos- und Flechtenansätzen in feuchten Lagen."
+      }
+    ],
+    "lighting_presets": [
+      {
+        "id": "LIGHT_MP_MORNING_MIST",
+        "name": "Morgendliche Andensonne mit Nebelschleier",
+        "time_of_day": "07:30 Uhr (Trockenzeit, ca. 13,16° S)",
+        "sun_elevation_deg": 22.0,
+        "sun_azimuth_deg": 75.0,
+        "color_temp_kelvin": 4800,
+        "sun_intensity_blender": 4.2,
+        "best_for": "Intihuatana, Sonnentempel, Huayna Picchu im Hintergrund"
+      },
+      {
+        "id": "LIGHT_MP_CLEAR_AFTERNOON",
+        "name": "Klares Hochlandlicht am Nachmittag",
+        "time_of_day": "14:30 Uhr",
+        "sun_elevation_deg": 56.0,
+        "sun_azimuth_deg": 315.0,
+        "color_temp_kelvin": 5500,
+        "sun_intensity_blender": 5.2,
+        "best_for": "Agrarterrassen, Kancha-Sektoren, Gesamtgelände"
+      },
+      {
+        "id": "LIGHT_MP_GOLDEN_RIDGE",
+        "name": "Abendlicht über den Andengipfeln",
+        "time_of_day": "17:15 Uhr",
+        "sun_elevation_deg": 18.0,
+        "sun_azimuth_deg": 285.0,
+        "color_temp_kelvin": 4100,
+        "sun_intensity_blender": 4.0,
+        "best_for": "Gratlinien, Terrassenkanten, Urubamba-Schlucht"
+      }
+    ],
+    "camera_presets": [
+      {
+        "id": "CAM_MP_01_CLASSIC_RIDGE_VIEW",
+        "name": "Kamera 01 – Klassischer Blick von den oberen Terrassen mit Huayna Picchu",
+        "location_local": [
+          -35.0,
+          -140.0,
+          2475.0
+        ],
+        "target_local": [
+          -25.0,
+          180.0,
+          2450.0
+        ],
+        "lens_mm": 28.0,
+        "description": "Blick über Terrassen und Zitadelle auf den markanten Gipfel des Huayna Picchu."
+      },
+      {
+        "id": "CAM_MP_02_INTIHUATANA_PLAZA",
+        "name": "Kamera 02 – Hauptplatz & Heiliger Bezirk",
+        "location_local": [
+          25.0,
+          -35.0,
+          2442.0
+        ],
+        "target_local": [
+          -32.0,
+          33.0,
+          2446.0
+        ],
+        "lens_mm": 32.0,
+        "description": "Blick vom Hauptplatz Richtung Intihuatana-Hügel und Tempel der Drei Fenster."
+      }
+    ],
+    "architectural_proportions": {
+      "column_orders": [
+        {
+          "order": "Inka-Steinarchitektur (trapezförmige Öffnungen & Giebelwände)",
+          "height_to_lower_diameter_ratio": "nicht an Säulenordnungen gebunden",
+          "flutes": 0,
+          "locations_in_machu_picchu": "Tempel der Drei Fenster, Sonnentempel, Kancha-Hallen",
+          "entablature_height_ratio": "ca. 1/4 bis 1/3 der Säulenhöhe (bzw. bauartabhängig)"
+        }
+      ],
+      "street_furniture_props": [
+        {
+          "prop": "Kletter-/Trittsteine in Terrassenmauern",
+          "dimensions_m": "ca. 0,35–0,50 m hervorstehend",
+          "placement": "Agrarterrassen"
+        },
+        {
+          "prop": "Wasserkanäle & rituelle Becken",
+          "dimensions_m": "variabel",
+          "placement": "Entlang der Hangstufen und Wohnsektoren"
+        },
+        {
+          "prop": "Monolithische Tür- & Nischenstürze (Trapezform)",
+          "dimensions_m": "Länge ca. 1,4–2,4 m, leicht trapezförmig",
+          "placement": "Tempel, Kancha-Portale, Zeremonialräume"
+        }
+      ]
+    },
+    "frescoes_and_wall_paintings": {
+      "overview": "In der Inka-Architektur dominieren sichtbares, hochpräzise geschliffenes Granitmauerwerk bei Sakralbauten sowie verputzte und farbig gefasste Lehm-Stein-Wände bei Wohn- und Repräsentationsbauten.",
+      "styles_and_techniques": [
+        {
+          "id": "MP_WALL_01",
+          "name": "Farbiger Lehmputz (Enlucido de Barro) & Mineralpigmente auf Kancha-Wänden",
+          "technique": "Mehrere Schichten aus gesiebtem Ton, feinem Sand und Ichu-Grasfasern auf Bruchsteinwänden, geglättet und mit Erdpigmenten bemalt",
+          "pigments": [
+            {
+              "name": "Roter Ocker / Eisenoxid (Puka)",
+              "hex": "#8B3A2B"
+            },
+            {
+              "name": "Gelber Ocker (Q'illu)",
+              "hex": "#C28E36"
+            },
+            {
+              "name": "Weißer Kaolin-Ton (Yuraq)",
+              "hex": "#E6E0D2"
+            },
+            {
+              "name": "Holzkohle-Schwarz (Yana)",
+              "hex": "#252422"
+            }
+          ],
+          "motifs": "Horizontale Farbbänder, abgesetzte Tür- und Nischenleibungen (Doppelgewände-Portale) und flächige warm-erdige Wandfassungen",
+          "locations": "Wohn- und Repräsentationsbauten (Kanchas) im Hurin- und Hanan-Sektor",
+          "blender_shader_notes": "Feinkörniger Lehmputz-Shader (Roughness 0.78–0.88) mit dezenter vertikaler Regenverwitterung unter dem Dachüberstand."
+        },
+        {
+          "id": "MP_WALL_02",
+          "name": "Architektonisches Stein-Relief & Felsintegration",
+          "technique": "Plastisches Herausarbeiten von Stufen, Sitzen, Kanälen und Schlangen-/Kondor-Formen direkt aus anstehendem Granitfels",
+          "motifs": "Intihuatana-Monolith, Tempel des Kondors, heilige Felsblöcke (Roca Sagrada)",
+          "locations": "Intihuatana-Hügel, Königsgrab unter dem Sonnentempel, Kondor-Sektor",
+          "blender_shader_notes": "Granit-PBR mit fein geschliffenen Kanten (niedrigere Roughness 0.42 an polierten Flächen) gegenüber rohem Naturfels (Roughness 0.85)."
+        }
+      ]
+    },
+    "mosaics": {
+      "overview": "Klassische Tesserae-Mosaike gab es in der Inka-Kultur nicht; funktionale und ästhetische Entsprechungen sind das polygonale Passfugen-Mauerwerk ('Stein-Mosaik') sowie geometrisch verlegte Kiesel- und Steinplattenböden.",
+      "types": [
+        {
+          "id": "MP_MOSAIC_01",
+          "name": "Polygonales Inka-Passfugenmauerwerk (Engastado / Poligonal)",
+          "tessera_size_mm": "Blöcke von 300 bis > 2.500 mm",
+          "materials": "Weiß-grauer Vilcabamba-Granit (mörtellos auf Passung geschliffen)",
+          "motifs": "Ineinandergreifende vielkantige Blöcke mit leicht kissenförmig gewölbter Ansichtsfläche und versenkten Fugen",
+          "locations": "Sonnentempel (Torreón), Haupttempel, Tempel der Drei Fenster, Heiliger Platz"
+        },
+        {
+          "id": "MP_MOSAIC_02",
+          "name": "Gepflasterte Zeremonialhöfe, Treppen & Wasserbecken-Böden",
+          "tessera_size_mm": "80–350 mm",
+          "materials": "Flache Granitplatten und Flusskiesel in verdichtetem Lehm-Kies-Bett",
+          "motifs": "Regelmäßige Stufenläufe, eingefasste Wasserrinnen (Pacchas) und Platzpflasterungen",
+          "locations": "Brunnenkaskade (16 rituelle Quellen), Hauptplatz, Zeremonialhöfe"
+        }
+      ]
+    },
+    "construction_methods_bauart": {
+      "overview": "Erdbebenresistenter Trocken- und Mörtelsteinbau mit geneigten Wänden, trapezförmigen Öffnungen und steilen Gras-Satteldächern.",
+      "techniques": [
+        {
+          "name": "Mörtelloses Feinquader- & Polygonalmauerwerk (Ashlar)",
+          "description": "Auf den Millimeter genau zugeschlagene und mit Sand/Wasser geschliffene Granitblöcke ohne Mörtel; Verzahnung der Steine verhindert Einstürze bei Erdbeben.",
+          "usage": "Sonnentempel, Tempel der Drei Fenster, Haupttempel, Königsresidenz"
+        },
+        {
+          "name": "Wandneigung (Böschung) & Trapez-Geometrie",
+          "description": "Außenwände neigen sich um ca. 3–5° nach innen; alle Türen, Fenster und Wandnischen verjüngen sich trapezförmig nach oben mit monolithischen Granit-Stürzen.",
+          "usage": "Gesamte Zitadelle (Schlüsselmerkmal für realistische 3D-Modellierung)"
+        },
+        {
+          "name": "Steiles Dachwerk aus Holz und Ichu-Gras",
+          "description": "Giebelwände aus Stein mit eingemauerten Ringsteinen (Watu-Steine / Augensteine) zur Verankerung von Rundholz-Sparren, gedeckt mit bis zu 40–60 cm dicken Bündeln aus Ichu-Hochlandgras.",
+          "usage": "Kancha-Hallen, Tempel der Drei Fenster, Wachhäuser"
+        },
+        {
+          "name": "Mehrstufiger Terrassen- & Drainageaufbau (Andenes)",
+          "description": "Leicht nach innen geneigte Stützmauern mit vorkragenden Trittsteinen; dahinter geschichteter Aufbau aus groben Steinen, Kies, Sand und fruchtbarem Mutterboden zur Ableitung von Starkregen.",
+          "usage": "Über 700 Agrar- und Strukturterrassen an den Steilhängen"
+        }
+      ]
+    },
+    "building_materials_baustoffe": [
+      {
+        "material": "Weiß-grauer Vilcabamba-Granit",
+        "origin": "Steinbrüche direkt auf dem Bergrücken von Machu Picchu",
+        "properties": "Sehr harter Biotit-Muskovit-Granit, spaltbar entlang natürlicher Klüfte",
+        "use": "Quader- und Polygonalmauern, Stürze, Treppen, Monolithe"
+      },
+      {
+        "material": "Bruchstein & Lehmmörtel (Pirca)",
+        "origin": "Lokaler Hangschutt & Andenlehm",
+        "properties": "Verbundmauerwerk aus unregelmäßigen Granitsteinen in zähem Tonmörtel",
+        "use": "Kancha-Wohnhäuser, Giebeldreiecke, Stützmauern"
+      },
+      {
+        "material": "Ichu-Hochlandgras (Stipa ichu)",
+        "origin": "Andine Puna-Hochflächen",
+        "properties": "Zähes, wasserabweisendes Büschelgras, isolierend",
+        "use": "Dicke Satteldach-Deckung"
+      },
+      {
+        "material": "Andines Hartholz (Chachacomo / Queñua / Erle)",
+        "origin": "Nebelwald- und Hochtalzonen",
+        "properties": "Dichtes, tragfähiges Rundholz",
+        "use": "Dachsparren, Pfetten, Türstürze in Nebengebäuden, Leitern"
+      },
+      {
+        "material": "Kies, Grobschotter & Andosol-Mutterboden",
+        "origin": "Urubamba-Tal & Hanglagen",
+        "properties": "Hohe Wasserdurchlässigkeit in den unteren Schichten, nährstoffreich oben",
+        "use": "Terrassenfüllung (Andenes) und Hangentwässerung"
+      }
+    ],
+    "terrain_and_landscape_details": {
+      "geomorphology": "Schmaler, steiler Granit-Bergsattel (ca. 2.430 m ü. NN) zwischen den markanten Gipfeln Huayna Picchu (2.693 m im Norden) und Machu Picchu Montaña (3.082 m im Süden), auf drei Seiten über 400 m tief eingerahmt von der hufeisenförmigen Schlucht des Río Urubamba (ca. 2.020 m ü. NN).",
+      "hydrology_and_drainage": "749 m langer Hang-Wasserkanal von einer natürlichen Bergquelle am Osthang von Machu Picchu Montaña, der eine Kaskade von 16 steinernen Brunnen (Pacchas) speist; über 130 unterirdische und offene Entwässerungskanäle.",
+      "vegetation_and_ground_cover": "Übergangszone von andinem Bergregenwald / Nebelwald (Ceja de Selva) mit Orchideen, Baumfarnen, Bromelien, Moosen und Flechten zu gepflegten Grasflächen auf den Terrassen.",
+      "heightmap_assets_note": "Zugehörige 10m-Höhendaten liegen als 'machu_picchu_3d_komplett_10m.asc' und 'machu_picchu_3d_komplett_10m_heightmap_16bit.png' vor."
+    }
+  },
+  "dem_10m_metadata": {
+    "description": "Synthetisches/approximiertes 10m-Geländemodell für Machu Picchu (Inka-Zitadelle / Llaqta, ca. 1450–1530 n. Chr.) (lokales Raster + 16-bit Heightmap)",
+    "note": "Kein externer Original-GeoTIFF-Download erfolgt; direkt als .asc und 16-bit .png in demselben Verzeichnis nutzbar.",
+    "grid_shape_ny_nx": [
+      181,
+      161
+    ],
+    "step_m": 10.0,
+    "x_range_m": [
+      -800.0,
+      800.0
+    ],
+    "y_range_m": [
+      -900.0,
+      900.0
+    ],
+    "elevation_range_m": [
+      2020.04,
+      3081.61
+    ],
+    "water_level_reference_m": 2020.0,
+    "blender_displacement_settings": {
+      "plane_size_x_m": 1600.0,
+      "plane_size_y_m": 1800.0,
+      "plane_center_xy_m": [
+        0.0,
+        0.0
+      ],
+      "displace_mid_level": 0.0,
+      "displace_strength_m": 1061.5700000000002,
+      "base_z_offset_m": 2020.04
+    }
+  },
+  "modeling_and_architecture_notes_markdown": "# Machu Picchu 3D-Stadtmodell – Alle Hinweise & Hilfestellungen (Gesamtnotizen v4-Standard)\n\n## 1. Umgebung, Topografie & Vegetation (Environment)\n* **Steilgrat & Urubamba-Schlucht:** Der Siedlungsrücken (`ca. 2.430 m ü. NN`) liegt zwischen Huayna Picchu (`2.693 m` im Norden) und Machu Picchu Montaña (`3.082 m` im Süden) und fällt auf mehreren Seiten steil zum Río Urubamba (`ca. 2.020 m`) ab. Steiles DEM sauber mit den Terrassenkanten abgleichen.\n* **Wasserführung & Brunnen:** Hangkanal (`ca. 749 m`) und Kaskade von 16 steinernen Brunnen (*Pacchas*) sowie Entwässerungskanäle in den Terrassen sind funktional und topografisch prägend.\n* **Andine Hochland- & Nebelwald-Vegetation:** Steile Hänge mit dichtem Bergregenwald-/Nebelwald-Bewuchs, Sträuchern, Moosen und Flechten versehen; Agrarterrassen mit gleichmäßigem Terrassengrün/Kulturflächen gestalten.\n\n## 2. Lichtstimmung & Sonnenstand (ca. 13,16° S)\n* **Morgensonne mit Nebel (`ca. 22°` Elevation, `75°` Azimut):** Betont Reliefs der Terrassen und Gipfel (`~4800 K`), optional mit leichtem Tal-/Nebelschleier im Urubamba-Einschnitt.\n* **Klares Hochlandlicht (`ca. 56°` Elevation, `315°` Azimut):** Hoher Kontrast und klare Sicht auf Terrassen, Kanchas und Bergrücken (`~5500 K`).\n\n## 3. Bauart, Baustoffe, Wandfassungen & Stein-Mosaike\n* **Bauart:** Mörtelloses Feinquader- und Polygonalmauerwerk (*Ashlar* / *Poligonal*), nach innen geneigte Wände (`ca. 3–5°`), trapezförmige Türen/Fenster/Nischen, Giebelwände mit Ringsteinen (*Watu*) sowie steile Satteldächer aus *Ichu*-Gras.\n* **Baustoffe:** Weiß-grauer Vilcabamba-Granit, Bruchstein mit Lehmmörtel (*Pirca*), *Ichu*-Hochlandgras, andines Hartholz sowie Kies-/Schotter-/Mutterboden-Schichten in den *Andenes*.\n* **Wandfassungen & Stein-Mosaike:** Farbiger Lehmputz (*Enlucido de Barro* mit Ocker-, Kaolin- und Kohlepigmenten) an Kanchas, plastische Felsbearbeitung (Intihuatana, Kondor-Sektor) sowie polygonales Passfugenmauerwerk und gepflasterte Höfe/Brunnenrinnen.\n\n## 4. Praxis-Tipps für den 3D-Aufbau\n* **Trapez-Geometrie konsequent anwenden:** Öffnungen und Nischen oben schmaler modellieren als unten.\n* **Terrassen gestaffelt aufbauen:** Stützmauern und ebene Terrassenflächen als gestufte Stufenfolge entlang der Hangneigung ausführen.\n",
+  "source_research_prio_1_to_5": {
+    "PRIO_1_GELAENDE_DEM_UND_KUESTENLINIE": [
+      {
+        "gegenstand": "Hochrelief & Topografie Machu Picchu",
+        "fund": "OpenTopography (SRTM / Copernicus / ALOS-Referenzportal)",
+        "direktlink": "https://portal.opentopography.org/",
+        "dateiformat": "Web-Portal / Rasterdaten",
+        "aufloesung_massstab": "Regional / Hochlandtopografie (kein direkter GeoTIFF-Link in dieser Umgebung)",
+        "lizenz": "unbestätigt (Datensatz-Lizenz im Portal prüfen)",
+        "verlaesslichkeit": "mittel – Bekanntes Geodaten-Portal, ersetzt aber keinen direkten geprüften GeoTIFF-Download."
+      }
+    ],
+    "PRIO_2_PLAENE_UND_MASSE_DER_HAUPTBAUTEN": [
+      {
+        "gegenstand": "Architektur & Sektoren Machu Picchu",
+        "fund": "iDAI.objects / Arachne (Referenzdatenbank)",
+        "direktlink": "https://arachne.dainst.org/",
+        "dateiformat": "Web-Datenbank",
+        "aufloesung_massstab": "Objektabhängig",
+        "lizenz": "unbestätigt (Lizenz pro Medium prüfen)",
+        "verlaesslichkeit": "niedrig – Schwerpunkt von Arachne liegt auf dem Mittelmeerraum/Antike; für Anden-Architektur nur eingeschränkt einschlägig."
+      }
+    ],
+    "PRIO_3_KARTEN_UND_STADTPLAN": [
+      {
+        "gegenstand": "Sektorübersicht Machu Picchu",
+        "fund": "OpenTopography / Topografischer Referenzrahmen",
+        "direktlink": "https://portal.opentopography.org/",
+        "dateiformat": "Web-Portal",
+        "aufloesung_massstab": "unbestätigt",
+        "lizenz": "unbestätigt",
+        "verlaesslichkeit": "niedrig – Kein direkter georeferenzierter Llaqta-Plan verifiziert."
+      }
+    ],
+    "PRIO_4_TEXTUREN_CC0_CC_BY": [
+      {
+        "gegenstand": "CC0-PBR-Texturen (Granit, Stein, Gras)",
+        "fund": "ambientCG",
+        "direktlink": "https://ambientcg.com/",
+        "dateiformat": "PBR-Maps",
+        "aufloesung_massstab": "Bis 2K–8K",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-Repositorium für PBR-Materialien."
+      },
+      {
+        "gegenstand": "CC0-PBR-Texturen",
+        "fund": "Poly Haven Textures",
+        "direktlink": "https://polyhaven.com/textures",
+        "dateiformat": "PBR-Maps",
+        "aufloesung_massstab": "Bis 8K+",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-Repositorium für PBR-Materialien."
+      }
+    ],
+    "PRIO_5_DETAILS_FUER_REALISMUS": [
+      {
+        "gegenstand": "CC0-Vegetation (Bäume / Sträucher)",
+        "fund": "Poly Haven Models – Trees",
+        "direktlink": "https://polyhaven.com/models/nature/trees",
+        "dateiformat": "3D-Modelle",
+        "aufloesung_massstab": "Modellabhängig",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-3D-Baummodelle; genaue Arten im Katalog prüfen."
+      }
+    ],
+    "NICHT_GEFUNDEN_ODER_UNBESTAETIGT": [
+      "PRIO 1: Direkte verifizierte GeoTIFF-Downloads für Machu Picchu.",
+      "PRIO 2 & 3: Vollständige georeferenzierte Sektorpläne/Einzelmaße aller 7 Bauten/Komplexe mit pauschal ausgewiesener CC-Lizenz."
+    ]
+  }
+}
