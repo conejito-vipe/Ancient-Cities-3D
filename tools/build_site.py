@@ -94,8 +94,19 @@ def page(title, desc, body, depth):
 """
 
 
-def status_pill(s):
-    return f'<span class="pill {s}">' + (t("Live", "Live") if s == "live" else t("In progress", "In Arbeit")) + "</span>"
+def stage_letter(slug):
+    """Letter of the newest built model stage (from modell/<city>_stufe_X.glb), or None."""
+    stages = sorted(glob.glob(os.path.join(ROOT, slug, "modell", "*_stufe_*.glb")))
+    return os.path.basename(stages[-1]).split("_stufe_")[1][0].upper() if stages else None
+
+
+def status_pill(s, slug=None):
+    if s == "live":
+        return '<span class="pill live">' + t("Live", "Live") + "</span>"
+    letter = stage_letter(slug) if slug else None
+    if letter:
+        return f'<span class="pill {s}">' + t(f"Model stage {letter}", f"Modell Stufe {letter}") + "</span>"
+    return f'<span class="pill {s}">' + t("In progress", "In Arbeit") + "</span>"
 
 
 ART = """<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff" fill-opacity=".85">
@@ -140,7 +151,7 @@ def overview(cities):
     f = live[0]
     chips = "".join(f"<li>{tt(c)}</li>" for c in f["chips"])
     cards = "".join(
-        f"""<a class="card" href="{c["slug"]}/"><div class="row"><h3>{tt(c["name"])}</h3>{status_pill(c["status"])}</div>
+        f"""<a class="card" href="{c["slug"]}/"><div class="row"><h3>{tt(c["name"])}</h3>{status_pill(c["status"], c["slug"])}</div>
 <div class="meta">{tt(c["period"])}</div><p>{tt(c["summary"])}</p><span class="more">{t("Open area →", "Bereich öffnen →")}</span></a>"""
         for c in wip)
     body = f"""<div class="wrap"><header class="top"><div><h1>Ancient Cities 3D</h1>
@@ -200,7 +211,7 @@ def city_page(c):
     kind = t("Ancient city", "Antike Stadt") if c["kind"] == "city" else t("Ancient site", "Antike Stätte")
     body = f"""<div class="wrap"><nav class="crumb"><a href="../">← {t("All cities", "Alle Städte")}</a></nav>
 <header class="top"><div><h1>{tt(c["name"])}</h1><p class="lead" style="margin-top:6px">{kind} · {tt(c["period"])}</p></div>
-<div style="display:flex;gap:10px;align-items:center">{status_pill(c["status"])}</div></header>
+<div style="display:flex;gap:10px;align-items:center">{status_pill(c["status"], c["slug"])}</div></header>
 {city_banner(c)}
 <p style="margin-top:18px">{tt(c["summary"])}</p>{struct}
 <h2>{t("Known data issues", "Bekannte Datenprobleme")}</h2><ul class="plain">{notes}</ul>
