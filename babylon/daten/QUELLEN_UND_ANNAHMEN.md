@@ -40,3 +40,10 @@ Glasurreliefs am Ischtar-Tor, Torbogen, Innenräume, Hofgliederung, Rampe am Ete
 - Torbogen: Spitzbogen-Profil über 10 m lichte Weite, Scheitel 15 m. Form ist eine Annahme, kein Befund.
 - Südburg: zwei Innenmauern (je 5 m dick, 12 m hoch) teilen den Hof. Lage und Höhe sind Annahmen.
 - Rundgang im Viewer geprüft (headless, Chromium): Start, Gehen, keine JavaScript-Fehler.
+
+## Stufe C (Prozessionsstraße und Reliefs)
+
+- Prozessionsstraße: Verlauf vom Ischtar-Tor (-298, 587) bis zum Etemenanki-Bereich (-19.6, 34.8), Zwischenpunkt (-187.7, 333). Annahme: schematische Achse, keine Vermessung.
+- Mauerhöhe der Prozessionsmauern 9 m, Abstand zur Straßenachse 10.5 m, Mauerstärke 2.5 m. Annahme, keine Quelle.
+- Tierreliefs (Löwe, Stier, Mušḫuššu): schematische Polygon-Silhouetten, ca. 1.6 m hoch, Abstand 7 m. Keine Nachbildung authentischer Darstellungen. Ersetzbar, sobald eine belegte Vorlage vorliegt.
+- Kamera-Ansichten "Prozession" und "Prozession oben" sind Viewer- und Renderansichten, keine Quelle.
