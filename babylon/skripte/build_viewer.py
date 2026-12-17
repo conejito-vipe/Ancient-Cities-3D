@@ -22,8 +22,8 @@ VIEW = os.path.join(CITY, "viewer")
 GLB = os.path.join(CITY, "modell", "babylon_stufe_c.glb")
 DST = VIEW
 
-BACK_CSS = ("#bBack{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;"
-            "border:1.5px solid var(--muted);color:var(--muted);text-decoration:none;font:600 15px/1 Inter,sans-serif}\n"
+BACK_CSS = ("#bBack{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;"
+            "border:1.5px solid var(--muted);color:var(--fg);text-decoration:none;font:600 14px/1 Inter,sans-serif;white-space:nowrap}\n"
             "#bBack:hover{color:var(--accent);border-color:var(--accent)}\n")
 
 
@@ -38,7 +38,7 @@ def main():
         out = out.replace(a, b)
 
     rep('<div class="trow"><div><h1>Babylon</h1>',
-        '<div class="trow"><a id="bBack" href="../../" title="All cities / Alle Städte" aria-label="All cities / Alle Städte">←</a><div><h1>Babylon</h1>')
+        '<div class="trow"><a id="bBack" href="../../" title="Overview / Übersicht" aria-label="Overview / Übersicht">← Übersicht</a><div><h1>Babylon</h1>')
     rep("#bInfo[aria-expanded=", BACK_CSS + "#bInfo[aria-expanded=")
     rep('<meta name="viewport"', bs.HEAD_JS + '\n<meta name="viewport"')
     rep("</style>\n\n<canvas", bs.CTL_CSS + bs.VIEWER_CTL_CSS + "</style>\n\n" + bs.CTL_HTML + "\n<canvas")
