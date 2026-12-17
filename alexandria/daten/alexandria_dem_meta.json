@@ -1,0 +1,30 @@
+{
+  "description": "Synthetisches 10-m-Geländemodell für Alexandria (Näherung aus den Punkthöhen der Projektdatei, kein realer Höhendatensatz).",
+  "generator": "alexandria/skripte/generate_dem.py",
+  "grid_shape_ny_nx": [
+    601,
+    701
+  ],
+  "step_m": 10.0,
+  "x_range_m": [
+    -3500.0,
+    3500.0
+  ],
+  "y_range_m": [
+    -3000.0,
+    3000.0
+  ],
+  "anchor": "Knoten (Zellmitte), lokales Koordinatensystem wie in der Projektdatei",
+  "elevation_range_m": [
+    -2.0,
+    18.0
+  ],
+  "water_level_reference_m": 0.5,
+  "sea_floor_m": -2.0,
+  "lake_floor_m": -0.8,
+  "note": "Erweitert gegenüber v5 (±2200 m) auf ±3500 m x und ±3000 m y, damit Pharos, Heptastadion-Westende und Mareotis-See im Gelände liegen.",
+  "open_points": [
+    "Realer Höhendatensatz (z. B. Copernicus GLO-30) fehlt; Küstenlinie und Hafen sind Näherungen.",
+    "Pharos-Insel: Die Projektdatei nennt 120 m als Inselhöhe; hier 6 m, da 110 m der Turmhöhe entsprechen (siehe daten/korrekturen.md)."
+  ]
+}

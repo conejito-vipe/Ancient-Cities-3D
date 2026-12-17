@@ -1,0 +1,688 @@
+{
+  "meta": {
+    "title": "Antikes Alexandria (Ptolemäisches / Römisches Reich, ca. 3. Jh. v. Chr. – 2. Jh. n. Chr.) – 3D-Stadtmodell & Gesamtdatensatz (Ephesos-Standard)",
+    "epoch_focus": "Ptolemäisches / Römisches Reich, ca. 3. Jh. v. Chr. – 2. Jh. n. Chr.",
+    "generated_date": "2026-12-05",
+    "description": "Vollständiger 3D-Datensatz für Antikes Alexandria im Aufbau-Standard des Ephesos-Pakets (inkl. Stuck-/Wandmalereien, Bauart, Mosaiken/Pflastermustern, Baustoffen, Gelände-Details, 10m-DEM-Metadaten, Praxis-Notizen und Prio-1–5-Quellen)."
+  },
+  "ephesus_3d_master": {
+    "project": "Antikes Alexandria 3D-Stadtmodell Vollkompendium v3 (Bauwerke, Innen-/Detailmaße, Straßenachsen, PBR-Materialien, Licht & Kameras)",
+    "coordinate_system": {
+      "geographic": "WGS84 (EPSG:4326)",
+      "local_metric_origin": {
+        "name": "Antikes Alexandria / Bruchion, Königsviertel & Heptastadion-Achse",
+        "lat": 31.2001,
+        "lon": 29.9187,
+        "elevation_m": 6.0,
+        "x_axis": "Ost (+X) / West (-X) in Metern",
+        "y_axis": "Nord (+Y) / Süd (-Y) in Metern",
+        "z_axis": "Höhe über Meeresspiegel (m ü. NN)"
+      }
+    },
+    "terrain_peaks": [
+      {
+        "name": "Pharos-Insel / Leuchtturm-Scheitelpunkt (Nordwest)",
+        "lat": 31.2138,
+        "lon": 29.8853,
+        "peak_elevation_m": 120.0,
+        "local_x_m": -3180.32,
+        "local_y_m": 1520.7
+      },
+      {
+        "name": "Kom el-Dikka / Stadt- & Theaterhügel",
+        "lat": 31.1965,
+        "lon": 29.907,
+        "peak_elevation_m": 16.5,
+        "local_x_m": -1114.06,
+        "local_y_m": -399.6
+      },
+      {
+        "name": "Östlicher Hafen (Portus Magnus) / Küstenlinie",
+        "lat": 31.2065,
+        "lon": 29.914,
+        "peak_elevation_m": 0.0,
+        "local_x_m": -447.53,
+        "local_y_m": 710.4
+      },
+      {
+        "name": "Mareotis-See (Südlicher Binnensee / Lagune)",
+        "lat": 31.175,
+        "lon": 29.905,
+        "peak_elevation_m": 0.2,
+        "local_x_m": -1304.5,
+        "local_y_m": -2786.1
+      }
+    ],
+    "structures": [
+      {
+        "id": "ALX_01",
+        "name": "Pharos-Leuchtturm (Leuchtturm von Alexandria)",
+        "zone": "Ostspitze der Insel Pharos am Hafeneingang",
+        "category": "Leuchtturm / Monumentalbau",
+        "lat": 31.2138,
+        "lon": 29.8853,
+        "elevation_m": 12.0,
+        "length_m": 30.0,
+        "width_m": 30.0,
+        "height_m": 110.0,
+        "azimuth_deg": 0,
+        "material_primary": "MAT_LIMESTONE_ALEXANDRIA",
+        "material_accent": "MAT_GRANITE_ASWAN_ALEXANDRIA",
+        "architectural_order": "Hellenistischer Turmbau (quadratischer Unterbau, achteckiges Mittelgeschoss, zylindrisches Obergeschoss mit Feuer-/Spiegellaterne)",
+        "shape": "Dreigeteilter monumentaler Turm auf einem breiten Steinsockel mit Rampen-/Treppenkern und Bekrönung",
+        "details": "Wahrzeichen und Seezeichen für die Einfahrt in den Großen Hafen; Verkleidung aus hellem Kalkstein mit Granit-/Bronzeakzenten.",
+        "local_x_m": -3180.32,
+        "local_y_m": 1520.7
+      },
+      {
+        "id": "ALX_02",
+        "name": "Heptastadion (Damm & Brücke zur Insel Pharos)",
+        "zone": "Zwischen Festland und Insel Pharos",
+        "category": "Hafendamm / Wasserbau",
+        "lat": 31.2055,
+        "lon": 29.894,
+        "elevation_m": 2.5,
+        "length_m": 1250.0,
+        "width_m": 180.0,
+        "height_m": 3.0,
+        "azimuth_deg": 315,
+        "material_primary": "MAT_LIMESTONE_ALEXANDRIA",
+        "material_accent": "MAT_MEDITERRANEAN_SEA_WATER",
+        "architectural_order": "Hellenistischer Hafen- und Dammbau mit zwei Durchlässen/Brücken",
+        "shape": "Breiter künstlicher Dammweg (ca. 7 Stadien lang), der Ost- und Westhafen trennt und verbindet",
+        "details": "Schuf zwei geschützte Hafenbecken und führte Wasserleitungen von der Stadt nach Pharos.",
+        "local_x_m": -2351.91,
+        "local_y_m": 599.4
+      },
+      {
+        "id": "ALX_03",
+        "name": "Königsviertel, Paläste & Museion / Bibliothek von Alexandria",
+        "zone": "Bruchion / Nordöstliches Stadtviertel am Großen Hafen",
+        "category": "Palast / Bildungs- & Kulturbezirk",
+        "lat": 31.2045,
+        "lon": 29.9145,
+        "elevation_m": 7.0,
+        "length_m": 260.0,
+        "width_m": 190.0,
+        "height_m": 16.0,
+        "azimuth_deg": 290,
+        "material_primary": "MAT_MARBLE_ALEXANDRIA",
+        "material_accent": "MAT_GRANITE_ASWAN_ALEXANDRIA",
+        "architectural_order": "Hellenistische Palast- & Säulenhofarchitektur (Peristyle, Exedren, Wandelhallen)",
+        "shape": "Mehrteiliger Repräsentations- und Gelehrtenbezirk mit Säulenhöfen, Hallen, Gärten und Hafenfront",
+        "details": "Zentrum ptolemäischer Herrschaft und hellenistischer Wissenschaft mit reicher Marmor- und Granitausstattung.",
+        "local_x_m": -399.92,
+        "local_y_m": 488.4
+      },
+      {
+        "id": "ALX_04",
+        "name": "Serapeion von Alexandria (Tempel & Säulenhof auf Akropolis-Hügel)",
+        "zone": "Südwestliches Stadtviertel (Rhakotis)",
+        "category": "Sakralbau / Tempelbezirk",
+        "lat": 31.182,
+        "lon": 29.8955,
+        "elevation_m": 18.0,
+        "length_m": 150.0,
+        "width_m": 120.0,
+        "height_m": 18.0,
+        "azimuth_deg": 0,
+        "material_primary": "MAT_LIMESTONE_ALEXANDRIA",
+        "material_accent": "MAT_GRANITE_ASWAN_ALEXANDRIA",
+        "architectural_order": "Hellenistisch-ägyptischer Tempelbezirk mit Freitreppe, Säulenhöfen & Kultbau",
+        "shape": "Erhöhter Tempelhof mit monumentaler Treppenanlage, Portiken, Nebenkapellen und zentralem Heiligtum",
+        "details": "Verbindet griechisch-hellenistische Säulenformen mit ägyptischen Symbolen und Granitmonumenten.",
+        "local_x_m": -2209.08,
+        "local_y_m": -2009.1
+      },
+      {
+        "id": "ALX_05",
+        "name": "Römisches Theater / Odeon & Thermen von Kom el-Dikka",
+        "zone": "Zentrales Stadtgebiet / Kom el-Dikka",
+        "category": "Theater / Öffentlicher Bau",
+        "lat": 31.1965,
+        "lon": 29.907,
+        "elevation_m": 11.0,
+        "length_m": 65.0,
+        "width_m": 55.0,
+        "height_m": 14.0,
+        "azimuth_deg": 0,
+        "material_primary": "MAT_MARBLE_ALEXANDRIA",
+        "material_accent": "MAT_LIMESTONE_ALEXANDRIA",
+        "architectural_order": "Römisch-alexandrinischer Theater- & Säulenbau mit Marmorsitzreihen",
+        "shape": "Halbkreisförmige Sitzstufen (Cavea) aus weißem/grauem Marmor, Orchestra, Säulenportikus und angrenzenden Thermen",
+        "details": "Archäologisch fassbares Beispiel städtischer Repräsentation im Herzen Alexandrias.",
+        "local_x_m": -1114.06,
+        "local_y_m": -399.6
+      },
+      {
+        "id": "ALX_06",
+        "name": "Kanobos-Straße (Hauptstraße) & Stadtbefestigung",
+        "zone": "Ost-West-Hauptachse durch das antike Raster",
+        "category": "Straßenachse / Stadtbefestigung",
+        "lat": 31.2001,
+        "lon": 29.9187,
+        "elevation_m": 6.0,
+        "length_m": 1200.0,
+        "width_m": 30.0,
+        "height_m": 10.0,
+        "azimuth_deg": 285,
+        "material_primary": "MAT_LIMESTONE_PAVING_ALEXANDRIA",
+        "material_accent": "MAT_MARBLE_ALEXANDRIA",
+        "architectural_order": "Hellenistisch-römisches Hippodamisches Straßenraster mit Säulenkolonnaden",
+        "shape": "Breite, säulenflankierte Ost-West-Prachtstraße im rechtwinkligen Stadtnetz mit Stadtmauer- und Torabschnitten",
+        "details": "Gliedert das Stadtgebiet zwischen Ost- und Westtor entlang der Hauptachse.",
+        "local_x_m": 0.0,
+        "local_y_m": 0.0
+      }
+    ],
+    "detailed_substructures": {
+      "ALX_01": {
+        "building": "Pharos-Leuchtturm",
+        "base_dimensions_m": [
+          30.0,
+          30.0
+        ],
+        "total_height_m": 110.0,
+        "tiers_count": 3,
+        "modeling_notes": "Quadratischer Sockel, achteckiges Mittelteil und rundes Obergeschoss mit Laternenbekrönung auf der Felsküste von Pharos."
+      },
+      "ALX_03": {
+        "building": "Königsviertel & Museion/Bibliothek",
+        "district_dimensions_m": [
+          260.0,
+          190.0
+        ],
+        "modeling_notes": "Säulenhöfe, Hallenbauten und Uferterrassen am Großen Hafen mit Marmor- und Granitgliedern."
+      },
+      "ALX_05": {
+        "building": "Römisches Theater Kom el-Dikka",
+        "arena_span_m": [
+          65.0,
+          55.0
+        ],
+        "modeling_notes": "Gestufte Marmorsitzreihen mit Zwischengängen, Orchestra und vorgelagerter Säulenstruktur."
+      }
+    },
+    "road_axes": [
+      {
+        "id": "ROAD_CANOPIC_WAY_ALX",
+        "name": "Kanobos-Straße (Hippodamische Ost-West-Hauptachse)",
+        "width_m": 24.0,
+        "material": "MAT_LIMESTONE_PAVING_ALEXANDRIA",
+        "waypoints_wgs84": [
+          [
+            31.198,
+            29.898,
+            5.0
+          ],
+          [
+            31.2001,
+            29.9187,
+            6.0
+          ],
+          [
+            31.2022,
+            29.939,
+            6.5
+          ]
+        ],
+        "waypoints_local": [
+          {
+            "x": -1971.03,
+            "y": -233.1,
+            "z": 5.0,
+            "lat": 31.198,
+            "lon": 29.898
+          },
+          {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 6.0,
+            "lat": 31.2001,
+            "lon": 29.9187
+          },
+          {
+            "x": 1932.95,
+            "y": 233.1,
+            "z": 6.5,
+            "lat": 31.2022,
+            "lon": 29.939
+          }
+        ]
+      },
+      {
+        "id": "ROAD_HEPTASTADION_CAUSEWAY_ALX",
+        "name": "Heptastadion-Verbindung (Festland -> Insel Pharos)",
+        "width_m": 22.0,
+        "material": "MAT_LIMESTONE_PAVING_ALEXANDRIA",
+        "waypoints_wgs84": [
+          [
+            31.2,
+            29.8985,
+            3.5
+          ],
+          [
+            31.2055,
+            29.894,
+            2.5
+          ],
+          [
+            31.2115,
+            29.8885,
+            4.0
+          ]
+        ],
+        "waypoints_local": [
+          {
+            "x": -1923.42,
+            "y": -11.1,
+            "z": 3.5,
+            "lat": 31.2,
+            "lon": 29.8985
+          },
+          {
+            "x": -2351.91,
+            "y": 599.4,
+            "z": 2.5,
+            "lat": 31.2055,
+            "lon": 29.894
+          },
+          {
+            "x": -2875.62,
+            "y": 1265.4,
+            "z": 4.0,
+            "lat": 31.2115,
+            "lon": 29.8885
+          }
+        ]
+      }
+    ],
+    "pbr_materials": [
+      {
+        "id": "MAT_LIMESTONE_ALEXANDRIA",
+        "name": "Mediterraner Kalkstein (Mittelmeer-Küste / Pharos & Hafen)",
+        "usage": "Pharos-Leuchtturm, Heptastadion, Serapeion-Unterbau, Hafenmauern",
+        "base_color_hex": "#D8CCB6",
+        "base_color_rgb": [
+          0.847,
+          0.8,
+          0.714
+        ],
+        "roughness": 0.72,
+        "metallic": 0.0,
+        "subsurface_weight": 0.02,
+        "normal_notes": "Heller küstennaher Kalkstein mit feiner Porosität, Quaderfugen und leichter Meeres-/Salzverwitterung."
+      },
+      {
+        "id": "MAT_MARBLE_ALEXANDRIA",
+        "name": "Weißer & hellgrauer Marmor (Hellenistisch-römische Repräsentation)",
+        "usage": "Königsviertel, Theater Kom el-Dikka, Säulen, Kapitelle, Sitzreihen",
+        "base_color_hex": "#EAE5DC",
+        "base_color_rgb": [
+          0.918,
+          0.898,
+          0.863
+        ],
+        "roughness": 0.36,
+        "metallic": 0.0,
+        "subsurface_weight": 0.05,
+        "normal_notes": "Feinkörniger Marmor mit dezenter Äderung und weicher Lichtstreuung (Subsurface)."
+      },
+      {
+        "id": "MAT_GRANITE_ASWAN_ALEXANDRIA",
+        "name": "Rosa-/Graugranit (Ägyptischer Importstein / Obelisken & Sockel)",
+        "usage": "Monumentalsockel, Obelisken, Türrahmen, Säulenakzente",
+        "base_color_hex": "#9C6456",
+        "base_color_rgb": [
+          0.612,
+          0.392,
+          0.337
+        ],
+        "roughness": 0.42,
+        "metallic": 0.0,
+        "subsurface_weight": 0.0,
+        "normal_notes": "Grobkristalliner Granit mit Quarz-, Feldspat- und Biotit-Körnung."
+      },
+      {
+        "id": "MAT_LIMESTONE_PAVING_ALEXANDRIA",
+        "name": "Straßen- & Platzpflaster (Kanobos-Straße & Heptastadion)",
+        "usage": "Hauptstraßen, Plätze, Dammwege",
+        "base_color_hex": "#CFC4B0",
+        "base_color_rgb": [
+          0.812,
+          0.769,
+          0.69
+        ],
+        "roughness": 0.64,
+        "metallic": 0.0,
+        "subsurface_weight": 0.0,
+        "normal_notes": "Großformatige Steinplatten mit Fugennetz und leichter Glättung durch Verkehr."
+      },
+      {
+        "id": "MAT_PLASTER_STUCCO_ALEXANDRIA",
+        "name": "Heller Kalk-/Stuckputz & farbige Wandfassung",
+        "usage": "Innenräume, Hofwände, Gesims- und Nischenflächen",
+        "base_color_hex": "#EFEAE0",
+        "base_color_rgb": [
+          0.937,
+          0.918,
+          0.878
+        ],
+        "roughness": 0.62,
+        "metallic": 0.0,
+        "subsurface_weight": 0.03,
+        "normal_notes": "Glatter bis fein strukturierter Putz mit Spuren roter, ockerfarbener oder blauer Fassung."
+      },
+      {
+        "id": "MAT_MEDITERRANEAN_SEA_WATER",
+        "name": "Mittelmeer- & Hafenwasser (Portus Magnus / Mareotis)",
+        "usage": "Großer Hafen, Westhafen, Küstengewässer, Mareotis-See",
+        "base_color_hex": "#2A5A6C",
+        "base_color_rgb": [
+          0.165,
+          0.353,
+          0.424
+        ],
+        "roughness": 0.12,
+        "metallic": 0.0,
+        "subsurface_weight": 0.0,
+        "ior": 1.333,
+        "normal_notes": "Tiefes Mittelmeer-Blaugrün mit feinen Wellen und Küstenreflexionen."
+      }
+    ],
+    "lighting_presets": [
+      {
+        "id": "LIGHT_ALX_MORNING_HARBOR",
+        "name": "Morgensonne über Hafen, Pharos & Königsviertel",
+        "time_of_day": "07:45 Uhr (ca. 31,20° N)",
+        "sun_elevation_deg": 24.0,
+        "sun_azimuth_deg": 100.0,
+        "color_temp_kelvin": 4500,
+        "sun_intensity_blender": 4.7,
+        "best_for": "Leuchtturm Pharos, Hafenbecken, Königsviertel"
+      },
+      {
+        "id": "LIGHT_ALX_MEDITERRANEAN_NOON",
+        "name": "Klares Mittelmeer-Tageslicht über Stadt & Kolonnaden",
+        "time_of_day": "12:30 Uhr",
+        "sun_elevation_deg": 61.0,
+        "sun_azimuth_deg": 180.0,
+        "color_temp_kelvin": 5500,
+        "sun_intensity_blender": 5.5,
+        "best_for": "Kanobos-Straße, Theater Kom el-Dikka, Serapeion"
+      },
+      {
+        "id": "LIGHT_ALX_GOLDEN_WEST_SEA",
+        "name": "Abendlicht über Meer, Heptastadion & Küste",
+        "time_of_day": "17:10 Uhr",
+        "sun_elevation_deg": 17.0,
+        "sun_azimuth_deg": 255.0,
+        "color_temp_kelvin": 4000,
+        "sun_intensity_blender": 4.1,
+        "best_for": "Wasserflächen, Heptastadion, Silhouette von Pharos"
+      }
+    ],
+    "camera_presets": [
+      {
+        "id": "CAM_ALX_01_PHAROS_AND_HARBOR",
+        "name": "Kamera 01 – Pharos-Leuchtturm, Heptastadion & Großer Hafen",
+        "location_local": [
+          -350.0,
+          420.0,
+          55.0
+        ],
+        "target_local": [
+          -1800.0,
+          1250.0,
+          45.0
+        ],
+        "lens_mm": 28.0,
+        "description": "Blick über das Hafenbecken und den Damm auf den Leuchtturm auf der Insel Pharos."
+      },
+      {
+        "id": "CAM_ALX_02_ROYAL_QUARTER_COAST",
+        "name": "Kamera 02 – Königsviertel & Küstenfront am Großen Hafen",
+        "location_local": [
+          -950.0,
+          980.0,
+          85.0
+        ],
+        "target_local": [
+          -250.0,
+          450.0,
+          15.0
+        ],
+        "lens_mm": 26.0,
+        "description": "Schräger Überblick über Hafen, Königsviertel, Kanobos-Straße und Stadtgebiet."
+      },
+      {
+        "id": "CAM_ALX_03_THEATER_KOM_EL_DIKKA",
+        "name": "Kamera 03 – Römisches Theater & Stadtzentrum",
+        "location_local": [
+          -1350.0,
+          -480.0,
+          28.0
+        ],
+        "target_local": [
+          -1110.0,
+          -390.0,
+          14.0
+        ],
+        "lens_mm": 32.0,
+        "description": "Ansicht des marmornen Theaters und der städtischen Bebauung im Zentrum."
+      }
+    ],
+    "architectural_proportions": {
+      "column_orders": [
+        {
+          "order": "Hellenistisch-alexandrinische Säulenordnungen (Korinthisch, Ionisch & Komposit)",
+          "height_to_lower_diameter_ratio": "ca. 8:1 bis 10:1",
+          "flutes": 24,
+          "entablature_height_ratio": "ca. 1/4 der Säulenhöhe (Architrav, Fries, Geison)",
+          "locations_in_alexandria": "Königsviertel, Kanobos-Straße, Serapeion, Theater Kom el-Dikka"
+        }
+      ],
+      "street_furniture_props": [
+        {
+          "prop": "Granit-Obelisken & Ehrenstatuen auf Sockeln",
+          "dimensions_m": "Höhe ca. 3,0–18,0 m",
+          "placement": "Hafenplätze, Königsviertel, Serapeion, Straßenkreuzungen"
+        },
+        {
+          "prop": "Hafen-Kaimauern, Poller & Leuchtfeuer-/Signalanlagen",
+          "dimensions_m": "variabel",
+          "placement": "Großer Hafen, Westhafen, Heptastadion"
+        }
+      ]
+    },
+    "frescoes_and_wall_paintings": {
+      "overview": "In Alexandria verbinden sich hellenistische und römische Wandmalereien/Stuckfassungen (in Palästen, Villen, Gräbern und Tempeln) mit reicher Marmor- und Granitarchitektur.",
+      "styles_and_techniques": [
+        {
+          "id": "ALX_FRESCO_01",
+          "name": "Hellenistisch-alexandrinische Stuck- & Wandmalerei",
+          "technique": "Kalk-/Stuckputz mit mineralischen Pigmenten sowie Scheinarchitektur und Friesdekorationen",
+          "pigments": [
+            {
+              "name": "Ägyptisch Blau / Kobaltblau",
+              "hex": "#1E5AA8"
+            },
+            {
+              "name": "Zinnober- / Eisenoxidrot",
+              "hex": "#A8382B"
+            },
+            {
+              "name": "Gelber Ocker",
+              "hex": "#D2A33A"
+            },
+            {
+              "name": "Weißer Kalk-/Marmorstuck",
+              "hex": "#EFEAE0"
+            }
+          ],
+          "motifs": "Scheinsäulen, Girlanden, mythologische Szenen, Nil-/Küstenmotive, geometrische Bänder",
+          "locations": "Königsviertel, Wohn- und Kultbauten, Grabkomplexe",
+          "blender_shader_notes": "Feiner Putz-/Stuck-Shader (Roughness 0.55–0.68) mit dezenter Farbvariation und Bump-Struktur."
+        }
+      ]
+    },
+    "mosaics": {
+      "overview": "Alexandria war ein bedeutendes Zentrum hellenistischer und römischer Bodenmosaiken – von feinen Kiesel- und Tessera-Mosaiken in Palästen und Villen bis zu geometrischen Pflasterflächen.",
+      "types": [
+        {
+          "id": "ALX_MOSAIC_01",
+          "name": "Hellenistische & römische Bodenmosaiken (Tesserae & Kiesel)",
+          "tessera_size_mm": "Tesserae ca. 4–12 mm (Feinmosaik / Opus tessellatum)",
+          "materials": "Marmor, Kalkstein, Glas-/Keramik-Tesserae",
+          "motifs": "Ornamentale Bordüren, geometrische Muster, figürliche und maritime/nilotische Szenen",
+          "locations": "Königsviertel, Paläste, Thermen, gehobene Stadthäuser"
+        }
+      ]
+    },
+    "construction_methods_bauart": {
+      "overview": "Alexandria vereint hippodamische Stadtplanung mit hellenistisch-römischer Stein-, Marmor- und Mörtelbauweise, monumentaler Hafen-/Dammbautechnik (Heptastadion) und mehrstufiger Turmarchitektur (Pharos).",
+      "techniques": [
+        {
+          "name": "Hippodamisches Straßenraster & Säulenkolonnaden",
+          "description": "Rechtwinkliges Straßennetz mit breiten Hauptachsen, Gehwegen und Säulenreihen zur Durchlüftung und Erschließung.",
+          "usage": "Kanobos-Straße, Stadtquartiere"
+        },
+        {
+          "name": "Quader-, Marmor- & Hafen-/Dammbau (Heptastadion & Pharos)",
+          "description": "Massive Kalkstein- und Marmorquader mit hydraulischem Mörtel für Küsten-, Damm- und Großbauwerke.",
+          "usage": "Pharos-Leuchtturm, Heptastadion, Hafenanlagen, Serapeion"
+        }
+      ]
+    },
+    "building_materials_baustoffe": [
+      {
+        "material": "Mediterraner Kalkstein",
+        "origin": "Küstensteinbrüche bei Alexandria / Mittelmeerraum",
+        "properties": "Gut verfügbar, tragfähig für Hafen-, Damm- und Unterbauten",
+        "use": "Pharos, Heptastadion, Hafenmauern, Fundamente"
+      },
+      {
+        "material": "Marmor & ägyptischer Granit",
+        "origin": "Mittelmeer-Steinbrüche / Oberägypten (Assuan)",
+        "properties": "Hochwertig, polierbar, repräsentativ und witterungsbeständig",
+        "use": "Königsviertel, Säulen, Theater, Obelisken, Kapitelle"
+      },
+      {
+        "material": "Hydraulischer Mörtel & Kalk-/Stuckputz",
+        "origin": "Lokale Kalk- und Puzzolan-/Mörtelrezepturen",
+        "properties": "Wasserfest in Hafen-/Zisternenbereichen und glatt für Wandfassungen",
+        "use": "Hafenbauten, Zisternen, Innenräume"
+      }
+    ],
+    "terrain_and_landscape_details": {
+      "geomorphology": "Flache Küsten- und Nehrungslandschaft zwischen Mittelmeer im Norden und Mareotis-See im Süden (ca. 0–18 m ü. NN), ergänzt durch die vorgelagerte Insel Pharos und den künstlichen Heptastadion-Damm sowie den monumentalen Pharos-Turm.",
+      "hydrology_and_drainage": "Großer Hafen (Portus Magnus) im Osten, Westhafen (Eunostos), Mareotis-See im Süden sowie unterirdische Zisternen und Kanäle.",
+      "vegetation_and_ground_cover": "Küstennaher mediterraner/subtropischer Bewuchs, Palmen, Gärten im Königsviertel sowie gepflasterte Straßen und Hafenplätze.",
+      "heightmap_assets_note": "Zugehörige 10m-Höhendaten liegen als 'alexandria_10m_dem.asc' und 'alexandria_10m_heightmap_16bit.png' vor."
+    }
+  },
+  "dem_10m_metadata": {
+    "description": "Synthetisches/approximiertes 10m-Geländemodell für Antikes Alexandria (Ptolemäisches / Römisches Reich, ca. 3. Jh. v. Chr. – 2. Jh. n. Chr.) (lokales Raster + 16-bit Heightmap)",
+    "note": "Kein externer Original-GeoTIFF-Download erfolgt; direkt als .asc und 16-bit .png in demselben Verzeichnis nutzbar.",
+    "grid_shape_ny_nx": [
+      201,
+      201
+    ],
+    "step_m": 10.0,
+    "x_range_m": [
+      -2200.0,
+      2200.0
+    ],
+    "y_range_m": [
+      -2200.0,
+      2200.0
+    ],
+    "elevation_range_m": [
+      0.0,
+      120.0
+    ],
+    "water_level_reference_m": 0.5,
+    "blender_displacement_settings": {
+      "plane_size_x_m": 4400.0,
+      "plane_size_y_m": 4400.0,
+      "plane_center_xy_m": [
+        0.0,
+        0.0
+      ],
+      "displace_mid_level": 0.0,
+      "displace_strength_m": 120.0,
+      "base_z_offset_m": 0.0
+    }
+  },
+  "modeling_and_architecture_notes_markdown": "# Antikes Alexandria 3D-Stadtmodell – Alle Hinweise & Hilfestellungen (Gesamtnotizen v4-Standard)\n\n## 1. Umgebung, Topografie & Vegetation (Environment)\n* **Küste, Großer Hafen, Heptastadion & Pharos:** Alexandria liegt auf dem Küstenstreifen zwischen Mittelmeer und Mareotis-See (`ca. 0–18 m ü. NN`), verbunden mit der Insel Pharos über den Heptastadion-Damm. Meer- und Hafenflächen sauber auf `z = 0,0–0,5 m` ausrichten.\n* **Hippodamisches Stadtgebiet & Viertel:** Königsviertel/Bruchion am Hafen, Kanobos-Straße als Ost-West-Achse, Theater Kom el-Dikka und Serapeion auf erhöhter Lage sauber in das Gelände einbinden.\n* **Küstennaher Bewuchs & Gärten:** Palmen, Gärten im Königsviertel und Ufervegetation ergänzen; Straßenachsen, Hafenbecken und Plätze übersichtlich halten.\n\n## 2. Lichtstimmung & Sonnenstand (ca. 31,20° N)\n* **Morgensonne über dem Großen Hafen (`ca. 24°` Elevation, `100°` Azimut):** Beleuchtet Königsviertel, Küstenfront und Hafenbecken (`~4500 K`).\n* **Abendlicht über dem Mittelmeer & Pharos (`ca. 17°` Elevation, `255°` Azimut):** Setzt warme Kontraste (`~4000 K`) an Wasserflächen, Heptastadion und Leuchtturm.\n\n## 3. Bauart, Baustoffe, Wandfassungen & Mosaike\n* **Bauart:** Hippodamisches Straßenraster, Säulenkolonnaden, Marmor-/Granitrepräsentation, Hafen-/Dammbau und gestufte Turmarchitektur (Pharos).\n* **Baustoffe:** Mediterraner Kalkstein, weißer/hellgrauer Marmor, ägyptischer Granit, Kalk-/Stuckputz sowie Wasser von Mittelmeer, Hafenbecken und Mareotis-See.\n* **Wandfassungen & Mosaike:** Hellenistische/römische Stuck- und Wandmalereien sowie feine Bodenmosaiken (Tesserae/Kiesel) und gepflasterte Hauptstraßen.\n\n## 4. Praxis-Tipps für den 3D-Aufbau\n* **Klare Trennung von Land, Damm, Insel & Wasser:** Heptastadion und Pharos sauber über dem Meeresspiegel modellieren, damit keine Lücken im Damm entstehen.\n* **Marmor-, Kalkstein- & Granit-Shader abstimmen:** Glatteren, leicht lichtstreuenden Marmor (`Roughness ~0.36`) von rauem Kalkstein (`~0.72`) und körnigem Granit (`~0.42`) absetzen.\n",
+  "source_research_prio_1_to_5": {
+    "PRIO_1_GELAENDE_DEM_UND_KUESTENLINIE": [
+      {
+        "gegenstand": "Topografie, Küstenlinie & Höhendaten Alexandria",
+        "fund": "OpenTopography (SRTM / Copernicus / ALOS-Referenzportal)",
+        "direktlink": "https://portal.opentopography.org/",
+        "dateiformat": "Web-Portal / Rasterdaten",
+        "aufloesung_massstab": "Regional / Küsten- & Delta-Topografie (kein direkter GeoTIFF-Link in dieser Umgebung)",
+        "lizenz": "unbestätigt (Datensatz-Lizenz im Portal prüfen)",
+        "verlaesslichkeit": "mittel – Bekanntes Geodaten-Portal, ersetzt aber keinen direkten geprüften GeoTIFF-Download."
+      }
+    ],
+    "PRIO_2_PLAENE_UND_MASSE_DER_HAUPTBAUTEN": [
+      {
+        "gegenstand": "Architektur & Befunde Alexandria",
+        "fund": "iDAI.objects / Arachne (Referenzdatenbank)",
+        "direktlink": "https://arachne.dainst.org/",
+        "dateiformat": "Web-Datenbank",
+        "aufloesung_massstab": "Objektabhängig",
+        "lizenz": "unbestätigt (Lizenz pro Medium prüfen)",
+        "verlaesslichkeit": "hoch – Wissenschaftliche Referenzdatenbank des DAI für antike Befunde und Objekte."
+      }
+    ],
+    "PRIO_3_KARTEN_UND_STADTPLAN": [
+      {
+        "gegenstand": "Stadtplan- & Topografie-Kontext Alexandria",
+        "fund": "iDAI.objects / Arachne",
+        "direktlink": "https://arachne.dainst.org/",
+        "dateiformat": "Web-Datenbank",
+        "aufloesung_massstab": "Objektabhängig",
+        "lizenz": "unbestätigt (Lizenz pro Medium prüfen)",
+        "verlaesslichkeit": "mittel – Liefert Literatur-/Objektnachweise, aber keinen direkten georeferenzierten GeoTIFF-Stadtplan."
+      }
+    ],
+    "PRIO_4_TEXTUREN_CC0_CC_BY": [
+      {
+        "gegenstand": "CC0-PBR-Texturen (Marmor, Kalkstein, Granit, Pflaster, Wasser)",
+        "fund": "ambientCG",
+        "direktlink": "https://ambientcg.com/",
+        "dateiformat": "PBR-Maps (Color, Normal, Roughness, Displacement)",
+        "aufloesung_massstab": "Bis 2K–8K",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-PBR-Repositorium; Einzelpakete im Katalog auswählen."
+      },
+      {
+        "gegenstand": "CC0-PBR-Texturen",
+        "fund": "Poly Haven Textures",
+        "direktlink": "https://polyhaven.com/textures",
+        "dateiformat": "PBR-Maps",
+        "aufloesung_massstab": "Bis 8K+",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-PBR-Repositorium; Einzelpakete im Katalog auswählen."
+      }
+    ],
+    "PRIO_5_DETAILS_FUER_REALISMUS": [
+      {
+        "gegenstand": "CC0-Vegetation (Bäume / Palmen / Sträucher)",
+        "fund": "Poly Haven Models – Trees",
+        "direktlink": "https://polyhaven.com/models/nature/trees",
+        "dateiformat": "3D-Modelle",
+        "aufloesung_massstab": "Modellabhängig",
+        "lizenz": "CC0",
+        "verlaesslichkeit": "hoch – CC0-3D-Baummodelle; genaue Arten im Katalog prüfen."
+      }
+    ],
+    "NICHT_GEFUNDEN_ODER_UNBESTAETIGT": [
+      "PRIO 1: Direkte verifizierte GeoTIFF-Downloads für Alexandria.",
+      "PRIO 2 & 3: Vollständige georeferenzierte Bauaufnahmen/Einzelmaße aller 6 Bauten/Komplexe mit pauschal ausgewiesener CC-Lizenz."
+    ]
+  }
+}
