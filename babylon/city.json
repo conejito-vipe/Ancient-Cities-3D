@@ -10,17 +10,17 @@
   "Neubabylonisches Reich, ca. 605–562 v. Chr. (Nebukadnezar II.)"
  ],
  "summary": [
-  "Massing model in progress (stage A): terrain of the Euphrates plain, Etemenanki ziggurat, Esagila, Ishtar Gate and processional way, Southern Palace, city wall, Euphrates bridge. Details, glazed reliefs and walkable viewer follow.",
-  "Massenmodell in Arbeit (Stufe A): Gelände der Euphratebene, Etemenanki-Zikkurat, Esagila, Ischtar-Tor und Prozessionsstraße, Südburg, Stadtmauer, Euphrat-Brücke. Details, Glasurreliefs und begehbarer Viewer folgen."
+  "Massing model with details and textures (stage B): terrain of the Euphrates plain, Etemenanki ziggurat with ramp, Esagila with crenellations and red pigment band, Ishtar Gate with glazed rosette friezes, Southern Palace, double city wall, Euphrates bridge, date palms and poplars. Walkable viewer in preparation.",
+  "Massenmodell mit Details und Texturen (Stufe B): Gelände der Euphratebene, Etemenanki mit Rampe, Esagila mit Zinnen und rotem Pigmentband, Ischtar-Tor mit glasierten Rosettenfriesen, Südburg, doppelte Stadtmauer, Euphrat-Brücke, Dattelpalmen und Pappeln. Begehbarer Viewer in Vorbereitung."
  ],
  "chips": [
   [
-   "Stage A: massing",
-   "Stufe A: Massenmodell"
+   "Stage B: details, textures",
+   "Stufe B: Details, Texturen"
   ],
   [
-   "Synthetic terrain",
-   "Synthetisches Gelände"
+   "Viewer (preview)",
+   "Viewer (Vorschau)"
   ],
   [
    "glTF + .blend",
@@ -72,6 +72,14 @@
   [
    "Terrain is a synthetic 10 m grid, not a survey.",
    "Das Gelände ist ein synthetisches 10-m-Raster, keine Vermessung."
+  ],
+  [
+   "Ishtar Gate lies inside the footprint of the Southern Palace in the data set; the gate is therefore hidden in close views.",
+   "Das Ischtar-Tor liegt im Datensatz innerhalb des Umrisses der Südburg; in Nahansichten ist das Tor deshalb verdeckt."
+  ],
+  [
+   "Palms and poplars are procedural placeholders; glazed reliefs are rosette and band patterns, not animal figures.",
+   "Palmen und Pappeln sind prozedurale Platzhalter; die Glasurreliefs zeigen Rosetten- und Bandmuster, keine Tierfiguren."
   ]
  ]
 }

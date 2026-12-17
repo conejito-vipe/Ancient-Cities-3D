@@ -19,3 +19,13 @@ Stand: 17.12.2026
 
 ## Stufe A: nicht enthalten
 Glasurreliefs am Ischtar-Tor, Torbogen, Innenräume, Hofgliederung, Rampe am Etemenanki, Pflaster-Muster, Vegetation (Palmen, Pappeln), Mauertore, Viewer, Avatar.
+
+## Stufe B: Texturen und Details
+- Lehmziegel (Zikkurat, Palast, Stadtmauer): Poly Haven `clay_block_wall` (CC0), 1024 px, Farbe, Normal (GL), Rauheit.
+- Glasur (Ischtar-Tor): Poly Haven `blue_floor_tiles_01` (CC0), 1024 px, als blaue Glasur-Näherung.
+- Kalkputz, gebrannter Ziegel, Pflaster, Gelände, Boden: Textur-Sets aus dem Ephesos-Projekt (vom Nutzer als CC0 bestätigt), kopiert nach `viewer/tex/`.
+- Rosetten- und Bandmuster am Ischtar-Tor: keine Tierdarstellungen. Quelle für die Muster: allgemeine Befunde zu neubabylonischen Glasurfriesen (noch nicht einzeln belegt, offen).
+- Dattelpalmen und Pappeln: prozedurale Platzhalter, keine Vegetationsdaten aus Quellen.
+- Zinnen: Höhe und Abstand (2 m breit, 5 m Raster, 1,6 m hoch) sind Annahmen.
+- Pigmentband auf Esagila: rotocker, 0,5 m, Farbe Annahme aus dem Datensatz (MAT_PLASTER_LIME, Pigmentbänder).
+- Konflikt im Datensatz: Ischtar-Tor (BAB_03) liegt im Umriss der Südburg (BAB_04). Modell übernimmt beide Koordinaten unverändert.
