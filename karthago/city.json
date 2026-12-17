@@ -1,62 +1,63 @@
 {
- "status": "wip",
- "kind": "city",
- "name": [
-  "Carthage",
-  "Karthago"
- ],
- "period": [
-  "Punic and Roman periods",
-  "Punische und römische Zeit"
- ],
- "summary": [
-  "Carthage with the Byrsa hill, the circular Punic harbour and Roman baths and theatre.",
-  "Karthago mit dem Byrsa-Hügel, dem kreisrunden punischen Hafen sowie römischen Thermen und Theater."
- ],
- "structures": [
-  [
-   "CAR_01",
-   "Byrsa citadel (Eshmun temple, forum)",
-   "Byrsa-Zitadelle (Eshmun-Tempel, Forum)"
+  "status": "wip",
+  "kind": "city",
+  "name": [
+    "Carthage",
+    "Karthago"
   ],
-  [
-   "CAR_02",
-   "Punic harbours (Cothon)",
-   "Punische Häfen (Cothon)"
+  "period": [
+    "Punic and Roman periods",
+    "Punische und römische Zeit"
   ],
-  [
-   "CAR_03",
-   "Antonine Baths",
-   "Antoninus-Pius-Thermen"
+  "summary": [
+    "Carthage with the Byrsa hill, the circular Punic harbour and Roman baths and theatre.",
+    "Karthago mit dem Byrsa-Hügel, dem kreisrunden punischen Hafen sowie römischen Thermen und Theater."
   ],
-  [
-   "CAR_04",
-   "Theatre and amphitheatre",
-   "Theater und Amphitheater"
+  "structures": [
+    [
+      "CAR_01",
+      "Byrsa citadel (Eshmun temple, forum)",
+      "Byrsa-Zitadelle (Eshmun-Tempel, Forum)"
+    ],
+    [
+      "CAR_02",
+      "Punic harbours (Cothon)",
+      "Punische Häfen (Cothon)"
+    ],
+    [
+      "CAR_03",
+      "Antonine Baths",
+      "Antoninus-Pius-Thermen"
+    ],
+    [
+      "CAR_04",
+      "Theatre and amphitheatre",
+      "Theater und Amphitheater"
+    ],
+    [
+      "CAR_05",
+      "Tophet and residential quarter",
+      "Tophet und Wohnviertel"
+    ],
+    [
+      "CAR_06",
+      "City wall, streets, La Malga cisterns",
+      "Stadtmauer, Straßen, Zisternen von La Malga"
+    ]
   ],
-  [
-   "CAR_05",
-   "Tophet and residential quarter",
-   "Tophet und Wohnviertel"
+  "notes": [
+    [
+      "Terrain: real Copernicus GLO-30 DSM (30 m, resampled to 16 m). Only the Thermae dimensions are sourced (Wikipedia, confidence C); all other dimensions are unverified.",
+      "Gelände: echtes Copernicus-GLO-30-DSM (30 m, auf 16 m umgerechnet). Nur die Thermenmaße sind belegt (Wikipedia, Konfidenz C); alle übrigen Maße sind unbestätigt."
+    ],
+    [
+      "Only two street axes in the data; the wall is a rectangle, the Cothon ring (radius 150 m) and the 200 m street grid are assumptions. La Malga cisterns are not modelled.",
+      "Nur zwei Straßenachsen in den Daten; die Mauer ist ein Rechteck, der Cothon-Ring (Radius 150 m) und das 200-m-Straßenraster sind Annahmen. Die Zisternen von La Malga sind nicht modelliert."
+    ],
+    [
+      "The theatre location and the Byrsa height (58 m vs. 62 m in the file) need checking.",
+      "Lage des Theaters und Höhe des Byrsa-Hügels (58 m bzw. 62 m in der Datei) sind zu prüfen."
+    ]
   ],
-  [
-   "CAR_06",
-   "City wall, streets, La Malga cisterns",
-   "Stadtmauer, Straßen, Zisternen von La Malga"
-  ]
- ],
- "notes": [
-  [
-   "Terrain: real Copernicus GLO-30 DSM (30 m, resampled to 16 m). Only the Thermae dimensions are sourced (Wikipedia, confidence C); all other dimensions are unverified.",
-   "Gelände: echtes Copernicus-GLO-30-DSM (30 m, auf 16 m umgerechnet). Nur die Thermenmaße sind belegt (Wikipedia, Konfidenz C); alle übrigen Maße sind unbestätigt."
-  ],
-  [
-   "Only two street axes in the data; the wall is a rectangle, the Cothon ring (radius 150 m) and the 200 m street grid are assumptions. La Malga cisterns are not modelled.",
-   "Nur zwei Straßenachsen in den Daten; die Mauer ist ein Rechteck, der Cothon-Ring (Radius 150 m) und das 200-m-Straßenraster sind Annahmen. Die Zisternen von La Malga sind nicht modelliert."
-  ],
-  [
-   "The theatre location and the Byrsa height (58 m vs. 62 m in the file) need checking.",
-   "Lage des Theaters und Höhe des Byrsa-Hügels (58 m bzw. 62 m in der Datei) sind zu prüfen."
-  ]
- ]
+  "viewer": true
 }

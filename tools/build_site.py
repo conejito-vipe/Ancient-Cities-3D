@@ -7,7 +7,7 @@ docs/index.html            overview of all cities
 docs/<city>/index.html     one area per city (placeholder page for cities in progress)
 docs/ephesos/              the Ephesos viewer (built from ephesos/viewer/)
 """
-import html, json, os, shutil, sys
+import glob, html, json, os, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -165,7 +165,13 @@ def city_banner(c):
     if has_viewer(c):
         return f'<div class="banner">{t("A first 3D model stage is built. Open the viewer below.", "Eine erste 3D-Modellstufe ist gebaut. Der Viewer ist unten verlinkt.")}</div>' \
                f'<p style="margin-top:14px"><a class="btn" href="viewer/">{t("Open the 3D viewer →", "3D-Viewer öffnen →")}</a></p>'
-    return f'<div class="banner">{tt(c["banner"]) if c.get("banner") else t("In progress: planning stage. There is no 3D model for this area yet.", "In Arbeit: Planungsstand. Für diesen Bereich gibt es noch kein 3D-Modell.")}</div>'
+    if c.get("banner"):
+        return f'<div class="banner">{tt(c["banner"])}</div>'
+    stages = sorted(glob.glob(os.path.join(ROOT, c["slug"], "modell", "*_stufe_*.glb")))
+    if stages:
+        letter = os.path.basename(stages[-1]).split("_stufe_")[1][0].upper()
+        return f'<div class="banner">{t(f"Stage {letter} of the 3D model is built. The viewer follows.", f"Stufe {letter} des 3D-Modells ist gebaut. Der Viewer folgt.")}</div>'
+    return f'<div class="banner">{t("In progress: planning stage. There is no 3D model for this area yet.", "In Arbeit: Planungsstand. Für diesen Bereich gibt es noch kein 3D-Modell.")}</div>'
 
 
 def copy_city_viewers(cities):

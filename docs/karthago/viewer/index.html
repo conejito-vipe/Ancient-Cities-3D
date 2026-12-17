@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karthago 3D (Stufe C)</title>
+<style>
+:root{--bg:#dfe6ea;--fg:#16262d;--muted:#52666f;--accent:#17697a;--accent-fg:#fff;--panel:rgba(247,249,250,.92);--line:rgba(22,38,45,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1f;--fg:#e4eef1;--muted:#97aab2;--accent:#62bccb;--accent-fg:#0b1519;--panel:rgba(16,27,32,.9);--line:rgba(228,238,241,.18)}}
+:root[data-theme="dark"]{--bg:#0f1a1f;--fg:#e4eef1;--muted:#97aab2;--accent:#62bccb;--accent-fg:#0b1519;--panel:rgba(16,27,32,.9);--line:rgba(228,238,241,.18)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+#scene{position:fixed;inset:0}
+#scene canvas{display:block;width:100%;height:100%;touch-action:none}
+.panel{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(6px);padding:12px 14px}
+#title{top:14px;left:14px;max-width:min(360px,calc(100vw - 28px))}
+#title h1{font:600 18px/1.2 "Space Grotesk",Inter,sans-serif;margin:0}
+#title p{margin:4px 0 0;color:var(--muted);font-size:13px}
+#views{right:14px;top:14px;display:flex;flex-direction:column;gap:6px;max-height:calc(100vh - 28px);overflow:auto}
+#views button,#opts button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 10px;text-align:left;cursor:pointer}
+#views button[aria-pressed="true"],#opts button[aria-pressed="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+#opts{left:14px;bottom:14px;display:flex;gap:6px;flex-wrap:wrap}
+#opts button{padding:6px 10px;font-size:13px}
+#note{bottom:14px;right:14px;max-width:min(340px,calc(100vw - 28px));color:var(--muted);font-size:12.5px}
+#status{top:50%;left:50%;transform:translate(-50%,-50%);color:var(--muted)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:720px){
+  #views{top:auto;bottom:64px;right:10px;left:10px;flex-direction:row;overflow-x:auto;max-height:none}
+  #views button{white-space:nowrap}
+  #note{display:none}
+}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div id="status" class="panel">Modell wird geladen …</div>
+<div id="title" class="panel">
+  <h1>Karthago · Stufe C (Innenräume)</h1>
+  <p>Gelände-Platzhalter, Texturen, Innenräume (Typologie). Dächer ausblenden zeigt die Räume. Keine belegten Maße.</p>
+</div>
+<div id="views" class="panel" role="group" aria-label="Ansichten"></div>
+<div id="opts" class="panel" role="group" aria-label="Optionen">
+  <button id="btn-sun" aria-pressed="true">Sonne</button>
+  <button id="btn-roof" aria-pressed="true">Dächer</button>
+  <button id="btn-rot" aria-pressed="false">Automatisch drehen</button>
+</div>
+<div id="note" class="panel">Ziehen: drehen · Rad / Pinch: zoomen · Rechtsziehen: verschieben</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function () {
+  // Kameras aus daten/karthago_alles_komplett_v5.json (camera_presets), Blender-Koordinaten in m (Z hoch).
+  // Umrechnung nach three.js (Y hoch): (x, y, z) -> (x, z, -y). Vertikaler FOV aus 36 mm Sensorbreite.
+  function fov(lens) { return 2 * Math.atan(12 / lens) * 180 / Math.PI; }
+  var VIEWS = [
+    { id: "CAM_CAR_03_OVERVIEW_CITY_SEA", label: "Gesamtüberblick", p: [-650, 520, 115], t: [120, -120, 22], fov: fov(26) },
+    { id: "CAM_CAR_01_BYRSA_TO_HARBORS", label: "Byrsa → Häfen", p: [-90, -70, 95], t: [160, -520, 8], fov: fov(28) },
+    { id: "CAM_CAR_02_THERMAE_AND_COAST", label: "Thermen & Küste", p: [980, 260, 48], t: [760, 190, 14], fov: fov(30) }
+  ];
+  var status = document.getElementById("status");
+  var box = document.getElementById("scene");
+  var renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  box.appendChild(renderer.domElement);
+
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xdfe6ea);
+  var camera = new THREE.PerspectiveCamera(40, 1, 1, 12000);
+  var controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.maxPolarAngle = Math.PI * 0.49;
+
+  var hemi = new THREE.HemisphereLight(0xffffff, 0x886644, 0.45);
+  scene.add(hemi);
+  // Mittagssonne aus der Quelldatei: Höhe 62°, Azimut 180° (Blender: +Y = Nord)
+  var sun = new THREE.DirectionalLight(0xfff2e6, 0.9);
+  var el = 62 * Math.PI / 180, az = 180 * Math.PI / 180;
+  sun.position.set(Math.sin(az) * Math.cos(el) * 2000, Math.sin(el) * 2000, -Math.cos(az) * Math.cos(el) * 2000);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.bias = -0.0008; sun.shadow.normalBias = 1.5;
+  Object.assign(sun.shadow.camera, { left: -1800, right: 1800, top: 1800, bottom: -1800, near: 10, far: 6000 });
+  scene.add(sun);
+
+  function resize() {
+    var w = box.clientWidth, h = box.clientHeight;
+    renderer.setSize(w, h, false);
+    renderer.domElement.style.width = w + "px";
+    renderer.domElement.style.height = h + "px";
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  window.addEventListener("resize", resize); resize();
+
+  function setView(v) {
+    camera.fov = v.fov; camera.updateProjectionMatrix();
+    camera.position.set(v.p[0], v.p[2], -v.p[1]);
+    controls.target.set(v.t[0], v.t[2], -v.t[1]);
+    controls.update();
+    document.querySelectorAll("#views button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.id === v.id ? "true" : "false");
+    });
+  }
+
+  var viewBox = document.getElementById("views");
+  VIEWS.forEach(function (v) {
+    var b = document.createElement("button");
+    b.textContent = v.label; b.dataset.id = v.id; b.type = "button";
+    b.addEventListener("click", function () { setView(v); });
+    viewBox.appendChild(b);
+  });
+
+  document.getElementById("btn-sun").addEventListener("click", function () {
+    sun.visible = !sun.visible; this.setAttribute("aria-pressed", String(sun.visible));
+  });
+  var roofBtn = document.getElementById("btn-roof");
+  roofBtn.addEventListener("click", function () {
+    var show = this.getAttribute("aria-pressed") !== "true";
+    this.setAttribute("aria-pressed", String(show));
+    if (modelRoot) modelRoot.traverse(function (o) { if (o.name && o.name.indexOf("Dach") >= 0) o.visible = show; });
+  });
+  var rot = document.getElementById("btn-rot");
+  rot.addEventListener("click", function () {
+    controls.autoRotate = !controls.autoRotate; this.setAttribute("aria-pressed", String(controls.autoRotate));
+  });
+
+  var modelRoot = null;
+  new THREE.GLTFLoader().load("../modell/karthago_stufe_c.glb", function (gltf) {
+    modelRoot = gltf.scene;
+    scene.add(gltf.scene);
+    gltf.scene.traverse(function (o) { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    status.remove();
+    setView(VIEWS[0]);
+  }, undefined, function (err) {
+    status.textContent = "Modell konnte nicht geladen werden: " + (err && err.message || err);
+  });
+
+  (function loop() {
+    controls.update();
+    renderer.render(scene, camera);
+    requestAnimationFrame(loop);
+  })();
+})();
+</script>
+</body>
+</html>
