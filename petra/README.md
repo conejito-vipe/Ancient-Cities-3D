@@ -21,3 +21,7 @@ Shared tools live outside city folders: `tools/` (site build) and `site/` (page 
 - Render: `python3 -I skripte/build_petra_stufe_a.py render renderings` (drei Vorschaubilder).
 - Entscheidungen: Gebäude stehen auf dem Copernicus-DEM (v5-Höhen verworfen, siehe `daten/widersprueche.md` Nr. 1). Ad-Deir mit Höhe 47 m (Wikipedia) und Breite 47 m (Behörde). Theater mit 45 Reihen, dreistöckige Bühnenrückwand.
 - Offen: Maße ohne Quelle (Königsgräber-Länge, Kolonnadenlänge, Qasr-Maße), Innenräume, Reliefs, Vegetation, Viewer.
+
+## Entscheidungen (17.12.2026)
+- Gelände: Copernicus DEM GLO-30 gilt, bestätigt vom Nutzer („wir halten uns an die Quellen“). v5-Höhen sind Referenz, siehe `daten/widersprueche.md` Nr. 1.
+- Viewer öffentlich über GitHub Pages (Projektregel: Öffentlichkeit).
