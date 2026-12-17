@@ -1,0 +1,554 @@
+"""Babylon, Stufe C: Stufe B plus Tierreliefs an der Prozessionsstraße.
+
+Neu gegenüber Stufe B:
+- Prozessionsmauern (glasiert, 9 m hoch, Annahme) beidseits der Straße vom Ischtar-Tor bis vor die Esagila
+- Reliefplatten mit vereinfachten Silhouetten: Löwe, Stier, Mušḫuššu (wechselnd), 1,2–2,2 m hoch
+  (Höhe laut Datensatz). Silhouetten sind schematisch, keine Nachbildung eines Originals.
+
+Stufe B (unverändert übernommen):
+- Stufe-A-Grundgerüst, Gelände und Wasser
+- Ischtar-Tor mit Bogendurchgang und Rosettenfries; Pigmentband; Rampe; Zinnen; Palmen und Pappeln
+
+Stufe A (Grundlage):
+- Zinnen auf Stadtmauer, Südburg und Esagila (Sammelmesh je Gruppe)
+- Glasurfries am Ischtar-Tor (Rosetten in Gold auf Blau, zwei Bänder je Turm)
+- Pigmentband (rotocker) oben auf der Esagila-Mauer
+- Rampe an der Südseite des Etemenanki
+- Dattelpalmen und Pappeln (Platzhalter, prozedural) an Euphrat und Südburg
+- Materialnamen für die Viewer-Textur-Zuordnung (LEHM, GLASUR, PAVING, PIGMENT)
+
+Aufruf (bpy-Python, Blender 5.x Modul):
+    python3 babylon/skripte/build_stufe_c.py build babylon/modell
+    python3 babylon/skripte/build_stufe_c.py render babylon/renderings/stufe_c
+
+Quelle der Maße: babylon/daten/babylon_alles_komplett_v5.json.
+Die Glasurreliefs sind Rosetten- und Bandmuster, keine Tierdarstellungen (Stufe C).
+"""
+import bpy, bmesh, math, json, sys, os, random
+import numpy as np
+from mathutils import Vector, Matrix
+
+MODE = sys.argv[-2]
+OUT = os.path.abspath(sys.argv[-1])
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "..", "daten")
+MODELL = os.path.join(HERE, "..", "modell")
+BLEND = os.path.join(MODELL, "babylon_stufe_c.blend")
+GLB = os.path.join(MODELL, "babylon_stufe_c.glb")
+
+J = json.load(open(os.path.join(DATA, "babylon_alles_komplett_v5.json"), encoding="utf-8"))["ephesus_3d_master"]
+S = {s["id"]: s for s in J["structures"]}
+MAT_SRC = {m["id"]: m for m in J["pbr_materials"]}
+
+N, STEP, X0, Y1 = 201, 10.0, -1000.0, 1000.0
+DEM = np.loadtxt(os.path.join(DATA, "babylon_10m_dem.asc"), skiprows=6)
+WATER_Z = 22.0
+CITY_WALL_CENTER = (-250.0, 350.0)   # ANNAHME, siehe city.json
+# Ischtar-Tor: Datensatz (-347,24 / 699,3) liegt im Umriss der Südburg. Verschoben vor die Südburg
+# an die Straßenachse (Prozessionsstraße), Südkante der Südburg bei y = 637 m.
+GATE_XY = (-310.0, 615.0)
+RIVER_X = -563.1
+
+
+def hz(x, y):
+    fj = min(max((x - X0) / STEP, 0.0), N - 1.001)
+    fi = min(max((Y1 - y) / STEP, 0.0), N - 1.001)
+    j, i = int(fj), int(fi)
+    tj, ti = fj - j, fi - i
+    return float(DEM[i, j] * (1 - tj) * (1 - ti) + DEM[i, j + 1] * tj * (1 - ti)
+                 + DEM[i + 1, j] * (1 - tj) * ti + DEM[i + 1, j + 1] * tj * ti)
+
+
+def axis(az):
+    r = math.radians(az)
+    return np.array([math.sin(r), math.cos(r)])
+
+
+# ------------------------------------------------------------------ Materialien
+def pbr(name, rgb, rough):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    b = m.node_tree.nodes.get("Principled BSDF")
+    b.inputs["Base Color"].default_value = (*rgb, 1.0)
+    b.inputs["Roughness"].default_value = rough
+    b.inputs["Metallic"].default_value = 0.0
+    return m
+
+
+if MODE == "build":
+    bpy.ops.wm.read_factory_settings(use_empty=True)   # leere Szene, vor dem Anlegen der Materialien
+MATS = {k: pbr(k, v["base_color_rgb"], v["roughness"]) for k, v in MAT_SRC.items()}
+MATS["BODEN"] = pbr("BODEN", (0.54, 0.48, 0.36), 0.9)
+MATS["PIGMENT_ROT"] = pbr("PIGMENT_ROT", (0.56, 0.24, 0.16), 0.7)
+MATS["RELIEF_GOLD"] = pbr("RELIEF_GOLD", (0.82, 0.62, 0.22), 0.35)
+MATS["BAUM_BLATT"] = pbr("BAUM_BLATT", (0.23, 0.38, 0.14), 0.8)
+MATS["BAUM_STAMM"] = pbr("BAUM_STAMM", (0.42, 0.33, 0.22), 0.9)
+MATS["RELIEF_LOEWE"] = pbr("RELIEF_LOEWE", (0.80, 0.56, 0.20), 0.35)
+
+
+# ------------------------------------------------------------------ Geometrie-Helfer
+def mesh_obj(name, bm, mat):
+    me = bpy.data.meshes.new(name)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(mat)
+    ob = bpy.data.objects.new(name, me)
+    bpy.context.collection.objects.link(ob)
+    return ob
+
+
+def rect_pts(cx, cy, L, W, az):
+    u = axis(az)
+    v = np.array([-u[1], u[0]])
+    c = np.array([cx, cy], float)
+    return [c + sx * L / 2 * u + sy * W / 2 * v for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+
+
+def add_prism(bm, pts, z0, H):
+    bot = [bm.verts.new((p[0], p[1], z0)) for p in pts]
+    top = [bm.verts.new((p[0], p[1], z0 + H)) for p in pts]
+    bm.faces.new(bot[::-1])
+    bm.faces.new(top)
+    for k in range(4):
+        a, b = k, (k + 1) % 4
+        bm.faces.new((bot[a], bot[b], top[b], top[a]))
+
+
+def prism(name, pts, z0, H, mat):
+    bm = bmesh.new()
+    add_prism(bm, pts, z0, H)
+    return mesh_obj(name, bm, mat)
+
+
+def box(name, cx, cy, z0, L, W, H, az, mat):
+    return prism(name, rect_pts(cx, cy, L, W, az), z0, H, mat)
+
+
+def ring(name, cx, cy, L, W, t, H, az, mat, seg=40.0, sink=0.5, zinnen=False):
+    """Hohler Rechteckring. Lange Seiten entlang L, Stücke höchstens seg lang, je auf dem Gelände.
+    zinnen=True setzt auf jedes Stück Zinnen (ein Sammelmesh pro Ring)."""
+    u = axis(az)
+    v = np.array([-u[1], u[0]])
+    c = np.array([cx, cy], float)
+    merl = bmesh.new() if zinnen else None
+    out = []
+
+    def piece(pname, p, Lp, Wp, along_u):
+        # Lp entlang u, Wp entlang v; Zinnen sitzen auf der Länge des Stücks
+        z = hz(p[0], p[1]) - sink
+        out.append(box(pname, p[0], p[1], z, Lp, Wp, H, az, mat))
+        if zinnen:
+            length = Lp if along_u else Wp
+            dirv = u if along_u else v
+            am = az if along_u else az + 90
+            n = max(1, int(length // 5)); st = length / n
+            for k in range(n):
+                s = -length / 2 + st * (k + 0.5)
+                mp = p + s * dirv
+                add_prism(merl, rect_pts(mp[0], mp[1], 2.0, t * 0.8, am), z + H, 1.6)
+
+    n = max(1, math.ceil(L / seg)); part = L / n
+    for side in (-1, 1):
+        for k in range(n):
+            s = -L / 2 + part * (k + 0.5)
+            p = c + s * u + side * (W / 2 - t / 2) * v
+            piece(f"{name}_lang{side}_{k}", p, part, t, True)
+    n = max(1, math.ceil((W - 2 * t) / seg)); part = (W - 2 * t) / n
+    for side in (-1, 1):
+        for k in range(n):
+            s = -(W - 2 * t) / 2 + part * (k + 0.5)
+            p = c + side * (L / 2 - t / 2) * u + s * v
+            piece(f"{name}_quer{side}_{k}", p, t, part, False)
+    if zinnen:
+        mesh_obj(f"{name}_Zinnen", merl, mat)
+    return out
+
+
+def add_profile_prism(bm, profile, x0, x1):
+    """Geschlossenes Profil (Liste von (y, z)) in Ebene, entlang x von x0 bis x1 extrudiert."""
+    a = [bm.verts.new((x0, y, z)) for y, z in profile]
+    b = [bm.verts.new((x1, y, z)) for y, z in profile]
+    n = len(profile)
+    bm.faces.new(a[::-1])
+    bm.faces.new(b)
+    for k in range(n):
+        j = (k + 1) % n
+        bm.faces.new((a[k], a[j], b[j], b[k]))
+
+
+def rot_to(normal):
+    n = list(normal) + [0.0] * (3 - len(normal))
+    return Vector((0, 0, 1)).rotation_difference(Vector(n)).to_matrix().to_4x4()
+
+
+# ------------------------------------------------------------------ Gelände und Wasser
+def build_terrain():
+    bm = bmesh.new()
+    for i in range(N):
+        for j in range(N):
+            bm.verts.new((X0 + STEP * j, Y1 - STEP * i, float(DEM[i, j])))
+    bm.verts.ensure_lookup_table()
+    for i in range(N - 1):
+        for j in range(N - 1):
+            a = bm.verts[i * N + j]; b = bm.verts[i * N + j + 1]
+            c = bm.verts[(i + 1) * N + j + 1]; d = bm.verts[(i + 1) * N + j]
+            bm.faces.new((a, b, c, d))
+    mesh_obj("Gelaende", bm, MATS["BODEN"])
+
+
+def build_water():
+    box("Euphrat_Wasser", RIVER_X, 0.0, WATER_Z - 0.05, 156.0, 2000.0, 0.1, 0, MATS["MAT_EUPHRATES_WATER"])
+
+
+# ------------------------------------------------------------------ Bauwerke
+def build_structures():
+    # BAB_01 Etemenanki: 7 Stufen, Glasur-Band je Stufe, Rampe an der Südseite
+    e = S["BAB_01"]; cx, cy = e["local_x_m"], e["local_y_m"]; z0 = hz(cx, cy)
+    stages = 7; h = e["height_m"] / stages; s_base = e["length_m"]; s_top = 40.0
+    for i in range(stages):
+        sz = s_base - i * (s_base - s_top) / (stages - 1)
+        zb = z0 + i * h
+        box(f"BAB_01_stufe{i}", cx, cy, zb, sz, sz, h - 1.0, 0, MATS[e["material_primary"]])
+        box(f"BAB_01_glasur{i}", cx, cy, zb + h - 1.0, sz + 0.1, sz + 0.1, 1.0, 0, MATS[e["material_accent"]])
+    bm = bmesh.new()
+    s0 = s_base / 2
+    ramp_profile = [(cy - s0 - 26.0, z0), (cy - s0, z0 + h - 1.0), (cy - s0, z0), ]
+    add_profile_prism(bm, ramp_profile, cx - 6.0, cx + 6.0)
+    mesh_obj("BAB_01_rampe", bm, MATS[e["material_primary"]])
+
+    # BAB_02 Esagila: Ummauerung (Putz), Pigmentband oben, Zinnen, Cella
+    e = S["BAB_02"]; cx, cy = e["local_x_m"], e["local_y_m"]
+    ring("BAB_02_mauer", cx, cy, e["length_m"], e["width_m"], 6.0, e["height_m"], e["azimuth_deg"], MATS[e["material_accent"]], seg=1e9, zinnen=True)
+    ring("BAB_02_pigmentband", cx, cy, e["length_m"] + 0.4, e["width_m"] + 0.4, 6.4, 0.5, e["azimuth_deg"], MATS["PIGMENT_ROT"], seg=1e9, sink=-(e["height_m"] - 0.5))
+    box("BAB_02_cella", cx, cy, hz(cx, cy) - 0.5, 40.0, 24.0, e["height_m"], e["azimuth_deg"], MATS[e["material_primary"]])
+
+    # BAB_03 Ischtar-Tor: glasierte Türme mit Rosettenfries, Mittelteil
+    g = S["BAB_03"]; cx, cy = GATE_XY
+    az = g["azimuth_deg"] + 90   # Spannweite (45 m) quer zur Straße, Durchgang in Straßenrichtung (Datensatz: Azimut 350)
+    L, W, H = g["length_m"], g["width_m"], g["height_m"]
+    u = axis(az); v = np.array([-u[1], u[0]]); tw = 10.0
+    rosette = bmesh.new(); gold = bmesh.new()
+
+    def frieze(p, z_base, normal, half, along, span):
+        """Rosettenreihe auf einer Fläche: Fläche liegt bei p + normal*half, Reihe läuft über span entlang 'along'."""
+        n = max(1, int(span // 2.6))
+        for band in (0.35, 0.70):
+            z = z_base + H * band
+            for k in range(n):
+                t = -span / 2 + 1.3 + 2.6 * k
+                q = p + t * along + normal * (half + 0.05)
+                pos = Matrix.Translation((q[0], q[1], z)) @ rot_to(normal)
+                bmesh.ops.create_cone(rosette, cap_ends=True, segments=10, radius1=0.85, radius2=0.85, depth=0.25, matrix=pos)
+                q2 = p + t * along + normal * (half + 0.12)
+                bmesh.ops.create_cone(gold, cap_ends=True, segments=8, radius1=0.35, radius2=0.35, depth=0.3,
+                                      matrix=Matrix.Translation((q2[0], q2[1], z)) @ rot_to(normal))
+
+    for side in (-1, 1):
+        p = np.array([cx, cy]) + side * (L / 2 - tw / 2) * u
+        z_base = hz(p[0], p[1]) - 0.5
+        box(f"BAB_03_turm{side}", p[0], p[1], z_base, tw, W, H, az, MATS[g["material_primary"]])
+        # Rosettenfries: Stirnflächen (±v, Breite tw) und die Außenseite des Turms (side*u, Breite W)
+        frieze(p, z_base, v, W / 2, u, tw)
+        frieze(p, z_base, -v, W / 2, u, tw)
+        frieze(p, z_base, side * u, tw / 2, v, W)
+    mesh_obj("BAB_03_rosetten", rosette, MATS[g["material_accent"]])
+    mesh_obj("BAB_03_rosetten_gold", gold, MATS["RELIEF_GOLD"])
+    # Mittelteil mit Durchgang: zwei Pfeiler, Bogen (Profil in u-z, über die Tiefe W extrudiert)
+    gz = hz(cx, cy) - 0.5
+    opening = 10.0            # lichte Weite des Durchgangs (entlang u)
+    pier = (L - 2 * tw - opening) / 2
+    for side in (-1, 1):
+        pp = np.array([cx, cy]) + side * (opening / 2 + pier / 2) * u
+        box(f"BAB_03_pfeiler{side}", pp[0], pp[1], gz, pier, W * 0.9, 16.0, az, MATS[g["material_accent"]])
+    arch_bm = bmesh.new()
+    arch = [(-5.0, 10.0), (-3.54, 13.54), (0.0, 15.0), (3.54, 13.54), (5.0, 10.0), (5.0, 16.0), (-5.0, 16.0)]
+    frame_pts = []
+    for a, z in arch:
+        frame_pts.append((a, z))
+    b0, b1 = -W * 0.45, W * 0.45
+    cc = np.array([cx, cy], float)
+    v0 = [arch_bm.verts.new(tuple(cc + a * u + b0 * v) + (z + gz,)) for a, z in frame_pts]
+    v1 = [arch_bm.verts.new(tuple(cc + a * u + b1 * v) + (z + gz,)) for a, z in frame_pts]
+    n_ = len(frame_pts)
+    arch_bm.faces.new(v0[::-1])
+    arch_bm.faces.new(v1)
+    for k in range(n_):
+        j = (k + 1) % n_
+        arch_bm.faces.new((v0[k], v0[j], v1[j], v1[k]))
+    mesh_obj("BAB_03_bogen", arch_bm, MATS[g["material_accent"]])
+
+    # BAB_04 Südburg: Ringmauer mit Zinnen, Thronsaal-Block
+    p = S["BAB_04"]; cx, cy = p["local_x_m"], p["local_y_m"]
+    ring("BAB_04_mauer", cx, cy, p["length_m"], p["width_m"], 10.0, p["height_m"], p["azimuth_deg"], MATS[p["material_primary"]], seg=20.0, zinnen=True)
+    box("BAB_04_thronsaal", cx, cy, hz(cx, cy) - 0.5, 60.0, 30.0, 16.0, p["azimuth_deg"], MATS[p["material_primary"]])
+    # zwei Innenmauern teilen die Anlage in Höfe (Abstand zum Thronsaal eingehalten)
+    for dx in (-45.0, 45.0):
+        box(f"BAB_04_innenmauer{dx:+.0f}", cx + dx, cy, hz(cx + dx, cy) - 0.5, 230.0, 5.0, 12.0, 0, MATS[p["material_primary"]])
+
+    # BAB_05 Stadtbefestigung (Lage ANNAHME): innere Hauptmauer und äußere Vormauer, beide mit Zinnen
+    w = S["BAB_05"]; cx, cy = CITY_WALL_CENTER
+    ring("Stadtmauer_innen", cx, cy, w["length_m"], w["width_m"], 8.0, w["height_m"], 90, MATS[w["material_primary"]], seg=40.0, zinnen=True)
+    ring("Stadtmauer_aussen", cx, cy, w["length_m"] + 44.0, w["width_m"] + 44.0, 6.0, 10.0, 90, MATS[w["material_accent"]], seg=40.0, zinnen=True)
+
+    # BAB_06 Euphrat-Brücke: Widerlager und Mittelpfeiler, Fahrbahn
+    b = S["BAB_06"]; cx, cy = b["local_x_m"], b["local_y_m"]; mat = MATS[b["material_primary"]]
+    for dx in (-60.0, 0.0, 60.0):
+        box(f"BAB_06_pfeiler{dx:+.0f}", cx + dx, cy, 21.0 - 0.5, 6.0, b["width_m"], 26.0 - 21.0 + 0.5, 90, mat)
+    box("BAB_06_fahrbahn", cx, cy, 25.0, b["length_m"], b["width_m"], 1.0, 90, mat)
+
+
+def road(name, pts, width, mat):
+    for k in range(len(pts) - 1):
+        p = np.array(pts[k][:2], float); q = np.array(pts[k + 1][:2], float)
+        d = q - p; L = float(np.linalg.norm(d))
+        az = math.degrees(math.atan2(d[0], d[1]))
+        m = (p + q) / 2
+        z = (pts[k][2] + pts[k + 1][2]) / 2
+        box(f"{name}_{k}", m[0], m[1], z - 0.3, L, width, 0.3, az, mat)
+
+
+def build_roads():
+    for r in J["road_axes"]:
+        pts = [(w["x"], w["y"], w["z"]) for w in r["waypoints_local"]]
+        road(r["id"], pts, r["width_m"], MATS[r["material"]])
+
+
+# ------------------------------------------------------------------ Bäume (prozedural, Platzhalter)
+def blob(bm, x, y, z, r, rnd):
+    res = bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0,
+                                     matrix=Matrix.Translation((x, y, z)) @ Matrix.Diagonal((r, r, r * 0.8, 1)))
+    c = Vector((x, y, z))
+    for vv in res["verts"]:
+        vv.co = c + (vv.co - c) * (1.0 + rnd.uniform(-0.2, 0.2))
+
+
+def make_palm(x, y, rnd):
+    z0 = hz(x, y)
+    h = rnd.uniform(8.0, 12.0)
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=7, radius1=0.38, radius2=0.22, depth=h,
+                          matrix=Matrix.Translation((x, y, z0 + h / 2)))
+    crown = z0 + h
+    for k in range(9):
+        ang = k * (2 * math.pi / 9) + rnd.uniform(-0.2, 0.2)
+        d = Vector((math.cos(ang), math.sin(ang), 0))
+        tilt = math.radians(rnd.uniform(35, 55))
+        dirv = Vector((d.x * math.cos(tilt), d.y * math.cos(tilt), -math.sin(tilt)))
+        L = rnd.uniform(4.5, 6.0)
+        mid = Vector((x, y, crown)) + dirv * L / 2
+        mat = rot_to(dirv.normalized())
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=4, radius1=0.45, radius2=0.05, depth=L,
+                              matrix=Matrix.Translation(mid) @ mat)
+    return mesh_obj(f"Baum_Palme_{int(x)}_{int(y)}", bm, MATS["BAUM_BLATT"])
+
+
+def make_poplar(x, y, rnd):
+    z0 = hz(x, y)
+    h = rnd.uniform(5.0, 7.0)
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=6, radius1=0.25, radius2=0.12, depth=h,
+                          matrix=Matrix.Translation((x, y, z0 + h / 2)))
+    blob(bm, x, y, z0 + h + 2.0, rnd.uniform(2.2, 2.8), rnd)
+    return mesh_obj(f"Baum_Pappel_{int(x)}_{int(y)}", bm, MATS["BAUM_BLATT"])
+
+
+def build_trees():
+    rnd = random.Random(7)
+    # Dattelpalmen am Euphrat-Ufer (beidseits des Flussbetts)
+    placed = 0
+    while placed < 40:
+        x = RIVER_X + rnd.choice((-1, 1)) * rnd.uniform(90, 170)
+        y = rnd.uniform(-900, 900)
+        if hz(x, y) < WATER_Z + 2.0:
+            continue
+        make_palm(x, y, rnd); placed += 1
+    # Palmen im Palastgarten (Umkreis der Südburg)
+    for _ in range(10):
+        a = rnd.uniform(0, 2 * math.pi); r = rnd.uniform(130, 210)
+        make_palm(-375.4 + r * math.cos(a), 777.0 + r * math.sin(a) * 0.7, rnd)
+    # Pappeln/Weiden entlang des Flussufers
+    for _ in range(25):
+        x = RIVER_X + rnd.choice((-1, 1)) * rnd.uniform(70, 110)
+        y = rnd.uniform(-900, 900)
+        if hz(x, y) < WATER_Z + 1.0:
+            continue
+        make_poplar(x, y, rnd)
+
+
+# ------------------------------------------------------------------ Prozessionsmauern und Tierreliefs
+# Silhouetten in der Ebene (a entlang der Blickrichtung, z Höhe), Maße in m, Figur ca. 1,6 m hoch.
+# Schematische Umrisse, keine Nachbildung eines Originals.
+FIG = {
+    "Loewe": [(0.0, 0.9), (-0.2, 1.2), (-0.05, 1.2), (0.1, 0.95), (0.6, 1.05), (1.2, 1.1), (1.45, 1.15), (1.6, 1.45),
+              (1.7, 1.6), (1.95, 1.5), (2.15, 1.35), (2.2, 1.25), (2.0, 1.15), (1.85, 1.0), (1.8, 0.6), (1.85, 0.0),
+              (1.6, 0.0), (1.6, 0.55), (1.45, 0.7), (1.0, 0.7), (0.9, 0.0), (0.7, 0.0), (0.7, 0.6), (0.5, 0.65),
+              (0.2, 0.6), (0.0, 0.4), (-0.1, 0.0), (-0.3, 0.0)],
+    "Stier": [(0.0, 1.0), (0.3, 1.1), (0.9, 1.15), (1.2, 1.45), (1.4, 1.3), (1.7, 1.0), (1.9, 1.05), (2.05, 1.35),
+              (2.0, 1.0), (2.1, 0.7), (2.0, 0.6), (1.8, 0.65), (1.7, 0.0), (1.5, 0.0), (1.5, 0.6), (1.1, 0.6),
+              (1.0, 0.0), (0.8, 0.0), (0.8, 0.6), (0.4, 0.6), (0.3, 0.0), (0.1, 0.0), (0.1, 0.6), (0.0, 0.7)],
+    "Muschhusch": [(0.0, 1.2), (0.3, 1.3), (0.9, 1.25), (1.3, 1.2), (1.6, 1.5), (1.8, 1.9), (2.0, 2.0), (2.3, 1.8),
+                   (2.45, 1.6), (2.4, 1.45), (2.2, 1.5), (2.0, 1.3), (1.9, 1.0), (1.8, 0.4), (1.9, 0.0), (1.6, 0.0),
+                   (1.5, 0.5), (1.1, 0.9), (0.9, 0.2), (0.6, 0.0), (0.4, 0.0), (0.5, 0.9), (0.3, 1.0), (0.0, 1.0)],
+}
+FIG_ORDER = ["Loewe", "Stier", "Muschhusch"]
+FIG_HEIGHT = 1.6          # Höhe laut Datensatz 1,2–2,2 m; Mitte des Bereichs
+WALL_OFFSET = 10.5        # Mitte der Mauer von der Straßenachse (Straßenbreite 18 m)
+WALL_H = 9.0              # Annahme
+WALL_T = 2.5
+FIG_STEP = 7.0
+PROC_START = (-298.0, 587.0)   # 30 m südlich des Ischtar-Tors, Richtung Esagila
+PROC_END = (-19.6, 34.8)       # 40 m vor dem Esagila-Mittelpunkt
+PROC_MID = [(-187.7, 333.0)]
+
+
+def add_fig(bm, poly, origin, along, nrm, z0, scale, depth):
+    """Silhouette in der Ebene (along, z) an origin, um depth nach nrm extrudiert."""
+    xs = [p[0] for p in poly]
+    cx = (max(xs) + min(xs)) / 2
+    base = origin - np.array([0, 0, 0])
+    a_vec = np.array([along[0], along[1]])
+    n_vec = np.array([nrm[0], nrm[1]])
+    front, back = [], []
+    for a, zz in poly:
+        p2 = base[:2] + (a - cx) * scale * a_vec
+        z = z0 + zz * scale
+        front.append(bm.verts.new((p2[0], p2[1], z)))
+        q2 = p2 + depth * n_vec
+        back.append(bm.verts.new((q2[0], q2[1], z)))
+    n = len(poly)
+    bm.faces.new(front[::-1])
+    bm.faces.new(back)
+    for k in range(n):
+        j = (k + 1) % n
+        bm.faces.new((front[k], front[j], back[j], back[k]))
+
+
+def build_processional_reliefs():
+    """Prozessionsmauern vom Ischtar-Tor bis vor die Esagila, Reliefs auf der Innenseite."""
+    pts = [PROC_START] + PROC_MID + [PROC_END]
+    walls = bmesh.new()
+    figs = bmesh.new()
+    rnd_idx = 0
+    for k in range(len(pts) - 1):
+        p = np.array(pts[k], float); q = np.array(pts[k + 1], float)
+        d = q - p; L = float(np.linalg.norm(d)); dn = d / L
+        nrm = np.array([-dn[1], dn[0]])           # links der Fahrtrichtung
+        az = math.degrees(math.atan2(dn[0], dn[1]))
+        for side in (-1, 1):
+            off = side * WALL_OFFSET * nrm
+            mid = (p + q) / 2 + off
+            z_base = hz(mid[0], mid[1]) - 0.5
+            add_prism(walls, rect_pts(mid[0], mid[1], L, WALL_T, az), z_base, WALL_H)
+            # Innenseite zeigt zur Straße: -side * nrm
+            inner = -side * nrm
+            s_pos = FIG_STEP / 2
+            while s_pos < L - FIG_STEP / 2:
+                c = p + dn * s_pos + off
+                fig = FIG[FIG_ORDER[rnd_idx % len(FIG_ORDER)]]
+                rnd_idx += 1
+                zb = hz(c[0], c[1]) - 0.5
+                face = c + inner * (WALL_T / 2 - 0.02)   # Innenfläche der Mauer
+                add_fig(figs, fig, np.array([face[0], face[1], 0.0]), dn, inner, zb + 0.6, FIG_HEIGHT / 2.0, 0.15)
+                s_pos += FIG_STEP
+    mesh_obj("Prozessionsmauer", walls, MATS["MAT_GLAZED_BRICK_BABYLON"])
+    mesh_obj("Prozessionsreliefs", figs, MATS["RELIEF_LOEWE"])
+
+
+# ------------------------------------------------------------------ Licht und Kameras
+def make_world():
+    w = bpy.data.worlds.new("Welt")
+    w.use_nodes = True
+    bpy.context.scene.world = w
+    bg = w.node_tree.nodes["Background"]
+    bg.inputs[0].default_value = (0.6, 0.7, 0.85, 1.0)
+    bg.inputs[1].default_value = 0.35
+
+
+CAM_OVERRIDE = {"CAM_BAB_02_ISHTAR_GATE_PROCESSION": ((-300.0, 500.0, 38.0), (-310.0, 615.0, 38.0))}
+
+
+EXTRA_CAMS = [
+    {"id": "CAM_PROZESSION", "location_local": [-247.0, 470.0, 31.0], "target_local": [-223.0, 415.0, 31.0], "lens_mm": 28.0},
+    {"id": "CAM_PROZESS_OBEN", "location_local": [-150.0, 330.0, 330.0], "target_local": [-170.0, 330.0, 0.0], "lens_mm": 35.0},
+]
+
+
+def build_cameras_and_sun():
+    for c in J["camera_presets"] + EXTRA_CAMS:
+        loc, tgt = (Vector(x) for x in CAM_OVERRIDE.get(c["id"], (c["location_local"], c["target_local"])))
+        cd = bpy.data.cameras.new(c["id"]); cd.lens = c["lens_mm"]
+        ob = bpy.data.objects.new(c["id"], cd)
+        bpy.context.collection.objects.link(ob)
+        ob.location = loc
+        ob.rotation_euler = (tgt - loc).to_track_quat("-Z", "Y").to_euler()
+    sd = bpy.data.lights.new("Sonne", "SUN")
+    bpy.context.collection.objects.link(bpy.data.objects.new("Sonne", sd))
+
+
+def sun_direction(el, az):
+    return Vector((math.sin(math.radians(az)) * math.cos(math.radians(el)),
+                   math.cos(math.radians(az)) * math.cos(math.radians(el)),
+                   math.sin(math.radians(el))))
+
+
+def apply_light(preset_id):
+    p = next(x for x in J["lighting_presets"] if x["id"] == preset_id)
+    sun = bpy.data.objects["Sonne"]
+    d = sun_direction(p["sun_elevation_deg"], p["sun_azimuth_deg"])
+    sun.rotation_euler = (-d).to_track_quat("-Z", "Y").to_euler()
+    k = p["color_temp_kelvin"]
+    sun.data.color = (1.0, 0.85 + 0.0001 * (k - 4000), 0.7 + 0.00006 * (k - 3000))
+    sun.data.energy = p["sun_intensity_blender"]
+
+
+# ------------------------------------------------------------------ Lauf
+def build():
+    make_world()
+    build_terrain()
+    build_water()
+    build_structures()
+    build_roads()
+    build_trees()
+    build_processional_reliefs()
+    build_cameras_and_sun()
+    apply_light("LIGHT_BAB_HIGH_SUN")
+    os.makedirs(MODELL, exist_ok=True)
+    bpy.ops.wm.save_as_mainfile(filepath=BLEND)
+    bpy.ops.export_scene.gltf(filepath=GLB, export_format="GLB", export_cameras=False, export_lights=False)
+    print("Stufe C gebaut:", len(bpy.data.objects), "Objekte")
+
+
+def render():
+    bpy.ops.wm.open_mainfile(filepath=BLEND)
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.cycles.device = "CPU"
+    sc.cycles.samples = int(os.environ.get("SAMPLES", 32))
+    sc.cycles.use_denoising = True
+    sc.render.resolution_x = 1280
+    sc.render.resolution_y = 720
+    sc.view_settings.exposure = -0.5
+    os.makedirs(OUT, exist_ok=True)
+    jobs = [
+        ("CAM_BAB_01_ETEMENANKI_ESAGILA", "LIGHT_BAB_MORNING_EAST", "01_Etemenanki_Morgen"),
+        ("CAM_BAB_02_ISHTAR_GATE_PROCESSION", "LIGHT_BAB_GOLDEN_WEST", "02_Ischtar_Abend"),
+        ("CAM_BAB_03_EUPHRATES_PALACE_OVERVIEW", "LIGHT_BAB_HIGH_SUN", "03_Euphrat_Uebersicht"),
+        ("CAM_PROZESSION", "LIGHT_BAB_GOLDEN_WEST", "04_Prozessionsstrasse"),
+        ("CAM_PROZESS_OBEN", "LIGHT_BAB_HIGH_SUN", "05_Prozessionsstrasse_Oben"),
+    ]
+    only = os.environ.get("ONLY")
+    for cam, light, tag in jobs:
+        if only and only not in tag:
+            continue
+        sc.camera = bpy.data.objects[cam]
+        apply_light(light)
+        sc.render.filepath = os.path.join(OUT, f"stufe_c_{tag}.png")
+        bpy.ops.render.render(write_still=True)
+        print("gerendert:", sc.render.filepath)
+
+
+if MODE == "render":
+    render()
+else:
+    build()

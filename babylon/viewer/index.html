@@ -1,0 +1,630 @@
+<meta charset="utf-8">
+<title>Babylon 3D</title>
+<script>(function(){var d=document.documentElement,l,t;try{l=localStorage.getItem('ac3d-lang');t=localStorage.getItem('ac3d-theme')}catch(e){}
+l=l==='de'?'de':'en';d.setAttribute('data-lang',l);d.lang=l;if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:search" content="Interaktiver 3D-Viewer der antiken Stadt Babylon im Neubabylonischen Reich (Nebukadnezar II.). Man dreht und zoomt das Modell, springt zu Monumenten wie Celsus-Bibliothek, Großem Theater und Arkadiane und schaltet Bäume, Häuser, Schatten und Sonnenstand um. Dunkles Blau-Grau als Rahmen, helles Stadtmodell in Marmorfarben. Ähnlich einem Archäologie-Modellviewer auf Basis von glTF.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: Vollbild-Szene, links Ansichtenliste (schmal: unten als Leiste), oben links Titel, rechts oben Optionen */
+:root{--bg:#dfe6ea;--fg:#16262d;--muted:#52666f;--accent:#17697a;--accent-fg:#ffffff;--panel:rgba(247,249,250,.9);--line:rgba(22,38,45,.16);--ok:#17697a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1f;--fg:#e4eef1;--muted:#97aab2;--accent:#62bccb;--accent-fg:#0b1519;--panel:rgba(16,27,32,.88);--line:rgba(228,238,241,.18);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a1f;--fg:#e4eef1;--muted:#97aab2;--accent:#62bccb;--accent-fg:#0b1519;--panel:rgba(16,27,32,.88);--line:rgba(228,238,241,.18);color-scheme:dark}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+canvas#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#ui{position:fixed;z-index:7;inset:0;pointer-events:none;padding-block:max(12px,env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:minmax(0,260px) 1fr minmax(0,260px);grid-template-rows:auto 1fr auto;gap:12px}
+#ui>*{pointer-events:auto;min-width:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#title{grid-column:1/3;grid-row:1;align-self:start;justify-self:start;padding:10px 14px;max-width:min(420px,100%)}
+#title .trow{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#bInfo{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);background:none;color:var(--muted);font:italic 600 15px Georgia,serif;cursor:pointer;padding:0;line-height:1}
+#bBack{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);color:var(--muted);text-decoration:none;font:600 15px/1 Inter,sans-serif}
+#bBack:hover{color:var(--accent);border-color:var(--accent)}
+#bInfo[aria-expanded="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+#title{position:relative}
+#infoBox{position:absolute;left:0;top:calc(100% + 6px);z-index:10;display:grid;gap:6px;max-height:45vh;overflow-y:auto;width:min(320px,calc(100vw - 32px));padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#title h1{margin:0;font:600 22px/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:.01em}
+#title .trow p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+#views{grid-column:1;grid-row:2;align-self:start;max-height:100%;overflow-y:auto;padding:8px}
+#views #bViews{display:block;width:100%;font:500 12px/1 Inter,sans-serif;color:var(--fg);background:var(--line);border:0;border-radius:7px;padding:7px 9px;cursor:pointer;text-align:left;margin-bottom:4px}
+#views.collapsed > :not(#bViews){display:none}
+#views h2{margin:8px 8px 4px;font:600 11px/1 Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+#views button{display:block;width:100%;text-align:left;font:inherit;color:var(--fg);background:none;border:0;border-radius:7px;padding:7px 9px;cursor:pointer}
+#views button:hover{background:var(--line)}
+#views button[aria-current="true"]{background:var(--accent);color:var(--accent-fg);font-weight:500}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#side{grid-column:3;grid-row:1/3;align-self:start;justify-self:end;width:100%;display:flex;flex-direction:column;gap:10px}
+details.panel{padding:0}
+details.panel>summary{cursor:pointer;list-style:none;padding:9px 12px;font-weight:500;display:flex;justify-content:space-between}
+details.panel>summary::after{content:"+";color:var(--muted)}
+details.panel[open]>summary::after{content:"–"}
+details.panel>div{padding:2px 12px 12px;display:grid;gap:9px}
+label.row{display:flex;align-items:center;gap:9px;cursor:pointer}
+label.sl{display:grid;gap:3px;color:var(--muted);font-size:12.5px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+.note{font-size:12.5px;color:var(--muted);margin:0}
+.note b{color:var(--fg);font-weight:500}
+#hint{grid-column:1/4;grid-row:3;align-self:end;justify-self:center;color:var(--muted);font-size:12px;padding:5px 12px;border-radius:99px;pointer-events:none}
+#loader{position:fixed;inset:0;z-index:20;display:grid;place-content:center;gap:12px;background:var(--bg);text-align:center;padding:24px}
+#loader h2{margin:0;font:600 26px "Space Grotesk",Inter,sans-serif}
+#bar{width:min(320px,70vw);height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin:0 auto}
+#bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .15s}
+#loader p{margin:0;color:var(--muted);font-size:13px}
+.btn{font:inherit;font-weight:500;border:0;border-radius:8px;padding:9px 12px;background:var(--accent);color:var(--accent-fg);cursor:pointer;width:100%}
+.btn.sec{background:none;color:var(--fg);border:1px solid var(--line)}
+#walkp{display:none;gap:8px}
+body.walk #walkp{display:grid}body.walk #orbitp{display:none}
+#pad{position:fixed;left:max(20px,env(safe-area-inset-left,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));width:128px;height:128px;border-radius:50%;border:2px solid var(--line);background:var(--panel);display:none;touch-action:none;z-index:5}
+#pad i{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:var(--accent);opacity:.85;pointer-events:none}
+#jump{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));width:68px;height:68px;border-radius:50%;border:2px solid var(--line);background:var(--panel);color:var(--fg);font:600 13px Inter,sans-serif;display:none;touch-action:none;z-index:5}
+body.walk.touch #pad,body.walk.touch #jump{display:block}
+@media (max-width:760px){
+ body.walk #views{display:none}
+ #ui{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;padding-top:max(8px,env(safe-area-inset-top,0px))}
+ #title{grid-column:1;grid-row:1;padding:6px 10px;justify-self:start}
+ #title h1{font-size:17px}#title .trow p{display:none}
+ #bInfo{width:24px;height:24px;font-size:13px}
+ #side{grid-column:1;grid-row:1;justify-self:end;align-self:start;width:auto;flex-direction:row;gap:6px;max-width:calc(100% - 130px)}
+ #side>.panel:first-child{padding:4px}
+ #side .btn{padding:7px 12px;width:auto;font-size:13px;white-space:nowrap}
+ #side details{position:relative;flex:none}
+ #side details>summary{padding:7px 10px;font-size:13px}
+ #side details>summary::after{display:none}
+ #side details>div{position:absolute;right:0;top:calc(100% + 6px);width:210px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+ #views{grid-column:1;grid-row:4;align-self:end;justify-self:start;display:block;width:min(320px,100%);max-height:min(52vh,420px);overflow-y:auto;overflow-x:hidden;padding:6px}
+ #views.collapsed{width:auto;overflow:visible}
+ #views #bViews{margin:0;width:auto;font-size:13px;padding:8px 12px}
+ #views button{white-space:normal}
+ #hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){#bar i{transition:none}}
+#scale{position:fixed;left:14px;bottom:46px;color:#e9e2d3;font:500 12px/1.3 Inter,system-ui,sans-serif;pointer-events:none;text-shadow:0 1px 3px #000;z-index:6}
+#scale .bar{height:7px;border:2px solid #e9e2d3;border-top:0;box-sizing:border-box;margin-bottom:3px;box-shadow:0 1px 3px #000}
+body.walk #scale{display:none}
+#geo{position:fixed;left:14px;bottom:84px;color:#e9e2d3;font:500 12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;text-shadow:0 1px 3px #000;z-index:6;background:rgba(15,25,28,.55);padding:7px 10px;border-radius:8px;max-width:calc(100vw - 28px)}
+#geo b{font-weight:600;color:#8fd3e0}
+#geo button{margin-top:4px;font:500 11px Inter,sans-serif;color:#e9e2d3;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:3px 8px;cursor:pointer}
+#mini{position:fixed;right:14px;bottom:14px;width:170px;height:170px;border-radius:8px;border:1px solid rgba(255,255,255,.35);box-shadow:0 2px 10px rgba(0,0,0,.5);z-index:6;background:#142024}
+body.walk #geo{bottom:46px}
+@media (max-width:700px){#mini{display:none}}
+@media (max-width:760px){
+ #geo{bottom:auto;height:auto;top:64px;left:8px;right:auto;font-size:10.5px;padding:4px 7px;max-width:calc(100vw - 16px)}
+ #geo button{display:none}
+ #geo .l2{display:none}
+ #scale .bar{margin-left:auto}
+ #scale{bottom:max(64px,calc(env(safe-area-inset-bottom,0px) + 56px));left:auto;right:12px;text-align:right}
+ body.walk #geo{top:64px;bottom:auto}
+}
+
+.ctl{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:50;display:flex;align-items:center;gap:2px;padding:3px;border-radius:99px;background:var(--ctl-bg,var(--card));border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.ctl button{display:grid;place-items:center;width:34px;height:30px;border:0;border-radius:99px;background:none;color:var(--muted);cursor:pointer;padding:0;opacity:.6}
+.ctl button svg{display:block;border-radius:2px}
+.ctl button[aria-pressed=true]{opacity:1;background:var(--line);color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.ctl button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ctl i{width:1px;height:18px;background:var(--line);margin:0 3px}
+
+.ctl{--ctl-bg:var(--panel);top:max(12px,env(safe-area-inset-top,0px));left:50%;right:auto;transform:translateX(-50%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media (max-width:760px){.ctl{top:calc(max(8px,env(safe-area-inset-top,0px)) + 46px);left:auto;right:max(8px,env(safe-area-inset-right,0px));transform:none}}
+</style>
+
+<div class="ctl" role="group" aria-label="Language and theme / Sprache und Darstellung"><button type="button" data-l="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 15 10" width="20" height="14" aria-hidden="true"><rect width="15" height="3.4" fill="#111"/><rect y="3.3" width="15" height="3.4" fill="#d00"/><rect y="6.6" width="15" height="3.4" fill="#fc0"/></svg></button><button type="button" data-l="en" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 19 10" width="20" height="14" aria-hidden="true"><rect width="19" height="10" fill="#fff"/><rect y="0.00" width="19" height="0.77" fill="#b22234"/><rect y="1.54" width="19" height="0.77" fill="#b22234"/><rect y="3.08" width="19" height="0.77" fill="#b22234"/><rect y="4.62" width="19" height="0.77" fill="#b22234"/><rect y="6.16" width="19" height="0.77" fill="#b22234"/><rect y="7.70" width="19" height="0.77" fill="#b22234"/><rect y="9.24" width="19" height="0.77" fill="#b22234"/><rect width="8" height="5.4" fill="#3c3b6e"/><circle cx="1.2" cy="1.0" r=".3" fill="#fff"/><circle cx="3.1" cy="1.0" r=".3" fill="#fff"/><circle cx="5.0" cy="1.0" r=".3" fill="#fff"/><circle cx="6.9" cy="1.0" r=".3" fill="#fff"/><circle cx="1.2" cy="2.5" r=".3" fill="#fff"/><circle cx="3.1" cy="2.5" r=".3" fill="#fff"/><circle cx="5.0" cy="2.5" r=".3" fill="#fff"/><circle cx="6.9" cy="2.5" r=".3" fill="#fff"/><circle cx="1.2" cy="4.0" r=".3" fill="#fff"/><circle cx="3.1" cy="4.0" r=".3" fill="#fff"/><circle cx="5.0" cy="4.0" r=".3" fill="#fff"/><circle cx="6.9" cy="4.0" r=".3" fill="#fff"/></svg></button><i></i><button type="button" data-t="light" title="Hell / Light" aria-label="Hell / Light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg></button><button type="button" data-t="dark" title="Dunkel / Dark" aria-label="Dunkel / Dark"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z" fill="currentColor"/></svg></button></div>
+<canvas id="stage" tabindex="0" data-i18n-aria="canvasAria" aria-label="3D-Modell der Stadt Babylon"></canvas>
+<div id="ui">
+  <div id="title" class="panel"><div class="trow"><a id="bBack" href="../../" title="All cities / Alle Städte" aria-label="All cities / Alle Städte">←</a><div><h1>Babylon</h1><p data-i18n="sub"></p></div><button id="bInfo" type="button" data-i18n-aria="infoAria" aria-label="Hinweise zum Modell" aria-expanded="false">i</button></div><div id="infoBox" hidden><p class="note" data-i18n="info1"></p><p class="note" data-i18n="info2"></p><p class="note" data-i18n="info3"></p></div></div>
+  <nav id="views" class="panel" data-i18n-aria="viewsAria" aria-label="Ansichten"></nav>
+  <div id="side">
+    <div class="panel" style="padding:10px">
+      <div id="orbitp"><button class="btn" id="bWalk" type="button" data-i18n="walkStart"></button></div>
+      <div id="walkp">
+        <button class="btn sec" id="bPers" type="button" data-i18n="pers3"></button>
+        <button class="btn sec" id="bExit" type="button" data-i18n="walkEnd"></button>
+        <p class="note" data-i18n="walkNote"></p>
+      </div>
+    </div>
+    <details class="panel"><summary data-i18n="display"></summary><div>
+      <label class="row"><input type="checkbox" id="tTrees" checked> <span data-i18n="tTrees"></span></label>
+      <label class="row"><input type="checkbox" id="tHouses" checked> <span data-i18n="tHouses"></span></label>
+      <label class="row"><input type="checkbox" id="tRoof" checked> <span data-i18n="tRoof"></span></label>
+      <label class="row"><input type="checkbox" id="tMauer" checked> <span data-i18n="tMauer"></span></label>
+      <label class="row"><input type="checkbox" id="tTex" checked> <span data-i18n="tTex"></span></label>
+    </div></details>
+  </div>
+  <div id="hint" class="panel"></div>
+</div>
+<div id="pad" aria-hidden="true"><i></i></div><button id="jump" type="button" data-i18n-aria="jumpAria" data-i18n="jump" aria-label="Springen"></button>
+<div id="loader"><h2>Babylon</h2><div id="bar"><i></i></div><p id="lmsg"></p></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/objects/Sky.js"></script>
+<div id="geo"><div id="geoTxt"></div><button id="geoCopy" type="button" data-i18n="copy"></button></div>
+<canvas id="mini" width="340" height="340"></canvas>
+<div id="scale"><div class="bar" id="scBar"></div><span id="scTxt"></span></div>
+<script>
+const VIEWS = {"Gesamtstadt": {"p": [-1100.0, 800.0, 700.0], "t": [-250.0, 30.0, -350.0]}, "Stadtkern": {"p": [-260.0, 140.0, 300.0], "t": [-40.0, 30.0, -40.0]}, "Euphrat": {"p": [-720.0, 95.0, -260.0], "t": [-120.0, 48.0, -220.0]}, "Etemenanki": {"p": [-160.0, 62.0, 140.0], "t": [10.0, 58.0, -60.0]}, "Esagila": {"p": [120.0, 70.0, 260.0], "t": [0.0, 12.0, 55.0]}, "Ischtar": {"p": [-300.0, 38.0, -500.0], "t": [-310.0, 38.0, -615.0]}, "Suedburg": {"p": [-200.0, 90.0, -560.0], "t": [-375.0, 25.0, -777.0]}, "Stadtmauer": {"p": [-1000.0, 160.0, 300.0], "t": [-250.0, 10.0, -350.0]}, "Bruecke": {"p": [-700.0, 40.0, -60.0], "t": [-563.0, 26.0, -166.0]}, "Prozession": {"p": [-247.0, 31.0, -470.0], "t": [-223.0, 31.0, -415.0]}};
+const LIST = [
+  ["Übersicht", [["Gesamtstadt", "Gesamtstadt"], ["Stadtkern", "Stadtkern"], ["Euphrat", "Euphrat und Brücke"]]],
+  ["Bauwerke", [["Etemenanki", "Etemenanki-Zikkurat"], ["Esagila", "Esagila-Tempelbezirk"], ["Ischtar", "Ischtar-Tor und Prozessionsstraße"], ["Suedburg", "Südburg"]]],
+  ["Befestigung", [["Stadtmauer", "Stadtmauer (angenommen)"], ["Bruecke", "Euphrat-Brücke"]]]
+];
+// Blockout-Körper, die nahe Ansichten verdecken würden
+const HIDE = {};
+
+const $ = id => document.getElementById(id);
+
+// ---- Sprache (de/en); Umschalter kommt aus dem gemeinsamen Seiten-Schalter
+const TX = {
+  de: { sub: "Neubabylonisches Reich, ca. 605–562 v. Chr.", infoAria: "Hinweise zum Modell", canvasAria: "3D-Modell der Stadt Babylon", viewsAria: "Ansichten", jumpAria: "Springen", jump: "Sprung",
+    info1: "<b>Rekonstruktion nach Maßangaben aus dem Projektdatensatz</b>, kein Bauplan. Sechs Hauptbauwerke sind im Massenmodell mit Details dargestellt; die übrige Stadt ist nicht rekonstruiert.",
+    info2: "Das Gelände ist ein synthetisches 10-m-Raster. Der Verlauf der Stadtmauer ist angenommen, nicht belegt. Die Glasurreliefs sind vereinfacht, Palmen und Pappeln sind Platzhalter.",
+    info3: "Quellen: Projektdatensatz v5, Texturen von Poly Haven und dem Ephesos-Projekt (CC0). Details: <a href=\"../../#sources\">Quellenübersicht</a>.",
+    walkStart: "Rundgang starten", walkEnd: "Rundgang beenden", pers3: "Ansicht: 3. Person", pers1: "Ansicht: 1. Person",
+    walkNote: "WASD / Pfeile: gehen · Shift: rennen · Leertaste: springen · Ziehen: umsehen · Mausrad: Abstand · V: Perspektive. Ein Klick auf eine Ansicht links setzt dich dorthin.",
+    display: "Anzeige", tTrees: "Bäume", tHouses: "Wohnhäuser (schematisch)", tRoof: "Dächer", tMauer: "Stadtmauer (angenommen)", tTex: "Texturen",
+    hintOrbit: "Ziehen: drehen · Scrollen / Pinch: zoomen · Rechtsklick / zwei Finger: verschieben", hintWalk: "WASD gehen · Shift rennen · Leertaste springen · Ziehen umsehen · V Perspektive",
+    places: "Orte", loading: "Modell wird geladen", unpack: "Modell wird entpackt …", build: "Szene wird aufgebaut …", terrain: "Gelände wird vorbereitet …", failed: "Das Modell konnte nicht geladen werden.", broken: "Das Modell ist beschädigt oder nicht lesbar.",
+    cam: "Kamera", tgt: "Ziel", look: "Blick", east: "Ost", north: "Nord", height: "Höhe", tilt: "Neigung", copy: "Position kopieren", copied: "Kopiert", pos: "Position:", dirs: ["N", "NO", "O", "SO", "S", "SW", "W", "NW"] },
+  en: { sub: "Neo-Babylonian period, c. 605–562 BC", infoAria: "Notes on the model", canvasAria: "3D model of the city of Babylon", viewsAria: "Views", jumpAria: "Jump", jump: "Jump",
+    info1: "<b>Reconstruction from measured data in the project dataset</b>, not a building plan. Six main structures are modelled as massing with details; the rest of the city is not reconstructed.",
+    info2: "The terrain is a synthetic 10 m grid. The course of the city wall is assumed, not attested. Glazed reliefs are simplified; palms and poplars are placeholders.",
+    info3: "Sources: project dataset v5, textures from Poly Haven and the Ephesos project (CC0). Details: <a href=\"../../#sources\">source overview</a>.",
+    walkStart: "Start walk-through", walkEnd: "End walk-through", pers3: "View: 3rd person", pers1: "View: 1st person",
+    walkNote: "WASD / arrows: walk · Shift: run · Space: jump · Drag: look around · Mouse wheel: distance · V: perspective. Clicking a view on the left places you there.",
+    display: "Display", tTrees: "Trees", tHouses: "Houses (schematic)", tRoof: "Roofs", tMauer: "City wall (assumed)", tTex: "Textures",
+    hintOrbit: "Drag: rotate · Scroll / pinch: zoom · Right-click / two fingers: pan", hintWalk: "WASD walk · Shift run · Space jump · Drag look · V perspective",
+    places: "Places", loading: "Loading model", unpack: "Unpacking model …", build: "Building scene …", terrain: "Preparing terrain …", failed: "The model could not be loaded.", broken: "The model is damaged or unreadable.",
+    cam: "Camera", tgt: "Target", look: "Heading", east: "East", north: "North", height: "Height", tilt: "Tilt", copy: "Copy position", copied: "Copied", pos: "Position:", dirs: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] }
+};
+const EN_LIST = { "Übersicht": "Overview", "Bauwerke": "Structures", "Befestigung": "Fortifications",
+  Gesamtstadt: "Whole city", Stadtkern: "City centre", Euphrat: "Euphrates and bridge", Etemenanki: "Etemenanki ziggurat", Esagila: "Esagila temple precinct",
+  Ischtar: "Ishtar Gate and processional way", Suedburg: "Southern Palace", Stadtmauer: "City wall (assumed)", Bruecke: "Euphrates bridge" };
+let LANG = document.documentElement.getAttribute("data-lang") === "de" ? "de" : "en";
+const L = k => TX[LANG][k];
+let lmsgFn = () => "", hintKey = "hintOrbit", persThird = true, navLabels = [], navGroups = [];
+function setMsg(fn) { lmsgFn = fn; $("lmsg").textContent = fn(); }
+function applyLang() {
+  document.querySelectorAll("[data-i18n]").forEach(e => { if (e.dataset.i18n !== "copy" || !geoCopyDone) e.innerHTML = L(e.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-aria]").forEach(e => e.setAttribute("aria-label", L(e.dataset.i18nAria)));
+  $("bPers").textContent = L(persThird ? "pers3" : "pers1"); $("hint").textContent = L(hintKey); $("lmsg").textContent = lmsgFn();
+  navGroups.forEach(([h, g]) => h.textContent = LANG === "en" ? EN_LIST[g] : g); navLabels.forEach(([b, k, de]) => b.textContent = LANG === "en" ? EN_LIST[k] : de);
+  tgl.textContent = L("places") + (nav.classList.contains("collapsed") ? " ▴" : " ▾");
+}
+let geoCopyDone = false;
+let ready = false;
+window.ac3dLang = l => { LANG = l; if (ready) applyLang(); };
+const canvas = $("stage");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(); const SKY = new THREE.Color(0xbcd2e2); scene.background = null; scene.fog = new THREE.FogExp2(0xc9d9e4, 0.00016);
+const camera = new THREE.PerspectiveCamera(45, 1, 0.4, 14000);
+const controls = new THREE.OrbitControls(camera, canvas);
+controls.enableZoom = false; controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 0.02; controls.maxDistance = 4200; controls.maxPolarAngle = Math.PI / 2 - 0.02;
+scene.add(new THREE.HemisphereLight(0xcfe0ee, 0x8c8672, 0.8));
+const sun = new THREE.DirectionalLight(0xfff1de, 2.3); scene.add(sun, sun.target); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.8;
+let sunVec = new THREE.Vector3();
+
+// ---- Himmel (prozeduraler Preetham-Himmel) + daraus abgeleitetes Umgebungslicht
+const skyMesh = new THREE.Sky(); skyMesh.scale.setScalar(12000); scene.add(skyMesh);
+const ENV_K = 0.3;
+let skyBuilt = false;
+function buildSky() {
+  if (skyBuilt) return; skyBuilt = true;
+  const u = skyMesh.material.uniforms; u.turbidity.value = 1.2; u.rayleigh.value = 3.5; u.mieCoefficient.value = 0.004; u.mieDirectionalG.value = 0.8; u.sunPosition.value.copy(sunVec);
+  try { const sc = new THREE.Scene(), sk = skyMesh.clone(); sk.material = skyMesh.material; sc.add(sk); const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(sc, 0, 1, 30000).texture; pm.dispose(); } catch (err) { console.warn("Umgebungslicht nicht verfügbar", err); }
+}
+function setSun() {
+  const az = THREE.MathUtils.degToRad(180), el = THREE.MathUtils.degToRad(70);   // Sonne fest: Mittag (12 Uhr), hoch im Süden
+  sunVec.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
+  updateShadow(); buildSky();
+}
+function updateShadow() {
+  const d = camera.position.distanceTo(controls.target), s = walk.on ? 90 : THREE.MathUtils.clamp(d * 0.6, 40, 260), c = sun.shadow.camera;
+  sun.target.position.copy(controls.target); sun.position.copy(controls.target).addScaledVector(sunVec, s * 3 + 300);
+  c.left = -s; c.right = s; c.top = s; c.bottom = -s; c.near = 1; c.far = s * 8 + 700; c.updateProjectionMatrix();
+}
+function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+addEventListener("resize", resize); resize();
+
+// ---- Ansichten
+const btns = {}; let current = null, flight = null, hidden = [];
+const nav = $("views");
+$("bInfo").onclick = () => { const h = $("infoBox").hidden = !$("infoBox").hidden; $("bInfo").setAttribute("aria-expanded", String(!h)); };
+const tgl = document.createElement("button"); tgl.id = "bViews"; tgl.type = "button"; tgl.textContent = L("places") + " ▾";
+tgl.setAttribute("aria-expanded", "true");
+tgl.onclick = () => { const c = nav.classList.toggle("collapsed"); tgl.setAttribute("aria-expanded", String(!c)); tgl.textContent = L("places") + (c ? " ▴" : " ▾"); };
+nav.appendChild(tgl);
+const mobile = () => matchMedia("(max-width:760px)").matches;
+if (mobile()) { nav.classList.add("collapsed"); tgl.setAttribute("aria-expanded", "false"); tgl.textContent = L("places") + " ▴"; }
+for (const [grp, items] of LIST) {
+  const h = document.createElement("h2"); h.textContent = grp; nav.appendChild(h); navGroups.push([h, grp]);
+  for (const [key, label] of items) {
+    const b = document.createElement("button"); b.textContent = label; b.type = "button"; b.onclick = () => { goTo(key); if (mobile() && !nav.classList.contains("collapsed")) tgl.onclick(); }; nav.appendChild(b); btns[key] = b; navLabels.push([b, key, label]);
+  }
+}
+function goTo(key, instant) {
+  const v = VIEWS[key]; if (!v) return;
+  if (walk.on) { spawnFrom(v); return; }
+  Object.entries(btns).forEach(([k, b]) => b.setAttribute("aria-current", k === key ? "true" : "false"));
+  hidden.forEach(o => o.visible = true); hidden = [];
+  for (const n of HIDE[key] || []) { const o = scene.getObjectByName(n); if (o) { o.visible = false; hidden.push(o); } }
+  current = key; location.hash = key;
+  const to = { p: new THREE.Vector3(...v.p), t: new THREE.Vector3(...v.t) };
+  if (instant || matchMedia("(prefers-reduced-motion: reduce)").matches) { camera.position.copy(to.p); controls.target.copy(to.t); controls.update(); updateShadow(); return; }
+  flight = { t0: performance.now(), dur: 1500, p0: camera.position.clone(), t0v: controls.target.clone(), to };
+  controls.enabled = false;
+}
+function stepFlight(now) {
+  if (!flight) return; let k = Math.min((now - flight.t0) / flight.dur, 1); const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  camera.position.lerpVectors(flight.p0, flight.to.p, e); controls.target.lerpVectors(flight.t0v, flight.to.t, e);
+  if (k >= 1) { flight = null; controls.enabled = true; }
+  updateShadow();
+}
+
+// ---- Laden
+const cat = { baum: [], haus: [], dach: [], mauer: [] };
+const catOf = n => /^Baum/.test(n) ? "baum" : /^Haus[_\d]/.test(n) ? "haus" : /Dach/.test(n) ? "dach" : /^Stadtmauer/.test(n) ? "mauer" : null;
+const COLORS = [[/marble/i, 0xe9e2d3], [/stone/i, 0xd8d2c5], [/blue/i, 0x8d969e]];
+// ---- Triplanare Texturen (Modell hat keine UVs)
+const TEX = { lehm: [2.2, 1], glasur: [1.2, 1], marble: [2.2, 1], stone: [2.0, 1], brick: [1.0, 1], tile: [1.4, 1], plaster: [2.5, 0.95], paving: [2.2, 1], terrain: [7, 1], boden: [2.0, 1] };   // [Kachelgröße in m, Stärke] (ambientCG, CC0)
+const texU = { value: 1 }, texLoader = new THREE.TextureLoader(), texCache = {};
+function loadTex(url, fill) {
+  const t = texLoader.load(url, undefined, undefined, () => { const c = document.createElement("canvas"); c.width = c.height = 2; const x = c.getContext("2d"); x.fillStyle = fill; x.fillRect(0, 0, 2, 2); t.image = c; t.needsUpdate = true; });
+  return t;
+}
+function texFor(kind) {
+  if (!texCache[kind]) { const t = loadTex("tex/tex_" + kind + ".jpg", "#ffffff"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.encoding = THREE.LinearEncoding; texCache[kind] = t; }
+  return texCache[kind];
+}
+const rCache = {};
+function rFor(kind) {
+  if (!rCache[kind]) { const t = loadTex("tex/tex_" + kind + "_r.jpg", "#ffffff"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; rCache[kind] = t; }
+  return rCache[kind];
+}
+const nCache = {};
+function nFor(kind) {
+  if (!nCache[kind]) { const t = loadTex("tex/tex_" + kind + "_n.jpg", "#8080ff"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; nCache[kind] = t; }
+  return nCache[kind];
+}
+function kindOf(n) {
+  if (/PAVING|LIMESTONE/i.test(n)) return "paving"; if (/MUD_BRICK|LEHM/i.test(n)) return "lehm"; if (/GLAZED|GLASUR/i.test(n)) return "glasur";
+  if (/^boden_/.test(n)) return "boden";
+  if (/Gelaende|Umland/i.test(n)) return "terrain"; if (/Strasse/i.test(n)) return "paving"; if (/terra/i.test(n)) return "tile"; if (/brick/i.test(n)) return "brick";
+  if (/plaster/i.test(n)) return "plaster"; if (/marble|blue/i.test(n)) return "marble"; if (/stone|^Mat_/i.test(n)) return "stone"; return null;
+}
+function applyTex(m, kind) {
+  const [sc, st] = TEX[kind], tex = texFor(kind);
+  m.onBeforeCompile = sh => {
+    sh.uniforms.tpTex = { value: tex }; sh.uniforms.tpN = { value: nFor(kind) }; sh.uniforms.tpR = { value: rFor(kind) }; sh.uniforms.tpNK = { value: 0.9 }; sh.uniforms.tpS = { value: 1 / sc }; sh.uniforms.tpK = { value: st }; sh.uniforms.tpOn = texU;
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN;")
+      .replace("#include <begin_vertex>", `#include <begin_vertex>
+      vec4 wp4 = vec4(transformed, 1.0); vec3 on_ = objectNormal;
+      #ifdef USE_INSTANCING
+      wp4 = instanceMatrix * wp4; on_ = mat3(instanceMatrix) * on_;
+      #endif
+      wp4 = modelMatrix * wp4; vWP = wp4.xyz; vWN = normalize(mat3(modelMatrix) * on_);`);
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN; uniform sampler2D tpTex, tpN, tpR; uniform float tpS, tpK, tpNK, tpOn;")
+      .replace("#include <map_fragment>", `#include <map_fragment>
+      { vec3 bw = pow(abs(vWN), vec3(4.0)); bw /= (bw.x + bw.y + bw.z + 1e-4);
+        vec3 tc = texture2D(tpTex, vWP.zy * tpS).rgb * bw.x + texture2D(tpTex, vWP.xz * tpS).rgb * bw.y + texture2D(tpTex, vWP.xy * tpS).rgb * bw.z;
+        tc = pow(tc, vec3(2.2)); diffuseColor.rgb *= mix(vec3(1.0), tc, tpK * tpOn); }`)
+      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+      { vec3 bwn = pow(abs(vWN), vec3(4.0)); bwn /= (bwn.x + bwn.y + bwn.z + 1e-4);
+        vec3 nx = texture2D(tpN, vWP.zy * tpS).xyz * 2.0 - 1.0;
+        vec3 ny = texture2D(tpN, vWP.xz * tpS).xyz * 2.0 - 1.0;
+        vec3 nz = texture2D(tpN, vWP.xy * tpS).xyz * 2.0 - 1.0;
+        nx = vec3(nx.xy + vWN.zy, abs(nx.z) * vWN.x);
+        ny = vec3(ny.xy + vWN.xz, abs(ny.z) * vWN.y);
+        nz = vec3(nz.xy + vWN.xy, abs(nz.z) * vWN.z);
+        vec3 wn = normalize(nx.zyx * bwn.x + ny.xzy * bwn.y + nz.xyz * bwn.z);
+        wn = normalize(mix(vWN, wn, tpNK * tpOn));
+        normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz); }`)
+      .replace("#include <roughnessmap_fragment>", `#include <roughnessmap_fragment>
+      { vec3 bwr = pow(abs(vWN), vec3(4.0)); bwr /= (bwr.x + bwr.y + bwr.z + 1e-4);
+        float rs = texture2D(tpR, vWP.zy * tpS).r * bwr.x + texture2D(tpR, vWP.xz * tpS).r * bwr.y + texture2D(tpR, vWP.xy * tpS).r * bwr.z;
+        roughnessFactor = clamp(roughnessFactor * mix(1.0, rs * 1.6, tpOn), 0.04, 1.0); }`);
+  };
+  m.customProgramCacheKey = () => "tp"; m.needsUpdate = true;
+}
+function prepare(root) {
+  root.updateMatrixWorld(true); const meshes = []; root.traverse(o => { if (o.isMesh) meshes.push(o); });
+  const bodenMats = new Map();
+  meshes.forEach(m => { if (/Boden/i.test(m.name) && !/Strasse/i.test(m.material.name)) {
+    if (!bodenMats.has(m.material)) { const c = m.material.clone(); c.name = "boden_" + m.material.name; bodenMats.set(m.material, c); }
+    m.material = bodenMats.get(m.material); } });
+  const mats = new Set(); meshes.forEach(m => mats.add(m.material));
+  mats.forEach(m => {
+    const n = m.name || ""; for (const [re, c] of COLORS) if (re.test(n)) { m.color.setHex(c); break; }
+    if (/Gelaende|Umland/i.test(n)) { if (/Gelaende/i.test(n)) m.color.setHex(0xcfd0b4); m.roughness = 1; }
+    if (/Wasser/i.test(n)) { m.color.setHex(0x1b6676); m.roughness = 0.08; m.metalness = 0.15; }
+    m.envMapIntensity = ENV_K; m.metalness = /gold|Wasser/i.test(n) ? m.metalness : 0; m.needsUpdate = true; const kd = kindOf(n); if (kd && /^(tile|brick|paving|boden|plaster)$/.test(kd)) m.color.setHex(0xffffff); if (kd && !/Wasser|WATER|Zypresse|Olive|Pinie/i.test(n)) applyTex(m, kd);
+  });
+  const groups = new Map();
+  for (const m of meshes) { const key = (catOf(m.name) || "x") + "|" + m.geometry.uuid + "|" + m.material.uuid; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(m); }
+  let inst = 0;
+  for (const arr of groups.values()) {
+    const c = catOf(arr[0].name);
+    if (arr.length < 6) { arr.forEach(m => { m.castShadow = m.receiveShadow = true; if (c) cat[c].push(m); }); continue; }
+    const im = new THREE.InstancedMesh(arr[0].geometry, arr[0].material, arr.length);
+    arr.forEach((m, i) => { im.setMatrixAt(i, m.matrixWorld); m.parent.remove(m); });
+    im.name = arr[0].name; im.instanceMatrix.needsUpdate = true; im.frustumCulled = false; im.castShadow = im.receiveShadow = true; scene.add(im); inst++;
+    if (c) cat[c].push(im);
+  }
+  return { meshes: meshes.length, inst };
+}
+async function load() {
+  let buf;
+  try {
+    const res = await fetch("model.b64.txt"); if (!res.ok) throw new Error(res.status);
+    const total = +res.headers.get("Content-Length") || 4270104;
+    const rd = res.body.getReader(), dec = new TextDecoder(), parts = []; let got = 0;
+    for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(dec.decode(value, { stream: true })); got += value.length;
+      $("bar").firstElementChild.style.width = Math.min(90, got / total * 90) + "%"; setMsg(() => L("loading") + ": " + (got / 1048576).toFixed(1) + " MB"); }
+    setMsg(() => L("unpack"));
+    const bin = atob(parts.join("")), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    buf = await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+  } catch (e) { console.error(e); setMsg(() => L("failed")); return; }
+  setMsg(() => L("build")); await new Promise(r => setTimeout(r, 30));
+  new THREE.GLTFLoader().parse(buf, "", gltf => {
+    scene.add(gltf.scene); prepare(gltf.scene); setSun(); setup();
+    const start = (location.hash || "").slice(1); goTo(VIEWS[start] ? start : "Stadtkern", true);
+    $("bar").firstElementChild.style.width = "100%"; $("loader").hidden = true;
+  }, err => { setMsg(() => L("broken")); console.error(err); });
+}
+
+
+// ---- Rundgang (Avatar, 1./3. Person)
+const walk = { on: false, third: true, pos: new THREE.Vector3(), vy: 0, yaw: 0, pitch: -0.15, dist: 4.5, face: 0, speed: 0, phase: 0, grounded: true };
+const keys = {}, joy = { x: 0, y: 0 }; let jumpReq = false, hf = null, terr = [], solids = [];
+const GRID = 2, STEP = 0.6, EYE = 1.65, WATER = 2.4;
+const rc = new THREE.Raycaster(), DOWN = new THREE.Vector3(0, -1, 0), _o = new THREE.Vector3(), _d = new THREE.Vector3();
+const avatar = (() => {
+  const g = new THREE.Group(), M = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
+  const skin = M(0xc79a78), tunic = M(0xe4d9bf), trim = M(0x8a2f2a), hair = M(0x2f2118), sandal = M(0x5a3a22);
+  const add = (geo, mat, x, y, z, p) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; (p || g).add(m); return m; };
+  add(new THREE.CylinderGeometry(0.2, 0.27, 0.85, 12), tunic, 0, 0.98, 0);
+  add(new THREE.CylinderGeometry(0.205, 0.205, 0.07, 12), trim, 0, 1.12, 0);
+  add(new THREE.SphereGeometry(0.115, 14, 10), skin, 0, 1.53, 0);
+  add(new THREE.SphereGeometry(0.12, 14, 8, 0, 6.283, 0, 1.3), hair, 0, 1.55, 0.01);
+  add(new THREE.BoxGeometry(0.03, 0.05, 0.05), skin, 0, 1.51, -0.12);
+  const limb = (x, y, len, r, mat, tip) => { const p = new THREE.Group(); p.position.set(x, y, 0); g.add(p); add(new THREE.CylinderGeometry(r, r * 0.85, len, 8), mat, 0, -len / 2, 0, p); if (tip) add(new THREE.BoxGeometry(0.13, 0.05, 0.22), tip, 0, -len, -0.03, p); return p; };
+  g.legL = limb(-0.09, 0.6, 0.6, 0.07, skin, sandal); g.legR = limb(0.09, 0.6, 0.6, 0.07, skin, sandal);
+  g.armL = limb(-0.27, 1.36, 0.55, 0.05, skin); g.armR = limb(0.27, 1.36, 0.55, 0.05, skin);
+  g.visible = false; scene.add(g); return g;
+})();
+const isVis = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
+function setup() {
+  terr = []; scene.traverse(o => { if (o.isMesh && /Gelaende|Terrain/i.test(o.name + " " + ((o.material && o.material.name) || ""))) terr.push(o); });
+  if (!terr.length) { let best = null; scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && (!best || o.geometry.attributes.position.count > best.geometry.attributes.position.count)) best = o; }); terr = [best]; }
+  buildHF(); buildMini(); refreshSolids();
+}
+function buildHF() {
+  let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; const tris = [];
+  for (const m of terr) { m.updateMatrixWorld(true); const e = m.matrixWorld.elements, p = m.geometry.attributes.position, ix = m.geometry.index, n = p.count, W = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); W[i * 3] = e[0] * x + e[4] * y + e[8] * z + e[12]; W[i * 3 + 1] = e[1] * x + e[5] * y + e[9] * z + e[13]; W[i * 3 + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
+      x0 = Math.min(x0, W[i * 3]); x1 = Math.max(x1, W[i * 3]); z0 = Math.min(z0, W[i * 3 + 2]); z1 = Math.max(z1, W[i * 3 + 2]); }
+    tris.push([W, ix ? ix.array : null, ix ? ix.count : n]); }
+  const w = Math.ceil((x1 - x0) / GRID) + 1, h = Math.ceil((z1 - z0) / GRID) + 1, data = new Float32Array(w * h).fill(NaN);
+  for (const [W, I, cnt] of tris) for (let t = 0; t < cnt; t += 3) {
+    const a = (I ? I[t] : t) * 3, b = (I ? I[t + 1] : t + 1) * 3, c = (I ? I[t + 2] : t + 2) * 3;
+    const ax = W[a], az = W[a + 2], bx = W[b], bz = W[b + 2], cx = W[c], cz = W[c + 2];
+    const den = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (Math.abs(den) < 1e-9) continue;
+    const i0 = Math.max(0, Math.ceil((Math.min(ax, bx, cx) - x0) / GRID)), i1 = Math.min(w - 1, Math.floor((Math.max(ax, bx, cx) - x0) / GRID));
+    const j0 = Math.max(0, Math.ceil((Math.min(az, bz, cz) - z0) / GRID)), j1 = Math.min(h - 1, Math.floor((Math.max(az, bz, cz) - z0) / GRID));
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const px = x0 + i * GRID, pz = z0 + j * GRID, l1 = ((bz - cz) * (px - cx) + (cx - bx) * (pz - cz)) / den, l2 = ((cz - az) * (px - cx) + (ax - cx) * (pz - cz)) / den, l3 = 1 - l1 - l2;
+      if (l1 >= -1e-4 && l2 >= -1e-4 && l3 >= -1e-4) data[j * w + i] = l1 * W[a + 1] + l2 * W[b + 1] + l3 * W[c + 1];
+    } }
+  hf = { x0, z0, w, h, data };
+}
+function terrainH(x, z) {
+  if (!hf) return NaN; const fx = (x - hf.x0) / GRID, fz = (z - hf.z0) / GRID, i = Math.floor(fx), j = Math.floor(fz); if (i < 0 || j < 0 || i >= hf.w - 1 || j >= hf.h - 1) return NaN;
+  const u = fx - i, v = fz - j, d = hf.data, k = j * hf.w + i, a = d[k], b = d[k + 1], c = d[k + hf.w], e = d[k + hf.w + 1];
+  if (a !== a || b !== b || c !== c || e !== e) return a === a ? a : b === b ? b : c === c ? c : e;
+  return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + e * u) * v;
+}
+function refreshSolids() {
+  solids = []; scene.traverse(o => { if (!o.isMesh || o === avatar || terr.includes(o) || !isVis(o)) return; const n = (o.material && o.material.name) || "";
+    if (/Gelaende|Umland|Wasser/i.test(n) || catOf(o.name) === "baum" || o.parent === avatar || (o.parent && o.parent.parent === avatar)) return; solids.push(o); });
+}
+function groundAt(x, z, y) {
+  const g = terrainH(x, z); if (g !== g) return NaN;
+  const far = STEP + Math.max(0.5, y - g + 0.5);
+  rc.set(_o.set(x, y + STEP, z), DOWN); rc.far = Math.min(far, 80); const hit = rc.intersectObjects(solids, false)[0];
+  return hit ? Math.max(g, hit.point.y) : g;
+}
+function blocked(dx, dz, len) {
+  _d.set(dx, 0, dz).normalize();
+  for (const h of [0.45, 1.35]) { rc.set(_o.set(walk.pos.x, walk.pos.y + h, walk.pos.z), _d); rc.far = 0.38 + len; if (rc.intersectObjects(solids, false).length) return true; }
+  return false;
+}
+function spawnFrom(v) {
+  const p = new THREE.Vector3(...v.p), t = new THREE.Vector3(...v.t);
+  let s = p.distanceTo(t) < 150 ? p : t;
+  if (!(terrainH(s.x, s.z) > WATER + 0.3)) s = new THREE.Vector3(...VIEWS.Stadtkern.p);
+  walk.pos.set(s.x, terrainH(s.x, s.z), s.z); walk.pos.y = Math.max(walk.pos.y, groundAt(s.x, s.z, walk.pos.y + 3) || 0); walk.vy = 0;
+  const f = t.clone().sub(p); walk.yaw = Math.atan2(-f.x, -f.z); walk.face = walk.yaw; walk.pitch = -0.12;
+}
+function startWalk() {
+  hidden.forEach(o => o.visible = true); hidden = []; flight = null;
+  if (!hf) { setMsg(() => L("terrain")); $("loader").hidden = false; }
+  setTimeout(() => {
+    if (!hf) setup(); else refreshSolids();
+    walk.on = true; document.body.classList.add("walk"); controls.enabled = false;
+    camera.fov = 70; camera.near = 0.25; camera.updateProjectionMatrix(); camera.rotation.order = "YXZ";
+    spawnFrom(current && VIEWS[current] ? { p: camera.position.toArray(), t: controls.target.toArray() } : VIEWS.Stadtkern);
+    Object.values(btns).forEach(b => b.setAttribute("aria-current", "false"));
+    avatar.visible = walk.third; hintKey = "hintWalk"; $("hint").textContent = L(hintKey); $("loader").hidden = true; canvas.focus();
+  }, 30);
+}
+function endWalk() {
+  walk.on = false; document.body.classList.remove("walk"); avatar.visible = false; camera.fov = 45; camera.near = 0.4; camera.updateProjectionMatrix();
+  controls.target.set(walk.pos.x, walk.pos.y + 1, walk.pos.z); camera.position.set(walk.pos.x + Math.sin(walk.yaw) * 40, walk.pos.y + 28, walk.pos.z + Math.cos(walk.yaw) * 40);
+  controls.enabled = true; controls.update(); updateShadow(); hintKey = "hintOrbit"; $("hint").textContent = L(hintKey);
+}
+function setPers(third) { walk.third = third; avatar.visible = walk.on && third; persThird = third; $("bPers").textContent = L(third ? "pers3" : "pers1"); }
+function stepWalk(dt) {
+  const run = keys.ShiftLeft || keys.ShiftRight, spd = run ? 9 : 4;
+  let ix = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + joy.x, iy = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - joy.y;
+  const mag = Math.hypot(ix, iy); if (mag > 1) { ix /= mag; iy /= mag; }
+  const sy = Math.sin(walk.yaw), cy = Math.cos(walk.yaw);
+  let mx = -sy * iy + cy * ix, mz = -cy * iy - sy * ix, sp = Math.hypot(mx, mz) * spd * (joy.x || joy.y ? 1 : 1);
+  const p = walk.pos, old = p.y;
+  if (sp > 0.01) {
+    const len = sp * dt, ox = p.x, oz = p.z, tx = mx * dt * spd, tz = mz * dt * spd;
+    const tryMove = (dx, dz) => { if (!dx && !dz) return; const nx = p.x + dx, nz = p.z + dz; if (blocked(dx, dz, Math.hypot(dx, dz))) return;
+      const th = terrainH(nx, nz), th0 = terrainH(p.x, p.z); if (th !== th || th < WATER && th < th0) return; if ((th - th0) / Math.hypot(dx, dz) > 1.3 && th > p.y + 0.3) return;
+      const g = groundAt(nx, nz, p.y); if (g !== g || g > p.y + STEP + 0.05) return; p.x = nx; p.z = nz; };
+    tryMove(tx, tz); if (p.x === ox && p.z === oz) { tryMove(tx, 0); tryMove(0, tz); }
+    walk.speed = Math.hypot(p.x - ox, p.z - oz) / dt;
+    if (walk.third && walk.speed > 0.3) { const a = Math.atan2(-mx, -mz); let d = a - walk.face; d = Math.atan2(Math.sin(d), Math.cos(d)); walk.face += d * Math.min(1, dt * 12); }
+  } else walk.speed = 0;
+  const g = groundAt(p.x, p.z, p.y);
+  if (g === g) {
+    if (walk.grounded && jumpReq) { walk.vy = 6; walk.grounded = false; }
+    if (walk.grounded) { p.y += (g - p.y) * Math.min(1, dt * (g > p.y ? 25 : 14)); if (p.y - g > 0.8) walk.grounded = false; if (Math.abs(p.y - g) < 0.02) p.y = g; }
+    else { walk.vy -= 18 * dt; p.y += walk.vy * dt; if (p.y <= g && walk.vy <= 0) { p.y = g; walk.vy = 0; walk.grounded = true; } }
+  }
+  jumpReq = false;
+  walk.phase += walk.speed * dt * 2.4; const sw = Math.sin(walk.phase) * 0.75 * Math.min(1, walk.speed / 4);
+  avatar.legL.rotation.x = sw; avatar.legR.rotation.x = -sw; avatar.armL.rotation.x = -sw * 0.8; avatar.armR.rotation.x = sw * 0.8;
+  const bob = Math.abs(Math.sin(walk.phase)) * 0.045 * Math.min(1, walk.speed / 4);
+  avatar.position.set(p.x, p.y + bob, p.z); avatar.rotation.y = walk.face; avatar.rotation.z = Math.sin(walk.phase) * 0.03 * Math.min(1, walk.speed / 4);
+  const cp = Math.cos(walk.pitch), dx = -sy * cp, dy = Math.sin(walk.pitch), dz = -cy * cp;
+  if (walk.third) {
+    const hx = p.x, hy = p.y + 1.5, hz = p.z; let cx = hx - dx * walk.dist, cyy = hy - dy * walk.dist, cz = hz - dz * walk.dist; const th = terrainH(cx, cz); if (th === th) cyy = Math.max(cyy, th + 0.5);
+    const from = new THREE.Vector3(hx, hy, hz), to = new THREE.Vector3(cx, cyy, cz), dir = to.clone().sub(from), dist = dir.length(); dir.normalize();
+    rc.set(from, dir); rc.far = dist; const hit = rc.intersectObjects(solids, false)[0];
+    if (hit && hit.distance < dist) to.copy(from).addScaledVector(dir, Math.max(0.5, hit.distance - 0.3));
+    camera.position.copy(to); camera.lookAt(hx, hy, hz);
+  } else { camera.position.set(p.x, p.y + EYE, p.z); camera.rotation.set(walk.pitch, walk.yaw, 0, "YXZ"); }
+  controls.target.set(p.x, p.y + 1, p.z); updateShadow();
+}
+// Eingaben
+addEventListener("keydown", e => { if (!walk.on) return; keys[e.code] = true; if (e.code === "Space") jumpReq = true; if (e.code === "KeyV") setPers(!walk.third); if (e.code === "Escape") endWalk();
+  if (/^(Space|Arrow)/.test(e.code) && !/INPUT/.test(e.target.tagName)) e.preventDefault(); });
+addEventListener("keyup", e => { keys[e.code] = false; });
+addEventListener("blur", () => { for (const k in keys) keys[k] = false; });
+let look = null;
+canvas.addEventListener("pointerdown", e => { if (!walk.on) return; look = { id: e.pointerId, x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); canvas.focus(); });
+canvas.addEventListener("pointermove", e => { if (!walk.on || !look || e.pointerId !== look.id) return; walk.yaw -= (e.clientX - look.x) * 0.005; walk.pitch = THREE.MathUtils.clamp(walk.pitch - (e.clientY - look.y) * 0.004, -1.3, 1.3); look.x = e.clientX; look.y = e.clientY; });
+const endLook = e => { if (look && e.pointerId === look.id) look = null; }; canvas.addEventListener("pointerup", endLook); canvas.addEventListener("pointercancel", endLook);
+const _zr = new THREE.Raycaster(), _zm = new THREE.Vector2(), _zp = new THREE.Vector3();
+function zoomAt(cx, cy, t) {                                   // t > 0: auf den Punkt zu, t < 0: weg
+  const rc = canvas.getBoundingClientRect(); _zm.set(((cx - rc.left) / rc.width) * 2 - 1, -((cy - rc.top) / rc.height) * 2 + 1);
+  _zr.setFromCamera(_zm, camera);
+  let P = null; _zr.far = 900; const hits = _zr.intersectObjects(zoomTargets(), false);
+  if (hits.length) P = hits[0].point; else P = _zr.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -controls.target.y), _zp);
+  if (!P) return;
+  const dP = camera.position.distanceTo(P);
+  if (t > 0) t = Math.min(t, Math.max(0, 1 - 0.03 / Math.max(dP, 0.03)));   // nicht in die Fläche hinein (min. 0,5 m)
+  const np = camera.position.clone().lerp(P, t), nt = controls.target.clone().lerp(P, t);
+  if (np.distanceTo(nt) > controls.maxDistance) return;
+  camera.position.copy(np); controls.target.copy(nt); keepAbove(); updateShadow();
+}
+canvas.addEventListener("wheel", e => {
+  e.preventDefault();
+  if (walk.on) { walk.dist = THREE.MathUtils.clamp(walk.dist * (1 + Math.sign(e.deltaY) * 0.1), 2, 14); return; }
+  zoomAt(e.clientX, e.clientY, -Math.sign(e.deltaY) * 0.18);
+}, { passive: false });
+// Zwei-Finger-Pinch (Handy): Abstand der Finger steuert Zoom zur Fingermitte
+const ptrs = new Map(); let pinchD = 0;
+canvas.addEventListener("pointerdown", e => { ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ptrs.size < 2) pinchD = 0; });
+canvas.addEventListener("pointermove", e => {
+  if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size !== 2 || walk.on) return;
+  const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+  if (pinchD > 0 && d > 0) zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, THREE.MathUtils.clamp((d / pinchD - 1) * 0.9, -0.3, 0.3));
+  pinchD = d;
+});
+const pinchEnd = e => { ptrs.delete(e.pointerId); pinchD = 0; }; canvas.addEventListener("pointerup", pinchEnd); canvas.addEventListener("pointercancel", pinchEnd);
+const NICE = [0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000], scBar = $("scBar"), scTxt = $("scTxt");
+function updateScale() {
+  const d = camera.position.distanceTo(controls.target), mpp = 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / innerHeight;
+  let L = NICE[0]; for (const n of NICE) if (n / mpp <= 170) L = n;
+  scBar.style.width = Math.max(20, L / mpp) + "px";
+  scTxt.textContent = (L >= 1000 ? L / 1000 + " km" : L + " m") + " · Abstand zum Ziel " + (d < 10 ? d.toFixed(1) : Math.round(d)) + " m";
+}
+const geoTxt = $("geoTxt"), mini = $("mini"), mctx = mini.getContext("2d"); let miniBase = null;
+const fmt = v => (v >= 0 ? " " : "") + v.toFixed(1);
+const DIRS_ = () => L("dirs");
+function camState() {
+  const c = camera.position, tg = walk.on ? new THREE.Vector3(walk.pos.x, walk.pos.y + 1.5, walk.pos.z) : controls.target, f = tg.clone().sub(c);
+  const az = (Math.atan2(f.x, -f.z) * 180 / Math.PI + 360) % 360, tilt = Math.asin(THREE.MathUtils.clamp(f.y / (f.length() || 1), -1, 1)) * 180 / Math.PI;
+  return { c, tg, az, tilt };
+}
+function updateGeo() {
+  const { c, tg, az, tilt } = camState();
+  geoTxt.innerHTML = "<b>" + L("cam") + "</b>  " + L("east") + " " + fmt(c.x) + " · " + L("north") + " " + fmt(-c.z) + " · " + L("height") + " " + fmt(c.y) + " m<span class=\"l2\"><br><b>" + L("tgt") + "</b>    " + L("east") + " " + fmt(tg.x) + " · " + L("north") + " " + fmt(-tg.z) + " · " + L("height") + " " + fmt(tg.y) + " m<br><b>" + L("look") + "</b>   " + DIRS_()[Math.round(az / 45) % 8] + " " + Math.round(az) + "° · " + L("tilt") + " " + Math.round(tilt) + "°</span>";
+  drawMini(c, az);
+}
+$("geoCopy").onclick = () => {
+  const { c, tg } = camState(), r = v => +v.toFixed(1), s = '"p": [' + [r(c.x), r(c.y), r(c.z)] + '], "t": [' + [r(tg.x), r(tg.y), r(tg.z)] + ']  // East ' + r(c.x) + ', North ' + r(-c.z) + ', Height ' + r(c.y);
+  const done = () => { geoCopyDone = true; $("geoCopy").textContent = L("copied"); setTimeout(() => { geoCopyDone = false; $("geoCopy").textContent = L("copy"); }, 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(done, () => prompt(L("pos"), s)); else prompt(L("pos"), s);
+};
+function buildMini() {
+  if (!hf) return; const S = mini.width, W = hf.w * GRID, H = hf.h * GRID, c = document.createElement("canvas"); c.width = c.height = S; const x = c.getContext("2d"), im = x.createImageData(S, S);
+  const H0 = (i, j) => { const ii = Math.min(hf.w - 1, Math.max(0, Math.round(i / S * hf.w))), jj = Math.min(hf.h - 1, Math.max(0, Math.round(j / S * hf.h))); return hf.data[jj * hf.w + ii]; };
+  for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
+    const h = H0(i, j), k = (j * S + i) * 4;
+    if (h !== h) { im.data[k] = 60; im.data[k + 1] = 72; im.data[k + 2] = 64; im.data[k + 3] = 255; continue; }
+    const hx = H0(i + 1, j), hz = H0(i, j + 1), sh = THREE.MathUtils.clamp(1 + ((h - (hx === hx ? hx : h)) + (h - (hz === hz ? hz : h))) * 0.08, 0.55, 1.35);
+    let r, g, b; if (h < WATER + 0.2) { r = 50; g = 110; b = 130; } else { const q = THREE.MathUtils.clamp(h / 140, 0, 1); r = (96 + 90 * q) * sh; g = (120 + 70 * q) * sh; b = (70 + 70 * q) * sh; }
+    im.data[k] = r; im.data[k + 1] = g; im.data[k + 2] = b; im.data[k + 3] = 255;
+  }
+  x.putImageData(im, 0, 0); miniBase = c;
+}
+function drawMini(c, az) {
+  if (!miniBase || !hf) return; const S = mini.width, mx = (c.x - hf.x0) / (hf.w * GRID) * S, my = (c.z - hf.z0) / (hf.h * GRID) * S;
+  mctx.drawImage(miniBase, 0, 0);
+  const a = az * Math.PI / 180, L = 46, sp = 0.38;
+  mctx.fillStyle = "rgba(255,230,120,.35)"; mctx.beginPath(); mctx.moveTo(mx, my);
+  mctx.lineTo(mx + Math.sin(a - sp) * L, my - Math.cos(a - sp) * L); mctx.lineTo(mx + Math.sin(a + sp) * L, my - Math.cos(a + sp) * L); mctx.closePath(); mctx.fill();
+  mctx.fillStyle = "#ff3b30"; mctx.strokeStyle = "#fff"; mctx.lineWidth = 2; mctx.beginPath(); mctx.arc(mx, my, 6, 0, 7); mctx.fill(); mctx.stroke();
+  mctx.fillStyle = "#fff"; mctx.font = "bold 20px sans-serif"; mctx.fillText("N", S / 2 - 7, 22);
+}
+function zoomTargets() { const a = terr.slice(); for (const o of solids) if (!o.isInstancedMesh) a.push(o); return a; }
+function keepAbove() {
+  const tt = terrainH(controls.target.x, controls.target.z);
+  if (tt === tt) { const lim = Math.max(tt, WATER) + 0.05; if (controls.target.y < lim) { const d = lim - controls.target.y; controls.target.y += d; camera.position.y += d; } }
+  const th = terrainH(camera.position.x, camera.position.z);
+  if (th === th) { const lim = Math.max(th, WATER) + 0.15; if (camera.position.y < lim) camera.position.y = lim; }
+}
+const pad = $("pad"); let padId = null;
+function padMove(e) { const r = pad.getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2, m = Math.min(1, Math.hypot(x, y) / 50), a = Math.atan2(y, x);
+  joy.x = Math.cos(a) * m; joy.y = Math.sin(a) * m; pad.firstElementChild.style.transform = `translate(${joy.x * 40}px,${joy.y * 40}px)`; }
+pad.addEventListener("pointerdown", e => { padId = e.pointerId; pad.setPointerCapture(e.pointerId); padMove(e); e.stopPropagation(); });
+pad.addEventListener("pointermove", e => { if (e.pointerId === padId) padMove(e); });
+const padEnd = e => { if (e.pointerId === padId) { padId = null; joy.x = joy.y = 0; pad.firstElementChild.style.transform = ""; } }; pad.addEventListener("pointerup", padEnd); pad.addEventListener("pointercancel", padEnd);
+$("jump").addEventListener("pointerdown", e => { jumpReq = true; e.preventDefault(); });
+if (matchMedia("(pointer:coarse)").matches) document.body.classList.add("touch");
+$("bWalk").onclick = startWalk; $("bExit").onclick = endWalk; $("bPers").onclick = e => { setPers(!walk.third); canvas.focus(); };
+
+$("tTrees").onchange = e => cat.baum.forEach(o => o.visible = e.target.checked);
+$("tHouses").onchange = e => { cat.haus.forEach(o => o.visible = e.target.checked); if (walk.on) refreshSolids(); };
+$("tRoof").onchange = e => { cat.dach.forEach(o => o.visible = e.target.checked); if (walk.on) refreshSolids(); };
+$("tMauer").onchange = e => { cat.mauer.forEach(o => o.visible = e.target.checked); if (walk.on) refreshSolids(); };
+$("tTex").onchange = e => { texU.value = e.target.checked ? 1 : 0; };
+controls.addEventListener("change", () => { if (!flight) updateShadow(); });
+addEventListener("hashchange", () => { const k = location.hash.slice(1); if (VIEWS[k] && k !== current) goTo(k); });
+$("loader").hidden = false; setSun();
+let lastT = 0;
+(function loop(now) { requestAnimationFrame(loop); now = now || 0; const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; stepFlight(now); if (walk.on) stepWalk(dt); else if (controls.enabled) { controls.update(); keepAbove(); const dd = camera.position.distanceTo(controls.target), nn = dd < 1.5 ? 0.01 : dd < 15 ? 0.05 : dd < 120 ? 0.4 : 1.2; if (camera.near !== nn) { camera.near = nn; camera.updateProjectionMatrix(); } } if (!walk.on) updateScale(); updateGeo(); skyMesh.position.copy(camera.position); renderer.render(scene, camera); })();
+ready = true; applyLang();
+load();
+</script>
+<script>(function(){var d=document.documentElement,c=document.querySelector('.ctl');if(!c)return;
+function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function mark(){c.querySelectorAll('[data-l]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.l===d.getAttribute('data-lang')))});c.querySelectorAll('[data-t]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===d.getAttribute('data-theme')))})}
+c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+if(b.dataset.l){d.setAttribute('data-lang',b.dataset.l);d.lang=b.dataset.l;st('ac3d-lang',b.dataset.l);if(window.ac3dLang)window.ac3dLang(b.dataset.l)}
+if(b.dataset.t){d.setAttribute('data-theme',b.dataset.t);st('ac3d-theme',b.dataset.t);if(window.ac3dTheme)window.ac3dTheme(b.dataset.t)}mark()});
+mark();if(window.ac3dLang)window.ac3dLang(d.getAttribute('data-lang'))})();</script>

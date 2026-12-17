@@ -10,17 +10,17 @@
   "Neubabylonisches Reich, ca. 605–562 v. Chr. (Nebukadnezar II.)"
  ],
  "summary": [
-  "Massing model with details, textures and a walkable viewer (stage B): Euphrates plain, Etemenanki ziggurat with ramp, Esagila with crenellations and red pigment band, Ishtar Gate with arched passage and glazed rosette friezes, Southern Palace with inner walls, double city wall, Euphrates bridge, date palms and poplars.",
-  "Massenmodell mit Details, Texturen und begehbarem Viewer (Stufe B): Euphratebene, Etemenanki mit Rampe, Esagila mit Zinnen und rotem Pigmentband, Ischtar-Tor mit Bogendurchgang und glasierten Rosettenfriesen, Südburg mit Innenmauern, doppelte Stadtmauer, Euphrat-Brücke, Dattelpalmen und Pappeln."
+  "Massing model with details, textures and a walkable viewer (stage C): Euphrates plain, Etemenanki ziggurat with ramp, Esagila with crenellations and red pigment band, Ishtar Gate with arched passage and glazed rosette friezes, processional way between glazed walls with schematic lion, bull and mušḫuššu reliefs, Southern Palace, double city wall, Euphrates bridge, palms and poplars.",
+  "Massenmodell mit Details, Texturen und begehbarem Viewer (Stufe C): Euphratebene, Etemenanki mit Rampe, Esagila mit Zinnen und rotem Pigmentband, Ischtar-Tor mit Bogendurchgang und glasierten Rosettenfriesen, Prozessionsstraße zwischen glasierten Mauern mit schematischen Löwen-, Stier- und Mušḫuššu-Reliefs, Südburg, doppelte Stadtmauer, Euphrat-Brücke, Palmen und Pappeln."
  ],
  "chips": [
   [
-   "Stage B: walkable viewer",
-   "Stufe B: begehbarer Viewer"
+   "Stage C: reliefs",
+   "Stufe C: Reliefs"
   ],
   [
-   "Textures",
-   "Texturen"
+   "Walkable viewer",
+   "Begehbarer Viewer"
   ],
   [
    "glTF + .blend",
@@ -74,16 +74,21 @@
    "Das Gelände ist ein synthetisches 10-m-Raster, keine Vermessung."
   ],
   [
-   "Palms and poplars are procedural placeholders; glazed reliefs are rosette and band patterns, not animal figures.",
-   "Palmen und Pappeln sind prozedurale Platzhalter; die Glasurreliefs zeigen Rosetten- und Bandmuster, keine Tierfiguren."
-  ],
-  [
    "Ishtar Gate moved in front of the Southern Palace (x -310, y 615) to keep it visible; original data coordinates (-347, 699) lie inside the palace footprint.",
    "Das Ischtar-Tor wurde vor die Südburg verschoben (x -310, y 615), damit es sichtbar ist; die Datensatz-Koordinaten (-347, 699) liegen im Umriss der Südburg."
+  ],
+  [
+   "Processional reliefs are schematic silhouettes of lion, bull and mušḫuššu, not reproductions. Wall height (9 m) and placement along the road are assumptions.",
+   "Die Prozessionsreliefs sind schematische Silhouetten von Löwe, Stier und Mušḫuššu, keine Nachbildungen. Mauerhöhe (9 m) und Lage an der Straße sind Annahmen."
+  ],
+  [
+   "Palms and poplars are procedural placeholders; glazed reliefs are rosette and band patterns, not animal figures.",
+   "Palmen und Pappeln sind prozedurale Platzhalter; die Glasurreliefs zeigen Rosetten- und Bandmuster."
   ]
  ],
  "banner": [
   "Massing model with textures available: <a href=\"viewer/\">open the 3D viewer</a>. Details still in progress.",
   "Massenmodell mit Texturen verfügbar: <a href=\"viewer/\">3D-Viewer öffnen</a>. Details noch in Arbeit."
- ]
+ ],
+ "viewer": true
 }
