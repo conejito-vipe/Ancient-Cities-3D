@@ -58,3 +58,9 @@ Quellen und Sicherheitsgrade werden mit der Recherche (siehe `00_auftrag`-Paket)
 - **Heptastadion:** 1300 m (Goiran et al. 2009), am Festlandende gekürzt. Breite weiter 200 m, unbelegt (keine Fachquelle nennt eine Breite).
 - **Häuser:** Raster an der Straßenachse ausgerichtet (65,25° / 155,25°), Bereich zwischen den Toren.
 - **Pharos:** 110 m bleibt; mittelalterliche Messungen ergeben 106–132 m.
+
+## Stufe D (weitere Bauten nach Strabon)
+
+- Neu: Caesareum mit zwei Obelisken (ALX_07), Timonium (ALX_08), Gymnasion (ALX_09), Paneion (ALX_10). Lage nach Strabon 17.1.9–10 geschätzt; nur Obeliskenhöhe (21 m), Timonium-Esplanade (50 × 22 m) und die Mindestlänge der Gymnasion-Portiken (1 Stadion) sind belegt.
+- Das heutige Ufer liegt durch Aufschüttungen (Corniche) weiter nördlich als das antike; Caesareum und Timonium sind am heutigen Ufer ausgerichtet.
+- Viewer: Rücklink „← Übersicht“ ergänzt (Projektregel).

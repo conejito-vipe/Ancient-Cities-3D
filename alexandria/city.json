@@ -10,8 +10,8 @@
   "3. Jh. v. Chr. – 2. Jh. n. Chr."
  ],
  "summary": [
-  "Ptolemaic and Roman Alexandria with the Pharos, the Heptastadion, the Canopic Street and the city wall (assumed). Stage C: real terrain (Copernicus GLO-30), monuments with details, textures and a browser viewer.",
-  "Das ptolemäische und römische Alexandria mit Pharos, Heptastadion, Kanobos-Straße und Stadtmauer (angenommen). Stufe C: echtes Gelände (Copernicus GLO-30), Monumente mit Details, Texturen und Browser-Viewer."
+  "Ptolemaic and Roman Alexandria with the Pharos, the Heptastadion, the 5.3 km Canopic Street, the city wall with the Gates of the Sun and Moon, the Caesareum with its obelisks, the Gymnasium and the Paneion. Stage D: real terrain (Copernicus GLO-30), textures and a walkable browser viewer.",
+  "Das ptolemäische und römische Alexandria mit Pharos, Heptastadion, 5,3 km langer Kanobos-Straße, Stadtmauer mit Sonnen- und Mondtor, Caesareum mit Obelisken, Gymnasion und Paneion. Stufe D: echtes Gelände (Copernicus GLO-30), Texturen und begehbarer Browser-Viewer."
  ],
  "structures": [
   [
@@ -43,6 +43,26 @@
    "ALX_06",
    "Canopic Street",
    "Kanobos-Straße"
+  ],
+  [
+   "ALX_07",
+   "Caesareum and obelisks",
+   "Caesareum und Obelisken"
+  ],
+  [
+   "ALX_08",
+   "Timonium",
+   "Timonium"
+  ],
+  [
+   "ALX_09",
+   "Gymnasium",
+   "Gymnasion"
+  ],
+  [
+   "ALX_10",
+   "Paneion",
+   "Paneion"
   ]
  ],
  "notes": [
@@ -57,7 +77,15 @@
   [
    "The Canopic Street is 5.3 km long (Strabo: 30 stadia) on a 65° axis (Ferro & Magli 2012). The city wall stands at both street ends with the Gates of the Sun and Moon; its length follows Strabo (7–8 stadia), its exact course is assumed.",
    "Die Kanobos-Straße ist 5,3 km lang (Strabon: 30 Stadien), Achse 65° (Ferro & Magli 2012). Die Stadtmauer steht an beiden Straßenenden mit Sonnen- und Mondtor; ihre Länge folgt Strabon (7–8 Stadien), der genaue Verlauf ist angenommen."
+  ],
+  [
+   "The Caesareum, Timonium, Gymnasium and Paneion follow Strabo 17.1.9–10; their positions are estimated. Sourced: obelisk height 21 m, Timonium esplanade 50 × 22 m, Gymnasium porticoes longer than one stadium.",
+   "Caesareum, Timonium, Gymnasion und Paneion folgen Strabon 17.1.9–10; ihre Lage ist geschätzt. Belegt: Obeliskenhöhe 21 m, Timonium-Esplanade 50 × 22 m, Gymnasion-Portiken länger als ein Stadion."
   ]
  ],
- "viewer": true
+ "viewer": true,
+ "banner": [
+  "Stage D: walkable model with terrain, textures and 10 structures (<a href=\"viewer/\">open the 3D viewer</a>). Sources and assumptions: alexandria/daten/quellen.md. <a href=\"../\">Back to all cities</a>.",
+  "Stufe D: begehbares Modell mit Gelände, Texturen und 10 Bauwerken (<a href=\"viewer/\">3D-Viewer öffnen</a>). Quellen und Annahmen: alexandria/daten/quellen.md. <a href=\"../\">Zurück zur Übersicht</a>."
+ ]
 }

@@ -17,6 +17,8 @@ canvas#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 #ui>*{pointer-events:auto;min-width:0}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 #title{grid-column:1/3;grid-row:1;align-self:start;justify-self:start;padding:10px 14px;max-width:min(420px,100%)}
+#bBack{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;border:1.5px solid var(--muted);color:var(--fg);text-decoration:none;font:600 14px/1 Inter,sans-serif;white-space:nowrap}
+#bBack:hover{color:var(--accent);border-color:var(--accent)}
 #title .trow{display:flex;align-items:center;gap:12px;justify-content:space-between}
 #bInfo{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);background:none;color:var(--muted);font:italic 600 15px Georgia,serif;cursor:pointer;padding:0;line-height:1}
 #bInfo[aria-expanded="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
@@ -99,7 +101,7 @@ body.walk #geo{bottom:46px}
 
 <canvas id="stage" tabindex="0" data-i18n-aria="canvasAria" aria-label="3D-Modell der Stadt Alexandria"></canvas>
 <div id="ui">
-  <div id="title" class="panel"><div class="trow"><div><h1>Alexandria</h1><p data-i18n="sub"></p></div><button id="bInfo" type="button" data-i18n-aria="infoAria" aria-label="Hinweise zum Modell" aria-expanded="false">i</button></div><div id="infoBox" hidden><p class="note" data-i18n="info1"></p><p class="note" data-i18n="info2"></p><p class="note" data-i18n="info3"></p></div></div>
+  <div id="title" class="panel"><div class="trow"><a id="bBack" href="../../" title="Overview / Übersicht" aria-label="Overview / Übersicht">← Übersicht</a><div><h1>Alexandria</h1><p data-i18n="sub"></p></div><button id="bInfo" type="button" data-i18n-aria="infoAria" aria-label="Hinweise zum Modell" aria-expanded="false">i</button></div><div id="infoBox" hidden><p class="note" data-i18n="info1"></p><p class="note" data-i18n="info2"></p><p class="note" data-i18n="info3"></p></div></div>
   <nav id="views" class="panel" data-i18n-aria="viewsAria" aria-label="Ansichten"></nav>
   <div id="side">
     <div class="panel" style="padding:10px">
@@ -131,8 +133,8 @@ body.walk #geo{bottom:46px}
 <canvas id="mini" width="340" height="340"></canvas>
 <div id="scale"><div class="bar" id="scBar"></div><span id="scTxt"></span></div>
 <script>
-const VIEWS = {"Gesamtstadt": {"p": [-2800, 2000, 2600], "t": [-600, 0, 0]}, "Stadtkern": {"p": [-600, 180, 1000], "t": [-1100, 8, 250]}, "Hafen": {"p": [-350, 55, -420], "t": [-1800, 45, -1250]}, "Pharos": {"p": [-2300, 110, -700], "t": [-3180, 60, -1520]}, "Heptastadion": {"p": [-1700, 60, 300], "t": [-2400, 3, -600]}, "Koenigsviertel": {"p": [-950, 85, -980], "t": [-250, 15, -450]}, "Serapeion": {"p": [-1700, 120, 1500], "t": [-2209, 25, 2009]}, "Theater": {"p": [-1350, 28, 480], "t": [-1110, 14, 390]}, "Kanobos": {"p": [-1135, 25, 523], "t": [-590, 8, 272]}, "Westtor": {"p": [-2621, 40, 1121], "t": [-2815, 10, 1298]}, "Osttor": {"p": [1738, 40, -890], "t": [1998, 10, -921]}};
-const LIST = [["Übersicht", [["Gesamtstadt", "Gesamtstadt"], ["Stadtkern", "Stadtkern"], ["Hafen", "Hafen und Pharos-Blick"]]], ["Monumente", [["Pharos", "Pharos-Leuchtturm"], ["Koenigsviertel", "Königsviertel"], ["Serapeion", "Serapeion"], ["Theater", "Theater Kom el-Dikka (spätantik)"], ["Kanobos", "Kanobos-Straße"]]], ["Weitere Bauten", [["Heptastadion", "Heptastadion"], ["Westtor", "Mondtor (Westen)"], ["Osttor", "Sonnentor (Osten)"]]]];
+const VIEWS = {"Gesamtstadt": {"p": [-2800, 2000, 2600], "t": [-600, 0, 0]}, "Stadtkern": {"p": [-600, 180, 1000], "t": [-1100, 8, 250]}, "Hafen": {"p": [-350, 55, -420], "t": [-1800, 45, -1250]}, "Pharos": {"p": [-2300, 110, -700], "t": [-3180, 60, -1520]}, "Heptastadion": {"p": [-1700, 60, 300], "t": [-2400, 3, -600]}, "Koenigsviertel": {"p": [-950, 85, -980], "t": [-250, 15, -450]}, "Serapeion": {"p": [-1700, 120, 1500], "t": [-2209, 25, 2009]}, "Theater": {"p": [-1350, 28, 480], "t": [-1110, 14, 390]}, "Kanobos": {"p": [-1135, 25, 523], "t": [-590, 8, 272]}, "Caesareum": {"p": [-1300, 45, -700], "t": [-1300, 12, -560]}, "Timonium": {"p": [-760, 30, -1330], "t": [-850, 4, -1411]}, "Gymnasion": {"p": [-60, 60, 100], "t": [-233, 4, 211]}, "Paneion": {"p": [90, 55, 330], "t": [-123, 20, 452]}, "Westtor": {"p": [-2621, 40, 1121], "t": [-2815, 10, 1298]}, "Osttor": {"p": [1738, 40, -890], "t": [1998, 10, -921]}};
+const LIST = [["Übersicht", [["Gesamtstadt", "Gesamtstadt"], ["Stadtkern", "Stadtkern"], ["Hafen", "Hafen und Pharos-Blick"]]], ["Monumente", [["Pharos", "Pharos-Leuchtturm"], ["Koenigsviertel", "Königsviertel"], ["Serapeion", "Serapeion"], ["Theater", "Theater Kom el-Dikka (spätantik)"], ["Kanobos", "Kanobos-Straße"], ["Caesareum", "Caesareum und Obelisken"], ["Gymnasion", "Gymnasion"], ["Paneion", "Paneion"]]], ["Weitere Bauten", [["Heptastadion", "Heptastadion"], ["Timonium", "Timonium"], ["Westtor", "Mondtor (Westen)"], ["Osttor", "Sonnentor (Osten)"]]]];
 // Blockout-Körper, die nahe Ansichten verdecken würden
 const HIDE = {};
 
@@ -142,7 +144,7 @@ const $ = id => document.getElementById(id);
 const TX = {
   de: { sub: "Ptolemäisch und römisch, 3. Jh. v. Chr. – 2. Jh. n. Chr.", infoAria: "Hinweise zum Modell", canvasAria: "3D-Modell der Stadt Alexandria", viewsAria: "Ansichten", jumpAria: "Springen", jump: "Sprung",
     info1: "<b>Rekonstruktion nach Maßangaben aus der Projektdatei</b>, kein Bauplan. Monumente sind als Blöcke mit Details modelliert; Wohnhäuser und Palmen sind schematische Platzhalter.",
-    info2: "Das Gelände basiert auf Copernicus GLO-30 (30 m, geglättet, Monumente auf Maßhöhe gesetzt). Die Kanobos-Straße ist 5,3 km lang (Strabon: 30 Stadien) mit der Achse 65° (Ferro & Magli 2012). Die Stadtmauer steht an den Straßenenden mit Sonnen- und Mondtor; Verlauf und Länge (Strabon: 7–8 Stadien) sind Annahmen. Das Theater Kom el-Dikka ist spätantik und liegt außerhalb des Zeitfensters. Texturen sind prozedural erzeugt.",
+    info2: "Das Gelände basiert auf Copernicus GLO-30 (30 m, geglättet, Monumente auf Maßhöhe gesetzt). Die Kanobos-Straße ist 5,3 km lang (Strabon: 30 Stadien) mit der Achse 65° (Ferro & Magli 2012). Die Stadtmauer steht an den Straßenenden mit Sonnen- und Mondtor; Verlauf und Länge (Strabon: 7–8 Stadien) sind Annahmen. Das Theater Kom el-Dikka ist spätantik und liegt außerhalb des Zeitfensters. Caesareum mit den zwei Obelisken (21 m), Timonium, Gymnasion und Paneion folgen Strabon 17.1.9–10; ihre Lage ist geschätzt. Texturen sind prozedural erzeugt.",
     info3: "Quellen: Projektdatensatz v5 (Lizenzen dort meist unbestätigt). Offene Punkte: alexandria/daten/korrekturen.md.",
     walkStart: "Rundgang starten", walkEnd: "Rundgang beenden", pers3: "Ansicht: 3. Person", pers1: "Ansicht: 1. Person",
     walkNote: "WASD / Pfeile: gehen · Shift: rennen · Leertaste: springen · Ziehen: umsehen · Mausrad: Abstand · V: Perspektive. Ein Klick auf eine Ansicht links setzt dich dorthin.",
@@ -152,7 +154,7 @@ const TX = {
     cam: "Kamera", tgt: "Ziel", look: "Blick", east: "Ost", north: "Nord", height: "Höhe", tilt: "Neigung", copy: "Position kopieren", copied: "Kopiert", pos: "Position:", dirs: ["N", "NO", "O", "SO", "S", "SW", "W", "NW"] },
   en: { sub: "Ptolemaic and Roman, 3rd c. BC – 2nd c. AD", infoAria: "Notes on the model", canvasAria: "3D model of the city of Alexandria", viewsAria: "Views", jumpAria: "Jump", jump: "Jump",
     info1: "<b>Reconstruction from the measurements in the project file</b>, not a building plan. Monuments are modelled as blocks with details; houses and palms are schematic placeholders.",
-    info2: "The terrain is based on Copernicus GLO-30 (30 m, smoothed, monuments set to measured heights). The Canopic Street is 5.3 km long (Strabo: 30 stadia) on a 65° axis (Ferro & Magli 2012). The city wall stands at the street ends with the Gates of the Sun and Moon; its course and length (Strabo: 7–8 stadia) are assumptions. The Kom el-Dikka theatre is late antique and lies outside the time window. Textures are procedural.",
+    info2: "The terrain is based on Copernicus GLO-30 (30 m, smoothed, monuments set to measured heights). The Canopic Street is 5.3 km long (Strabo: 30 stadia) on a 65° axis (Ferro & Magli 2012). The city wall stands at the street ends with the Gates of the Sun and Moon; its course and length (Strabo: 7–8 stadia) are assumptions. The Kom el-Dikka theatre is late antique and lies outside the time window. The Caesareum with its two obelisks (21 m), the Timonium, the Gymnasium and the Paneion follow Strabo 17.1.9–10; their positions are estimated. Textures are procedural.",
     info3: "Sources: project dataset v5 (licences mostly unconfirmed there). Open points: alexandria/daten/korrekturen.md.",
     walkStart: "Start walk-through", walkEnd: "End walk-through", pers3: "View: 3rd person", pers1: "View: 1st person",
     walkNote: "WASD / arrows: walk · Shift: run · Space: jump · Drag: look around · Mouse wheel: distance · V: perspective. Clicking a view on the left places you there.",
@@ -161,7 +163,7 @@ const TX = {
     places: "Places", loading: "Loading model", unpack: "Unpacking model …", build: "Building scene …", terrain: "Preparing terrain …", failed: "The model could not be loaded.", broken: "The model is damaged or unreadable.",
     cam: "Camera", tgt: "Target", look: "Heading", east: "East", north: "North", height: "Height", tilt: "Tilt", copy: "Copy position", copied: "Copied", pos: "Position:", dirs: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] }
 };
-const EN_LIST = {"Übersicht": "Overview", "Monumente": "Monuments", "Weitere Bauten": "More buildings", "Gesamtstadt": "Whole city", "Stadtkern": "City centre", "Hafen": "Harbour and Pharos view", "Pharos": "Pharos lighthouse", "Koenigsviertel": "Royal quarter", "Serapeion": "Serapeion", "Theater": "Theatre of Kom el-Dikka (late antique)", "Kanobos": "Canopic Street", "Heptastadion": "Heptastadion", "Westtor": "Gate of the Moon (west)", "Osttor": "Gate of the Sun (east)"};
+const EN_LIST = {"Übersicht": "Overview", "Monumente": "Monuments", "Weitere Bauten": "More buildings", "Gesamtstadt": "Whole city", "Stadtkern": "City centre", "Hafen": "Harbour and Pharos view", "Pharos": "Pharos lighthouse", "Koenigsviertel": "Royal quarter", "Serapeion": "Serapeion", "Theater": "Theatre of Kom el-Dikka (late antique)", "Kanobos": "Canopic Street", "Heptastadion": "Heptastadion", "Westtor": "Gate of the Moon (west)", "Caesareum": "Caesareum and obelisks", "Gymnasion": "Gymnasium", "Paneion": "Paneion (hill of Pan)", "Timonium": "Timonium", "Osttor": "Gate of the Sun (east)"};
 let LANG = document.documentElement.getAttribute("data-lang") === "de" ? "de" : "en";
 const L = k => TX[LANG][k];
 let lmsgFn = () => "", hintKey = "hintOrbit", persThird = true, navLabels = [], navGroups = [];

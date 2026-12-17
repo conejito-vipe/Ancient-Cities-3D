@@ -18,7 +18,7 @@ import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VIEW = os.path.join(HERE, "..", "viewer")
-GLB = os.path.join(HERE, "..", "modell", "alexandria_stufe_c.glb")
+GLB = os.path.join(HERE, "..", "modell", "alexandria_stufe_d.glb")
 TEMPLATE = os.path.join(VIEW, "index.template.html")
 
 # Ansichten in lokalen Metern (x Ost, y Nord, z Höhe). Umrechnung für glTF/three.js: (x, z, -y).
@@ -32,6 +32,10 @@ VIEWS_LOCAL = {
     "Serapeion": ((-1700, -1500, 120), (-2209, -2009, 25)),
     "Theater": ((-1350, -480, 28), (-1110, -390, 14)),         # Kamera 03
     "Kanobos": ((-1135, -523, 25), (-590, -272, 8)),          # Achse 65°15', Mitte (-409, -188)
+    "Caesareum": ((-1300, 700, 45), (-1300, 560, 12)),          # mit Obelisken (21 m)
+    "Timonium": ((-760, 1330, 30), (-850, 1411, 4)),
+    "Gymnasion": ((-60, -100, 60), (-233, -211, 4)),
+    "Paneion": ((90, -330, 55), (-123, -452, 20)),
     "Westtor": ((-2621, -1121, 40), (-2815, -1298, 10)),       # Mondtor am Westende der Straße
     "Osttor": ((1738, 890, 40), (1998, 921, 10)),              # Sonnentor / Kanobisches Tor
 }
@@ -48,8 +52,9 @@ def views_json():
 LIST = [
     ["Übersicht", [["Gesamtstadt", "Gesamtstadt"], ["Stadtkern", "Stadtkern"], ["Hafen", "Hafen und Pharos-Blick"]]],
     ["Monumente", [["Pharos", "Pharos-Leuchtturm"], ["Koenigsviertel", "Königsviertel"], ["Serapeion", "Serapeion"],
-                   ["Theater", "Theater Kom el-Dikka (spätantik)"], ["Kanobos", "Kanobos-Straße"]]],
-    ["Weitere Bauten", [["Heptastadion", "Heptastadion"], ["Westtor", "Mondtor (Westen)"], ["Osttor", "Sonnentor (Osten)"]]],
+                   ["Theater", "Theater Kom el-Dikka (spätantik)"], ["Kanobos", "Kanobos-Straße"],
+                   ["Caesareum", "Caesareum und Obelisken"], ["Gymnasion", "Gymnasion"], ["Paneion", "Paneion"]]],
+    ["Weitere Bauten", [["Heptastadion", "Heptastadion"], ["Timonium", "Timonium"], ["Westtor", "Mondtor (Westen)"], ["Osttor", "Sonnentor (Osten)"]]],
 ]
 
 EN_LIST = {
@@ -57,17 +62,17 @@ EN_LIST = {
     "Gesamtstadt": "Whole city", "Stadtkern": "City centre", "Hafen": "Harbour and Pharos view",
     "Pharos": "Pharos lighthouse", "Koenigsviertel": "Royal quarter", "Serapeion": "Serapeion",
     "Theater": "Theatre of Kom el-Dikka (late antique)", "Kanobos": "Canopic Street", "Heptastadion": "Heptastadion",
-    "Westtor": "Gate of the Moon (west)", "Osttor": "Gate of the Sun (east)",
+    "Westtor": "Gate of the Moon (west)", "Caesareum": "Caesareum and obelisks", "Gymnasion": "Gymnasium", "Paneion": "Paneion (hill of Pan)", "Timonium": "Timonium", "Osttor": "Gate of the Sun (east)",
 }
 
 INFO_DE = [
     "<b>Rekonstruktion nach Maßangaben aus der Projektdatei</b>, kein Bauplan. Monumente sind als Blöcke mit Details modelliert; Wohnhäuser und Palmen sind schematische Platzhalter.",
-    "Das Gelände basiert auf Copernicus GLO-30 (30 m, geglättet, Monumente auf Maßhöhe gesetzt). Die Kanobos-Straße ist 5,3 km lang (Strabon: 30 Stadien) mit der Achse 65° (Ferro & Magli 2012). Die Stadtmauer steht an den Straßenenden mit Sonnen- und Mondtor; Verlauf und Länge (Strabon: 7–8 Stadien) sind Annahmen. Das Theater Kom el-Dikka ist spätantik und liegt außerhalb des Zeitfensters. Texturen sind prozedural erzeugt.",
+    "Das Gelände basiert auf Copernicus GLO-30 (30 m, geglättet, Monumente auf Maßhöhe gesetzt). Die Kanobos-Straße ist 5,3 km lang (Strabon: 30 Stadien) mit der Achse 65° (Ferro & Magli 2012). Die Stadtmauer steht an den Straßenenden mit Sonnen- und Mondtor; Verlauf und Länge (Strabon: 7–8 Stadien) sind Annahmen. Das Theater Kom el-Dikka ist spätantik und liegt außerhalb des Zeitfensters. Caesareum mit den zwei Obelisken (21 m), Timonium, Gymnasion und Paneion folgen Strabon 17.1.9–10; ihre Lage ist geschätzt. Texturen sind prozedural erzeugt.",
     "Quellen: Projektdatensatz v5 (Lizenzen dort meist unbestätigt). Offene Punkte: alexandria/daten/korrekturen.md.",
 ]
 INFO_EN = [
     "<b>Reconstruction from the measurements in the project file</b>, not a building plan. Monuments are modelled as blocks with details; houses and palms are schematic placeholders.",
-    "The terrain is based on Copernicus GLO-30 (30 m, smoothed, monuments set to measured heights). The Canopic Street is 5.3 km long (Strabo: 30 stadia) on a 65° axis (Ferro & Magli 2012). The city wall stands at the street ends with the Gates of the Sun and Moon; its course and length (Strabo: 7–8 stadia) are assumptions. The Kom el-Dikka theatre is late antique and lies outside the time window. Textures are procedural.",
+    "The terrain is based on Copernicus GLO-30 (30 m, smoothed, monuments set to measured heights). The Canopic Street is 5.3 km long (Strabo: 30 stadia) on a 65° axis (Ferro & Magli 2012). The city wall stands at the street ends with the Gates of the Sun and Moon; its course and length (Strabo: 7–8 stadia) are assumptions. The Kom el-Dikka theatre is late antique and lies outside the time window. The Caesareum with its two obelisks (21 m), the Timonium, the Gymnasium and the Paneion follow Strabo 17.1.9–10; their positions are estimated. Textures are procedural.",
     "Sources: project dataset v5 (licences mostly unconfirmed there). Open points: alexandria/daten/korrekturen.md.",
 ]
 
@@ -146,9 +151,18 @@ def build_model():
 
 
 def main():
-    html = build_html()
+    t = build_html()
+    # Rücklink zur Übersicht (Projektregel), wie im Babylon-Viewer
+    t = t.replace('<div id="title" class="panel"><div class="trow"><div><h1>',
+                  '<div id="title" class="panel"><div class="trow"><a id="bBack" href="../../" title="Overview / Übersicht" '
+                  'aria-label="Overview / Übersicht">← Übersicht</a><div><h1>', 1)
+    assert 'id="bBack"' in t
+    t = t.replace("#title .trow{display:flex;", "#bBack{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;"
+                  "border-radius:16px;border:1.5px solid var(--muted);color:var(--fg);text-decoration:none;font:600 14px/1 Inter,sans-serif;"
+                  "white-space:nowrap}\n#bBack:hover{color:var(--accent);border-color:var(--accent)}\n#title .trow{display:flex;", 1)
+    assert "#bBack{" in t
     with open(os.path.join(VIEW, "index.html"), "w", encoding="utf-8") as f:
-        f.write('<meta charset="utf-8">\n' + html)
+        f.write('<meta charset="utf-8">\n' + t)
     with open(os.path.join(VIEW, "model.b64.txt"), "w", encoding="ascii") as f:
         f.write(build_model())
     with open(os.path.join(VIEW, "views.json"), "w", encoding="utf-8") as f:

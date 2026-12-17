@@ -32,3 +32,8 @@ Placing the viewer into the project site (`docs/alexandria/`) needs a change in 
 - Gelände: `skripte/generate_dem.py` liest `daten/quellen/dem_n31e029.tif` (Copernicus GLO-30) und schreibt DEM, Metadaten und Stadtmauer-Trace.
 - Bau: `skripte/build_stufe_c.py` → `modell/alexandria_stufe_c.blend` / `.glb`, Renderings in `renderings/stufe_c/`.
 - Viewer: `skripte/build_viewer.py` nutzt Stufe C. Maßangaben und offene Punkte siehe `daten/korrekturen.md`.
+
+## Stufe D
+
+- Bau: `skripte/build_stufe_d.py` → `modell/alexandria_stufe_d.blend` / `.glb`, Renderings in `renderings/stufe_d/`.
+- Neu gegenüber C: Caesareum mit Obelisken, Timonium, Gymnasion, Paneion. Viewer nutzt Stufe D.
