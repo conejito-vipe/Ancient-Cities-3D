@@ -1,0 +1,144 @@
+"""Erzeugt nahtlose, prozedurale PBR-Texturen (512 px) für Karthago. Keine Fremdbilder, daher ohne Lizenzfragen.
+Ausgabe je Set: <name>_color.jpg, <name>_normal.png, <name>_rough.jpg in ../tex/
+Aufruf: python3 make_textures.py   (benötigt numpy und Pillow)"""
+import os
+import numpy as np
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, "..", "tex")
+N = 512
+
+
+def vnoise(rng, cells):
+    """Periodisches Wertrauschen (nahtlos), Größe N x N."""
+    g = rng.random((cells, cells))
+    t = np.arange(N) / N * cells
+    i0 = np.floor(t).astype(int); f = t - i0
+    f = f * f * (3 - 2 * f)
+    i1 = (i0 + 1) % cells; i0 = i0 % cells
+    a = g[np.ix_(i0, i0)]; b = g[np.ix_(i0, i1)]; c = g[np.ix_(i1, i0)]; d = g[np.ix_(i1, i1)]
+    fx, fy = f[None, :], f[:, None]
+    return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
+
+
+def fbm(rng, base=4, octaves=5):
+    out, amp, tot = np.zeros((N, N)), 1.0, 0.0
+    for o in range(octaves):
+        out += amp * vnoise(rng, base * 2 ** o); tot += amp; amp *= 0.5
+    return out / tot
+
+
+def normal_from_height(h, strength):
+    dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * strength
+    dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * strength
+    n = np.stack([-dx, dy, np.ones_like(h)], -1)
+    n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    return ((n * 0.5 + 0.5) * 255).astype(np.uint8)
+
+
+def save(name, color, height, rough, nstr):
+    os.makedirs(OUT, exist_ok=True)
+    Image.fromarray(np.clip(color, 0, 255).astype(np.uint8)).save(os.path.join(OUT, f"{name}_color.jpg"), quality=88)
+    Image.fromarray(normal_from_height(height, nstr)).save(os.path.join(OUT, f"{name}_normal.png"))
+    Image.fromarray((np.clip(rough, 0, 1) * 255).astype(np.uint8)).save(os.path.join(OUT, f"{name}_rough.jpg"), quality=88)
+    print("ok", name)
+
+
+def tint(base, t, k):
+    """t: 0..1 Graustufe -> Farbe zwischen dunkel (k=0) und hell (k=1) um base (RGB 0..1)."""
+    base = np.array(base) * 255
+    return base[None, None, :] * (0.82 + 0.3 * t[..., None]) * (0.9 + 0.2 * k[..., None])
+
+
+def sandstone(rng):
+    n = fbm(rng, 4, 6); g = fbm(rng, 16, 3)
+    pits = (vnoise(rng, 64) > 0.78).astype(float) * 0.3
+    h = 0.6 * n + 0.25 * g - pits
+    col = tint((0.79, 0.66, 0.49), n, g)
+    save("sandstone", col, h, 0.72 + 0.15 * g, 3.0)
+
+
+def marble(rng):
+    n = fbm(rng, 3, 5)
+    x = np.arange(N)[None, :] / N
+    veins = np.abs(np.sin((x * 6 + fbm(rng, 4, 5) * 5) * np.pi))
+    v = (veins < 0.04).astype(float) * 0.55 + (veins < 0.10).astype(float) * 0.15
+    h = 0.15 * n - 0.1 * v
+    col = np.stack([0.92, 0.90, 0.85], -1)[None, None, :] * 255 * (0.97 + 0.04 * n[..., None])
+    col = col * (1 - v[..., None] * 0.18)
+    save("marble", col, h, 0.32 + 0.1 * n - 0.05 * v, 1.0)
+
+
+def granite(rng):
+    n = fbm(rng, 8, 4)
+    speck = vnoise(rng, 128)
+    dots = ((speck > 0.72) | (speck < 0.1)).astype(float)
+    h = 0.4 * n + 0.2 * dots
+    base = np.array([0.60, 0.38, 0.34]) * 255
+    col = base[None, None, :] * (0.85 + 0.25 * n[..., None]) * (1 - 0.25 * dots[..., None]) \
+          + 25 * dots[..., None] * np.array([1, 1, 1])
+    save("granite", col, h, 0.42 + 0.1 * n, 2.0)
+
+
+def paving(rng):
+    bs = 128                                       # Platten 128 px, Fugen 6 px
+    y, x = np.mgrid[0:N, 0:N]
+    row = (y // bs)
+    xo = x + (row % 2) * (bs // 2)                 # versetzter Verband
+    bx, by = xo // bs, y // bs
+    jitter = rng.random((N // bs + 2, N // bs + 2))
+    lx, ly = xo % bs, y % bs
+    joint = (lx < 6) | (ly < 6)
+    shade = jitter[by % (N // bs + 2), bx % (N // bs + 2)]
+    n = fbm(rng, 16, 3)
+    h = np.where(joint, -0.8, 0.0) + 0.3 * shade + 0.2 * n
+    base = np.array([0.81, 0.77, 0.68]) * 255
+    col = base[None, None, :] * (0.86 + 0.2 * shade[..., None]) * (0.92 + 0.1 * n[..., None])
+    col = np.where(joint[..., None], col * 0.6, col)
+    save("paving", col, h, 0.66 + 0.12 * n - 0.1 * joint, 2.5)
+
+
+def plaster(rng):
+    n = fbm(rng, 6, 4); g = fbm(rng, 24, 2)
+    cracks = np.abs(vnoise(rng, 16) - 0.5) < 0.012
+    h = 0.25 * n + 0.1 * g - 0.3 * cracks
+    col = np.array([0.93, 0.90, 0.85])[None, None, :] * 255 * (0.95 + 0.06 * n[..., None]) * (1 - 0.12 * cracks[..., None])
+    save("plaster", col, h, 0.6 + 0.1 * g, 1.5)
+
+
+def terrain(rng):
+    n = fbm(rng, 6, 6); g = fbm(rng, 32, 2)
+    h = 0.5 * n + 0.2 * g
+    base = np.array([0.80, 0.70, 0.55]) * 255
+    col = base[None, None, :] * (0.82 + 0.25 * n[..., None]) * (0.95 + 0.08 * g[..., None])
+    save("terrain", col, h, 0.85 - 0.1 * n, 2.0)
+
+
+def mosaic(rng):
+    """Geometrisches Mosaik: 8-px-Steinchen in fester Palette, Rahmenband."""
+    pal = np.array([[0.72, 0.23, 0.17], [0.82, 0.62, 0.22], [0.15, 0.35, 0.60], [0.93, 0.90, 0.84], [0.12, 0.12, 0.14]]) * 255
+    t = 8
+    ty, tx = np.mgrid[0:N // t, 0:N // t]
+    idx = rng.integers(0, len(pal), size=(N // t, N // t))
+    # Muster: Rauten im Zentrum, Mäander am Rand
+    cx, cy = (tx - (N // t) / 2), (ty - (N // t) / 2)
+    rhombus = (np.abs(cx) + np.abs(cy)) < (N // t) / 3
+    idx[rhombus] = 1
+    idx[(np.abs(cx) + np.abs(cy)) < (N // t) / 6] = 0
+    border = (tx < 3) | (ty < 3) | (tx > N // t - 4) | (ty > N // t - 4)
+    idx[border] = 2
+    small = pal[idx]
+    col = np.repeat(np.repeat(small, t, 0), t, 1)
+    jit = 0.92 + 0.12 * rng.random((N, N))
+    col = col * jit[..., None]
+    gap = (np.arange(N)[:, None] % t < 1) | (np.arange(N)[None, :] % t < 1)
+    col[gap] *= 0.7
+    h = np.where(gap, -0.6, 0.0) + 0.1 * jit
+    save("mosaic", col, h, np.where(gap, 0.9, 0.35), 2.5)
+
+
+if __name__ == "__main__":
+    rng = np.random.default_rng(42)
+    for f in (sandstone, marble, granite, paving, plaster, terrain, mosaic):
+        f(rng)

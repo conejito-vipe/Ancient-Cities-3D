@@ -1,28 +1,39 @@
 # Carthage (Karthago)
 
-Status: **Stage A (backdrop) built** from the user's data set. Detail stages (B and higher) are not started.
+Status: **Stage B (details, textures) built** from the user's data set. Stage A (backdrop) is kept for comparison.
+Not done: site integration (`tools/build_site.py` is shared), real DEM, sourced plans, interiors.
 
 | Folder / file | Content |
 |---|---|
 | `city.json` | Text for the overview page and the city page (English and German) |
 | `daten/` | Input data (JSON, placeholder DEM), see `daten/README.md` |
-| `modell/` | `karthago_stufe_a.blend` and `.glb` |
-| `skripte/` | `make_dem.py` (placeholder terrain), `build_stufe_a.py` (Blender 5.x, `bpy`) |
-| `renderings/stufe_a/` | Preview renders of the three camera presets, and a viewer screenshot |
-| `viewer/index.html` | Standalone three.js viewer for Stage A (loads `../modell/karthago_stufe_a.glb`). Not yet wired into the site build (`tools/build_site.py` is shared). |
+| `modell/` | `karthago_stufe_a.blend/.glb` (backdrop), `karthago_stufe_b.blend/.glb` (details) |
+| `skripte/` | `make_dem.py`, `make_textures.py`, `build_stufe_a.py`, `build_stufe_b.py` (Blender 5.x, `bpy`) |
+| `tex/` | Procedural PBR textures (colour, normal, roughness), 512 px, seamless |
+| `renderings/` | Preview renders per stage and a viewer check |
+| `viewer/index.html` | Standalone three.js viewer, loads `../modell/karthago_stufe_b.glb` |
 
-## Stage A contents
-- Terrain from the placeholder DEM, sea plane at −0.2 m
-- Six main structures as block volumes at terrain height, using the JSON dimensions
-- Harbour simplified: quay rectangle and central island, no ring harbour
-- City wall as a rectangle (assumed course), 4 m thick, 12 m high
-- Two road axes as strips; no street grid (not in the data)
-- Basic PBR materials from the JSON (no textures yet)
-- Noon sun preset and three cameras from the JSON; sky world added
+## Stage B: what it adds
+- Textures on all materials (box projection, tile sizes 2–40 m), procedural and without licence questions
+- Byrsa: forum colonnade (2 rows, order ratio ~9:1), entablature, Eshmun temple block
+- Cothon: 64-block ring quay, 24 shipsheds, central island with kiosk
+- Thermae: stepped roof, 2 × 18 columns, 4 granite monoliths, mosaic plate in front
+- Theatre: cavea in 5 cylinder steps (simplified), stage wall with columns
+- Tophet: 4 × 4 courtyard houses, 30 votive stelae (0.8–3.5 m per the data)
+- Wall: 8 towers; cardo and decumanus on a 200 m grid
+- 80 trees (olive and cypress mix) outside the structures
+
+## Assumptions (not in the source data)
+- Positions of colonnades, stelae, houses, shipsheds, mosaic plate, towers and trees
+- Street grid spacing 200 m, width 8 m
+- Tree species and distribution
+- All dimensions of the six structures: unverified (see `daten/README.md`)
 
 ## Rebuild
     python3 skripte/make_dem.py
+    python3 skripte/make_textures.py
     python3 -I skripte/build_stufe_a.py build modell
-    python3 -I skripte/build_stufe_a.py render renderings/stufe_a
+    python3 -I skripte/build_stufe_b.py build modell
+    python3 -I skripte/build_stufe_b.py render renderings/stufe_b
 
 Shared tools live outside city folders: `tools/` (site build) and `site/` (page order).

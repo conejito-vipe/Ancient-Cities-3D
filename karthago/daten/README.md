@@ -11,3 +11,6 @@
 - The noon light preset (62° sun elevation) corresponds to roughly late April or late August, not December.
 - Theatre (CAR_04): location in the west per the file, not yet verified.
 - CAM_CAR_01 lies inside the Byrsa block (roof at 80 m); the build raises it to 95 m.
+
+## Assumptions in Stage B (not from the data set)
+Listed in `README.md`. Briefly: detail positions, street grid, trees and tree species.
