@@ -12,7 +12,7 @@ MODE, OUT = sys.argv[-2], sys.argv[-1]
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import karthago_lib as L
-from karthago_lib import S, J, hz, mat, box, cyl, segment, Frame
+from karthago_lib import S, J, hz, mat, box, cyl, segment, Frame, decal
 
 L.init("Karthago_StufeC")
 rnd = random.Random(11)
@@ -73,6 +73,8 @@ tf.local_box("CAR_01_Eshmun_Statue_Koerper", 0, 12, 1.0, 0.6, 2.2, top + 1.75, M
 RELIEF = mat("RELIEF")                                               # Reliefplatten an der Außenseite der Nordwand
 for i in range(5):
     box(f"CAR_01_Eshmun_Relief_{i}", cx - 40 + (i - 2) * 6.5, cy + 25 + 0.15, top + 4.0, 5.0, 0.3, 3.0, 0, RELIEF)
+for k, ox in enumerate((-6.0, 6.0)):                                  # Stele AO 23538 (CC0) als Reliefplatte neben der Tempeltür
+    decal(f"CAR_01_Eshmun_Stele_AO23538_{k}", cx - 40 + ox, cy - 25 - 0.56, top + 0.5, 1.4, 0.1, 1.4 / 0.519, mat("STELE_TANIT"))
 cyl("CAR_01_Eshmun_Statue_Kopf", *tf.w(0, 12), top + 3.95, 0.3, 0.4, MARB, 16)
 for k, (px, py) in enumerate([(-1.0, -14), (0.0, -12), (1.0, -14)]):          # Weihgaben auf dem Altar
     cyl(f"CAR_01_Eshmun_Weihgabe_{k}", *tf.w(px, py), top + 1.35, 0.15, 0.4, SAND, 12)
@@ -179,6 +181,15 @@ for ix in range(4):
 for k in range(30):
     x = cx + rnd.uniform(-W5 / 2, W5 / 2) * 0.9; y = cy + rnd.uniform(-L5 / 2, L5 / 2) * 0.9
     box(f"CAR_05_Stele_{k}", x, y, hz(x, y), 0.5, 0.3, rnd.uniform(0.8, 3.5), 0, mat("STELE"))
+rt = random.Random(23)                                                # 10 Stelen mit dem Bild von AO 23538 (Foto Shonagon, CC0)
+for k in range(10):
+    x = cx + rt.uniform(-W5 / 2, W5 / 2) * 0.8; y = cy + rt.uniform(-L5 / 2, L5 / 2) * 0.8; z = hz(x, y)
+    box(f"CAR_05_Stele_Tanit_{k}", x, y, z, 0.5, 0.3, 0.5 / 0.519, 0, mat("STELE"))
+    decal(f"CAR_05_Stele_Tanit_{k}_Relief", x, y - 0.16, z, 0.5, 0.02, 0.5 / 0.519, mat("STELE_TANIT"))
+for k in range(6):                                                    # 6 Stelen mit dem Bild von AO 23981 (Granatapfelbaum, Foto Shonagon, CC0)
+    x = cx + rt.uniform(-W5 / 2, W5 / 2) * 0.8; y = cy + rt.uniform(-L5 / 2, L5 / 2) * 0.8; z = hz(x, y)
+    box(f"CAR_05_Stele_Granatapfel_{k}", x, y, z, 0.6, 0.3, 0.6 / 0.899, 0, mat("STELE"))
+    decal(f"CAR_05_Stele_Granatapfel_{k}_Relief", x, y - 0.16, z, 0.6, 0.02, 0.6 / 0.899, mat("STELE_GRANATAPFEL"))
 print("CAR_05: 16 Hofhäuser mit Hof, Brunnen, Zisterne und Querwand; eine Fresko-Wand; 30 Stelen")
 
 # ------------------------------------------------------------------ CAR_06 Stadtmauer, Straßen (wie Stufe B)

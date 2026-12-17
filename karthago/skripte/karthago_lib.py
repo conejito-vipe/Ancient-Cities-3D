@@ -28,7 +28,7 @@ DEM[(_d < R_COTHON) & (_d > R_INSEL)] = Z_BECKEN
 TEXSETS = {"MAT_SANDSTONE_CARTHAGE": ("sandstone", 6.0), "MAT_MARBLE_CARTHAGE": ("marble", 4.0),
            "MAT_GRANITE_CARTHAGE": ("granite", 4.0), "MAT_LIMESTONE_PAVING_CARTHAGE": ("paving", 3.0),
            "MAT_PLASTER_LIME_CARTHAGE": ("plaster", 4.0), "MAT_TERRAIN": ("terrain", 40.0),
-           "MOSAIC": ("mosaic", 2.0), "FRESCO": ("fresco", 3.0), "RELIEF": ("relief", 2.0), "STELE": ("stele", 1.0), "QUAY": ("quay", 4.6)}
+           "MOSAIC": ("mosaic", 2.0), "FRESCO": ("fresco", 3.0), "RELIEF": ("relief", 2.0), "STELE": ("stele", 1.0), "QUAY": ("quay", 4.6), "STELE_TANIT": ("stele_tanit", 1.0), "STELE_GRANATAPFEL": ("stele_granatapfel", 1.0)}
 
 C_K = None
 _img = {}
@@ -137,6 +137,16 @@ def ring(name, cx, cy, r_in, r_out, z0, h, material, seg=128):
     me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.update()
     bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
     return add(name, me, material)
+
+
+def decal(name, cx, cy, z0, w, d, h, material):
+    """Platte ohne Drehung (Breite w in X, Dicke d in Y); Bild auf Vorder- und Rückseite, UV 0..1 über Breite und Höhe."""
+    ob = box(name, cx, cy, z0, w, d, h, 0, material)
+    me = ob.data; uv = me.uv_layers.active or me.uv_layers.new()
+    for lp in me.loops:
+        v = me.vertices[lp.vertex_index].co
+        uv.data[lp.index].uv = ((v.x - (cx - w / 2)) / w, (v.z - z0) / h)
+    return ob
 
 def segment(name, p, q, width, thick, material):
     L = math.hypot(q[0] - p[0], q[1] - p[1])

@@ -20,7 +20,8 @@ Surfaces and reliefs (procedural, no photographs, no licence issues):
 - Sandstone: generic ashlar pattern (8 courses per 6 m tile, offset joints, tone variation per block, chisel noise). Not taken from a site.
 - Relief panels (5 on the north wall of the Eshmun temple): a framed field with a typological meander band. No depicted motif, no inscription. Placement is an assumption.
 - Tophet stelae: photo texture from Carole Raddato (CC BY-SA 4.0), see `bilder/LIZENZEN.md`. Stele heights (0.8–3.5 m) and positions are assumptions.
-- No Punic or Latin inscriptions are modelled. None is sourced, and no licensed image of a relief or inscription was found.
+- Reliefs from real objects: stelae AO 23538 (Tanit sign, lotus, Punic inscription) and AO 23981 (pomegranate tree), Louvre, photos by Shonagon, CC0. Shown as image panels with a derived normal map (no carved geometry). Placement (temple door, Tophet) and panel size (from the photo proportions) are assumptions; the Louvre objects are smaller than the temple panels.
+- No other inscriptions are modelled. None is sourced, and no licensed image of a relief or inscription was found.
 
 ## Assumptions in Stage C (not from the data set)
 Interior floor plans (Thermae sequence, courtyard houses, temple cella, kiosk, shipshed doors) are typological.

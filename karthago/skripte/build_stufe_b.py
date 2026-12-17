@@ -33,7 +33,7 @@ rnd = random.Random(11)
 # Textur-Sets (siehe make_textures.py) und Kachelgröße in m
 TEXSETS = {"MAT_SANDSTONE_CARTHAGE": ("sandstone", 6.0), "MAT_MARBLE_CARTHAGE": ("marble", 4.0),
            "MAT_GRANITE_CARTHAGE": ("granite", 4.0), "MAT_LIMESTONE_PAVING_CARTHAGE": ("paving", 3.0),
-           "MAT_PLASTER_LIME_CARTHAGE": ("plaster", 4.0), "TERRAIN": ("terrain", 40.0), "MOSAIC": ("mosaic", 2.0), "RELIEF": ("relief", 2.0), "STELE": ("stele", 1.0), "QUAY": ("quay", 4.6)}
+           "MAT_PLASTER_LIME_CARTHAGE": ("plaster", 4.0), "TERRAIN": ("terrain", 40.0), "MOSAIC": ("mosaic", 2.0), "RELIEF": ("relief", 2.0), "STELE": ("stele", 1.0), "QUAY": ("quay", 4.6), "STELE_TANIT": ("stele_tanit", 1.0), "STELE_GRANATAPFEL": ("stele_granatapfel", 1.0)}
 
 
 def hz(x, y):
@@ -134,6 +134,16 @@ def ring(name, cx, cy, r_in, r_out, z0, h, material, seg=128):
     bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
     return add(name, me, material)
 
+
+def decal(name, cx, cy, z0, w, d, h, material):
+    """Platte ohne Drehung (Breite w in X, Dicke d in Y); Bild auf Vorder- und Rückseite, UV 0..1 über Breite und Höhe."""
+    ob = box(name, cx, cy, z0, w, d, h, 0, material)
+    me = ob.data; uv = me.uv_layers.active or me.uv_layers.new()
+    for lp in me.loops:
+        v = me.vertices[lp.vertex_index].co
+        uv.data[lp.index].uv = ((v.x - (cx - w / 2)) / w, (v.z - z0) / h)
+    return ob
+
 def segment(name, p, q, width, thick, material):
     L = math.hypot(q[0] - p[0], q[1] - p[1])
     ang = math.degrees(math.atan2(q[1] - p[1], q[0] - p[0]))
@@ -176,7 +186,9 @@ for k in range(-2, 3):
     cyl(f"CAR_01_Tempelsaeule_{k}", cx - 40 + 21, cy + k * 10, top, 0.5, 10, MARB, 12)
 for i in range(5):                                                    # Flachreliefplatten an der Nordwand des Tempels
     box(f"CAR_01_Eshmun_Relief_{i}", cx - 40 + (i - 2) * 6.5, cy + 25 + 0.15, top + 4.0, 5.0, 0.3, 3.0, 0, mat("RELIEF"))
-print("CAR_01: Kolonnade, Gebälk, Tempelkörper, 5 Reliefplatten (Position angenommen)")
+for k, ox in enumerate((-6.0, 6.0)):                                   # Stele AO 23538 (CC0) als Reliefplatte neben der Tempeltür
+    decal(f"CAR_01_Eshmun_Stele_AO23538_{k}", cx - 40 + ox, cy - 25 - 0.06, top + 0.5, 1.4, 0.1, 1.4 / 0.519, mat("STELE_TANIT"))
+print("CAR_01: Kolonnade, Gebälk, Tempelkörper, 5 Reliefplatten, 2 Stelenplatten AO 23538 (Position angenommen)")
 
 # ------------------------------------------------------------------ CAR_02 Cothon
 s = S["CAR_02"]; cx, cy = s["local_x_m"], s["local_y_m"]
@@ -227,6 +239,15 @@ for ix in range(4):                                                   # Hofhäus
 for k in range(30):                                                   # Votivstelen im Tophet
     x = cx + rnd.uniform(-W / 2, W / 2) * 0.9; y = cy + rnd.uniform(-L / 2, L / 2) * 0.9
     box(f"CAR_05_Stele_{k}", x, y, hz(x, y), 0.5, 0.3, rnd.uniform(0.8, 3.5), 0, mat("STELE"))
+rt = random.Random(23)                                                # 10 Stelen mit dem Bild von AO 23538 (Foto Shonagon, CC0)
+for k in range(10):
+    x = cx + rt.uniform(-W / 2, W / 2) * 0.8; y = cy + rt.uniform(-L / 2, L / 2) * 0.8; z = hz(x, y)
+    box(f"CAR_05_Stele_Tanit_{k}", x, y, z, 0.5, 0.3, 0.5 / 0.519, 0, mat("STELE"))
+    decal(f"CAR_05_Stele_Tanit_{k}_Relief", x, y - 0.16, z, 0.5, 0.02, 0.5 / 0.519, mat("STELE_TANIT"))
+for k in range(6):                                                    # 6 Stelen mit dem Bild von AO 23981 (Granatapfelbaum, Foto Shonagon, CC0)
+    x = cx + rt.uniform(-W / 2, W / 2) * 0.8; y = cy + rt.uniform(-L / 2, L / 2) * 0.8; z = hz(x, y)
+    box(f"CAR_05_Stele_Granatapfel_{k}", x, y, z, 0.6, 0.3, 0.6 / 0.899, 0, mat("STELE"))
+    decal(f"CAR_05_Stele_Granatapfel_{k}_Relief", x, y - 0.16, z, 0.6, 0.02, 0.6 / 0.899, mat("STELE_GRANATAPFEL"))
 print("CAR_05: 4x4 Hofhäuser, 30 Votivstelen (Anordnung zufällig, Position angenommen)")
 
 # ------------------------------------------------------------------ CAR_06 Stadtmauer, Straßen, Türme
