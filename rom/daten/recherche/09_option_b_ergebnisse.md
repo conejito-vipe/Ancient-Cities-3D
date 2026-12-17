@@ -35,3 +35,8 @@ Nutzerentscheidung: Option B für alle vier offenen Punkte.
 ## Weitere Befunde
 - Circus Maximus Breite: Dionysius (ca. 7 v. Chr.) gibt 621 × 118 m. Diese Angabe übernehme ich statt 150 m. Humphrey 1986 bleibt als Alternative dokumentiert.
 - Campus Martius liegt 3–8 m über dem Tiber (Platner/Ashby).
+
+## Nachtrag 17.12.2026 (Höhen Thermen und Circus)
+- Trajansthermen, Gesamthöhe: Wikipedia („Baths of Trajan“, en) nennt nur die Grundfläche 330 × 340 m, keine Höhe für Wände, Gewölbe oder Kuppel. Bleibt unbelegt; Modell bei 12 m als `_RW`.
+- Circus Maximus, Höhe: ancientromelive.org („Circus Maximus“) nennt Sitzreihen bis 28 m Höhe, drei Seiten mit Steinsitzen. Modell (Wandhöhe 28 m, Basis 5 m, Oberkante 33 m) stimmt damit überein. Die Quelle gibt keine Außenwandhöhe.
+- Circus Maximus, Länge und Breite (Quellen widersprechen sich): Dionysius 621 × 118 m (Modell); ancientromelive nennt 545 × 80 m (Key Info) und 568 m Arenalänge (Platner/Ashby, Endzustand), Breite 150 m (Platner/Ashby, Tal vor dem Bau). Modell bleibt bei Dionysius.
