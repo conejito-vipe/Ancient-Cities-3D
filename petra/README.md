@@ -36,3 +36,11 @@ Shared tools live outside city folders: `tools/` (site build) and `site/` (page 
 - Der Fels im Gelände ist nicht vermessen. Das Copernicus-Raster bildet Felswände nicht ab.
 - Felsmasse hinter dem Theater (`PET_Felsrahmen_Theater`, 55 m, Südseite). Quelle: Foto Amphitheatre, Petra (CC BY-SA 3.0).
 - Das Temenos-Tor ist auf den Fotos nicht belegt. Die Suche nach Tor-Fotos scheiterte an der Rate-Begrenzung von Wikimedia.
+
+## Belegte Details und Rundgang (17.12.2026)
+- Al-Khazneh mit Felsmasse und Innenräumen nach universes.art: Vorhalle 14 × 6 m, Hauptkammer 12 × 12,5 × 12,9 m, Rückkammer 3,4 × 3,3 m, Seitenkammern 7 × 8,6 × 6,5 m; 6 Säulen (Ø 1,45 m), Dioskuren mit Pferden zwischen den äußeren Säulen, Isis-Tyche, Amazonen und Victorien an der Tholos (Platzhalter-Figuren).
+- Ad-Deir mit Kammer 11,5 × 11 × 10 m und Tür 4 × 8 m; Qasr al-Bint mit Nordfassade, Vorhalle 29 × 9 × 18 m, 4 Säulen Ø 2 m / 15 m, 27 Stufen, drei Rückräume, Altar 13,5 × 12 × 3 m.
+- Temenos-Tor korrigiert: am westlichen Ende der Kolonnadenstraße, östlich des Tempelbezirks, 17 m breit und hoch, Seitentürme, vier Säulen und je sieben Reliefs an der Ostseite.
+- Ausrichtungen: Khazneh zum Siq-Ende (63°), Ad-Deir zur Wintersonnenwende-Abendsonne (242,5°), Qasr nach Norden.
+- Viewer: Rundgang (W A S D / Pfeiltasten / Tasten am Bildschirm), Boden folgt dem Gelände, Stufen begehbar, Wände blockieren.
+- Alle Belege: `daten/belege_details.md`, Abweichungen: `daten/widersprueche.md` Nr. 26–37.

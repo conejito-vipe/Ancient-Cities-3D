@@ -34,3 +34,10 @@ Stand: 17.12.2026. Jede Zeile nennt Quelle und Vorschlag.
 | 28 | Ad-Deir Urne | 9 m | 2–3 m (ermakvagus, Konfidenz C) | 3 m umgesetzt, Quelle schwach |
 | 29 | Ad-Deir Tür | 7 × 9 m (Platzhalter) | 4 × 8 m (ermakvagus; 8 m auch Wikipedia) | umgesetzt |
 | 30 | Khazneh Figuren | keine | Dioskuren unten, Isis-Tyche, Amazonen, Victorien oben (Madain) | als Platzhalter-Figuren umgesetzt, Maße offen |
+| 31 | Temenos-Tor Lage (Korrektur) | zuletzt westlich des Tempels (-283, 78) | Am westlichen Ende der Kolonnadenstraße, Zugang zum Bezirk ([B12], WHE); Behörde: „vor dem westlichen Eingang … entlang der Kolonnadenstraße“. Meine frühere Deutung „westlich des Tempels“ war falsch. | Tor östlich des Bezirks am Straßenende, Breite 17 m ([B12]) |
+| 32 | Qasr al-Bint Fassade | Säulen auf der Südseite | Nordfassade (Behörde [B8]); Altar nördlich, Treppe von Süden ([B10]) | Fassade, Säulen, Treppe, Altar nach Norden |
+| 33 | Qasr al-Bint Säulen | Ø 1,8 m, 14 m | Ø 2 m, 15 m ([B9]) | übernommen |
+| 34 | Khazneh Ausrichtung | 315° (v5) | gegenüber Siq-Ausgang, Morgensonne 9–11 Uhr ([B7]); Siq-Achse in v5 endet von NO | ca. 63° (zum Siq-Ende), Konfidenz C |
+| 35 | Ad-Deir Ausrichtung | 135° (v5) | Wintersonnenwende-Abendsonne fällt ins Innere ([B13]), Azimut 242,5° | 242,5°, Konfidenz C |
+| 36 | Khazneh Innenraum | Platzhalter | Hauptkammer 12 × 12,5 × 12,9 m, Rückkammer 3,4 × 3,3 m, Seitenkammern 7 × 8,6 × 6,5 m, Vorhalle 14 × 6 m ([B5]) | umgesetzt |
+| 37 | Felsrahmen Nord | 18 m hinter dem Tempel | Altar und Platz liegen nördlich vor dem Tempel ([B10]); Fels jenseits des Wadi | Fels nach Norden verschoben, Konfidenz C |

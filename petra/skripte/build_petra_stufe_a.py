@@ -138,7 +138,19 @@ class Mesh:
     def terrain(self):
         xs = np.arange(-EXT, EXT + STEP / 2, STEP)
         ys = np.arange(EXT, -EXT - STEP / 2, -STEP)
-        verts = [(float(x), float(y), float(DEM[r, c])) for r, y in enumerate(ys) for c, x in enumerate(xs)]
+        zones = flatten_zones()
+        verts = []
+        for r, y in enumerate(ys):
+            for c, x in enumerate(xs):
+                z = float(DEM[r, c])
+                for (cx, cy, az, u0, u1, v0, v1, mode, h) in zones:
+                    t = math.radians(az)                     # Welt -> lokal (Umkehrung von rot)
+                    dx, dy = x - cx, y - cy
+                    u = dx * math.cos(t) - dy * math.sin(t)
+                    v = dx * math.sin(t) + dy * math.cos(t)
+                    if u0 <= u <= u1 and v0 <= v <= v1:
+                        z = min(z, h) if mode == "min" else h
+                verts.append((float(x), float(y), z))
         nx = len(xs)
         faces = []
         for r in range(len(ys) - 1):
@@ -147,15 +159,25 @@ class Mesh:
                 faces.append((a, a + 1, a + nx + 1, a + nx))
         self._add(verts, faces)
 
-    def build(self, name, mat):
+    def build(self, name, mat, fix_normals=True):
         me = bpy.data.meshes.new(name)
         me.from_pydata(self.v, [], self.f)
         me.update()
+        if fix_normals:
+            recalc_normals(me)
         ob = bpy.data.objects.new(name, me)
         bpy.context.collection.objects.link(ob)
         auto_uv(me, 0.25)
         ob.data.materials.append(MATS[mat])
         return ob
+
+
+def recalc_normals(me):
+    """Flächennormalen nach außen ausrichten (die Box-Hilfen erzeugen teils innen liegende Normalen)."""
+    import bmesh
+    bm = bmesh.new(); bm.from_mesh(me)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me); bm.free(); me.update()
 
 
 def auto_uv(me, scale):
@@ -227,15 +249,6 @@ def add_details():
     """Stufe B. Innenräume sind Platzhalter (keine belegten Maße), Reliefs sind Gliederungen, keine Bildhauerei."""
     # Eingangsnischen (dunkel) an Khazneh, Ad-Deir, Qasr al-Bint, Königsgräber
     dk = Mesh()
-    x, y, az = 682.21, -699.3, 315
-    b = ground(x, y); p, q = rot(0, -3.1, az)
-    dk.box(x + p, y + q, b, 6.0, 0.4, 9.0, az)                    # Khazneh-Portal (Platzhalter)
-    x, y, az = -1143.41, 888.0, 135
-    b = ground(x, y); p, q = rot(0, -3.1, az)
-    dk.box(x + p, y + q, b, 4.0, 0.4, 8.0, az)                    # Ad-Deir-Tür 4 x 8 m (ermakvagus, Wikipedia 8 m)
-    x, y, az = -249.82, 77.7, 0
-    b = ground(x, y)
-    dk.box(x, y - 8.0, b + 3.0, 7.0, 0.4, 9.0, az)                # Qasr-Cella-Eingang
     for nm, off in [("palast", 0.0), ("urne", -60.0), ("korinth", 40.0), ("seide", 80.0)]:
         pp, qq = rot(off, -6.1, 270)
         bb = ground(393.95 + pp, 111.0 + qq)
@@ -254,27 +267,7 @@ def add_details():
         th.cyl(x + pp, y + qq, b + 1.2, 0.35, 10.5, n=10)            # Bühnensäulen (Platzhalter)
     th.build("PET_Theater_Buehne", "putz")
 
-    # Qasr al-Bint: Kapitelle und Stuckband
-    x, y, az = -249.82, 77.7, 0
-    b = ground(x, y)
-    qc = Mesh()
-    for pp in (-9.72, -4.0, 4.0, 9.72):
-        qc.box(x + pp, y - 14.8, b + 16.7, 2.0, 2.0, 0.6, 0)         # Kapitell (korinthisch vereinfacht)
-    qc.box(x, y, b + 22.3, 28.5, 28.2, 0.5, 0)                       # Stuckband
-    qc.build("PET_Qasr_Detail", "putz")
-
-    # Temenos-Tor (Hadrianstor), dreibogig. Lage laut Petra-Behörde: vor dem westlichen Eingang des Tempels (Qasr al-Bint).
-    # Höhe 17 m laut World History Encyclopedia. Breite 14 m ist Platzhalter (keine Quelle).
-    x, y = -283.0, 78.0
-    b = ground(x, y)
-    g = Mesh()
-    for yy in (-7.0, 7.0):
-        g.box(x, y + yy, b, 3.0, 3.0, 14.0, 0)                       # Seitenpfeiler
-    g.box(x, y, b, 3.0, 3.0, 14.0, 0)                                # Mittelpfeiler (Mitteldurchgang)
-    g.box(x, y, b + 14.0, 3.0, 14.0, 3.0, 0)                         # Gebälk und Attika bis 17 m
-    for yy in (-3.5, 3.5):
-        g.box(x, y + yy, b, 2.4, 3.0, 9.0, 0)                        # Seitendurchgänge (vereinfacht)
-    g.build("PET_Temenos_Tor", "pflaster")
+    build_gate()
 
     # Säulenkapitelle der Kolonnadenstraße (verknüpfte Kopien)
     cap = Mesh(); cap.box(0, 0, 0, 1.4, 1.4, 0.7, 0)
@@ -344,11 +337,11 @@ def cliff_block(name, x0, x1, y0, y1, H, seed, mat="sandstein"):
 
 def add_cliffs():
     """Felsumgebung nach Referenzfotos (Wikimedia Commons, CC BY-SA 3.0):
-    - Qasr al-Bint 03: Fels steht direkt hinter dem Tempel, etwa 2 bis 3 mal Tempelhöhe (Tempel 23 m, Fels 40 m).
+    - Qasr al-Bint 03 (Blick von Süden): Fels jenseits des Wadi nördlich des Tempels, etwa 2 bis 3 mal Tempelhöhe (Tempel 23 m, Fels 40 m).
     - Amphitheatre Petra 1: Theater ist in einen steilen Felshang gehauen, der Fels überragt die Sitzreihen deutlich (Theater 25 m, Fels 55 m).
     Höhen und Formen sind geschätzt, nicht vermessen (Konfidenz C).
     """
-    cliff_block("PET_Felsrahmen_Nord", -340.0, -150.0, 112.0, 150.0, 40.0, 5)
+    cliff_block("PET_Felsrahmen_Nord", -340.0, -150.0, 175.0, 225.0, 40.0, 5)   # jenseits von Altar und Wadi (widersprueche Nr. 37)
     cliff_block("PET_Felsrahmen_Theater", 300.0, 430.0, -520.0, -452.0, 55.0, 7)
 
 
@@ -358,29 +351,6 @@ def add_reliefs():
     Pilaster und Giebel an den Königsgräbern (Madain). Die Anordnung im Einzelnen ist Schätzung (Konfidenz C).
     """
     rl = Mesh()
-    # Khazneh: Gesims und Nischen rechts/links der Tholos
-    x, y, az = 682.21, -699.3, 315
-    b = ground(x, y)
-    for u in (-9.0, 9.0):
-        p, q = rot(u, -3.2, az)
-        rl.box(x + p, y + q, b + 26.0, 2.0, 0.8, 4.0, az)           # Nische (vertieft dargestellt)
-    p, q = rot(0, -3.4, az)
-    rl.box(x + p, y + q, b + 20.8, 24.9, 0.6, 0.6, az)               # Fries-Gesims
-    # Ad-Deir: Gesimse und Nischen seitlich des Portals
-    x, y, az = -1143.41, 888.0, 135
-    b = ground(x, y)
-    for u in (-16.0, 16.0):
-        p, q = rot(u, -3.2, az)
-        rl.box(x + p, y + q, b + 20.0, 3.0, 0.8, 5.0, az)           # Nische
-    p, q = rot(0, -3.4, az)
-    rl.box(x + p, y + q, b + 38.0, 47.0, 0.6, 0.8, az)               # Gesims unter Tholos
-    # Qasr al-Bint: Gebälkfries und Eckpilaster
-    x, y, az = -249.82, 77.7, 0
-    b = ground(x, y)
-    rl.box(x, y - 14.1, b + 19.3, 27.9, 0.6, 0.8, 0)                 # Fries
-    for cx in (-13.95, 13.95):
-        for cy in (-13.81, 13.81):
-            rl.box(x + cx, y + cy, b + 3.0, 1.0, 1.0, 19.0, 0)     # Eckpilaster
     # Königsgräber: Pilaster-Fries und Giebel (je Fassade eine Giebel-Platte)
     x0, y0, az = 393.95, 111.0, 270
     for off, w, h in [(0.0, 49.0, 46.0), (-60.0, 26.0, 16.5), (40.0, 27.55, 28.0), (80.0, 25.0, 25.0)]:
@@ -395,21 +365,255 @@ def add_reliefs():
         rl.box(x + pp, y + qq, b + 6.0, 2.6, 0.5, 3.0, az)          # Nische
     rl.build("PET_Reliefs_Gliederung", "putz")
 
-    # Khazneh-Figuren (Madain Project): Dioskuren beidseits des Eingangs, Isis-Tyche an der Tholos,
-    # Amazonen und Victorien beidseits der Tholos. Form und Größe sind Platzhalter (Konfidenz C).
-    fg = Mesh()
-    x, y, az = 682.21, -699.3, 315
+
+# ------------------------------------------------------------ Bauten mit Innenräumen (Belege: daten/belege_details.md)
+KHAZ = (682.21, -699.3, 243.0)     # Fassade blickt nach ca. 63 Grad (zum Siq-Ende, [B7]); az = Blickrichtung - 180
+DEIR = (-1143.41, 888.0, 62.5)     # Fassade blickt nach 242,5 Grad (Wintersonnenwende-Abendsonne, [B13])
+QASR = (-249.82, 77.7, 180.0)      # Nordfassade ([B8])
+GATE_XY = (-150.0, 46.6)           # westliches Straßenende vor dem Bezirk; Abstand zum Tempel nicht belegt (C)
+GATE_AZ = 287.0                    # Tor blickt nach ca. 107 Grad, zur Straße hin
+
+
+def flatten_zones():
+    """Gelände unter Felsmassen absenken und Vorplätze einebnen, damit das 30-m-DEM nicht durch Innenräume
+    und Plätze läuft. Plätze sind real eben (Fotos), Größen sind Schätzung (C)."""
+    z = []
+    for (x, y, az), w, d in ((KHAZ, 70.0, 40.0), (DEIR, 75.0, 40.0)):
+        b = ground(x, y)
+        z.append((x, y, az, -w / 2 - 6, w / 2 + 6, -2.0, d - 2.0, "min", b - 1.0))   # unter der Felsmasse
+        z.append((x, y, az, -w / 2, w / 2, -45.0, -2.0, "set", b))                    # Vorplatz
+    x, y, az = QASR
     b = ground(x, y)
-    for u in (-4.5, 4.5):                                            # Dioskuren
-        p, q = rot(u, -3.6, az)
-        fg.box(x + p, y + q, b, 1.6, 1.2, 1.0, az)                   # Sockel
-        fg.cyl(x + p, y + q, b + 1.0, 0.5, 3.2, n=10)                 # Figur
-    p, q = rot(0, -7.4, az)
-    fg.cyl(x + p, y + q, b + 29.5, 0.5, 3.0, n=10)                    # Isis-Tyche vor der Tholos
-    for u in (-6.5, -11.0, 6.5, 11.0):                               # Amazonen und Victorien
-        p, q = rot(u, -3.6, az)
-        fg.cyl(x + p, y + q, b + 29.5, 0.45, 2.8, n=10)
-    fg.build("PET_01_Figuren", "sandstein")
+    z.append((x, y, az, -20.0, 20.0, -20.0, 20.0, "min", b - 0.3))                   # unter Plattform
+    z.append((x, y, az, -30.0, 30.0, -85.0, -17.0, "set", b))                        # Platz mit Altar
+    x, y = GATE_XY
+    z.append((x, y, GATE_AZ, -20.0, 20.0, -25.0, 25.0, "set", ground(x, y)))         # Torbereich
+    x, y, az = 365.12, -410.7, 330
+    z.append((x, y, az, -50.0, 50.0, -50.0, 20.0, "min", ground(x, y)))              # Theater: Cavea und Bühne frei
+    return z
+
+
+def place_box(m, x, y, b, u, v, z0, su, sv, sz, az):
+    """Box in lokalen Fassadenkoordinaten (u quer, v in den Fels, z über Boden b)."""
+    p, q = rot(u, v, az)
+    m.box(x + p, y + q, b + z0, su, sv, sz, az)
+
+
+def carve(target, cutter_mesh):
+    """Boolesche Differenz (exakt), Box für Box (robuster als ein Schnitt mit überlappenden Körpern).
+    Danach UV neu und ein Material. cutter_mesh besteht nur aus Boxen (je 8 Punkte, 6 Flächen)."""
+    nbox = len(cutter_mesh.v) // 8
+    for k in range(nbox):
+        verts = cutter_mesh.v[k * 8:(k + 1) * 8]
+        faces = [tuple(i - k * 8 for i in fc) for fc in cutter_mesh.f[k * 6:(k + 1) * 6]]
+        me = bpy.data.meshes.new("cutter"); me.from_pydata(verts, [], faces); me.update()
+        recalc_normals(me)
+        cut_ob = bpy.data.objects.new("cutter", me); bpy.context.collection.objects.link(cut_ob)
+        mod = target.modifiers.new("cut", "BOOLEAN")
+        mod.operation = "DIFFERENCE"; mod.solver = "EXACT"; mod.object = cut_ob
+        bpy.context.view_layer.objects.active = target
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+        bpy.data.objects.remove(cut_ob); bpy.data.meshes.remove(me)
+    tm = target.data
+    while tm.uv_layers:
+        tm.uv_layers.remove(tm.uv_layers[0])
+    auto_uv(tm, 0.25)
+    for poly in tm.polygons:
+        poly.material_index = 0
+
+
+def figure(m, x, y, b, u, v, z0, az, h=3.0, r=0.45):
+    """Platzhalter-Figur: Körper (Zylinder) und Kopf (Kegelstumpf). Lage belegt, Form nicht (C)."""
+    p, q = rot(u, v, az)
+    m.cyl(x + p, y + q, b + z0, r, h * 0.82, n=10)
+    m.cyl(x + p, y + q, b + z0 + h * 0.82, r * 0.55, h * 0.18, n=8)
+
+
+def build_khazneh():
+    """Al-Khazneh. Fassade 24,9 x 38,8 m (Q2/Q3; ermakvagus 25,3 x 39,1), Fels darum ca. 40 m ([B6]).
+    Unten 6 Säulen, die mittleren zwei freistehend, Ø 1,45 m ([B5]); Vorhalle 14 x 6 m, 4 Stufen, 7 Stufen zum Portal;
+    Hauptkammer 12 x 12,5 m, 12,9 m hoch; Rückkammer 3,4 x 3,3 m (3 Stufen); Seitenkammern 7 x 8,6 m, 6,5 m hoch ([B5]).
+    Wandstärken, Portalmaße, Säulenhöhe und Höhe der Vorhalle sind nicht belegt (C).
+    """
+    x, y, az = KHAZ
+    b = ground(x, y)
+    rock = Mesh()
+    place_box(rock, x, y, b, 0, 17.0, -3.0, 70.0, 40.0, 53.0, az)     # Felsmasse, Front bei v = -3
+    rock_ob = rock.build("PET_01_Khazneh_Fels", "sandstein")
+    c = Mesh()
+    place_box(c, x, y, b, 0, -0.5, 1.0, 14.0, 7.0, 18.5, az)         # Vorhalle 14 x 6 m (Front v -3 bis +3, Schnitt 1 m vor die Front)
+    place_box(c, x, y, b, 0, 4.0, 2.75, 3.6, 2.4, 8.0, az)           # Portal (Maß C), Schwelle nach 7 Stufen
+    place_box(c, x, y, b, 0, 11.25, 2.75, 12.0, 12.5, 12.9, az)      # Hauptkammer 12 x 12,5 x 12,9 m
+    place_box(c, x, y, b, 0, 18.85, 3.25, 3.4, 3.3, 3.2, az)         # Rückkammer 3,4 x 3,3 m, 3 Stufen höher
+    for u in (-7.0, 7.0):
+        sgn = 1 if u > 0 else -1
+        place_box(c, x, y, b, u + sgn * 1.25, 1.5, 1.0, 2.6, 2.4, 5.0, az)   # hohe Durchgänge zu den Seitenkammern
+        place_box(c, x, y, b, u + sgn * 5.0, 1.5, 1.0, 7.0, 8.6, 6.5, az)    # Seitenkammer 7 x 8,6 x 6,5 m
+    place_box(c, x, y, b, 0, 0.5, 22.0, 10.0, 9.0, 16.5, az)          # Nische des Obergeschosses um die Tholos (C)
+    carve(rock_ob, c)
+
+    k = Mesh()
+    for i in range(4):                                                # 4 Stufen zur Vorhalle (zusammen 1 m)
+        place_box(k, x, y, b, 0, -3.0 - 0.4 * (4 - i), 0.0, 18.0, 0.4, 0.25 * (i + 1), az)
+    for i in range(7):                                                # 7 Stufen zum Portal (je 0,25 m, zusammen 1,75 m)
+        place_box(k, x, y, b, 0, 0.9 + 0.3 * i + 0.15, 1.0, 5.0, 0.3, 0.25 * (i + 1), az)
+    place_box(k, x, y, b, 0, 3.0, 1.0, 3.6, 2.2, 1.75, az)            # Schwelle im Portal bis Kammerboden
+    for u, v, rr in [(-2.2, -3.0, 0.725), (2.2, -3.0, 0.725),          # freistehend, Ø 1,45 m
+                     (-6.5, -2.6, 0.725), (6.5, -2.6, 0.725),          # mit schmalem Steg zur Wand
+                     (-10.8, -2.4, 0.725), (10.8, -2.4, 0.725)]:       # Dreiviertelsäulen
+        p, q = rot(u, v, az)
+        k.cyl(x + p, y + q, b + 1.0, rr, 15.5, n=16)
+        place_box(k, x, y, b, u, v, 16.5, 1.9, 1.9, 1.2, az)          # Kapitell (korinthisch vereinfacht)
+    place_box(k, x, y, b, 0, -3.2, 17.7, 25.3, 1.4, 2.6, az)          # Gebälk mit Fries
+    for u in (-6.0, 6.0):                                             # gebrochener Giebel unten (vereinfacht)
+        place_box(k, x, y, b, u, -3.2, 20.3, 8.0, 1.2, 1.4, az)
+    for u in (-9.2, 9.2):                                             # Halbpavillons oben mit Säulen
+        for du in (-2.4, 2.4):
+            p, q = rot(u + du, -2.6, az)
+            k.cyl(x + p, y + q, b + 22.0, 0.55, 9.5, n=12)
+        place_box(k, x, y, b, u, -2.8, 31.5, 6.0, 1.4, 1.2, az)       # Gebälk Halbpavillon
+        place_box(k, x, y, b, u, -2.8, 32.7, 6.0, 1.0, 2.2, az)       # Halbgiebel
+        place_box(k, x, y, b, u * 1.08, -2.8, 34.9, 1.0, 1.0, 1.6, az)  # Obelisken-Basis über dem gebrochenen Giebel
+    p, q = rot(0, -0.6, az)                                           # Tholos in der Nische
+    for i in range(8):
+        a = 2 * math.pi * i / 8
+        k.cyl(x + p + 3.6 * math.cos(a), y + q + 3.6 * math.sin(a), b + 22.0, 0.45, 9.5, n=10)
+    k.cyl(x + p, y + q, b + 22.0, 3.0, 9.5, n=20)                     # Tholos-Kern (Cella)
+    k.cyl(x + p, y + q, b + 31.5, 4.2, 1.2, n=20)                     # Gebälk
+    k.cyl(x + p, y + q, b + 32.7, 4.2, 3.0, n=20, cone=True)          # Kegeldach
+    k.cyl(x + p, y + q, b + 35.5, 0.9, 2.4, n=14)                     # Urne (Maß C)
+    k.build("PET_01_Khazneh", "sandstein")
+
+    fg = Mesh()
+    for u in (-8.65, 8.65):                                           # Dioskuren: Mann und Pferd zwischen äußeren Säulen ([B5])
+        figure(fg, x, y, b, u - 0.9, -3.2, 1.0, az, h=4.2, r=0.45)
+        place_box(fg, x, y, b, u + 0.6, -3.25, 2.4, 2.6, 0.5, 1.4, az)   # Pferdekörper (Relief)
+        place_box(fg, x, y, b, u + 1.7, -3.25, 3.6, 0.6, 0.5, 1.2, az)   # Pferdehals/-kopf
+    figure(fg, x, y, b, 0.0, -4.0, 23.5, az, h=3.2, r=0.5)            # Isis-Tyche vor der Tholos ([B1], Smarthistory)
+    for u in (-6.6, 6.6, -11.8, 11.8):                                # Amazonen und Victorien beidseits der Tholos
+        figure(fg, x, y, b, u, -3.4, 23.0, az, h=3.0, r=0.42)
+    for u in (-9.2, 9.2):                                             # Adler/Greifen auf den Halbgiebeln ([B6], C)
+        place_box(fg, x, y, b, u, -3.4, 33.3, 1.4, 0.6, 1.0, az)
+    fg.build("PET_01_Figuren", "putz")
+
+
+def build_addeir():
+    """Ad-Deir. Fassade 47 x 47 m (Behörde Breite, Wikipedia Höhe), Tür 4 x 8 m, Kammer 11,5 x 11 x 10 m,
+    erhöhte Plattform/Nische an der Rückwand, Urne 2-3 m ([B2], C). Ausrichtung nach Sonnenwende ([B13], C).
+    """
+    x, y, az = DEIR
+    b = ground(x, y)
+    rock = Mesh()
+    place_box(rock, x, y, b, 0, 17.0, -3.0, 75.0, 40.0, 60.0, az)
+    rock_ob = rock.build("PET_03_AdDeir_Fels", "sandstein")
+    c = Mesh()
+    place_box(c, x, y, b, 0, -1.5, 1.2, 4.0, 5.4, 8.0, az)           # Tür 4 x 8 m, Schwelle 1,2 m (C)
+    place_box(c, x, y, b, 0, 6.7, 1.2, 11.5, 11.0, 10.0, az)         # Kammer 11,5 x 11 x 10 m
+    place_box(c, x, y, b, 0, -0.5, 28.0, 14.0, 7.0, 19.0, az)        # Nische des Obergeschosses um die Tholos (C)
+    carve(rock_ob, c)
+    d = Mesh()
+    place_box(d, x, y, b, 0, 11.2, 1.2, 6.0, 2.0, 1.0, az)           # erhöhte Plattform an der Rückwand ([B2])
+    place_box(d, x, y, b, 0, -4.2, 0.0, 14.0, 2.4, 1.2, az)          # Stufen vor der Tür (C)
+    for u in (-21.0, -12.0, 12.0, 21.0):                              # Halbsäulen unten (Kapitelle vereinfacht, [B2])
+        p, q = rot(u, -2.8, az)
+        d.cyl(x + p, y + q, b + 1.2, 1.0, 21.0, n=14)
+        place_box(d, x, y, b, u, -2.8, 22.2, 2.4, 2.4, 1.2, az)
+    place_box(d, x, y, b, 0, -3.3, 23.4, 47.0, 1.4, 3.0, az)          # Fries und Gesims ([B2])
+    for u in (-10.0, 10.0):                                           # gebrochener Giebel (vereinfacht)
+        place_box(d, x, y, b, u, -3.3, 26.4, 12.0, 1.2, 1.6, az)
+    for u in (-19.0, 19.0):                                           # Obergeschoss, Seitenteile mit Halbsäulen
+        for du in (-3.5, 3.5):
+            p, q = rot(u + du, -2.8, az)
+            d.cyl(x + p, y + q, b + 28.0, 0.9, 15.0, n=12)
+        place_box(d, x, y, b, u, -3.0, 43.0, 11.0, 1.4, 2.0, az)
+    p, q = rot(0, -0.5, az)                                           # Tholos in der Nische
+    for i in range(10):
+        a = 2 * math.pi * i / 10
+        d.cyl(x + p + 6.0 * math.cos(a), y + q + 6.0 * math.sin(a), b + 28.0, 0.7, 15.0, n=10)
+    d.cyl(x + p, y + q, b + 28.0, 5.0, 15.0, n=22)
+    d.cyl(x + p, y + q, b + 43.0, 6.8, 1.6, n=22)
+    d.cyl(x + p, y + q, b + 44.6, 6.8, 2.4, n=22, cone=True)          # Kegeldach (bis ca. 47 m)
+    d.cyl(x + p, y + q, b + 46.4, 1.0, 3.0, n=14)                     # Urne 3 m ([B2], C)
+    d.build("PET_03_AdDeir", "sandstein")
+
+
+def build_qasr():
+    """Qasr al-Bint. Nordfassade ([B8]). Bau 32 x 32 m auf 3 m hoher Plattform, 23 m hoch ([B9]; Tashman 2023 S. 158).
+    Vorhalle fast 29 m breit, ca. 9 m tief, 18 m hoch; 4 Säulen Ø 2 m, 15 m hoch ([B9]); Joche 5,72 / 8 / 5,72 m (Tashman).
+    Treppe 19 + 8 Stufen ([B9]); flache Nischen in den Seitenwänden ca. 10 m über Boden ([B9]).
+    Hinten drei Räume, Mitte mit Altarplattform ([B8]); Raummaße nicht belegt (C).
+    Altar 13,5 x 12 x 3 m in der Tempelachse, Treppe von Süden ([B10]); Abstand nicht belegt (C).
+    """
+    x, y, az = QASR
+    b = ground(x, y)
+    base = Mesh()
+    place_box(base, x, y, b, 0, 0, 0.0, 34.0, 34.0, 3.0, az)          # Plattform 3 m (Grundfläche C)
+    place_box(base, x, y, b, 0, 0, 3.0, 32.0, 32.0, 20.0, az)         # Bau 32 x 32 m, gesamt 23 m
+    base_ob = base.build("PET_04_QasrAlBint", "pflaster")
+    c = Mesh()
+    place_box(c, x, y, b, 0, -12.5, 3.0, 29.0, 11.0, 18.0, az)       # Vorhalle 29 x 9 x 18 m (Front v = -16, Schnitt 2 m davor)
+    place_box(c, x, y, b, 0, -5.0, 3.0, 6.0, 4.2, 10.0, az)          # Tür zur Cella (C)
+    place_box(c, x, y, b, 0, 3.4, 3.0, 26.0, 13.0, 17.0, az)         # Cella (Maß C)
+    for u in (-9.0, 0.0, 9.0):                                        # drei Räume hinten (Maß C)
+        place_box(c, x, y, b, u, 12.4, 3.0 + (1.4 if u == 0 else 0.0), 8.0, 5.0, 12.0, az)
+    for u in (-14.5, 14.5):
+        place_box(c, x, y, b, u, -11.5, 13.0, 0.6, 3.0, 4.0, az)       # Nischen ca. 10 m über Boden ([B9])
+    carve(base_ob, c)
+    q_ = Mesh()
+    for u in (-9.72, -4.0, 4.0, 9.72):                                # 4 Säulen Ø 2 m, 15 m ([B9], Tashman)
+        p, q = rot(u, -15.0, az)
+        q_.cyl(x + p, y + q, b + 3.0, 1.0, 15.0, n=16)
+        place_box(q_, x, y, b, u, -15.0, 17.2, 2.6, 2.6, 0.8, az)      # Kapitell
+    place_box(q_, x, y, b, 0, -15.0, 18.0, 29.0, 2.0, 3.0, az)         # Gebälk
+    place_box(q_, x, y, b, 0, 0.0, 22.6, 32.4, 32.4, 0.6, az)          # Gesims / Stuckband
+    place_box(q_, x, y, b, 0, 12.4, 3.0, 6.0, 3.0, 1.4, az)            # Altarplattform im mittleren Raum
+    steps = 27
+    for i in range(steps):                                            # 19 + 8 Stufen ([B9]); Absatz nach 19
+        v = -17.0 - 0.35 * i - (2.0 if i >= 8 else 0.0)
+        place_box(q_, x, y, b, 0, v, 0.0, 24.0, 0.35, 3.0 * (steps - i) / steps, az)
+    place_box(q_, x, y, b, 0, -19.8 - 0.35 * 8, 0.0, 24.0, 2.0, 3.0 * 19 / steps, az)   # Absatz
+    q_.build("PET_04_Qasr_Saeulen_Treppe", "putz")
+    al = Mesh()                                                       # Altar 13,5 x 12 x 3 m, 30 m vor der Treppe (Abstand C)
+    av = -16.0 - 11.5 - 30.0 - 6.0
+    place_box(al, x, y, b, 0, av, 0.0, 13.5, 12.0, 3.0, az)
+    for i in range(8):                                                # Treppe von Süden (vom Tempel her)
+        place_box(al, x, y, b, 0, av + 6.0 + 0.4 * i + 0.2, 0.0, 6.0, 0.4, 3.0 * (8 - i) / 8, az)
+    al.build("PET_04_Altar", "pflaster")
+
+
+def build_gate():
+    """Temenos-Tor am westlichen Ende der Kolonnadenstraße ([B12], WHE). 17 m breit ([B12]), 17 m hoch (WHE),
+    drei Durchgänge, der mittlere höher, vier Pfeiler auf profilierten Sockeln, Seitentürme, Holztüren.
+    Ostfassade mit vier vorspringenden Säulen und Fries ([B4]); je sieben Reliefs an den inneren Pilastern
+    des Mitteldurchgangs, nur Ostseite ([B12]). Bogen- und Turmmaße nicht belegt (C).
+    """
+    x, y = GATE_XY
+    az = GATE_AZ
+    b = ground(x, y)
+    g = Mesh()
+    for u in (-7.5, -3.5, 3.5, 7.5):                                  # vier Pfeiler (2 m breit) auf Sockeln
+        place_box(g, x, y, b, u, 0, 0.0, 2.6, 4.6, 1.0, az)           # Sockel
+        place_box(g, x, y, b, u, 0, 1.0, 2.0, 4.0, 11.0, az)
+    place_box(g, x, y, b, 0, 0, 10.0, 5.0, 4.0, 2.0, az)              # über Mitteldurchgang (Durchgang 10 m hoch, C)
+    for u in (-5.5, 5.5):
+        place_box(g, x, y, b, u, 0, 7.0, 2.0, 4.0, 5.0, az)           # über Seitendurchgängen (7 m hoch, C)
+    place_box(g, x, y, b, 0, 0, 12.0, 17.0, 4.4, 5.0, az)             # Gebälk und Attika bis 17 m
+    for u in (-10.0, 10.0):                                           # Seitentürme (WHE), Maße C
+        place_box(g, x, y, b, u, 0, 0.0, 3.0, 5.0, 17.0, az)
+    for u in (-7.5, -3.5, 3.5, 7.5):                                  # vier vorspringende Säulen an der Ostseite ([B4])
+        p, q = rot(u, -2.9, az)
+        g.cyl(x + p, y + q, b + 1.0, 0.5, 10.0, n=12)
+        place_box(g, x, y, b, u, -2.9, 11.0, 1.4, 1.4, 0.7, az)       # verziertes Kapitell (vereinfacht)
+    place_box(g, x, y, b, 0, -2.6, 12.0, 17.0, 1.0, 1.2, az)          # Fries Ostseite ([B4])
+    g.build("PET_Temenos_Tor", "pflaster")
+    rf = Mesh()                                                       # 7 Reliefs je Seite am Mitteldurchgang, Ostseite
+    for u in (-2.45, 2.45):
+        for k in range(7):
+            place_box(rf, x, y, b, u, -1.0, 1.4 + k * 1.25, 0.15, 1.0, 1.0, az)
+    rf.build("PET_Temenos_Tor_Reliefs", "putz")
+    pv = Mesh()                                                       # Pflaster des Bezirks: Tor -> Platz vor dem Tempel (C)
+    pv.polyline_strip([GATE_XY, (-200.0, 80.0), (-249.82, 120.0)], 20.0, ground)
+    pv.build("PET_Temenos_Pflaster", "pflaster")
 
 
 # ------------------------------------------------------------ Szene
@@ -420,37 +624,11 @@ def clear():
 def build_scene():
     setup_materials()
     # Gelände
-    m = Mesh(); m.terrain(); m.build("Gelaende", "gelaende")
+    m = Mesh(); m.terrain(); m.build("Gelaende", "gelaende", fix_normals=False)
 
-    # PET_01 Al-Khazneh: Fassade 24,9 x 38,8 m (Mittel Q2/Q3), Azimut 315 (v5, unbelegt)
-    x, y, az = 682.21, -699.3, 315
-    b = ground(x, y)
-    k = Mesh()
-    k.box(x, y, b, 24.9, 6.0, 38.8, az)                              # Felsfassade
-    for i in range(6):                                              # 6 korinthische Säulen (Platzhalter)
-        u = -10.5 + i * 4.2
-        p, q = rot(u, -3.2, az)
-        k.cyl(x + p, y + q, b + 4.0, 0.7, 16.0, n=12)
-    p, q = rot(0, -3.0, az)
-    k.box(x + p, y + q, b + 20.0, 24.0, 1.2, 1.0, az)                # Gebälk
-    p, q = rot(0, -3.0, az)                                          # Tholos vor die Fassade
-    k.cyl(x + p, y + q, b + 29.0, 4.2, 6.0, n=18)                    # Tholos (vereinfacht)
-    k.cyl(x + p, y + q, b + 35.0, 4.8, 0.8, n=18)
-    k.cyl(x + p, y + q, b + 36.0, 2.0, 2.4, n=14, cone=True)          # Urne (Platzhalter)
-    k.build("PET_01_Khazneh", "sandstein")
-
-    # PET_03 Ad-Deir: Fassade 47 x 47 m (Wikipedia-Höhe, Behörde-Breite), Azimut 135 (v5)
-    x, y, az = -1143.41, 888.0, 135
-    b = ground(x, y)
-    d = Mesh()
-    d.box(x, y, b, 47.0, 6.0, 47.0, az)
-    p, q = rot(0, -3.0, az)
-    d.box(x + p, y + q, b + 0.0, 8.0, 0.8, 8.0, az)                  # Portal (Hinweis: Vorplatz)
-    p, q = rot(0, -3.0, az)                                          # Tholos vor die Fassade
-    d.cyl(x + p, y + q, b + 47.0, 7.0, 7.0, n=18)                    # Tholos
-    d.cyl(x + p, y + q, b + 54.0, 8.0, 0.8, n=18)
-    d.cyl(x + p, y + q, b + 55.0, 1.5, 3.0, n=16, cone=True)          # Urne 2-3 m (ermakvagus, Konfidenz C; v5 9 m unbelegt)
-    d.build("PET_03_AdDeir", "sandstein")
+    build_khazneh()
+    build_addeir()
+    build_qasr()
 
     # PET_02 Theater: 45 Reihen, Stufe 0,55 m, Radius 12 bis 43,5 m (v5 85 x 65 m, Maße unbelegt)
     x, y, az = 365.12, -410.7, 330
@@ -468,20 +646,8 @@ def build_scene():
     t.v.extend(st.v); t.f.extend([tuple(i + len(t.v) - len(st.v) for i in fc) for fc in st.f])
     t.build("PET_02_Theater", "sandstein")
 
-    # PET_04 Qasr al-Bint: Podium 3 m, Wände 23 m gesamt (v5 / Madain), 32 x 32 m, Azimut 0
-    x, y, az = -249.82, 77.7, 0
-    b = ground(x, y)
-    q_ = Mesh()
-    q_.box(x, y, b, 32.0, 32.0, 3.0, az)                             # Podium
-    q_.box(x, y, b + 3.0, 27.90, 27.62, 20.0, az)                    # Bau 27,90 x 27,62 m, 23 m hoch (Tashman 2023, S. 160)
-    COLS_Q = (-9.72, -4.0, 4.0, 9.72)                               # Joche 5,72 / 8 / 5,72 m (Tashman 2023, S. 160)
-    for p in COLS_Q:
-        q_.cyl(x + p, y - 14.8, b + 3.0, 0.9, 14.0, n=12)
-    q_.box(x, y - 14.8, b + 17.0, 22.0, 1.4, 1.2, az)                 # Gebälk Vorhalle
-    q_.build("PET_04_QasrAlBint", "pflaster")
-
     # PET_05 Kolonnadenstraße: Polyline Theater -> Zentrum -> Qasr; 120 Säulen (60 je Seite), Fahrbahn 6 m + Gehwege
-    pts = [(365.12, -410.7), (0.0, 0.0), (-249.82, 77.7)]
+    pts = [(365.12, -410.7), (0.0, 0.0), GATE_XY]   # Straße endet am Temenos-Tor (westliches Straßenende, [B12])
     dense = []
     for (x0, y0), (x1, y1) in zip(pts[:-1], pts[1:]):
         L = math.hypot(x1 - x0, y1 - y0)
@@ -556,13 +722,18 @@ def point_sun(az, el):
 
 
 CAMS = {
-    # name: (Kamera-Position, Ziel), lokal
-    "CAM_01_KHAZNEH": ((682 + 30, -699 - 90, ground(682, -699) + 6), (682.21, -699.3, ground(682, -699) + 20)),
+    # name: (Kamera-Position, Ziel), lokal. Blickrichtungen aus daten/belege_details.md
+    "CAM_01_KHAZNEH": ((682.21 + 52 * math.sin(math.radians(63)), -699.3 + 52 * math.cos(math.radians(63)), ground(682, -699) + 3),
+                       (682.21, -699.3, ground(682, -699) + 18)),
     "CAM_02_THEATER_KOLONNADE": ((365 - 40, -410 + 120, ground(365, -410) + 22), (0, 0, ground(0, 0) + 8)),
-    "CAM_05_QASR_VON_SUED": ((-330, -60, ground(-330, -60) + 4), (-250, 110, ground(-250, 110) + 30)),
+    "CAM_03_ADDEIR": ((-1143.41 + 44 * math.sin(math.radians(242.5)), 888 + 44 * math.cos(math.radians(242.5)), ground(-1143, 888) + 12),
+                      (-1143.41, 888.0, ground(-1143, 888) + 22)),
+    "CAM_04_TOR": ((-150 + 40 * math.sin(math.radians(107)), 46.6 + 40 * math.cos(math.radians(107)), ground(-150, 46.6) + 6),
+                   (-150.0, 46.6, ground(-150, 46.6) + 8)),
+    "CAM_05_QASR_VON_NORD": ((-249.82, 165.0, ground(-249.82, 165.0) + 6), (-249.82, 77.7, ground(-249.82, 77.7) + 12)),
     "CAM_06_THEATER": ((365, -360, ground(365, -360) + 6), (365, -440, ground(365, -440) + 12)),
-    "CAM_04_TOR": ((-240, 40, ground(-240, 40) + 2), (-283, 78, ground(-283, 78) + 8)),
-    "CAM_03_ADDEIR": ((-1143 + 30, 888 - 140, ground(-1143, 888) + 4), (-1143, 888, ground(-1143, 888) + 22)),
+    "CAM_07_KHAZNEH_INNEN": ((682.21 + 4.5 * math.sin(math.radians(243)), -699.3 + 4.5 * math.cos(math.radians(243)), ground(682, -699) + 4.5),
+                             (682.21 + 18 * math.sin(math.radians(243)), -699.3 + 18 * math.cos(math.radians(243)), ground(682, -699) + 6)),
 }
 
 
@@ -589,15 +760,25 @@ def render_all():
     presets = [("CAM_01_KHAZNEH", (22.4, 103.6), "khazneh"),
                ("CAM_02_THEATER_KOLONNADE", (58.7, 165.1), "kolonnade"),
                ("CAM_03_ADDEIR", (22.7, 256.0), "addeir"),
-               ("CAM_04_TOR", (58.7, 165.1), "tor"),
-               ("CAM_05_QASR_VON_SUED", (58.7, 165.1), "qasr_sued"),
-               ("CAM_06_THEATER", (58.7, 165.1), "theater")]
+               ("CAM_04_TOR", (22.4, 103.6), "tor"),
+               ("CAM_05_QASR_VON_NORD", (58.7, 165.1), "qasr_nord"),
+               ("CAM_06_THEATER", (58.7, 165.1), "theater"),
+               ("CAM_07_KHAZNEH_INNEN", (22.4, 103.6), "khazneh_innen")]
     only = os.environ.get("ONLY")
     for cam, (el, az), tag in presets:
         if only and tag != only:
             continue
         sc.camera = bpy.data.objects[cam]
         point_sun(az, el)
+        lamp = bpy.data.objects.get("Innenlicht")
+        if tag.endswith("innen"):
+            if lamp is None:
+                ld = bpy.data.lights.new("Innenlicht", "POINT"); ld.energy = 6000.0; ld.shadow_soft_size = 2.0
+                lamp = bpy.data.objects.new("Innenlicht", ld); bpy.context.collection.objects.link(lamp)
+            lamp.location = sc.camera.location
+            lamp.hide_render = False
+        elif lamp is not None:
+            lamp.hide_render = True
         sc.render.filepath = os.path.join(REN, f"{prefix}_{tag}.png")
         bpy.ops.render.render(write_still=True)
         print("gerendert", sc.render.filepath)
