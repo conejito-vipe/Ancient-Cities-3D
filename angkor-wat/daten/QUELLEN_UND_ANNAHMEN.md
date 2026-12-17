@@ -66,8 +66,14 @@ Stufen B und C hatten drei Türme des Westgopura mit absoluten statt relativen K
 - Datei: `daten/relief_foto/quelle_angkor_wat_reliefs_sept2009j.jpg` (unverändert). Daraus `modell/tex/relieffoto_*.jpg`: quadratischer Ausschnitt aus der Mitte, 1024 px, entsättigt, Farbe auf den Sandstein-Wert der Datei getönt, Normal-Map aus der Helligkeit (Annahme).
 - Verwendung: Reliefplatten der Außengalerie, Kachel 2,5 m. Das Foto wird auf alle Platten gelegt, es zeigt nicht die echte Abfolge der Friese.
 
+## Reliefabfolge (Recherche, nur Eckpavillons belegt)
+- Roveda, Vittorio: *Narrative Reliefs from the NW and SW Corner Pavilions of Angkor Wat, Part I*, Dissertation, SOAS London, 1999 (ProQuest 11015903). Nummerierung der Eckpavillon-Reliefs: SW S.1–S.12, NW N.1–N.12. Beispiel: S.1 „Churning of the Ocean of Milk“ am nördlichen Arm, Westwand. Die Arbeit ist urheberrechtlich geschützt; nur die Fakten werden genannt, keine Abbildungen übernommen.
+- Galerien der dritten Umfassung: Laut derselben Quelle wurden die großen Platten traditionell gegen den Uhrzeigersinn gelesen. Die „Churning“-Szene liegt in der östlichen Galerie, südlicher Flügel, und ist unvollendet. Panelnummern und Wandlängen fehlen in der abgerufenen Fassung.
+- WMF (https://wmf.org/node/13852): Gesamtlänge der Reliefs etwa 49 m; keine Wand- oder Panelangaben.
+- Die Eckpavillons sind im Modell nicht vorhanden. Die Galeriewände bleiben mit Platzhalter-Reliefs, die Abfolge ist nicht belegt.
+
 ## Nicht in Stufe D (offen)
-- Echte Anordnung der Reliefs (welches Motiv an welcher Wand): Braucht eine geprüfte Quelle, z. B. Bauaufnahmen.
+- Echte Anordnung der Reliefs an den Galeriewänden (welches Motiv an welcher Wand): Braucht Panelpläne oder Bauaufnahmen; die Roveda-Dissertation (Teil II) und der Galerieteil sind noch nicht eingesehen.
 - Innenräume aus Plänen: Grundrisse und Maße fehlen.
 - Stufe-2-Details an den Ecktürmen der Umfassung, Abgleich der Maße mit geprüften Quellen.
 
