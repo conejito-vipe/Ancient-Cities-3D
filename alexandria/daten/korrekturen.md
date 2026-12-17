@@ -26,3 +26,11 @@ Die Modellierung in Stufe A verwendet die unten genannten Entscheidungen.
 - **Kameras:** Die Presets aus der Datei sind übernommen. Die Blickachse der Pharos-Kamera trifft den Turm nicht direkt (Ziel liegt bei x −1800 m, der Turm bei x −3180 m).
 
 Quellen und Sicherheitsgrade werden mit der Recherche (siehe `00_auftrag`-Paket) nachgetragen.
+
+## Stufe B (Details, Texturen, Viewer)
+
+- Texturen sind prozedural erzeugt (`skripte/generate_textures.py`), keine externen Fotos. Damit entfallen Lizenzfragen, die Muster sind aber Platzhalter.
+- Kulisse: rund 4000 Wohnhäuser und 220 Palmen als schematische Platzhalter. Ihre Lage ist eine Näherung auf Basis des Stadtrasters, nicht belegt.
+- Theater: Sitzreihen sind als zehn Stufen modelliert, weiterhin spätantik gekennzeichnet.
+- Serapeion-Treppe, Peristyl und Architrav sind Näherungen ohne Quelle.
+- Stadtmauer bleibt ungebaut.

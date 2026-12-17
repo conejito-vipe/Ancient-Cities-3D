@@ -1,24 +1,28 @@
 # Alexandria (Alexandria)
 
-Status: in progress. Stage A (rough model) is built; no viewer yet.
-
-Stage A contains terrain and sea (synthetic 10 m DEM, meshed at 20 m), Pharos, Heptastadion, Königsviertel, Serapeion, the Kom el-Dikka theatre (marked late antique), Canopic Street with 400 columns, three cameras and three light presets from the data set. Open points: `daten/korrekturen.md`.
-
-Build (from this folder):
-
-    python3 skripte/generate_dem.py                       # DEM, only once or after changes
-    python3 skripte/build_stufe_a.py build modell         # .blend and .glb (needs bpy)
-    python3 skripte/build_stufe_a.py render modell        # previews to renderings/stufe_a/
+Status: in progress. Stage B (details, textures, viewer) is built. Not yet linked into the project site.
 
 All development of this city's model lives in this folder and is edited only here:
 
 | Folder / file | Content |
 |---|---|
 | `city.json` | Text for the overview page and the city page (English and German) |
-| `daten/` | Input data (JSON, DEM), with sources |
-| `modell/` | `.blend` and `.glb` files per stage |
-| `skripte/` | Blender build scripts (`bpy`) |
-| `viewer/` | Viewer sources (template, views, textures, model payload) |
-| `renderings/` | Preview renderings |
+| `daten/` | Input data (JSON, DEM), with sources and open points (`korrekturen.md`) |
+| `modell/` | `.blend` and `.glb` per stage (A: rough model, B: details and textures) |
+| `skripte/` | Blender build scripts (`bpy`), DEM and texture generators, viewer build |
+| `viewer/` | Browser viewer (`index.html`, `model.b64.txt`, `tex/`) |
+| `renderings/` | Preview renderings per stage |
 
 Shared tools live outside city folders: `tools/` (site build) and `site/` (page order).
+
+## Build (from this folder)
+
+    python3 skripte/generate_dem.py                      # DEM (only after changes)
+    python3 skripte/generate_textures.py                 # textures into viewer/tex/
+    python3 skripte/build_stufe_b.py build modell        # .blend and .glb (needs bpy)
+    python3 skripte/build_stufe_b.py render modell       # previews to renderings/stufe_b/
+    python3 skripte/build_viewer.py                      # viewer/index.html and model payload
+
+Stage A (`build_stufe_a.py`) is kept as the rough model. The viewer template `viewer/index.template.html` is a copy of the Ephesos viewer template, adapted by `build_viewer.py`.
+
+Placing the viewer into the project site (`docs/alexandria/`) needs a change in the shared `tools/build_site.py`. That is outside this folder and not done here.
