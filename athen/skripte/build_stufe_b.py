@@ -291,8 +291,9 @@ def height(X, Y):
         d2 = (X - px) ** 2 + (Y - py) ** 2
         return BASE_Z + (peak - BASE_Z) * np.exp(-d2 / (2 * sigma ** 2))
 
-    d_akro = np.sqrt(X ** 2 + Y ** 2)
-    akro = BASE_Z + (156.0 - BASE_Z) * np.exp(-(np.maximum(d_akro - 165.0, 0.0) / 45.0) ** 2)
+    # Plateau in Nord-Süd gestaucht (0,75), damit die Felskante am Südhang endet und das Theater frei liegt
+    d_akro = np.sqrt(X ** 2 + (Y / 0.75) ** 2)
+    akro = BASE_Z + (156.0 - BASE_Z) * np.exp(-(np.maximum(d_akro - 165.0, 0.0) / 25.0) ** 2)
     areo = bump(-280.82, 99.9, 115.0, 130.0)
     pnyx = bump(-544.08, -333.0, 147.0, 170.0)
     Z = np.maximum.reduce([np.full_like(X, BASE_Z), akro, areo, pnyx])
