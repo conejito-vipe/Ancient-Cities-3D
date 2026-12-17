@@ -36,6 +36,7 @@ Terrain: real Copernicus GLO-30 (DSM) since 17.12.2026, all stages rebuilt. Not 
 - Cothon ring radius 150 m, quay block size, 200 m street grid: assumptions, not sourced
 
 ## Rebuild
+    python3 -I skripte/make_photo_textures.py    # stele texture from a CC BY-SA 4.0 photo (daten/bilder/LIZENZEN.md)
     python3 skripte/make_textures.py
     python3 -I skripte/build_stufe_c.py build modell
     python3 -I skripte/build_stufe_c.py render renderings/stufe_c

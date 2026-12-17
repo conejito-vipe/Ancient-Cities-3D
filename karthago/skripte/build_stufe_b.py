@@ -23,7 +23,7 @@ rnd = random.Random(11)
 # Textur-Sets (siehe make_textures.py) und Kachelgröße in m
 TEXSETS = {"MAT_SANDSTONE_CARTHAGE": ("sandstone", 6.0), "MAT_MARBLE_CARTHAGE": ("marble", 4.0),
            "MAT_GRANITE_CARTHAGE": ("granite", 4.0), "MAT_LIMESTONE_PAVING_CARTHAGE": ("paving", 3.0),
-           "MAT_PLASTER_LIME_CARTHAGE": ("plaster", 4.0), "TERRAIN": ("terrain", 40.0), "MOSAIC": ("mosaic", 2.0), "RELIEF": ("relief", 2.0)}
+           "MAT_PLASTER_LIME_CARTHAGE": ("plaster", 4.0), "TERRAIN": ("terrain", 40.0), "MOSAIC": ("mosaic", 2.0), "RELIEF": ("relief", 2.0), "STELE": ("stele", 1.0)}
 
 
 def hz(x, y):
@@ -202,7 +202,7 @@ for ix in range(4):                                                   # Hofhäus
         box(f"CAR_05_Haus_{ix}_{iy}", hx, hy, z0, 30, 44, s["height_m"] * rnd.uniform(0.7, 1.0), 0, PLAS)
 for k in range(30):                                                   # Votivstelen im Tophet
     x = cx + rnd.uniform(-W / 2, W / 2) * 0.9; y = cy + rnd.uniform(-L / 2, L / 2) * 0.9
-    box(f"CAR_05_Stele_{k}", x, y, hz(x, y), 0.5, 0.3, rnd.uniform(0.8, 3.5), 0, SAND)
+    box(f"CAR_05_Stele_{k}", x, y, hz(x, y), 0.5, 0.3, rnd.uniform(0.8, 3.5), 0, mat("STELE"))
 print("CAR_05: 4x4 Hofhäuser, 30 Votivstelen (Anordnung zufällig, Position angenommen)")
 
 # ------------------------------------------------------------------ CAR_06 Stadtmauer, Straßen, Türme

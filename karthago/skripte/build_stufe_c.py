@@ -177,7 +177,7 @@ for ix in range(4):
         cyl(f"CAR_05_Haus_{ix}_{iy}_Herd", *f.w(6, -11), z0 + 0.17, 0.6, 0.9, PLAS, 16)
 for k in range(30):
     x = cx + rnd.uniform(-W5 / 2, W5 / 2) * 0.9; y = cy + rnd.uniform(-L5 / 2, L5 / 2) * 0.9
-    box(f"CAR_05_Stele_{k}", x, y, hz(x, y), 0.5, 0.3, rnd.uniform(0.8, 3.5), 0, SAND)
+    box(f"CAR_05_Stele_{k}", x, y, hz(x, y), 0.5, 0.3, rnd.uniform(0.8, 3.5), 0, mat("STELE"))
 print("CAR_05: 16 Hofhäuser mit Hof, Brunnen, Zisterne und Querwand; eine Fresko-Wand; 30 Stelen")
 
 # ------------------------------------------------------------------ CAR_06 Stadtmauer, Straßen (wie Stufe B)
