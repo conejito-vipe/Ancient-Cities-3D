@@ -4,7 +4,7 @@
     "epoch_focus": "Kaiserzeit, ca. 100–150 n. Chr.",
     "generated_date": "2026-12-05",
     "description": "Vollständiger 3D-Datensatz für Antikes Rom im Aufbau-Standard des Ephesos-Pakets (inkl. Fresken/Wandfassungen, Bauart, Mosaiken, Baustoffen, Gelände-Details, 10m-DEM-Metadaten, Praxis-Notizen und Prio-1–5-Quellen).",
-    "version_note": "v6 = v5 mit: Maxentiusbasilika entfernt; Caracalla-Thermen durch Trajansthermen ersetzt; Titusbogen-Maße aus Quelle; Oculus 9,1 m; Kolosseum Höhe 48 m und Arena 87 × 55 m; Trajansforum-Hof 120 × 91 m; Circus Maximus Breite 150 m; Gelände als Stützpunkt-Modell. v6b: Titusbogen-Tiefe 4,75 m; Pantheon-Portikus 34 × 13,6 m (MIT); Velarium 240 Masten (Encyclopaedia Romana); Trajansthermen-Fläche (Konflikt) und Höhe offen. v6c: Trajansthermen 330 x 340 m (Wikipedia, Entscheidung)."
+    "version_note": "v6 = v5 mit: Maxentiusbasilika entfernt; Caracalla-Thermen durch Trajansthermen ersetzt; Titusbogen-Maße aus Quelle; Oculus 9,1 m; Kolosseum Höhe 48 m und Arena 87 × 55 m; Trajansforum-Hof 120 × 91 m; Circus Maximus Breite 150 m; Gelände als Stützpunkt-Modell. v6b: Titusbogen-Tiefe 4,75 m; Pantheon-Portikus 34 × 13,6 m (MIT); Velarium 240 Masten (Encyclopaedia Romana); Trajansthermen-Fläche (Konflikt) und Höhe offen. v6c: Trajansthermen 330 x 340 m (Wikipedia, Entscheidung). v6d: Forum-Niveau 14 m (Augustan-Pflaster, Platner/Ashby); Circus Maximus Breite 118 m (Dionysius); Stützpunkte Kapitol 45,5 m (abgeleitet), Pantheon 15 m, Tiber 7 m (Quellenbereiche)."
   },
   "ephesus_3d_master": {
     "project": "Antikes Rom 3D-Stadtmodell Vollkompendium v3 (Bauwerke, Innen-/Detailmaße, Straßenachsen, PBR-Materialien, Licht & Kameras)",
@@ -33,7 +33,7 @@
         "name": "Palatin (Mons Palatinus)",
         "lat": 41.8891,
         "lon": 12.4875,
-        "peak_elevation_m": 51.0,
+        "peak_elevation_m": 51.2,
         "local_x_m": 182.31,
         "local_y_m": -377.4
       },
@@ -102,7 +102,7 @@
         "category": "Öffentlicher Platz / Politisches Zentrum",
         "lat": 41.8925,
         "lon": 12.4853,
-        "elevation_m": 15.0,
+        "elevation_m": 14.0,
         "length_m": 240.0,
         "width_m": 90.0,
         "height_m": 14.0,
@@ -144,14 +144,14 @@
         "lon": 12.4857,
         "elevation_m": 12.0,
         "length_m": 621.0,
-        "width_m": 150.0,
+        "width_m": 118.0,
         "height_m": 28.0,
         "azimuth_deg": 122,
         "material_primary": "MAT_TRAVERTINE_ROMAN",
         "material_accent": "MAT_PLASTER_ROMAN",
         "architectural_order": "Toskanisch / Arkadenbau",
         "shape": "Langgestreckte Rennbahn mit halbrundem Ostende (Sphendone), Carceres im Westen und zentraler Spina mit Obelisken und Metae",
-        "details": "Größte Spielstätte Roms. Breite 150 m nach Humphrey 1986 (Einleitung der Quelle nennt 118 m).",
+        "details": "Größte Spielstätte Roms. Breite 118 m nach Dionysius (ca. 7 v. Chr., zitiert bei Platner/Ashby 1929); Humphrey 1986 nennt 150 m (Alternative).",
         "local_x_m": 33.15,
         "local_y_m": -710.4
       },
@@ -249,7 +249,7 @@
       "ROM_05": {
         "building": "Circus Maximus",
         "length_m": 621.0,
-        "width_m": 150.0,
+        "width_m": 118.0,
         "modeling_notes": "Lange parallele Zuschauerränge (Cavea) entlang Palatin und Aventin, gebogene Sphendone am Ende, mittlere Spina mit Wasserbecken, Obelisken und Wendemalen (Metae)."
       },
       "ROM_04": {

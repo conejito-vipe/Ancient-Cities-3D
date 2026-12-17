@@ -19,16 +19,16 @@ DATA = os.path.normpath(os.path.join(HERE, "..", "daten"))
 # (name, x, y, z, status)
 ANCHORS = [
     ("Palatin", 182.31, -377.4, 51.20, "quelle"),
-    ("Kapitol", -174.02, 66.6, 48.0, "json"),
-    ("Forum Romanum", 0.0, 0.0, 15.0, "json"),
+    ("Kapitol", -174.02, 66.6, 45.5, "abgeleitet"),  # 39 m above mean Tiber (Platner/Ashby) + 6.5 m
+    ("Forum Romanum", 0.0, 0.0, 14.0, "quelle"),  # Augustan travertine pavement, 14 m a.s.l. (Platner/Ashby)
     ("Kolosseum", 571.78, -255.3, 18.0, "json"),
     ("Titusbogen", 265.17, -199.8, 18.0, "json"),
     ("Trajansforum", -91.15, 366.3, 22.0, "json"),
     ("Circus Maximus", 33.15, -710.4, 12.0, "json"),
-    ("Pantheon", -696.08, 677.1, 15.0, "json"),
-    ("Tiber Achse N", -621.5, 111.0, 8.0, "json"),
-    ("Tiber Achse M", -563.49, -144.3, 7.5, "json"),
-    ("Tiber Achse S", -505.49, -444.0, 7.5, "json"),
+    ("Pantheon", -696.08, 677.1, 15.0, "quelle-bereich"),  # Campus Martius 10-15 m a.s.l. (Platner/Ashby)
+    ("Tiber Achse N", -621.5, 111.0, 7.0, "quelle-bereich"),  # Tiber floodplain 6-8 m a.s.l.
+    ("Tiber Achse M", -563.49, -144.3, 7.0, "quelle-bereich"),
+    ("Tiber Achse S", -505.49, -444.0, 7.0, "quelle-bereich"),
     ("Via Sacra W", -99.44, 44.4, 18.0, "json"),
     ("Via Sacra M", 248.6, -133.2, 15.5, "json"),
 ]
@@ -56,9 +56,9 @@ def main():
     meta = {
         "method": "Thin-plate spline through elevation anchors, 10 m grid, minimum 5 m",
         "anchors": [{"name": n, "xy_m": [x, y], "elev_m": z_, "status": s} for n, x, y, z_, s in ANCHORS],
-        "status_legend": {"quelle": "source-verified", "json": "data-set value, not verified"},
+        "status_legend": {"quelle": "source-verified", "quelle-bereich": "source range, mid value used", "abgeleitet": "derived from a source", "json": "data-set value, not verified"},
         "elevation_range_m": [round(zmin, 2), round(zmax, 2)],
-        "caveat": "Coarse model. Only the Palatine anchor is source-verified. Hill slopes are interpolated, not measured.",
+        "caveat": "Coarse model. Anchors: Palatine, Forum, Kapitol (derived), Pantheon and Tiber from sources; others from the data set. Hill slopes are interpolated, not measured.",
         "tool": "rom/skripte/dem_antik_stuetzpunkte.py",
     }
     with open(os.path.join(DATA, "rom_dem_antik_stuetzpunkte_meta.json"), "w", encoding="utf-8") as f:

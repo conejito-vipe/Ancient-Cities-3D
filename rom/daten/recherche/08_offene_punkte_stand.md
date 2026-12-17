@@ -14,3 +14,5 @@
 Änderungen in `rom/daten/rom_daten_v6.json` (v6b, v6c): Titusbogen-Tiefe 4,75 m, Pantheon-Portikus 34 × 13,6 m, Velarium 240 Masten, Trajansthermen-Fläche als Konflikt vermerkt.
 
 Runde 3: Trajansthermen-Fläche nach Nutzerentscheidung auf Wikipedia (330 × 340 m) gesetzt (v6c).
+
+Runde 4 (Option B): Ergebnisse in 09_option_b_ergebnisse.md. Forum 14 m, Kapitol 45,5 m (abgeleitet), Circus Maximus Breite 118 m (Dionysius). Trajansthermen-Höhe, Materialfarben und Circus-Höhe bleiben offen.
