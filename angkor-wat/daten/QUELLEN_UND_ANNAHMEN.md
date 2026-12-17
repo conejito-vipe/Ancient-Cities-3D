@@ -32,8 +32,27 @@
 - Dvarapalas: vier Figuren an den Enden der Westpassage, 0,7 x 0,7 x 2,0 m plus Kopf.
 - Naga-Balustraden: 2,5 m lang, 1,1 m hoch, alle 3 m, ±6,2 m zur Dammachse, nur westlich des Gopura.
 
-## Nicht in Stufe B
-Reliefs (Apsaras, Devatas, Friese), Apsara-Nischen, Innenräume, PBR-Texturen (nur Grundfarben aus der Datei), Stufe-2-Details an den Ecktürmen der Umfassung.
+## Stufe C: Details und Materialien
+- Reliefplatten an der Außengalerie: 0,4 m vor der Wand, 8 m hoch, 3,5 m lang, Lücken bei den Säulen. ANNAHME: Platzhalter ohne echte Motive; die Apsara-Friese sind nicht belegt.
+- Nischen mit Devatas: je Geschoss des Hauptturms eine Nische pro Seite, 1,6 m breit, Figur 0,6 x 0,6 x 2,0 m. ANNAHME: Maße frei gewählt, Devatas sind Blöcke mit Kopf.
+- Sandsteinabdeckung (0,6 m) auf der Laterit-Umfassung.
+- Materialien: PBR-Texturen (Farbe, Rauheit, Normal) mit Farbe aus der Datei getönt. Die Rauheit kommt aus der Textur, nicht aus dem Wert der Datei.
+
+### Texturquellen (ambientCG, CC0 1.0, https://ambientcg.com/)
+| Material | Set | Kachel | Farbe aus der Datei |
+|---|---|---|---|
+| Sandstein (Galerie, Türme, Gopuras) | Bricks084 | 2 m | MAT_SANDSTONE_ANGKOR_GREY |
+| Laterit (Umfassung, Kern) | Rock061 | 3 m | MAT_LATERITE_KHMER |
+| Stuck (Nischen, Stuck) | Plaster001 | 2 m | MAT_PLASTER_STUCCO_KHMER |
+| Reliefplatten | Plaster003 | 2 m (Normal-Stärke 2,5) | Sandstein |
+| Vegetation (Umland) | Grass004 | 6 m | MAT_TROPICAL_JUNGLE_FLORA |
+| Boden (Tempelhof, Grabensohle) | Ground054 | 8 m | Sandstein |
+| Wasser | keine Textur | – | MAT_ANGKOR_MOAT_WATER (Rauheit 0,14) |
+
+Die Texturen liegen als 512-px-Dateien in `modell/tex/`. Das Skript `prepare_textures.py` lädt die Originale neu und speichert den Zwischenstand unter `daten/texturen/_cache/` (nicht im Repo).
+
+## Nicht in Stufe C
+Echte Reliefmotive (Apsaras, Devatas, Friese), Innenräume, Treppen als Einzelstufen mit Profil, Stufe-2-Details an den Ecktürmen der Umfassung, Abgleich der Maße mit geprüften Quellen.
 
 ## German summary (Kurz)
 Stufe A: ebenes Gelände auf 65 m (das DEM der Datei ist nicht realistisch), Graben, Umfassung, Galerie, Zentralheiligtum, zwei Gopuras, Damm, Bibliotheken, Platzhalter-Bäume. Annahmen oben. Offen: Höhe des Zentralturms (143 vs. 130 m), Gelände, echte Pläne.

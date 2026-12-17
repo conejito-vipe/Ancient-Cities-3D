@@ -1,4 +1,4 @@
-"""Baut den Angkor-Wat-Viewer: viewer/index.html und viewer/model.b64.txt (gzip + base64 der Stufe B).
+"""Baut den Angkor-Wat-Viewer: viewer/index.html und viewer/model.b64.txt (gzip + base64 der Stufe C).
 
 Aufruf: python3 skripte/build_viewer.py
 Kameras kommen aus daten/angkor_wat_daten_v5.json. Blender (x, y, z) wird nach glTF (x, z, -y) umgerechnet.
@@ -6,7 +6,7 @@ Kameras kommen aus daten/angkor_wat_daten_v5.json. Blender (x, y, z) wird nach g
 import base64, gzip, json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
-GLB = os.path.join(ROOT, "modell", "angkor_wat_stufe_b.glb")
+GLB = os.path.join(ROOT, "modell", "angkor_wat_stufe_c.glb")
 TPL = os.path.join(ROOT, "viewer", "index.template.html")
 OUT_HTML = os.path.join(ROOT, "viewer", "index.html")
 OUT_B64 = os.path.join(ROOT, "viewer", "model.b64.txt")
