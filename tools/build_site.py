@@ -54,11 +54,14 @@ body{padding-top:52px}
 .chips li{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 11px;color:var(--muted)}
 .btn{display:inline-block;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:600;border-radius:10px;padding:10px 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-a.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;transition:transform .15s,border-color .15s}
-a.card:hover{transform:translateY(-2px);border-color:var(--accent)}
-a.card .meta{color:var(--muted);font-size:14px}
-a.card p{margin:0;font-size:15px}
-a.card .more{margin-top:auto;font-weight:600;color:var(--accent);font-size:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:8px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card .stretch{color:inherit;text-decoration:none}
+.card .stretch::after{content:"";position:absolute;inset:0;border-radius:14px}
+.card .meta{color:var(--muted);font-size:14px}
+.card p{margin:0;font-size:15px}
+.card .more{margin-top:auto;font-weight:600;color:var(--accent);font-size:14px;text-decoration:none}
+.card a.vlink{position:relative;z-index:1;align-self:flex-start;margin-top:0}
 .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
 table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 td,th{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -151,8 +154,8 @@ def overview(cities):
     f = live[0]
     chips = "".join(f"<li>{tt(c)}</li>" for c in f["chips"])
     cards = "".join(
-        f"""<a class="card" href="{c["slug"]}/"><div class="row"><h3>{tt(c["name"])}</h3>{status_pill(c["status"], c["slug"])}</div>
-<div class="meta">{tt(c["period"])}</div><p>{tt(c["summary"])}</p><span class="more">{t("Open area →", "Bereich öffnen →")}</span></a>"""
+        f"""<div class="card"><div class="row"><h3><a class="stretch" href="{c["slug"]}/">{tt(c["name"])}</a></h3>{status_pill(c["status"], c["slug"])}</div>
+<div class="meta">{tt(c["period"])}</div><p>{tt(c["summary"])}</p><span class="more">{t("Open area →", "Bereich öffnen →")}</span>{f'<a class="more vlink" href="{c["slug"]}/viewer/">{t("Open 3D viewer →", "3D-Viewer öffnen →")}</a>' if has_viewer(c) else ""}</div>"""
         for c in wip)
     body = f"""<div class="wrap"><header class="top"><div><h1>Ancient Cities 3D</h1>
 <p class="lead">{t("Procedural 3D reconstructions of ancient cities, built with Blender and shown in the browser. Every city has its own area.", "Prozedurale 3D-Rekonstruktionen antiker Städte, mit Blender erstellt und im Browser gezeigt. Jede Stadt hat ihren eigenen Bereich.")}</p></div></header>
