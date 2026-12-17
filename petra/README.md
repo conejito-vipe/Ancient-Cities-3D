@@ -34,3 +34,5 @@ Shared tools live outside city folders: `tools/` (site build) and `site/` (page 
 - Felsrahmen nördlich von Qasr al-Bint (`PET_Felsrahmen_Nord`, 40 m über Gelände, Form und Höhe geschätzt). Quelle: Foto Commons "Qasr al-Bint 03" (CC BY-SA 3.0), siehe `daten/fotoquellen.csv`.
 - Temenos-Tor steht westlich des Tempels, Höhe 17 m. Breite 14 m ist Platzhalter.
 - Der Fels im Gelände ist nicht vermessen. Das Copernicus-Raster bildet Felswände nicht ab.
+- Felsmasse hinter dem Theater (`PET_Felsrahmen_Theater`, 55 m, Südseite). Quelle: Foto Amphitheatre, Petra (CC BY-SA 3.0).
+- Das Temenos-Tor ist auf den Fotos nicht belegt. Die Suche nach Tor-Fotos scheiterte an der Rate-Begrenzung von Wikimedia.

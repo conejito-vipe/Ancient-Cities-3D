@@ -306,13 +306,9 @@ def add_details():
         bpy.context.collection.objects.link(o)
         count += 1
 
-def add_cliffs():
-    """Felsrahmen nördlich von Qasr al-Bint und Temenos-Tor. Form und Höhe nach Fotos (Wikimedia Commons, CC BY-SA 3.0,
-    'Qasr al-Bint 03'): Fels steht direkt hinter dem Tempel und überragt ihn um etwa das Zwei- bis Dreifache seiner Höhe.
-    Geschätzt, nicht vermessen (Konfidenz C). Höhe 40 m über Gelände, Randabfall, Unregelmäßigkeit per Zufall (fest, seed 5).
-    """
-    rng = np.random.default_rng(5)
-    x0, x1, y0, y1, H = -340.0, -150.0, 112.0, 150.0, 40.0
+def cliff_block(name, x0, x1, y0, y1, H, seed, mat="sandstein"):
+    """Felsmasse als Höhenfeld über dem DEM. H in m über Gelände, Ränder fallen auf Gelände ab."""
+    rng = np.random.default_rng(seed)
     nx, ny = 24, 8
     xs = np.linspace(x0, x1, nx); ys = np.linspace(y0, y1, ny)
     noise = rng.random((ny, nx))
@@ -335,16 +331,26 @@ def add_cliffs():
             a = idx_t[j, i]; b = idx_t[j, i + 1]; c = idx_t[j + 1, i + 1]; d = idx_t[j + 1, i]
             faces.append((a, b, c, d))
             faces.append((a + off, d + off, c + off, b + off))
-    for i in range(nx - 1):                                            # Seitenflächen Nord und Süd
+    for i in range(nx - 1):
         for j in (0, ny - 1):
             a = idx_t[j, i]; b = idx_t[j, i + 1]
             faces.append((a, a + off, b + off, b))
-    for j in range(ny - 1):                                            # Seitenflächen West und Ost
+    for j in range(ny - 1):
         for i in (0, nx - 1):
             a = idx_t[j, i]; b = idx_t[j + 1, i]
             faces.append((a, b, b + off, a + off))
     m._add(verts, faces)
-    m.build("PET_Felsrahmen_Nord", "sandstein")
+    m.build(name, mat)
+
+
+def add_cliffs():
+    """Felsumgebung nach Referenzfotos (Wikimedia Commons, CC BY-SA 3.0):
+    - Qasr al-Bint 03: Fels steht direkt hinter dem Tempel, etwa 2 bis 3 mal Tempelhöhe (Tempel 23 m, Fels 40 m).
+    - Amphitheatre Petra 1: Theater ist in einen steilen Felshang gehauen, der Fels überragt die Sitzreihen deutlich (Theater 25 m, Fels 55 m).
+    Höhen und Formen sind geschätzt, nicht vermessen (Konfidenz C).
+    """
+    cliff_block("PET_Felsrahmen_Nord", -340.0, -150.0, 112.0, 150.0, 40.0, 5)
+    cliff_block("PET_Felsrahmen_Theater", 300.0, 430.0, -520.0, -452.0, 55.0, 7)
 
 
 # ------------------------------------------------------------ Szene
@@ -495,6 +501,7 @@ CAMS = {
     "CAM_01_KHAZNEH": ((682 + 30, -699 - 90, ground(682, -699) + 6), (682.21, -699.3, ground(682, -699) + 20)),
     "CAM_02_THEATER_KOLONNADE": ((365 - 40, -410 + 120, ground(365, -410) + 22), (0, 0, ground(0, 0) + 8)),
     "CAM_05_QASR_VON_SUED": ((-330, -60, ground(-330, -60) + 4), (-250, 110, ground(-250, 110) + 30)),
+    "CAM_06_THEATER": ((365, -360, ground(365, -360) + 6), (365, -440, ground(365, -440) + 12)),
     "CAM_04_TOR": ((-240, 40, ground(-240, 40) + 2), (-283, 78, ground(-283, 78) + 8)),
     "CAM_03_ADDEIR": ((-1143 + 30, 888 - 140, ground(-1143, 888) + 4), (-1143, 888, ground(-1143, 888) + 22)),
 }
@@ -524,7 +531,8 @@ def render_all():
                ("CAM_02_THEATER_KOLONNADE", (58.7, 165.1), "kolonnade"),
                ("CAM_03_ADDEIR", (22.7, 256.0), "addeir"),
                ("CAM_04_TOR", (58.7, 165.1), "tor"),
-               ("CAM_05_QASR_VON_SUED", (58.7, 165.1), "qasr_sued")]
+               ("CAM_05_QASR_VON_SUED", (58.7, 165.1), "qasr_sued"),
+               ("CAM_06_THEATER", (58.7, 165.1), "theater")]
     only = os.environ.get("ONLY")
     for cam, (el, az), tag in presets:
         if only and tag != only:
