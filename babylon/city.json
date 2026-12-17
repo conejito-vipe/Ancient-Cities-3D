@@ -1,0 +1,62 @@
+{
+ "status": "wip",
+ "kind": "city",
+ "name": [
+  "Babylon",
+  "Babylon"
+ ],
+ "period": [
+  "Neo-Babylonian, c. 605–562 BC (Nebuchadnezzar II)",
+  "Neubabylonisch, ca. 605–562 v. Chr. (Nebukadnezar II.)"
+ ],
+ "summary": [
+  "Neo-Babylonian Babylon on the Euphrates with the ziggurat, temple, Ishtar Gate and city walls.",
+  "Das neubabylonische Babylon am Euphrat mit Zikkurat, Tempel, Ischtar-Tor und Stadtmauern."
+ ],
+ "structures": [
+  [
+   "BAB_01",
+   "Etemenanki",
+   "Etemenanki"
+  ],
+  [
+   "BAB_02",
+   "Esagila",
+   "Esagila"
+  ],
+  [
+   "BAB_03",
+   "Ishtar Gate and Processional Street",
+   "Ischtar-Tor und Prozessionsstraße"
+  ],
+  [
+   "BAB_04",
+   "Southern Palace",
+   "Südburg"
+  ],
+  [
+   "BAB_05",
+   "City walls",
+   "Stadtmauer"
+  ],
+  [
+   "BAB_06",
+   "Euphrates bridge",
+   "Euphrat-Brücke"
+  ]
+ ],
+ "notes": [
+  [
+   "The DEM files are referenced in the data but were not delivered; the terrain is synthetic.",
+   "Die DEM-Dateien werden in den Daten referenziert, liegen aber nicht vor; das Gelände ist synthetisch."
+  ],
+  [
+   "All dimensions are reconstructions; no verified plans are listed yet.",
+   "Alle Maße sind Rekonstruktionen; verifizierte Pläne sind bisher nicht aufgeführt."
+  ],
+  [
+   "The glazed reliefs of the Ishtar Gate are the largest single modelling item.",
+   "Die glasierten Reliefs des Ischtar-Tors sind der größte Einzelposten der Modellierung."
+  ]
+ ]
+}

@@ -1,34 +1,51 @@
 # Ancient-Cities-3D
 
-3D-Modelle antiker Städte, erstellt prozedural mit Blender (Python, `bpy`).
+Procedural 3D reconstructions of ancient cities, built with Blender (Python, `bpy`) and shown in the browser (three.js).
+Overview and viewers: https://conejito-vipe.github.io/Ancient-Cities-3D/
 
-## Ephesos (römische Kaiserzeit, ca. 130–160 n. Chr.)
+3D-Rekonstruktionen antiker Städte, prozedural mit Blender erstellt und im Browser gezeigt (deutsche Kurzfassung unten).
 
-Stand: Stufe C (Gelände, 27 Bauwerke als Volumen, 10 Monumente im Detail, schematische Wohnhäuser).
+## Cities
 
-| Ordner | Inhalt |
-|---|---|
-| `ephesos/daten/` | Gesamtdatensatz (JSON, Koordinaten WGS84, lokal in Metern ab Celsus-Bibliothek), synthetisches 10-m-Höhenraster (.asc, 16-bit PNG) |
-| `ephesos/modell/` | `ephesos_stufe_a/b/c.blend` (aufeinander aufbauend), `ephesos_stufe_c.glb` (Web/Viewer, 11 MB) |
-| `ephesos/skripte/` | `build_stufe_a.py`, `build_stufe_b.py`, `build_stufe_c.py`, `kit_b.py` (Bauteil-Kit: Säule, Gebälk, Giebel, Stufen) |
-| `ephesos/renderings/` | Cycles-Renderings je Stufe |
+| Folder | City | Status |
+|---|---|---|
+| [`ephesos/`](ephesos/) | Ephesos (c. AD 130–160) | live, walkable viewer |
+| `rom/` | Rome | in progress (planning) |
+| `athen/` | Athens | in progress (planning) |
+| `babylon/` | Babylon | in progress (planning) |
+| `karthago/` | Carthage | in progress (planning) |
+| `alexandria/` | Alexandria | in progress (planning) |
+| `petra/` | Petra | in progress (planning) |
+| `machu-picchu/` | Machu Picchu | in progress (planning) |
+| `angkor-wat/` | Angkor Wat | in progress (planning) |
 
-### Monumente im Detail
-Celsus-Bibliothek, Großes Theater, Hadrianstempel, Trajansbrunnen, Arkadiane mit Tetrakionion (Stufe B); Domitianstempel, Hafenthermen, Odeon, Tetragonos-Agora, Hanghäuser (Stufe C).
+## Project rule: one folder per city
 
-### Bekannte Grenzen
-- Das Höhenraster ist synthetisch (kein SRTM/Copernicus), die Gebäudehöhen sind an die Daten angepasst.
-- Die Stadtmauer fehlt (Verlauf nicht bekannt).
-- Wohnhäuser sind schematische Platzhalter (eigene Sammlung `Stadtgefuege_schematisch`).
-- Die Ausrichtung (Azimut) einiger Bauten ist geschätzt.
-- Materialien sind prozedural, keine Fototexturen. Details wie Kapitelle und Statuen sind vereinfacht.
+Every development of a city's model lands in that city's folder and is edited only there. Nothing city-specific goes into the repo root, `docs/`, `tools/` or another city's folder.
 
-### Neu erzeugen
-Die Skripte erwarten `bpy` (`pip install bpy`) und die Pfade am Skriptanfang (`DATA`, `JSON`, `KIT`). Reihenfolge: `build_stufe_a.py build <Ordner>` → `build_stufe_b.py build <Ordner>` → `build_stufe_c.py build <Ordner>`; Renderings mit `render` statt `build`.
+```
+<city>/
+  city.json       text for the overview and city pages (English and German)
+  daten/          input data (JSON, DEM) with sources
+  modell/         .blend and .glb per stage
+  skripte/        Blender build scripts (bpy), paths relative to the repo
+  viewer/         viewer sources (template, views, textures, model payload)
+  renderings/     preview renderings
+site/order.json   order of the cities on the overview page
+tools/            shared tools (build_site.py)
+docs/             generated GitHub Pages output, never edited by hand
+```
 
-## Stand (Etappe 5/6)
-- `ephesos/modell/ephesos_stufe_e.blend|glb`: aktuelles Gesamtmodell (Detailbauten, Säulenstraßen, angenommene Stadtmauer).
-- `ephesos/viewer/`: Web-Viewer (three.js) mit Rundgang in 1./3. Person; `index.template.html` + `views.json` + `model.b64.txt` (gzip+base64 der GLB).
-- Stadtmauer-Verlauf ist **angenommen** (Kammlinien des synthetischen Geländes), nicht belegt.
+A new city: create `<slug>/` with `city.json`, add the slug to `site/order.json`, run `python3 tools/build_site.py`. The build stops if a folder outside this layout appears.
 
-- Texturen: prozedural erzeugt (nahtlos, 512 px), im Viewer triplanar projiziert (Schalter "Texturen"). Quellen für echte CC0-Fotos siehe Projektdokument "ephesos-texturquellen".
+## Publishing
+
+`python3 tools/build_site.py` builds `docs/` (overview, one page per city, the Ephesos viewer under `docs/ephesos/`). GitHub Pages serves the `docs/` folder of `main`. After a model change, regenerate the viewer payload first: `gzip -c -9 ephesos/modell/<model>.glb | base64 -w0 > ephesos/viewer/model.b64.txt`.
+
+## Sources
+
+Listed on the overview page (section "Sources"): project data set v5 and its research references, ambientCG textures (CC0), three.js (MIT), Blender (GPL). All models are reconstructions based on these data, not surveys. The terrain is a synthetic 10 m grid.
+
+## Deutsch
+
+Jede Stadt hat einen eigenen Ordner (`ephesos/`, `rom/`, …). Jede Entwicklung am Modell einer Stadt landet in deren Ordner und wird nur dort bearbeitet. Gemeinsame Werkzeuge liegen in `tools/`, die erzeugte Webseite in `docs/`. Neue Stadt: Ordner mit `city.json` anlegen, in `site/order.json` eintragen, `python3 tools/build_site.py` ausführen.

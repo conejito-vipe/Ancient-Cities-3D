@@ -1,0 +1,62 @@
+{
+ "status": "wip",
+ "kind": "site",
+ "name": [
+  "Petra",
+  "Petra"
+ ],
+ "period": [
+  "Nabataean city, southern Jordan (period to be set)",
+  "Nabatäerstadt, Südjordanien (Zeitschnitt offen)"
+ ],
+ "summary": [
+  "The rock-cut Nabataean city with the Treasury, the Monastery and the colonnaded street.",
+  "Die in den Fels gehauene Nabatäerstadt mit Schatzhaus, Kloster und Säulenstraße."
+ ],
+ "structures": [
+  [
+   "PET_01",
+   "Khazneh (Treasury)",
+   "Khazneh (Schatzhaus)"
+  ],
+  [
+   "PET_02",
+   "Ad-Deir (Monastery)",
+   "Ad-Deir (Kloster)"
+  ],
+  [
+   "PET_03",
+   "Theatre",
+   "Theater"
+  ],
+  [
+   "PET_04",
+   "Qasr al-Bint",
+   "Qasr al-Bint"
+  ],
+  [
+   "PET_05",
+   "Royal Tombs wall",
+   "Wand der Königsgräber"
+  ],
+  [
+   "PET_06",
+   "Colonnaded Street",
+   "Säulenstraße"
+  ]
+ ],
+ "notes": [
+  [
+   "The terrain is synthetic; the height mapping (base 785 m, displacement 280 m) needs checking.",
+   "Das Gelände ist synthetisch; die Höhenzuordnung (Basis 785 m, Displacement 280 m) ist zu prüfen."
+  ],
+  [
+   "Plans for the main structures were not found in the first source round.",
+   "Pläne der Hauptbauten wurden in der ersten Quellenrunde nicht gefunden."
+  ],
+  [
+   "Rock-cut facades and interiors need reliefs and cut geometry.",
+   "Felsfassaden und Innenräume brauchen Reliefs und geschnittene Geometrie."
+  ]
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "status": "wip",
+ "kind": "site",
+ "name": [
+  "Angkor Wat",
+  "Angkor Wat"
+ ],
+ "period": [
+  "Khmer Empire, 12th century AD",
+  "Khmer-Reich, 12. Jh. n. Chr."
+ ],
+ "summary": [
+  "The Khmer temple complex of Angkor Wat; the data file also mentions Phnom Bakheng.",
+  "Die Khmer-Tempelanlage Angkor Wat; die Datendatei erwähnt auch Phnom Bakheng."
+ ],
+ "structures": [],
+ "notes": [
+  [
+   "The synthetic terrain has about 70 m relief although the real site is very flat.",
+   "Das synthetische Gelände hat etwa 70 m Relief, obwohl das reale Gelände sehr flach ist."
+  ],
+  [
+   "The height of 132 m for Phnom Bakheng is unverified; the file versions (v5/v4/v3) are inconsistent.",
+   "Die Höhe von 132 m für Phnom Bakheng ist unbestätigt; die Dateiversionen (v5/v4/v3) sind uneinheitlich."
+  ],
+  [
+   "Licences of the listed sources are unconfirmed.",
+   "Lizenzen der aufgeführten Quellen sind unbestätigt."
+  ]
+ ]
+}

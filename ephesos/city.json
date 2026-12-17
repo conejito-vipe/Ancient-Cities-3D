@@ -1,0 +1,31 @@
+{
+ "status": "live",
+ "kind": "city",
+ "name": [
+  "Ephesos",
+  "Ephesos"
+ ],
+ "period": [
+  "Roman imperial period, c. AD 130–160",
+  "Römische Kaiserzeit, ca. 130–160 n. Chr."
+ ],
+ "summary": [
+  "Walkable reconstruction of the city with about 30 structures, terrain, harbour, colonnaded streets, a city wall and an avatar for first- and third-person walks.",
+  "Begehbare Rekonstruktion der Stadt mit rund 30 Bauwerken, Gelände, Hafen, Säulenstraßen, Stadtmauer und einem Avatar für Rundgänge in der 1. und 3. Person."
+ ],
+ "chips": [
+  [
+   "30 structures",
+   "30 Bauwerke"
+  ],
+  [
+   "Walk mode",
+   "Rundgang"
+  ],
+  [
+   "glTF + .blend",
+   "glTF + .blend"
+  ]
+ ],
+ "link": "ephesos/"
+}

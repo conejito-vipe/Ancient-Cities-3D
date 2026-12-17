@@ -1,0 +1,16 @@
+# Rome (Rom)
+
+Status: in progress (planning stage, no 3D model yet).
+
+All development of this city's model lives in this folder and is edited only here:
+
+| Folder / file | Content |
+|---|---|
+| `city.json` | Text for the overview page and the city page (English and German) |
+| `daten/` | Input data (JSON, DEM), with sources |
+| `modell/` | `.blend` and `.glb` files per stage |
+| `skripte/` | Blender build scripts (`bpy`) |
+| `viewer/` | Viewer sources (template, views, textures, model payload) |
+| `renderings/` | Preview renderings |
+
+Shared tools live outside city folders: `tools/` (site build) and `site/` (page order).

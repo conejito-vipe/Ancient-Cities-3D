@@ -1,0 +1,72 @@
+{
+ "status": "wip",
+ "kind": "city",
+ "name": [
+  "Athens",
+  "Athen"
+ ],
+ "period": [
+  "Recommended time slice: c. AD 140",
+  "Empfohlener Zeitschnitt: ca. 140 n. Chr."
+ ],
+ "summary": [
+  "Athens with Acropolis, Agora and Hadrianic buildings, all existing at the same time in the AD 140 slice.",
+  "Athen mit Akropolis, Agora und hadrianischen Bauten, die im Zeitschnitt 140 n. Chr. gleichzeitig bestehen."
+ ],
+ "structures": [
+  [
+   "ATH_01",
+   "Parthenon",
+   "Parthenon"
+  ],
+  [
+   "ATH_02",
+   "Propylaea",
+   "Propyläen"
+  ],
+  [
+   "ATH_03",
+   "Erechtheion",
+   "Erechtheion"
+  ],
+  [
+   "ATH_04",
+   "Agora with Stoa of Attalos",
+   "Agora mit Stoa des Attalos"
+  ],
+  [
+   "ATH_05",
+   "Theatre of Dionysus",
+   "Dionysostheater"
+  ],
+  [
+   "ATH_06",
+   "Olympieion",
+   "Olympieion"
+  ],
+  [
+   "ATH_07",
+   "Hephaisteion",
+   "Hephaisteion"
+  ],
+  [
+   "ATH_08",
+   "Hadrian's Library and Roman Agora",
+   "Hadriansbibliothek und Römische Agora"
+  ]
+ ],
+ "notes": [
+  [
+   "The data file title names c. 430 BC, but the Olympieion (completed AD 131/132) and Hadrian's Library (c. AD 132) are later; hence the AD 140 slice.",
+   "Der Titel der Datendatei nennt ca. 430 v. Chr., aber Olympieion (vollendet 131/132 n. Chr.) und Hadriansbibliothek (um 132 n. Chr.) sind jünger; daher der Zeitschnitt 140 n. Chr."
+  ],
+  [
+   "The terrain is synthetic; Bouleuterion and Tholos are mentioned without dimensions.",
+   "Das Gelände ist synthetisch; Bouleuterion und Tholos werden ohne Maße erwähnt."
+  ],
+  [
+   "The Parthenon has a gabled roof, not a hipped roof.",
+   "Das Parthenon hat ein Satteldach, kein Walmdach."
+  ]
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "status": "wip",
+ "kind": "city",
+ "name": [
+  "Carthage",
+  "Karthago"
+ ],
+ "period": [
+  "Punic and Roman periods",
+  "Punische und römische Zeit"
+ ],
+ "summary": [
+  "Carthage with the Byrsa hill, the circular Punic harbour and Roman baths and theatre.",
+  "Karthago mit dem Byrsa-Hügel, dem kreisrunden punischen Hafen sowie römischen Thermen und Theater."
+ ],
+ "structures": [
+  [
+   "CAR_01",
+   "Byrsa citadel (Eshmun temple, forum)",
+   "Byrsa-Zitadelle (Eshmun-Tempel, Forum)"
+  ],
+  [
+   "CAR_02",
+   "Punic harbours (Cothon)",
+   "Punische Häfen (Cothon)"
+  ],
+  [
+   "CAR_03",
+   "Antonine Baths",
+   "Antoninus-Pius-Thermen"
+  ],
+  [
+   "CAR_04",
+   "Theatre and amphitheatre",
+   "Theater und Amphitheater"
+  ],
+  [
+   "CAR_05",
+   "Tophet and residential quarter",
+   "Tophet und Wohnviertel"
+  ],
+  [
+   "CAR_06",
+   "City wall, streets, La Malga cisterns",
+   "Stadtmauer, Straßen, Zisternen von La Malga"
+  ]
+ ],
+ "notes": [
+  [
+   "No sourced dimensions yet; the terrain is synthetic.",
+   "Noch keine belegten Maße; das Gelände ist synthetisch."
+  ],
+  [
+   "Only two street axes; the wall and the Cothon have no geometry data.",
+   "Nur zwei Straßenachsen; für Stadtmauer und Cothon fehlen Geometriedaten."
+  ],
+  [
+   "The theatre location and the Byrsa height (58 m vs. 62 m in the file) need checking.",
+   "Lage des Theaters und Höhe des Byrsa-Hügels (58 m bzw. 62 m in der Datei) sind zu prüfen."
+  ]
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "status": "wip",
+ "kind": "site",
+ "name": [
+  "Machu Picchu",
+  "Machu Picchu"
+ ],
+ "period": [
+  "Inca, 15th century AD",
+  "Inka, 15. Jh. n. Chr."
+ ],
+ "summary": [
+  "The Inca mountain citadel with terraces, paths and seven structures from the data file.",
+  "Die Inka-Bergstadt mit Terrassen, Wegen und sieben Bauwerken aus der Datendatei."
+ ],
+ "structures": [],
+ "notes": [
+  [
+   "Data file: 7 structures (MP_01–MP_07), two path axes, a terrace staircase and 5 materials.",
+   "Datendatei: 7 Bauwerke (MP_01–MP_07), zwei Wegachsen, eine Terrassentreppe und 5 Materialien."
+  ],
+  [
+   "The terrain grid (161 × 181 points, 2020–3082 m) is synthetic; the referenced heightmap files were not delivered.",
+   "Das Geländeraster (161 × 181 Punkte, 2020–3082 m) ist synthetisch; die referenzierten Heightmap-Dateien liegen nicht vor."
+  ],
+  [
+   "Roofs and heights are reconstruction assumptions; the claim of over 700 terraces is only partly represented.",
+   "Dächer und Höhen sind Rekonstruktionsannahmen; die Angabe von über 700 Terrassen ist nur teilweise abgebildet."
+  ]
+ ]
+}

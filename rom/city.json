@@ -1,0 +1,72 @@
+{
+ "status": "wip",
+ "kind": "city",
+ "name": [
+  "Rome",
+  "Rom"
+ ],
+ "period": [
+  "Imperial period, c. AD 100–150 (per data file)",
+  "Kaiserzeit, ca. 100–150 n. Chr. (laut Datendatei)"
+ ],
+ "summary": [
+  "Imperial Rome with eight landmark structures from the data file.",
+  "Das kaiserzeitliche Rom mit acht Wahrzeichen aus der Datendatei."
+ ],
+ "structures": [
+  [
+   "ROM_01",
+   "Colosseum",
+   "Kolosseum"
+  ],
+  [
+   "ROM_02",
+   "Pantheon",
+   "Pantheon"
+  ],
+  [
+   "ROM_03",
+   "Roman Forum",
+   "Forum Romanum"
+  ],
+  [
+   "ROM_04",
+   "Trajan's Forum",
+   "Trajansforum"
+  ],
+  [
+   "ROM_05",
+   "Circus Maximus",
+   "Circus Maximus"
+  ],
+  [
+   "ROM_06",
+   "Palatine",
+   "Palatin"
+  ],
+  [
+   "ROM_07",
+   "Arch of Titus and Basilica of Maxentius",
+   "Titusbogen und Maxentiusbasilika"
+  ],
+  [
+   "ROM_08",
+   "Baths of Caracalla",
+   "Caracalla-Thermen"
+  ]
+ ],
+ "notes": [
+  [
+   "The terrain is synthetic: the referenced DEM and heightmap files were not delivered.",
+   "Das Gelände ist synthetisch: die referenzierten DEM- und Heightmap-Dateien liegen nicht vor."
+  ],
+  [
+   "Anachronisms for the AD 100–150 slice: Baths of Caracalla (AD 212–216) and Basilica of Maxentius (from c. AD 306).",
+   "Anachronismen für den Zeitschnitt 100–150 n. Chr.: Caracalla-Thermen (212–216) und Maxentiusbasilika (ab ca. 306)."
+  ],
+  [
+   "The Pantheon bounding box covers the rotunda only; the portico needs its own dimensions.",
+   "Die Pantheon-Bounding-Box umfasst nur die Rotunde; der Portikus braucht eigene Maße."
+  ]
+ ]
+}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petra | Ancient Cities 3D</title><meta name="description" content="The rock-cut Nabataean city with the Treasury, the Monastery and the colonnaded street.">
+<script>(function(){var l;try{l=localStorage.getItem('ac3d-lang')}catch(e){}document.documentElement.setAttribute('data-lang',l==='de'?'de':'en');document.documentElement.lang=l==='de'?'de':'en'})();</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"><style>
+:root{--bg:#f2f5f6;--fg:#14262d;--muted:#506770;--accent:#17697a;--accent-fg:#fff;--card:#fff;--line:rgba(20,38,45,.14);--wip:#8a5a00;--wip-bg:#fbefd2;--live:#0d5a43;--live-bg:#d6f1e6}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1a1f;--fg:#e3eef1;--muted:#98acb4;--accent:#62bccb;--accent-fg:#0a1418;--card:#152329;--line:rgba(227,238,241,.16);--wip:#f0c76a;--wip-bg:#3a2f12;--live:#7fe0b8;--live-bg:#10382b;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+html[data-lang=en] [lang=de],html[data-lang=de] [lang=en]{display:none}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+header.top{padding:28px 0 8px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,5vw,42px);letter-spacing:.01em}
+h2{font-size:22px;margin:40px 0 14px}
+h3{font-size:19px}
+.lead{color:var(--muted);max-width:60ch;margin:10px 0 0}
+#lang{font:inherit;font-weight:500;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:7px 14px;cursor:pointer}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.pill.live{color:var(--live);background:var(--live-bg)}
+.pill.wip{color:var(--wip);background:var(--wip-bg)}
+.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:26px}
+.feature .art{min-height:220px;background:linear-gradient(160deg,#17697a 0%,#2c8a8a 45%,#d9c9a3 100%);position:relative}
+.feature .art svg{position:absolute;inset:0;width:100%;height:100%}
+.feature .body{padding:26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 11px;color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:600;border-radius:10px;padding:10px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+a.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;transition:transform .15s,border-color .15s}
+a.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+a.card .meta{color:var(--muted);font-size:14px}
+a.card p{margin:0;font-size:15px}
+a.card .more{margin-top:auto;font-weight:600;color:var(--accent);font-size:14px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+td,th{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.id{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:var(--muted);white-space:nowrap;width:1%}
+.banner{background:var(--wip-bg);color:var(--wip);border-radius:12px;padding:12px 16px;margin-top:22px;font-weight:500}
+ul.plain{padding-left:20px;margin:0}
+ul.plain li{margin:6px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0;margin:10px 0}
+details summary{cursor:pointer;padding:12px 16px;font-weight:600}
+details .in{padding:0 16px 14px}
+.src li{margin:8px 0}
+.src .lic{color:var(--muted);font-size:13.5px}
+footer{color:var(--muted);font-size:14px;padding:36px 0 48px}
+nav.crumb{padding-top:22px;font-size:14px}
+@media (max-width:720px){.feature{grid-template-columns:1fr}.feature .art{min-height:140px}}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="wrap"><nav class="crumb"><a href="../">← <span lang="en">All cities</span><span lang="de">Alle Städte</span></a></nav>
+<header class="top"><div><h1><span lang="en">Petra</span><span lang="de">Petra</span></h1><p class="lead" style="margin-top:6px"><span lang="en">Ancient site</span><span lang="de">Antike Stätte</span> · <span lang="en">Nabataean city, southern Jordan (period to be set)</span><span lang="de">Nabatäerstadt, Südjordanien (Zeitschnitt offen)</span></p></div>
+<div style="display:flex;gap:10px;align-items:center"><span class="pill wip"><span lang="en">In progress</span><span lang="de">In Arbeit</span></span><button id="lang" type="button">Deutsch</button></div></header>
+<div class="banner"><span lang="en">In progress: planning stage. There is no 3D model for this area yet.</span><span lang="de">In Arbeit: Planungsstand. Für diesen Bereich gibt es noch kein 3D-Modell.</span></div>
+<p style="margin-top:18px"><span lang="en">The rock-cut Nabataean city with the Treasury, the Monastery and the colonnaded street.</span><span lang="de">Die in den Fels gehauene Nabatäerstadt mit Schatzhaus, Kloster und Säulenstraße.</span></p><h2><span lang="en">Planned structures</span><span lang="de">Geplante Bauwerke</span></h2><table><tr><td class="id">PET_01</td><td><span lang="en">Khazneh (Treasury)</span><span lang="de">Khazneh (Schatzhaus)</span></td></tr><tr><td class="id">PET_02</td><td><span lang="en">Ad-Deir (Monastery)</span><span lang="de">Ad-Deir (Kloster)</span></td></tr><tr><td class="id">PET_03</td><td><span lang="en">Theatre</span><span lang="de">Theater</span></td></tr><tr><td class="id">PET_04</td><td><span lang="en">Qasr al-Bint</span><span lang="de">Qasr al-Bint</span></td></tr><tr><td class="id">PET_05</td><td><span lang="en">Royal Tombs wall</span><span lang="de">Wand der Königsgräber</span></td></tr><tr><td class="id">PET_06</td><td><span lang="en">Colonnaded Street</span><span lang="de">Säulenstraße</span></td></tr></table>
+<h2><span lang="en">Known data issues</span><span lang="de">Bekannte Datenprobleme</span></h2><ul class="plain"><li><span lang="en">The terrain is synthetic; the height mapping (base 785 m, displacement 280 m) needs checking.</span><span lang="de">Das Gelände ist synthetisch; die Höhenzuordnung (Basis 785 m, Displacement 280 m) ist zu prüfen.</span></li><li><span lang="en">Plans for the main structures were not found in the first source round.</span><span lang="de">Pläne der Hauptbauten wurden in der ersten Quellenrunde nicht gefunden.</span></li><li><span lang="en">Rock-cut facades and interiors need reliefs and cut geometry.</span><span lang="de">Felsfassaden und Innenräume brauchen Reliefs und geschnittene Geometrie.</span></li></ul>
+<h2><span lang="en">Next steps</span><span lang="de">Nächste Schritte</span></h2><ol class="plain" style="padding-left:20px">
+<li><span lang="en">Verify the data with the prepared research brief: real terrain data, plans and dimensions, licences.</span><span lang="de">Die Daten mit dem vorbereiteten Rechercheauftrag prüfen: echte Geländedaten, Pläne und Maße, Lizenzen.</span></li>
+<li><span lang="en">Build terrain and structures with the Blender scripts and the building kit from the Ephesos pipeline.</span><span lang="de">Gelände und Bauwerke mit den Blender-Skripten und dem Bauteil-Kit der Ephesos-Pipeline erstellen.</span></li>
+<li><span lang="en">Publish a browser viewer in this area, with walk mode.</span><span lang="de">Einen Browser-Viewer mit Rundgang in diesem Bereich veröffentlichen.</span></li></ol>
+<footer><span lang="en">Sources are not verified yet. See the</span><span lang="de">Die Quellen sind noch nicht verifiziert. Siehe die</span> <a href="../#sources"><span lang="en">source overview</span><span lang="de">Quellenübersicht</span></a>.</footer></div>
+<script>(function(){var b=document.getElementById('lang');if(!b)return;function s(v){document.documentElement.setAttribute('data-lang',v);document.documentElement.lang=v;b.textContent=v==='en'?'Deutsch':'English';try{localStorage.setItem('ac3d-lang',v)}catch(e){}}
+s(document.documentElement.getAttribute('data-lang'));b.onclick=function(){s(document.documentElement.getAttribute('data-lang')==='en'?'de':'en')}})();</script></body></html>
