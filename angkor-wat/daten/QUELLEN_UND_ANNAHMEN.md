@@ -77,6 +77,11 @@ Stufen B und C hatten drei Türme des Westgopura mit absoluten statt relativen K
   6. Nördliche Galerie, Ostflügel: Sieg Krishnas über den Asura Bana, ca. 60 m (16. Jh.)
   7. Nördliche Galerie, Westflügel: Kampf zwischen Devas und Asuras, über 100 m
   8. Westliche Galerie, Nordflügel: Schlacht von Lanka, ca. 50 m
+- Zuordnung im Modell (Stufe D, `skripte/build_stufe_d.py`): Jede Galeriewand wird an der Achse in zwei Flügel geteilt. Himmelsrichtungen wie in der Quelle (N = +y, W = -x). Die Platten tragen das Motiv im Objektnamen (`Relief_<Wand>_<Flügel>_<Motiv>_<Nr>`). Alle Platten zeigen weiterhin dasselbe Foto. ANNAHME: Die Flügelgrenze liegt in der Mitte der Galeriewand, nicht an der Quelle.
+  - Westwand: Süd = Kurukshetra, Nord = Lanka
+  - Südwand: West = Prozession, Ost = Himmel und Höllen
+  - Ostwand: Süd = Quirlen des Milchozeans, Nord = Vishnu gegen die Asuras
+  - Nordwand: Ost = Bana, West = Deva gegen Asura
 - Widersprüche: Die Längen summieren sich zu rund 520 m, die WMF nennt 49 m Gesamtlänge. Die Quelle nennt die „Churning“-Szene an einer Stelle „unvollendet“, an anderer „aufgegeben“ (Ostseite), listet sie aber als vollständiges Paneel. Die Panelnummern innerhalb einer Wand fehlen.
 - Die Liste ist aus Auszügen der Dissertation per automatischer Zusammenfassung übernommen; vor der Verwendung im Modell im PDF prüfen.
 - WMF (https://wmf.org/node/13852): Gesamtlänge der Reliefs etwa 49 m; keine Wand- oder Panelangaben.

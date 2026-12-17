@@ -328,18 +328,32 @@ for x in np.arange(mx0 + 8, b3[0] - 6, 3.0):
 # Platten, keine Nachbildung der Abfolge der Friese; die Platten sind Annahmen. Platten 0,4 m vor der Wand, 8 m hoch, Lücken bei den Säulen.
 relief_m = pbr("RELIEF_FOTO", "relieffoto", 2.5, normal_strength=1.0)   # Foto-Relief, CC BY 2.0 (siehe daten/relief_foto/)
 rp = S["AW_02"]["height_m"]
+# Motive je Galeriewand-Hälfte nach Roveda 1999, Abschnitt 4.2 (Quelle, siehe daten/QUELLEN_UND_ANNAHMEN.md).
+# Die Quelle nennt Himmelsrichtungen; das Modell hat dieselben Richtungen (N = +y, W = -x, Front nach Westen).
+# Das Foto wird auf alle Platten gelegt; der Name zeigt, welches Motiv nach der Quelle dorthin gehört.
+MOTIV = {
+    ("W", "S"): "Kurukshetra", ("W", "N"): "Lanka",
+    ("S", "W"): "Prozession", ("S", "E"): "Himmel_Hoelle",
+    ("E", "S"): "Milchozean", ("E", "N"): "Vishnu_Asura",
+    ("N", "E"): "Bana", ("N", "W"): "Deva_Asura",
+}
+cx_g = (b2[0] + b2[1]) / 2
+cy_g = (b2[2] + b2[3]) / 2
 for side, (ax, ay, horiz) in {"N": (0, 1, True), "S": (0, -1, True), "E": (1, 0, False), "W": (-1, 0, False)}.items():
     lo, hi = (b2[0] + 6, b2[1] - 6) if horiz else (b2[2] + 6, b2[3] - 6)
     wall = (b2[3] if side == "N" else b2[2] if side == "S" else b2[1] if side == "E" else b2[0])
     t = 0.0
     for a in np.arange(lo, hi, 4.5):
         seg = (a, min(a + 3.5, hi))
+        # Flügel: Hälfte der Wand, die zur Quelle gehört (Mitte = Achse der Galerie)
+        half = ("E" if a >= cx_g else "W") if side in ("N", "S") else ("N" if a >= cy_g else "S")
+        motiv = MOTIV[(side, half)]
         if horiz:
             y0, y1 = (wall, wall + 0.4) if side == "N" else (wall - 0.4, wall)
-            box(f"Relief_{side}_{t:.0f}", seg[0], seg[1], y0, y1, GROUND + 3, GROUND + 11, relief_m)
+            box(f"Relief_{side}_{half}_{motiv}_{t:.0f}", seg[0], seg[1], y0, y1, GROUND + 3, GROUND + 11, relief_m)
         else:
             x0, x1 = (wall, wall + 0.4) if side == "E" else (wall - 0.4, wall)
-            box(f"Relief_{side}_{t:.0f}", x0, x1, seg[0], seg[1], GROUND + 3, GROUND + 11, relief_m)
+            box(f"Relief_{side}_{half}_{motiv}_{t:.0f}", x0, x1, seg[0], seg[1], GROUND + 3, GROUND + 11, relief_m)
         t += 1
 
 # Nischen mit Devatas an den Geschossen des Hauptturms (Frame 1,6 m breit, Figur 0,6 x 0,6 x 2,0 m).
