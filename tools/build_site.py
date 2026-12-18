@@ -7,7 +7,7 @@ docs/index.html            world map of all cities (site/map.json) with history 
 docs/<city>/index.html     one area per city (placeholder page for cities in progress)
 docs/ephesos/              the Ephesos viewer (built from ephesos/viewer/)
 """
-import glob, html, json, os, shutil, sys
+import glob, html, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -351,6 +351,77 @@ def copy_city_viewers(cities):
                 continue
             path = os.path.join(src, name)
             (shutil.copytree if os.path.isdir(path) else shutil.copyfile)(path, os.path.join(dst, name))
+        out = os.path.join(dst, "index.html")
+        html = open(out, encoding="utf-8").read()
+        open(out, "w", encoding="utf-8").write(integrate_viewer(html, c["slug"]))
+
+
+# Fallback palette for viewers that do not react to data-theme themselves (same values as the site).
+VIEWER_THEME_CSS = """
+:root[data-theme=light]{--bg:#dfe7ea;--fg:#14262d;--muted:#506770;--accent:#17697a;--accent-fg:#fff;--panel:rgba(255,255,255,.88);--line:rgba(20,38,45,.18);color-scheme:light}
+:root[data-theme=dark]{--bg:#0f1a1f;--fg:#e4eef1;--muted:#97aab2;--accent:#62bccb;--accent-fg:#0b1519;--panel:rgba(16,27,32,.88);--line:rgba(228,238,241,.18);color-scheme:dark}
+"""
+# Pages that mark text with lang="de" / lang="en" show only the chosen language.
+VIEWER_LANG_CSS = """
+html[data-lang=de] body [lang=en]:not(.ctl *),html[data-lang=en] body [lang=de]:not(.ctl *){display:none!important}
+html[data-lang=de] body [lang=de],html[data-lang=en] body [lang=en]{display:revert!important}
+"""
+
+
+def integrate_viewer(html, slug):
+    """Same controls on every viewer, added when the site is built (city folders stay untouched):
+    language and theme switch (DE/US flags, sun/moon) with the stored choice, and the coordinate HUD + minimap
+    (tools/hud_inject.js) where a viewer has none of its own. Idempotent."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("inject_hud", os.path.join(ROOT, "tools", "inject_hud.py"))
+    hud = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(hud)
+    def head_pos(h):                                 # end of <head>; fragments without one: after <meta charset>
+        i = h.find("</head>")
+        if i >= 0:
+            return i
+        m = re.search(r"<meta charset[^>]*>\n?", h)
+        return m.end() if m else 0
+
+    def body_start(h):                               # start of the visible page: after <body>, else before the first canvas
+        m = re.search(r"<body[^>]*>", h)
+        return m.end() if m else max(h.find("<canvas"), 0)
+
+    def body_end(h):
+        i = h.rfind("</body>")
+        return i if i >= 0 else len(h)
+    own_theme = "data-theme" in html                 # decided on the viewer as built, before anything is added
+    if "ac3d-lang" not in html:                      # stored language/theme before first paint
+        i = head_pos(html)
+        html = html[:i] + HEAD_JS + "\n" + html[i:]
+    extra = ""
+    if 'class="ctl"' not in html:
+        extra += CTL_CSS + VIEWER_CTL_CSS
+        if re.search(r"#bar\{position:fixed;left:0;right:0;top:0", html):   # full-width top bar: switch goes to the bottom right
+            extra += ".ctl{top:auto!important;bottom:max(12px,env(safe-area-inset-bottom,0px));left:auto;right:max(12px,env(safe-area-inset-right,0px));transform:none}\n"
+            extra += "#bar{z-index:6}\ndiv#geo{top:74px!important}\n"   # the bar sat behind the canvas; HUD below the bar
+        i = body_start(html)
+        html = html[:i] + "\n" + CTL_HTML + "\n" + html[i:]
+        i = body_end(html)
+        html = html[:i] + "\n" + FOOT_JS + "\n" + html[i:]
+    if not own_theme:
+        extra += VIEWER_THEME_CSS
+    extra += VIEWER_LANG_CSS
+    if 'id="bLang"' in html and "function applyLang" in html:   # viewer with its own DE/EN button: follow the shared switch
+        i = body_end(html)
+        html = html[:i] + '<script>(function(){var b=document.getElementById("bLang");if(b)b.hidden=true;var p=window.ac3dLang;window.ac3dLang=function(l){if(p)p(l);try{lang=l==="de"?"de":"en";applyLang()}catch(e){}};var d=document.documentElement.getAttribute("data-lang");if(d)window.ac3dLang(d)})();</script>\n' + html[i:]
+    i = head_pos(html)
+    html = html[:i] + "<style>" + extra + "</style>\n" + html[i:]
+    has_own_hud = 'id="geo"' in html and "<!-- hud -->" not in html
+    if not has_own_hud:
+        html = re.sub(r"<!-- hud -->.*?<!-- /hud -->\n?", "", html, flags=re.S)
+        if "window.__viewer" not in html:
+            html, n = re.subn(r"(controls = new THREE\.OrbitControls\([^;]*;)", r"\1 window.__viewer = {scene: scene, camera: camera, controls: controls};", html, count=1)
+            if not n:
+                sys.exit("no OrbitControls line for the HUD in " + slug)
+        i = body_end(html)
+        html = html[:i] + "\n" + hud.BLOCK + "\n" + html[i:]
+    return html
 
 
 def next_steps(c):

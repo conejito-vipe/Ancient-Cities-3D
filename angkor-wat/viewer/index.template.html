@@ -42,20 +42,20 @@ button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(-
 <body>
 <canvas id="stage" aria-label="3D-Modell Angkor Wat, Stufe D"></canvas>
 <div id="title" class="panel">
-  <p class="back"><a href="../../">← Übersicht / Overview</a></p>
-  <h1>Angkor Wat · Stufe D</h1>
-  <p class="desc">Stufe D: Übersicht mit Innenräumen (Gang der Galerie, Zelle des Heiligtums). Gang 2,45 m, Reliefs 2 m hoch, Kammer 5 m nach Glaize (1944); Galerietiefe und Eckpavillons nach dem Plan der EFEO (1929); weitere Innenmaße sind Annahmen. Rekonstruktion auf Basis der Projektdaten, keine Vermessung. Annahmen: <a href="https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md">Quellen &amp; Annahmen</a>.</p>
-  <p class="desc">Reconstruction from project data, not a survey.</p>
-  <p>Relieffotos / relief photos (Wikimedia Commons): Allie Caulfield (CC BY 2.0), Anandajoti (CC BY 3.0), Photo Dharma (CC BY 2.0), Peter Pak (CC BY 2.0), Michael Gunther (CC BY-SA 4.0), Markalexander100 (CC BY-SA 3.0); bearbeitet / modified. <a href="https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/angkor-wat/daten/relief_foto/LIZENZEN.md">Lizenzen</a>.</p>
+  <p class="back"><a href="../../"><span lang="de">← Übersicht</span><span lang="en">← Overview</span></a></p>
+  <h1>Angkor Wat · <span lang="de">Stufe D</span><span lang="en">Stage D</span></h1>
+  <p class="desc" lang="de">Stufe D: Übersicht mit Innenräumen (Gang der Galerie, Zelle des Heiligtums). Gang 2,45 m, Reliefs 2 m hoch, Kammer 5 m nach Glaize (1944); Galerietiefe und Eckpavillons nach dem Plan der EFEO (1929); weitere Innenmaße sind Annahmen. Rekonstruktion auf Basis der Projektdaten, keine Vermessung. Annahmen: <a href="https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md">Quellen &amp; Annahmen</a>.</p>
+  <p class="desc" lang="en">Stage D: overview with interiors (gallery walkway, sanctuary cell). Walkway 2.45 m, reliefs 2 m high, chamber 5 m after Glaize (1944); gallery depth and corner pavilions after the EFEO plan (1929); other interior dimensions are assumptions. Reconstruction from project data, not a survey. Assumptions: <a href="https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md">sources &amp; assumptions</a>.</p>
+  <p><span lang="de">Relieffotos</span><span lang="en">Relief photos</span> (Wikimedia Commons): Allie Caulfield (CC BY 2.0), Anandajoti (CC BY 3.0), Photo Dharma (CC BY 2.0), Peter Pak (CC BY 2.0), Michael Gunther (CC BY-SA 4.0), Markalexander100 (CC BY-SA 3.0); <span lang="de">bearbeitet</span><span lang="en">modified</span>. <a href="https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/angkor-wat/daten/relief_foto/LIZENZEN.md"><span lang="de">Lizenzen</span><span lang="en">Licences</span></a>.</p>
 </div>
 <div id="opts" class="panel">
-  <label><input type="checkbox" id="tTrees" checked> Bäume / Trees</label>
-  <label><input type="checkbox" id="tRoofs" checked> Dächer &amp; Decken / Roofs &amp; ceilings</label>
-  <p class="hint">Klick auf ein Relief zeigt sein Motiv / click a relief to see its scene.</p>
+  <label><input type="checkbox" id="tTrees" checked> <span lang="de">Bäume</span><span lang="en">Trees</span></label>
+  <label><input type="checkbox" id="tRoofs" checked> <span lang="de">Dächer &amp; Decken</span><span lang="en">Roofs &amp; ceilings</span></label>
+  <p class="hint"><span lang="de">Klick auf ein Relief zeigt sein Motiv.</span><span lang="en">Click a relief to see its scene.</span></p>
 </div>
 <div id="motiv" class="panel" hidden></div>
 <nav id="views" class="panel" aria-label="Ansichten"></nav>
-<div id="loader"><p id="lmsg">Lade Modell … / Loading model …</p></div>
+<div id="loader"><p id="lmsg"><span lang="de">Lade Modell …</span><span lang="en">Loading model …</span></p></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>

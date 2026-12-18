@@ -99,7 +99,11 @@
     if (!hf) return;
     const c = camera.position, tg = controls.target, f = tg.clone().sub(c);
     const az = (Math.atan2(f.x, -f.z) * 180 / Math.PI + 360) % 360, tilt = Math.asin(Math.max(-1, Math.min(1, f.y / (f.length() || 1)))) * 180 / Math.PI;
-    geoTxt.innerHTML = "<b>Kamera</b>  Ost " + fmt(c.x) + " · Nord " + fmt(-c.z) + " · Höhe " + fmt(c.y) + " m<br><b>Ziel</b>  Ost " + fmt(tg.x) + " · Nord " + fmt(-tg.z) + " · Höhe " + fmt(tg.y) + " m<br><b>Blick</b> " + ["N", "NO", "O", "SO", "S", "SW", "W", "NW"][Math.round(az / 45) % 8] + " " + Math.round(az) + "° · Neigung " + Math.round(tilt) + "°";
+    // labels follow the page language (html data-lang, set by the shared DE/US switch)
+    const W = document.documentElement.getAttribute("data-lang") === "de"
+      ? { cam: "Kamera", tgt: "Ziel", look: "Blick", e: "Ost", n: "Nord", h: "Höhe", tilt: "Neigung", d: ["N", "NO", "O", "SO", "S", "SW", "W", "NW"] }
+      : { cam: "Camera", tgt: "Target", look: "View", e: "East", n: "North", h: "Height", tilt: "Tilt", d: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] };
+    geoTxt.innerHTML = "<b>" + W.cam + "</b>  " + W.e + " " + fmt(c.x) + " · " + W.n + " " + fmt(-c.z) + " · " + W.h + " " + fmt(c.y) + " m<br><b>" + W.tgt + "</b>  " + W.e + " " + fmt(tg.x) + " · " + W.n + " " + fmt(-tg.z) + " · " + W.h + " " + fmt(tg.y) + " m<br><b>" + W.look + "</b> " + W.d[Math.round(az / 45) % 8] + " " + Math.round(az) + "° · " + W.tilt + " " + Math.round(tilt) + "°";
     drawMini(c, az);
   }
 

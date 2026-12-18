@@ -38,24 +38,42 @@ button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(-
 #title .back{margin:0 0 6px;font-size:13px}
 #title .back a{font-weight:600}
 </style>
+<script>(function(){var d=document.documentElement,l,t;try{l=localStorage.getItem('ac3d-lang');t=localStorage.getItem('ac3d-theme')}catch(e){}
+l=l==='de'?'de':'en';d.setAttribute('data-lang',l);d.lang=l;if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})();</script>
+<style>
+.ctl{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:50;display:flex;align-items:center;gap:2px;padding:3px;border-radius:99px;background:var(--ctl-bg,var(--card));border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.ctl button{display:grid;place-items:center;width:34px;height:30px;border:0;border-radius:99px;background:none;color:var(--muted);cursor:pointer;padding:0;opacity:.6}
+.ctl button svg{display:block;border-radius:2px}
+.ctl button[aria-pressed=true]{opacity:1;background:var(--line);color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.ctl button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ctl i{width:1px;height:18px;background:var(--line);margin:0 3px}
+
+.ctl{--ctl-bg:var(--panel);top:max(12px,env(safe-area-inset-top,0px));left:50%;right:auto;transform:translateX(-50%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+@media (max-width:760px){.ctl{top:calc(max(8px,env(safe-area-inset-top,0px)) + 46px);left:auto;right:max(8px,env(safe-area-inset-right,0px));transform:none}}
+
+html[data-lang=de] body [lang=en]:not(.ctl *),html[data-lang=en] body [lang=de]:not(.ctl *){display:none!important}
+html[data-lang=de] body [lang=de],html[data-lang=en] body [lang=en]{display:revert!important}
+</style>
 </head>
 <body>
+<div class="ctl" role="group" aria-label="Language and theme / Sprache und Darstellung"><button type="button" data-l="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 15 10" width="20" height="14" aria-hidden="true"><rect width="15" height="3.4" fill="#111"/><rect y="3.3" width="15" height="3.4" fill="#d00"/><rect y="6.6" width="15" height="3.4" fill="#fc0"/></svg></button><button type="button" data-l="en" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 19 10" width="20" height="14" aria-hidden="true"><rect width="19" height="10" fill="#fff"/><rect y="0.00" width="19" height="0.77" fill="#b22234"/><rect y="1.54" width="19" height="0.77" fill="#b22234"/><rect y="3.08" width="19" height="0.77" fill="#b22234"/><rect y="4.62" width="19" height="0.77" fill="#b22234"/><rect y="6.16" width="19" height="0.77" fill="#b22234"/><rect y="7.70" width="19" height="0.77" fill="#b22234"/><rect y="9.24" width="19" height="0.77" fill="#b22234"/><rect width="8" height="5.4" fill="#3c3b6e"/><circle cx="1.2" cy="1.0" r=".3" fill="#fff"/><circle cx="3.1" cy="1.0" r=".3" fill="#fff"/><circle cx="5.0" cy="1.0" r=".3" fill="#fff"/><circle cx="6.9" cy="1.0" r=".3" fill="#fff"/><circle cx="1.2" cy="2.5" r=".3" fill="#fff"/><circle cx="3.1" cy="2.5" r=".3" fill="#fff"/><circle cx="5.0" cy="2.5" r=".3" fill="#fff"/><circle cx="6.9" cy="2.5" r=".3" fill="#fff"/><circle cx="1.2" cy="4.0" r=".3" fill="#fff"/><circle cx="3.1" cy="4.0" r=".3" fill="#fff"/><circle cx="5.0" cy="4.0" r=".3" fill="#fff"/><circle cx="6.9" cy="4.0" r=".3" fill="#fff"/></svg></button><i></i><button type="button" data-t="light" title="Hell / Light" aria-label="Hell / Light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg></button><button type="button" data-t="dark" title="Dunkel / Dark" aria-label="Dunkel / Dark"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z" fill="currentColor"/></svg></button></div>
+
 <canvas id="stage" aria-label="3D-Modell Angkor Wat, Stufe D"></canvas>
 <div id="title" class="panel">
-  <p class="back"><a href="../../">← Übersicht / Overview</a></p>
-  <h1>Angkor Wat · Stufe D</h1>
-  <p class="desc">Stufe D: Übersicht mit Innenräumen (Gang der Galerie, Zelle des Heiligtums). Gang 2,45 m, Reliefs 2 m hoch, Kammer 5 m nach Glaize (1944); Galerietiefe und Eckpavillons nach dem Plan der EFEO (1929); weitere Innenmaße sind Annahmen. Rekonstruktion auf Basis der Projektdaten, keine Vermessung. Annahmen: <a href="https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md">Quellen &amp; Annahmen</a>.</p>
-  <p class="desc">Reconstruction from project data, not a survey.</p>
-  <p>Relieffotos / relief photos (Wikimedia Commons): Allie Caulfield (CC BY 2.0), Anandajoti (CC BY 3.0), Photo Dharma (CC BY 2.0), Peter Pak (CC BY 2.0), Michael Gunther (CC BY-SA 4.0), Markalexander100 (CC BY-SA 3.0); bearbeitet / modified. <a href="https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/angkor-wat/daten/relief_foto/LIZENZEN.md">Lizenzen</a>.</p>
+  <p class="back"><a href="../../"><span lang="de">← Übersicht</span><span lang="en">← Overview</span></a></p>
+  <h1>Angkor Wat · <span lang="de">Stufe D</span><span lang="en">Stage D</span></h1>
+  <p class="desc" lang="de">Stufe D: Übersicht mit Innenräumen (Gang der Galerie, Zelle des Heiligtums). Gang 2,45 m, Reliefs 2 m hoch, Kammer 5 m nach Glaize (1944); Galerietiefe und Eckpavillons nach dem Plan der EFEO (1929); weitere Innenmaße sind Annahmen. Rekonstruktion auf Basis der Projektdaten, keine Vermessung. Annahmen: <a href="https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md">Quellen &amp; Annahmen</a>.</p>
+  <p class="desc" lang="en">Stage D: overview with interiors (gallery walkway, sanctuary cell). Walkway 2.45 m, reliefs 2 m high, chamber 5 m after Glaize (1944); gallery depth and corner pavilions after the EFEO plan (1929); other interior dimensions are assumptions. Reconstruction from project data, not a survey. Assumptions: <a href="https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md">sources &amp; assumptions</a>.</p>
+  <p><span lang="de">Relieffotos</span><span lang="en">Relief photos</span> (Wikimedia Commons): Allie Caulfield (CC BY 2.0), Anandajoti (CC BY 3.0), Photo Dharma (CC BY 2.0), Peter Pak (CC BY 2.0), Michael Gunther (CC BY-SA 4.0), Markalexander100 (CC BY-SA 3.0); <span lang="de">bearbeitet</span><span lang="en">modified</span>. <a href="https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/angkor-wat/daten/relief_foto/LIZENZEN.md"><span lang="de">Lizenzen</span><span lang="en">Licences</span></a>.</p>
 </div>
 <div id="opts" class="panel">
-  <label><input type="checkbox" id="tTrees" checked> Bäume / Trees</label>
-  <label><input type="checkbox" id="tRoofs" checked> Dächer &amp; Decken / Roofs &amp; ceilings</label>
-  <p class="hint">Klick auf ein Relief zeigt sein Motiv / click a relief to see its scene.</p>
+  <label><input type="checkbox" id="tTrees" checked> <span lang="de">Bäume</span><span lang="en">Trees</span></label>
+  <label><input type="checkbox" id="tRoofs" checked> <span lang="de">Dächer &amp; Decken</span><span lang="en">Roofs &amp; ceilings</span></label>
+  <p class="hint"><span lang="de">Klick auf ein Relief zeigt sein Motiv.</span><span lang="en">Click a relief to see its scene.</span></p>
 </div>
 <div id="motiv" class="panel" hidden></div>
 <nav id="views" class="panel" aria-label="Ansichten"></nav>
-<div id="loader"><p id="lmsg">Lade Modell … / Loading model …</p></div>
+<div id="loader"><p id="lmsg"><span lang="de">Lade Modell …</span><span lang="en">Loading model …</span></p></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
@@ -208,10 +226,19 @@ load().catch(err => { document.getElementById("lmsg").textContent = "Fehler beim
   renderer.render(scene, camera);
 })(performance.now());
 </script>
+
+<script>(function(){var d=document.documentElement,c=document.querySelector('.ctl');if(!c)return;
+function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function mark(){c.querySelectorAll('[data-l]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.l===d.getAttribute('data-lang')))});c.querySelectorAll('[data-t]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===d.getAttribute('data-theme')))})}
+c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+if(b.dataset.l){d.setAttribute('data-lang',b.dataset.l);d.lang=b.dataset.l;st('ac3d-lang',b.dataset.l);if(window.ac3dLang)window.ac3dLang(b.dataset.l)}
+if(b.dataset.t){d.setAttribute('data-theme',b.dataset.t);st('ac3d-theme',b.dataset.t);if(window.ac3dTheme)window.ac3dTheme(b.dataset.t)}mark()});
+mark();if(window.ac3dLang)window.ac3dLang(d.getAttribute('data-lang'))})();</script>
+
 <!-- hud -->
 <style>
 canvas#mini{position:fixed!important;left:auto!important;right:14px!important;top:auto!important;bottom:60px!important;width:170px!important;height:170px!important;border-radius:8px;border:1px solid rgba(255,255,255,.35);box-shadow:0 2px 10px rgba(0,0,0,.5);z-index:6;background:#142024}
-div#geo{position:fixed!important;left:50%!important;right:auto!important;top:12px!important;transform:translateX(-50%);color:#e9e2d3;font:500 12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;text-shadow:0 1px 3px #000;z-index:6;background:rgba(15,25,28,.6);padding:6px 12px;border-radius:8px;pointer-events:none;white-space:nowrap;text-align:center}
+div#geo{position:fixed!important;left:50%!important;right:auto!important;top:58px!important;transform:translateX(-50%);color:#e9e2d3;font:500 12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;text-shadow:0 1px 3px #000;z-index:6;background:rgba(15,25,28,.6);padding:6px 12px;border-radius:8px;pointer-events:none;white-space:nowrap;text-align:center}
 div#geo b{font-weight:600;color:#8fd3e0}
 @media (max-width:700px){canvas#mini{display:none!important}div#geo{top:auto!important;bottom:8px!important;left:8px!important;right:8px!important;transform:none;white-space:normal;font-size:10.5px;padding:4px 7px}}
 </style>
@@ -319,7 +346,11 @@ div#geo b{font-weight:600;color:#8fd3e0}
     if (!hf) return;
     const c = camera.position, tg = controls.target, f = tg.clone().sub(c);
     const az = (Math.atan2(f.x, -f.z) * 180 / Math.PI + 360) % 360, tilt = Math.asin(Math.max(-1, Math.min(1, f.y / (f.length() || 1)))) * 180 / Math.PI;
-    geoTxt.innerHTML = "<b>Kamera</b>  Ost " + fmt(c.x) + " · Nord " + fmt(-c.z) + " · Höhe " + fmt(c.y) + " m<br><b>Ziel</b>  Ost " + fmt(tg.x) + " · Nord " + fmt(-tg.z) + " · Höhe " + fmt(tg.y) + " m<br><b>Blick</b> " + ["N", "NO", "O", "SO", "S", "SW", "W", "NW"][Math.round(az / 45) % 8] + " " + Math.round(az) + "° · Neigung " + Math.round(tilt) + "°";
+    // labels follow the page language (html data-lang, set by the shared DE/US switch)
+    const W = document.documentElement.getAttribute("data-lang") === "de"
+      ? { cam: "Kamera", tgt: "Ziel", look: "Blick", e: "Ost", n: "Nord", h: "Höhe", tilt: "Neigung", d: ["N", "NO", "O", "SO", "S", "SW", "W", "NW"] }
+      : { cam: "Camera", tgt: "Target", look: "View", e: "East", n: "North", h: "Height", tilt: "Tilt", d: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] };
+    geoTxt.innerHTML = "<b>" + W.cam + "</b>  " + W.e + " " + fmt(c.x) + " · " + W.n + " " + fmt(-c.z) + " · " + W.h + " " + fmt(c.y) + " m<br><b>" + W.tgt + "</b>  " + W.e + " " + fmt(tg.x) + " · " + W.n + " " + fmt(-tg.z) + " · " + W.h + " " + fmt(tg.y) + " m<br><b>" + W.look + "</b> " + W.d[Math.round(az / 45) % 8] + " " + Math.round(az) + "° · " + W.tilt + " " + Math.round(tilt) + "°";
     drawMini(c, az);
   }
 
