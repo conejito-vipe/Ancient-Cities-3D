@@ -338,7 +338,9 @@ def city_banner(c):
 
 
 def copy_city_viewers(cities):
-    """Each city's viewer/ (built index.html and model payload, no template) is published under docs/<slug>/viewer/."""
+    """Each city's viewer/ (built index.html and model payload, no template) is published under docs/<slug>/viewer/.
+    Cities listed in site/viewers.json get their page built from the Ephesos template instead, so all viewers match."""
+    ported = json.load(open(os.path.join(ROOT, "site", "viewers.json"), encoding="utf-8"))
     for c in cities:
         src = os.path.join(ROOT, c["slug"], "viewer")
         if not has_viewer(c):
@@ -352,7 +354,7 @@ def copy_city_viewers(cities):
             path = os.path.join(src, name)
             (shutil.copytree if os.path.isdir(path) else shutil.copyfile)(path, os.path.join(dst, name))
         out = os.path.join(dst, "index.html")
-        html = open(out, encoding="utf-8").read()
+        html = ported_viewer(c, ported[c["slug"]]) if c["slug"] in ported else open(out, encoding="utf-8").read()
         open(out, "w", encoding="utf-8").write(integrate_viewer(html, c["slug"]))
 
 
@@ -395,8 +397,15 @@ def integrate_viewer(html, slug):
         i = head_pos(html)
         html = html[:i] + HEAD_JS + "\n" + html[i:]
     extra = ""
+    m = re.search(r'(<div class="trow">)(<a [^>]*>.*?</a>)?(<div><h1>)', html)
+    if m:                                            # same round back button as Ephesos, to the world map
+        html = html[:m.start()] + m.group(1) + '<a id="bBack" href="../../" title="All cities / Alle Städte" aria-label="All cities / Alle Städte">←</a>' + m.group(3) + html[m.end():]
+        extra += BACK_CSS
+    html = html.replace(SCALE_JS[0], SCALE_JS[1])
+    for q in ('\\"', "'"):                         # source links in viewer notes: the page sits one level deeper than Ephesos
+        html = html.replace(f"href={q}../#sources{q}", f"href={q}../../#sources{q}")
     if 'class="ctl"' not in html:
-        extra += CTL_CSS + VIEWER_CTL_CSS
+        extra += CTL_CSS
         if re.search(r"#bar\{position:fixed;left:0;right:0;top:0", html):   # full-width top bar: switch goes to the bottom right
             extra += ".ctl{top:auto!important;bottom:max(12px,env(safe-area-inset-bottom,0px));left:auto;right:max(12px,env(safe-area-inset-right,0px));transform:none}\n"
             extra += "#bar{z-index:6}\ndiv#geo{top:74px!important}\n"   # the bar sat behind the canvas; HUD below the bar
@@ -404,6 +413,7 @@ def integrate_viewer(html, slug):
         html = html[:i] + "\n" + CTL_HTML + "\n" + html[i:]
         i = body_end(html)
         html = html[:i] + "\n" + FOOT_JS + "\n" + html[i:]
+    extra += VIEWER_CTL_CSS
     if not own_theme:
         extra += VIEWER_THEME_CSS
     extra += VIEWER_LANG_CSS
@@ -458,10 +468,135 @@ def city_page(c):
     return page(f'{c["name"][0]} | Ancient Cities 3D', c["summary"][0], body, 1)
 
 
+BACK_CSS = "#bBack{flex:none!important;display:grid!important;place-items:center;width:28px!important;height:28px!important;padding:0!important;margin:0!important;border-radius:50%!important;border:1.5px solid var(--muted)!important;color:var(--muted)!important;text-decoration:none!important;font:600 15px/1 Inter,sans-serif!important;opacity:1!important;white-space:nowrap}\n#bBack:hover{color:var(--accent)!important;border-color:var(--accent)!important}\n@media (max-width:760px){#bBack{width:24px!important;height:24px!important;font-size:13px!important}}\n"
 VIEWER_CTL_CSS = """
 .ctl{--ctl-bg:var(--panel);top:max(12px,env(safe-area-inset-top,0px));left:50%;right:auto;transform:translateX(-50%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-@media (max-width:760px){.ctl{top:calc(max(8px,env(safe-area-inset-top,0px)) + 46px);left:auto;right:max(8px,env(safe-area-inset-right,0px));transform:none}}
+@media (max-width:760px){
+ .ctl{top:max(8px,env(safe-area-inset-top,0px))!important;left:auto!important;right:max(8px,env(safe-area-inset-right,0px))!important;transform:none!important;padding:2px}
+ .ctl button{width:28px;height:28px}
+ #ui{grid-template-rows:auto auto auto 1fr auto!important}
+ #title{grid-row:1!important;max-width:calc(100% - 146px)!important;z-index:3}
+ #title h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #title .trow>div{min-width:0}
+ #side{grid-row:2!important;justify-self:start!important;max-width:100%!important;align-items:flex-start}
+ #side>.panel:first-child{padding:4px!important}
+ #side details>div{left:0;right:auto!important}
+ #views{grid-row:5!important}
+ #geo,body.walk #geo{top:116px!important}
+}
 """
+
+
+SCALE_JS = (' + " · Abstand zum Ziel " + ',
+            ' + (document.documentElement.getAttribute("data-lang") === "de" ? " · Abstand zum Ziel " : " · distance to target ") + ')
+
+
+def ported_views(slug, cfg):
+    """Views of a city as {key: {p, t, de, en}} in glTF coordinates, read from the city's own viewer data."""
+    src = os.path.join(ROOT, slug, "viewer")
+    if cfg["views"] == "views.json":                       # local x=East, y=North, z=up -> glTF (x, z, -y)
+        raw = json.load(open(os.path.join(src, "views.json"), encoding="utf-8"))
+        g = lambda v: [v[0], v[2], -v[1]]
+        return {k: {"p": g(v["p"]), "t": g(v["t"]), "de": v["de"], "en": v["en"]} for k, v in raw.items()}
+    html = open(os.path.join(src, "index.html"), encoding="utf-8").read()
+    if cfg["views"] == "angkor":
+        raw = json.loads(re.search(r"const VIEWS = (\{.*?\});", html).group(1))
+        lab = cfg["labels"]
+        return {k: {"p": v["p"], "t": v["t"], "de": lab[k][0], "en": lab[k][1]} for k, v in raw.items()}
+    if cfg["views"] == "machu":
+        raw = json.loads(re.search(r"var VIEWS = (\[.*?\]);", html).group(1))
+        return {v["key"]: {"p": v["pos"], "t": v["tgt"], "de": v["de"], "en": v["en"]} for v in raw}
+    sys.exit("unknown view source for " + slug)
+
+
+def ported_viewer(c, cfg):
+    """A city viewer built from the Ephesos template: same layout, controls, HUD, walk mode on every device."""
+    slug, tpl = c["slug"], open(os.path.join(ROOT, "ephesos", "viewer", "index.template.html"), encoding="utf-8").read()
+    key = lambda k: re.sub(r"\W", "", k)                  # keys become URL hashes: no spaces
+    views = {key(k): v for k, v in ported_views(slug, cfg).items()}
+    cfg = dict(cfg, groups=[[a, b, [key(k) for k in ks]] for a, b, ks in cfg["groups"]], start=key(cfg["start"]), walk=key(cfg["walk"]))
+    out = tpl
+
+    def rep(a, b, n=1):
+        nonlocal out
+        assert out.count(a) == n, (slug, a[:70], out.count(a))
+        out = out.replace(a, b)
+    name_en, name_de = c["name"]
+    h1 = E(name_de) if name_en == name_de else f'<span lang="en">{E(name_en)}</span><span lang="de">{E(name_de)}</span>'
+    rep("<title>Ephesos 3D</title>", f"<title>{E(name_en)} 3D</title>")
+    out = re.sub(r'<meta name="claude:search"[^>]*>\n', "", out)
+    rep("<h1>Ephesos</h1>", f"<h1>{h1}</h1>")
+    rep("<h2>Ephesos</h2>", f"<h2>{h1}</h2>")
+    rep('aria-label="3D-Modell der Stadt Ephesos"', f'aria-label="3D-Modell: {E(name_de)}"')
+    vj = {k: {"p": v["p"], "t": v["t"]} for k, v in views.items()}
+    rep("const VIEWS = __VIEWS__;", "const VIEWS = " + json.dumps(vj, ensure_ascii=False) + ";")
+    groups = [[g_de, [[k, views[k]["de"]] for k in keys]] for g_de, _, keys in cfg["groups"]]
+    en_list = {g_de: g_en for g_de, g_en, _ in cfg["groups"]}
+    en_list.update({k: v["en"] for k, v in views.items()})
+    out = re.sub(r"const LIST = \[.*?\n\];", lambda m: "const LIST = " + json.dumps(groups, ensure_ascii=False) + ";", out, count=1, flags=re.S)
+    out = re.sub(r"const HIDE = \{.*?\};", "const HIDE = {};", out, count=1)
+    out = re.sub(r"const EN_LIST = \{.*?\};", lambda m: "const EN_LIST = " + json.dumps(en_list, ensure_ascii=False) + ";", out, count=1, flags=re.S)
+    per, info = c["period"], cfg["info"]
+    for li, lang in ((1, "de"), (0, "en")):
+        start = out.index(f"  {lang}: {{ sub: ")
+        end = out.index("walkStart:", start)
+        sub = per[li]
+        block = (f'  {lang}: {{ sub: {json.dumps(sub, ensure_ascii=False)}, infoAria: {json.dumps("Hinweise zum Modell" if lang == "de" else "Notes on the model")}, '
+                 f'canvasAria: {json.dumps(("3D-Modell: " if lang == "de" else "3D model: ") + c["name"][li], ensure_ascii=False)}, viewsAria: {json.dumps("Ansichten" if lang == "de" else "Views")}, '
+                 f'jumpAria: {json.dumps("Springen" if lang == "de" else "Jump")}, jump: {json.dumps("Sprung" if lang == "de" else "Jump")},\n'
+                 + "".join(f"    info{i + 1}: {json.dumps(t_, ensure_ascii=False)},\n" for i, t_ in enumerate(info[lang])) + "    ")
+        out = out[:start] + block + out[end:]
+        for key, labels in cfg.get("toggles", {}).items():
+            out = re.sub(rf'(  {lang}: \{{ sub: .*?){key}: "[^"]*"', lambda m: m.group(1) + f'{key}: {json.dumps(labels[0 if lang == "de" else 1], ensure_ascii=False)}', out, count=1, flags=re.S)
+    first = next(iter(views))
+    rep('goTo(VIEWS[start] ? start : "Stadtkern", true);', f'goTo(VIEWS[start] ? start : {json.dumps(cfg.get("start", first))}, true);')
+    rep("VIEWS.Celsus", f'VIEWS[{json.dumps(cfg["walk"])}]', 2)
+    # model specifics: own UV textures and colours (no triplanar ambientCG textures), lights from the file off,
+    # payload with or without gzip, terrain and categories by the city's mesh names
+    rep("const COLORS = [[/marble/i, 0xe9e2d3], [/stone/i, 0xd8d2c5], [/blue/i, 0x8d969e]];", "const COLORS = [];")
+    rep("function kindOf(n) {", "function kindOf(n) { return null;")
+    rep("if (/Gelaende/i.test(n)) m.color.setHex(0xcfd0b4); ", "")
+    rep("const catOf = n => /^Baum/.test(n) ? \"baum\" : /^Haus[_\\d]/.test(n) ? \"haus\" : /Dach/.test(n) ? \"dach\"",
+        "const catOf = n => /^(Baum|Busch|Palme)/.test(n) ? \"baum\" : /^Haus[_\\d]/.test(n) ? \"haus\" : /Dach|^Decke/.test(n) ? \"dach\"")
+    rep("if (arr.length < 6) {", "if (arr.length < 6 || /^Relief_/.test(arr[0].name)) {")
+    rep('buf = await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();',
+        'buf = u8[0] === 0x1f ? await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer() : u8.buffer;')
+    rep("scene.add(gltf.scene); prepare(gltf.scene);",
+        "gltf.scene.traverse(o => { if (o.isLight) o.visible = false; }); scene.add(gltf.scene); prepare(gltf.scene);"
+        ' [["tTrees", "baum"], ["tHouses", "haus"], ["tRoof", "dach"], ["tMauer", "mauer"]].forEach(([id, k]) => { if (!cat[k].length) $(id).closest("label").hidden = true; }); $("tTex").closest("label").hidden = true;')
+    rep("/Gelaende|Terrain/i.test(o.name", f'/{cfg["terrain"]}/i.test(o.name')
+    rep("Ein Klick auf eine Ansicht links setzt dich dorthin.", "Ein Klick auf einen Ort setzt dich dorthin.")
+    rep("Clicking a view on the left places you there.", "Clicking a place puts you there.")
+    rep(SCALE_JS[0], SCALE_JS[1])
+    if not info["de"][1]:                                   # empty note line is not shown
+        rep('<p class="note" data-i18n="info2"></p>', "")
+    if cfg.get("relief"):                                  # Angkor: clicking a relief names its scene (labels from the city's viewer)
+        atpl = open(os.path.join(ROOT, slug, "viewer", "index.template.html"), encoding="utf-8").read()
+        labels = re.search(r"(const MOTIV_LABEL = \{.*?\n\};\nconst WAND = \{.*?\};)", atpl, re.S).group(1)
+        out = out.replace("</style>", "#motiv{position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom,0px));max-width:min(calc(100vw - 32px),440px);padding:8px 12px;font-size:13px}\n@media (max-width:760px){#motiv{bottom:max(64px,calc(env(safe-area-inset-bottom,0px) + 56px))}}\n</style>", 1)
+        out = out.rstrip() + """
+<div id="motiv" class="panel" role="status" hidden></div>
+<script>
+""" + labels + """
+(function () {
+  const pick = s => { const p = String(s).split(" / "); return LANG === "de" ? p[0] : (p[1] || p[0]); };
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), box = $("motiv"); let downAt = null, reliefs = null;
+  canvas.addEventListener("pointerdown", e => { downAt = [e.clientX, e.clientY]; });
+  canvas.addEventListener("pointerup", e => {
+    if (walk.on || !downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) { downAt = null; return; }
+    downAt = null;
+    if (!reliefs || !reliefs.length) { reliefs = []; scene.traverse(o => { if (o.isMesh && o.name.startsWith("Relief_")) reliefs.push(o); }); }
+    const r = canvas.getBoundingClientRect(); ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ptr, camera); const hit = ray.intersectObjects(reliefs, false)[0];
+    if (!hit) { box.hidden = true; return; }
+    const parts = hit.object.name.split("_"), motiv = parts.slice(3, -1).join("_");   // Relief_<wall>_<wing>_<scene>_<no>
+    box.textContent = pick(WAND[parts[1]] || "") + " · " + pick(MOTIV_LABEL[motiv] || motiv) + (LANG === "de" ? " · Platte " : " · panel ") + parts[parts.length - 1];
+    box.hidden = false;
+  });
+})();
+</script>
+"""
+    return '<meta charset="utf-8">\n' + out
 
 
 def viewer():
@@ -478,6 +613,7 @@ def viewer():
     rep("#bInfo[aria-expanded=", "#bBack{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);color:var(--muted);text-decoration:none;font:600 15px/1 Inter,sans-serif}\n#bBack:hover{color:var(--accent);border-color:var(--accent)}\n#bInfo[aria-expanded=")
     rep('<meta name="viewport"', HEAD_JS + '\n<meta name="viewport"')
     rep("</style>\n\n<canvas", CTL_CSS + VIEWER_CTL_CSS + "</style>\n\n" + CTL_HTML + "\n<canvas")
+    rep(SCALE_JS[0], SCALE_JS[1])
     out = out.rstrip() + "\n" + FOOT_JS + "\n"
     dst = os.path.join(DOCS, "ephesos")
     os.makedirs(dst, exist_ok=True)

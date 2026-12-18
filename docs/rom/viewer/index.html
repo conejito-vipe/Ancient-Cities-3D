@@ -1,5 +1,8 @@
 <meta charset="utf-8">
-<style>
+<style>#bBack{flex:none!important;display:grid!important;place-items:center;width:28px!important;height:28px!important;padding:0!important;margin:0!important;border-radius:50%!important;border:1.5px solid var(--muted)!important;color:var(--muted)!important;text-decoration:none!important;font:600 15px/1 Inter,sans-serif!important;opacity:1!important;white-space:nowrap}
+#bBack:hover{color:var(--accent)!important;border-color:var(--accent)!important}
+@media (max-width:760px){#bBack{width:24px!important;height:24px!important;font-size:13px!important}}
+
 .ctl{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:50;display:flex;align-items:center;gap:2px;padding:3px;border-radius:99px;background:var(--ctl-bg,var(--card));border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .ctl button{display:grid;place-items:center;width:34px;height:30px;border:0;border-radius:99px;background:none;color:var(--muted);cursor:pointer;padding:0;opacity:.6}
 .ctl button svg{display:block;border-radius:2px}
@@ -8,7 +11,19 @@
 .ctl i{width:1px;height:18px;background:var(--line);margin:0 3px}
 
 .ctl{--ctl-bg:var(--panel);top:max(12px,env(safe-area-inset-top,0px));left:50%;right:auto;transform:translateX(-50%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-@media (max-width:760px){.ctl{top:calc(max(8px,env(safe-area-inset-top,0px)) + 46px);left:auto;right:max(8px,env(safe-area-inset-right,0px));transform:none}}
+@media (max-width:760px){
+ .ctl{top:max(8px,env(safe-area-inset-top,0px))!important;left:auto!important;right:max(8px,env(safe-area-inset-right,0px))!important;transform:none!important;padding:2px}
+ .ctl button{width:28px;height:28px}
+ #ui{grid-template-rows:auto auto auto 1fr auto!important}
+ #title{grid-row:1!important;max-width:calc(100% - 146px)!important;z-index:3}
+ #title h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #title .trow>div{min-width:0}
+ #side{grid-row:2!important;justify-self:start!important;max-width:100%!important;align-items:flex-start}
+ #side>.panel:first-child{padding:4px!important}
+ #side details>div{left:0;right:auto!important}
+ #views{grid-row:5!important}
+ #geo,body.walk #geo{top:116px!important}
+}
 
 html[data-lang=de] body [lang=en]:not(.ctl *),html[data-lang=en] body [lang=de]:not(.ctl *){display:none!important}
 html[data-lang=de] body [lang=de],html[data-lang=en] body [lang=en]{display:revert!important}
@@ -117,7 +132,7 @@ body.walk #geo{bottom:46px}
 <div class="ctl" role="group" aria-label="Language and theme / Sprache und Darstellung"><button type="button" data-l="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 15 10" width="20" height="14" aria-hidden="true"><rect width="15" height="3.4" fill="#111"/><rect y="3.3" width="15" height="3.4" fill="#d00"/><rect y="6.6" width="15" height="3.4" fill="#fc0"/></svg></button><button type="button" data-l="en" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 19 10" width="20" height="14" aria-hidden="true"><rect width="19" height="10" fill="#fff"/><rect y="0.00" width="19" height="0.77" fill="#b22234"/><rect y="1.54" width="19" height="0.77" fill="#b22234"/><rect y="3.08" width="19" height="0.77" fill="#b22234"/><rect y="4.62" width="19" height="0.77" fill="#b22234"/><rect y="6.16" width="19" height="0.77" fill="#b22234"/><rect y="7.70" width="19" height="0.77" fill="#b22234"/><rect y="9.24" width="19" height="0.77" fill="#b22234"/><rect width="8" height="5.4" fill="#3c3b6e"/><circle cx="1.2" cy="1.0" r=".3" fill="#fff"/><circle cx="3.1" cy="1.0" r=".3" fill="#fff"/><circle cx="5.0" cy="1.0" r=".3" fill="#fff"/><circle cx="6.9" cy="1.0" r=".3" fill="#fff"/><circle cx="1.2" cy="2.5" r=".3" fill="#fff"/><circle cx="3.1" cy="2.5" r=".3" fill="#fff"/><circle cx="5.0" cy="2.5" r=".3" fill="#fff"/><circle cx="6.9" cy="2.5" r=".3" fill="#fff"/><circle cx="1.2" cy="4.0" r=".3" fill="#fff"/><circle cx="3.1" cy="4.0" r=".3" fill="#fff"/><circle cx="5.0" cy="4.0" r=".3" fill="#fff"/><circle cx="6.9" cy="4.0" r=".3" fill="#fff"/></svg></button><i></i><button type="button" data-t="light" title="Hell / Light" aria-label="Hell / Light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg></button><button type="button" data-t="dark" title="Dunkel / Dark" aria-label="Dunkel / Dark"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z" fill="currentColor"/></svg></button></div>
 <canvas id="stage" tabindex="0" data-i18n-aria="canvasAria" aria-label="3D-Modell der Stadt Rom"></canvas>
 <div id="ui">
-  <div id="title" class="panel"><div class="trow"><a href="../" aria-label="Zurück zur Übersicht" title="Zurück zur Übersicht" style="font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap;margin-right:10px">← Übersicht</a><div><h1>Rom</h1><p data-i18n="sub"></p></div><button id="bInfo" type="button" data-i18n-aria="infoAria" aria-label="Hinweise zum Modell" aria-expanded="false">i</button></div><div id="infoBox" hidden><p class="note" data-i18n="info1"></p><p class="note" data-i18n="info2"></p><p class="note" data-i18n="info3"></p></div></div>
+  <div id="title" class="panel"><div class="trow"><a id="bBack" href="../../" title="All cities / Alle Städte" aria-label="All cities / Alle Städte">←</a><div><h1>Rom</h1><p data-i18n="sub"></p></div><button id="bInfo" type="button" data-i18n-aria="infoAria" aria-label="Hinweise zum Modell" aria-expanded="false">i</button></div><div id="infoBox" hidden><p class="note" data-i18n="info1"></p><p class="note" data-i18n="info2"></p><p class="note" data-i18n="info3"></p></div></div>
   <nav id="views" class="panel" data-i18n-aria="viewsAria" aria-label="Ansichten"></nav>
   <div id="side">
     <div class="panel" style="padding:10px">
@@ -161,7 +176,7 @@ const TX = {
   de: { sub: "Römische Kaiserzeit, ca. 100–150 n. Chr.", infoAria: "Hinweise zum Modell", canvasAria: "3D-Modell der Stadt Rom", viewsAria: "Ansichten", jumpAria: "Springen", jump: "Sprung",
     info1: "<b>Rekonstruktion nach Maßangaben aus der Projektdatei</b>, kein Bauplan. Acht Wahrzeichen sind als Volumen mit Details modelliert; Innenräume gibt es für Pantheon, Kolosseum-Arena, Basilica Ulpia, Aula Regia und die Thermen-Innenhalle. Wohnhäuser fehlen.",
     info2: "Das Gelände beruht auf einem Stützpunkt-Modell (Copernicus GLO-30 ist ein Oberflächenmodell mit Gebäuden und dient nur als Vergleich). Innenräume, Dächer von Basilica Ulpia und Aula Regia sowie unbelegte Maße sind Richtwerte und im Objektnamen mit _RW markiert; die Dächer lassen sich abschalten. Texturen von ambientCG (CC0), Farben nach Fotoproben angepasst.",
-    info3: "Quellen: Recherche-Paket v5 im Projekt (Maße mit Quellen, Unsicherheiten markiert). Details: <a href='../#sources'>Quellenübersicht</a>.",
+    info3: "Quellen: Recherche-Paket v5 im Projekt (Maße mit Quellen, Unsicherheiten markiert). Details: <a href='../../#sources'>Quellenübersicht</a>.",
     walkStart: "Rundgang starten", walkEnd: "Rundgang beenden", pers3: "Ansicht: 3. Person", pers1: "Ansicht: 1. Person",
     walkNote: "WASD / Pfeile: gehen · Shift: rennen · Leertaste: springen · Ziehen: umsehen · Mausrad: Abstand · V: Perspektive. Ein Klick auf eine Ansicht links setzt dich dorthin.",
     display: "Anzeige", tTrees: "Bäume", tHouses: "Wohnhäuser (schematisch)", tRoof: "Dächer", tMauer: "Stadtmauer (angenommen)", tTex: "Texturen",
@@ -171,7 +186,7 @@ const TX = {
   en: { sub: "Roman Imperial period, c. AD 100–150", infoAria: "Notes on the model", canvasAria: "3D model of the city of Rome", viewsAria: "Views", jumpAria: "Jump", jump: "Jump",
     info1: "<b>Reconstruction from measurements in the project file</b>, not a building plan. Eight landmarks are modelled as volumes with details; interiors exist for the Pantheon, the Colosseum arena, the Basilica Ulpia, the Aula Regia and the baths' interior hall. Houses are missing.",
     info2: "The terrain rests on a control-point model (Copernicus GLO-30 is a surface model with buildings and serves only as a comparison). Interiors, the roofs of the Basilica Ulpia and the Aula Regia and unsourced dimensions are estimates, marked _RW in the object names; the roofs can be switched off. Textures from ambientCG (CC0), colours adjusted from photo samples.",
-    info3: "Sources: research package v5 in the project (dimensions with sources, uncertainties marked). Details: <a href='../#sources'>source overview</a>.",
+    info3: "Sources: research package v5 in the project (dimensions with sources, uncertainties marked). Details: <a href='../../#sources'>source overview</a>.",
     walkStart: "Start walk-through", walkEnd: "End walk-through", pers3: "View: 3rd person", pers1: "View: 1st person",
     walkNote: "WASD / arrows: walk · Shift: run · Space: jump · Drag: look around · Mouse wheel: distance · V: perspective. Clicking a view on the left places you there.",
     display: "Display", tTrees: "Trees", tHouses: "Houses (schematic)", tRoof: "Roofs", tMauer: "City wall (assumed)", tTex: "Textures",
@@ -553,7 +568,7 @@ function updateScale() {
   const d = camera.position.distanceTo(controls.target), mpp = 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) / innerHeight;
   let L = NICE[0]; for (const n of NICE) if (n / mpp <= 170) L = n;
   scBar.style.width = Math.max(20, L / mpp) + "px";
-  scTxt.textContent = (L >= 1000 ? L / 1000 + " km" : L + " m") + " · Abstand zum Ziel " + (d < 10 ? d.toFixed(1) : Math.round(d)) + " m";
+  scTxt.textContent = (L >= 1000 ? L / 1000 + " km" : L + " m") + (document.documentElement.getAttribute("data-lang") === "de" ? " · Abstand zum Ziel " : " · distance to target ") + (d < 10 ? d.toFixed(1) : Math.round(d)) + " m";
 }
 const geoTxt = $("geoTxt"), mini = $("mini"), mctx = mini.getContext("2d"); let miniBase = null;
 const fmt = v => (v >= 0 ? " " : "") + v.toFixed(1);
