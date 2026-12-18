@@ -92,3 +92,7 @@ Quellen: Koldewey, *The Excavations at Babylon* (1914), Kap. V (https://gutenber
 - Mauerhöhe der Löwenstraße 9 m: Annahme (Koldewey nennt keine).
 - Etemenanki: Esagila-Tafel – sieben Stufen, Höhe und Basis je ca. 91 m. George: Hochtempel 30 neubabylonische Ellen (ca. 15 m); die Tafel sei eher ideell als baulich zu lesen. Umgesetzt: sechs Terrassen zu je 12,7 m und Hochtempel 15 m. Terrassenhöhen und Tempelgrundfläche (24 m) sind Annahmen. Stufenmaße nach Schmid (1995, Baghdader Forschungen 17) nicht eingesehen.
 - Stadtmauer Ost-West: Keine Quelle für die Länge der Innenstadtmauer gefunden. Wikipedia „Babylon“ nennt nur das Ruinenfeld (ca. 2 × 1 km, Längsachse Nord-Süd). Die 1400 m aus dem Datensatz bleiben Annahme.
+
+## Mauer am Ischtar-Tor geschlossen (18.12.2026)
+
+- Fehler behoben: An der Torseite fielen ganze 40-m-Mauerstücke weg, sodass das Tor bis zu 40 m frei stand. Jetzt werden die Stücke an der Toröffnung abgeschnitten; Haupt- und Vormauer schließen direkt an die Tortürme an (Torbreite 45 m, 0,5 m Überlappung). Gilt für Stufe B und C.

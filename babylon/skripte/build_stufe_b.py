@@ -147,10 +147,16 @@ def ring(name, cx, cy, L, W, t, H, az, mat, seg=40.0, sink=0.5, zinnen=False, ga
     for side in (-1, 1):
         for k in range(n):
             s = -L / 2 + part * (k + 0.5)
-            if gs is not None and abs(gv - side * W / 2) < 40.0 and abs(s - gs) - part / 2 < gap[2]:
-                continue
-            p = c + s * u + side * (W / 2 - t / 2) * v
-            piece(f"{name}_lang{side}_{k}", p, part, t, True)
+            a0, a1 = s - part / 2, s + part / 2
+            spans = [(a0, a1)]
+            # Torseite: Stück an der Toröffnung abschneiden, damit die Mauer direkt an die Tortürme anschließt
+            if gs is not None and abs(gv - side * W / 2) < 40.0 and a1 > gs - gap[2] and a0 < gs + gap[2]:
+                spans = [(a0, min(a1, gs - gap[2])), (max(a0, gs + gap[2]), a1)]
+            for j, (b0, b1) in enumerate(spans):
+                if b1 - b0 < 0.5:
+                    continue
+                p = c + (b0 + b1) / 2 * u + side * (W / 2 - t / 2) * v
+                piece(f"{name}_lang{side}_{k}_{j}", p, b1 - b0, t, True)
     n = max(1, math.ceil((W - 2 * t) / seg)); part = (W - 2 * t) / n
     for side in (-1, 1):
         for k in range(n):
@@ -285,7 +291,7 @@ def build_structures():
 
     # BAB_05 Stadtbefestigung (Lage ANNAHME): innere Hauptmauer und äußere Vormauer, beide mit Zinnen
     w = S["BAB_05"]; cx, cy = CITY_WALL_CENTER
-    g = (GATE_XY[0], GATE_XY[1], 23.0); off2 = 2 * (7.2 + 3.72)   # Dicken und Abstand nach Koldewey Kap. XXV
+    g = (GATE_XY[0], GATE_XY[1], 22.0); off2 = 2 * (7.2 + 3.72)   # Dicken und Abstand nach Koldewey Kap. XXV
     ring("Stadtmauer_innen", cx, cy, w["length_m"], WALL_NS, 6.5, w["height_m"], 90, MATS[w["material_primary"]], seg=40.0, zinnen=True, gap=g)
     ring("Stadtmauer_aussen", cx, cy, w["length_m"] + off2, WALL_NS + off2, 3.72, 10.0, 90, MATS[w["material_accent"]], seg=40.0, zinnen=True, gap=g)
 
