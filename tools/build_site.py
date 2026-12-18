@@ -3,7 +3,7 @@
 
     python3 tools/build_site.py
 
-docs/index.html            overview of all cities
+docs/index.html            world map of all cities (site/map.json) with history per place
 docs/<city>/index.html     one area per city (placeholder page for cities in progress)
 docs/ephesos/              the Ephesos viewer (built from ephesos/viewer/)
 """
@@ -86,11 +86,11 @@ from site_ui import HEAD_JS, FOOT_JS, CTL_HTML, CTL_CSS
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">'
 
 
-def page(title, desc, body, depth):
+def page(title, desc, body, depth, extra_css=""):
     return f"""<!doctype html>
 <html lang="en" data-lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(desc)}">
-{HEAD_JS}{FONTS}<style>{CSS}{CTL_CSS}</style></head><body>
+{HEAD_JS}{FONTS}<style>{CSS}{CTL_CSS}{extra_css}</style></head><body>
 {CTL_HTML}
 {body}
 {FOOT_JS}</body></html>
@@ -148,26 +148,173 @@ def sources_html():
 <details><summary>{t("Other cities", "Weitere Städte")}</summary><div class="in"><p>{t("Sources for the other cities are not verified yet; checking them is the first step for each area.", "Die Quellen der übrigen Städte sind noch nicht verifiziert; ihre Prüfung ist jeweils der erste Schritt im Bereich.")}</p></div></details>"""
 
 
+MAP_CSS = """
+.wide{max-width:1600px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+:root{--water:#f4f8f9;--lab:rgba(255,255,255,.94)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--water:#0a1316;--lab:rgba(21,35,41,.94)}:root:not([data-theme=light]) .map img{filter:brightness(.42) saturate(.6)}}
+:root[data-theme=dark]{--water:#0a1316;--lab:rgba(21,35,41,.94)}
+:root[data-theme=dark] .map img{filter:brightness(.42) saturate(.6)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-top:20px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.mapcard{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.mapscroll{overflow-x:auto;border-radius:10px}
+.map{position:relative;aspect-ratio:2.2/1;min-width:680px;overflow:hidden;border-radius:10px;background:var(--water)}
+.map img{position:absolute;max-width:none;transition:left .6s ease,top .6s ease,width .6s ease,height .6s ease}
+.zoomrect{position:absolute;left:46.36%;top:18.73%;width:20.61%;height:20.61%;border:2px dashed var(--accent);border-radius:10px;background:transparent;cursor:pointer;padding:0}
+.zoomrect span{position:absolute;left:50%;top:-34px;transform:translateX(-50%);white-space:nowrap;font:600 12.5px/1 Inter,sans-serif;color:var(--accent-fg);background:var(--accent);padding:6px 9px;border-radius:6px}
+.back{position:absolute;left:12px;top:12px;z-index:3}
+.mk{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.s-live{background:var(--live)}.s-wip{background:var(--wip)}.dot.s-idea{background:var(--card);border:2px dashed var(--muted);box-shadow:none}
+.mk.sel .dot{width:20px;height:20px;outline:3px solid var(--accent);outline-offset:2px}
+.lab{position:absolute;white-space:nowrap;font:500 12.5px/1 Inter,sans-serif;color:var(--fg);background:var(--lab);padding:4px 7px;border-radius:6px;pointer-events:none}
+.lab-r{left:32px;top:50%;transform:translateY(-50%)}.lab-l{right:32px;top:50%;transform:translateY(-50%)}.lab-t{bottom:30px;left:50%;transform:translateX(-50%)}.lab-b{top:30px;left:50%;transform:translateX(-50%)}
+.mini{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%}
+.mini.s-idea,.ldot.s-idea{background:var(--card);border:1.5px solid var(--muted)}
+.ldot{flex:none;width:12px;height:12px;border-radius:50%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:12px 4px 2px;font-size:13px;color:var(--muted)}
+.legend>span{display:inline-flex;align-items:center;gap:8px}
+.detail{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;scroll-margin-top:60px}
+.dhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
+.dhead h2{margin:8px 0 6px;font-size:32px}
+.dmeta{margin:0;color:var(--muted);font-size:15px}.dmeta code{font-size:13px}
+.pill.idea{color:var(--muted);background:var(--line)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-top:20px}
+.facts article{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.facts h3{margin:0 0 8px;font:600 12.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.facts p{margin:0;font-size:15px}
+.dsrc{margin:16px 0 0;font-size:13px;color:var(--muted)}
+.places h3{margin:26px 0 12px;font-size:20px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.item{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);text-align:left;cursor:pointer;font:inherit;color:inherit}
+.item.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.item b{display:block;font-size:15px}.item small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item>span:last-child{min-width:0}
+@media (prefers-reduced-motion:reduce){.map img{transition:none}}
+"""
+
+MAP_JS = r"""<script>(function(){
+var D=JSON.parse(document.getElementById('mapdata').textContent),P=D.places,lang='en',st={view:'med',filter:'all',sel:null};
+var U={en:{live:'Live',wip:'In progress',idea:'Proposal',stage:'Model stage ',ctx:'Historical context',who:'Builders and peoples',fd:'Discovery and excavation',why:'Why it matters',src:'Sources',viewer:'Open 3D viewer',area:'Open section',noproj:'Not part of the project yet.',med:'Mediterranean: ',places:' places',all:'All places',groups:['Live','In progress','Proposals'],E:'E',dec:'.'},
+de:{live:'Live',wip:'In Arbeit',idea:'Vorschlag',stage:'Modell Stufe ',ctx:'Geschichtliche Einordnung',who:'Erbauer und Völker',fd:'Entdeckung und Ausgrabung',why:'Warum besonders',src:'Quellen',viewer:'3D-Viewer öffnen',area:'Bereich öffnen',noproj:'Noch nicht im Projekt.',med:'Mittelmeerraum: ',places:' Orte',all:'Alle Orte',groups:['Live','In Arbeit','Vorschläge'],E:'O',dec:','}};
+var V={med:{x0:-12,x1:56,y0:51.91,y1:21,img:['-247.06%','-90.88%','529.41%','485.29%']},world:{x0:-165,x1:165,y0:80,y1:-70,img:['-4.55%','0%','109.09%','100%']}};
+var $=function(i){return document.getElementById(i)},img=$('mapimg'),marks=$('marks');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function T(o){return o?(o[lang]||o.en):''}
+function inMed(p){return p.lon>=-12&&p.lon<=56&&p.lat>=21&&p.lat<=51.91}
+function shown(p){return st.filter==='all'||st.filter===p.status}
+function byId(id){for(var i=0;i<P.length;i++)if(P[i].id===id)return P[i]}
+function status(p){var u=U[lang];return p.status==='live'?u.live:p.status==='idea'?u.idea:(p.stage?u.stage+p.stage:u.wip)}
+function coord(p){var u=U[lang],f=function(v){return Math.abs(v).toFixed(2).replace('.',u.dec)};return f(p.lat)+'° '+(p.lat>=0?'N':'S')+' · '+f(p.lon)+'° '+(p.lon>=0?u.E:'W')}
+function renderMap(){
+  var v=V[st.view],med=st.view==='med',h='',n=0;
+  img.style.left=v.img[0];img.style.top=v.img[1];img.style.width=v.img[2];img.style.height=v.img[3];
+  P.forEach(function(p){
+    if(!shown(p))return;if(inMed(p))n++;
+    var x=(p.lon-v.x0)/(v.x1-v.x0)*100,y=(v.y0-p.lat)/(v.y0-v.y1)*100;
+    if(x<0||x>100||y<0||y>100)return;
+    var pos='left:'+x.toFixed(2)+'%;top:'+y.toFixed(2)+'%';
+    if(!med&&inMed(p)){h+='<span class="mini s-'+p.status+'" style="'+pos+'" aria-hidden="true"></span>';return}
+    h+='<button type="button" class="mk'+(p.id===st.sel?' sel':'')+'" style="'+pos+'" data-id="'+p.id+'" aria-label="'+esc(T(p.name)+', '+status(p))+'"><span class="dot s-'+p.status+'"></span><span class="lab lab-'+p.side+'">'+esc(T(p.name))+'</span></button>';
+  });
+  marks.innerHTML=h;
+  var sm=marks.querySelector('.mk.sel'),sc=marks.closest('.mapscroll');
+  if(sm&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=Math.max(0,sm.offsetLeft+22-sc.clientWidth/2);
+  $('zoomrect').hidden=med;$('zoomlab').textContent=U[lang].med+n+U[lang].places;$('back').hidden=!med;
+  document.querySelectorAll('[data-v]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===st.view))});
+  document.querySelectorAll('[data-f]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.f===st.filter))});
+}
+function renderDetail(){
+  var p=byId(st.sel),u=U[lang],b='';
+  if(p.viewer)b+='<a class="btn" href="'+esc(p.viewer)+'">'+u.viewer+'</a>';
+  if(p.area)b+='<a class="btn ghost" href="'+esc(p.area)+'">'+u.area+'</a>';
+  if(p.status==='idea')b+='<span class="dmeta">'+u.noproj+'</span>';
+  var f=[[u.ctx,p.context],[u.who,p.builders],[u.fd,p.discovery],[u.why,p.significance]].map(function(k){return '<article><h3>'+k[0]+'</h3><p>'+esc(T(k[1]))+'</p></article>'}).join('');
+  var s=(p.sources||[]).map(function(x){return '<a href="'+esc(x)+'" rel="noopener">Wikipedia: '+esc(decodeURIComponent(x.split('/').pop()).replace(/_/g,' '))+'</a>'}).join(', ');
+  $('detail').innerHTML='<div class="dhead"><div><span class="pill '+(p.status==='live'?'live':p.status==='idea'?'idea':'wip')+'">'+esc(status(p))+'</span><h2>'+esc(T(p.name))+'</h2><p class="dmeta">'+esc(T(p.period))+' · <code>'+coord(p)+'</code></p></div><div class="btns">'+b+'</div></div><div class="facts">'+f+'</div>'+(s?'<p class="dsrc">'+u.src+': '+s+'</p>':'');
+  $('detail').setAttribute('aria-label',T(p.name));
+}
+function renderList(){
+  var u=U[lang],h='';
+  [['live',0],['wip',1],['idea',2]].forEach(function(g){
+    if(st.filter!=='all'&&st.filter!==g[0])return;
+    var L=P.filter(function(p){return p.status===g[0]});if(!L.length)return;
+    h+='<h3>'+u.groups[g[1]]+' ('+L.length+')</h3><div class="pgrid">'+L.map(function(p){return '<button type="button" class="item'+(p.id===st.sel?' on':'')+'" data-pick="'+p.id+'"><span class="ldot s-'+p.status+'"></span><span><b>'+esc(T(p.name))+'</b><small>'+esc(T(p.period))+'</small></span></button>'}).join('')+'</div>';
+  });
+  $('plist').innerHTML=h;$('plist').setAttribute('aria-label',u.all);
+}
+function all(){renderMap();renderDetail();renderList()}
+function select(id,jump){var p=byId(id);if(!p)return;st.sel=id;if(jump)st.view=inMed(p)?'med':'world';try{history.replaceState(null,'','#'+id)}catch(e){}all();if(jump)$('detail').scrollIntoView({block:'nearest'})}
+marks.addEventListener('click',function(e){var b=e.target.closest('[data-id]');if(b)select(b.dataset.id,false)});
+$('plist').addEventListener('click',function(e){var b=e.target.closest('[data-pick]');if(b)select(b.dataset.pick,true)});
+$('zoomrect').addEventListener('click',function(){st.view='med';renderMap()});
+$('back').addEventListener('click',function(){st.view='world';renderMap()});
+document.querySelectorAll('[data-v]').forEach(function(b){b.addEventListener('click',function(){st.view=b.dataset.v;renderMap()})});
+document.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){st.filter=b.dataset.f;renderMap();renderList()})});
+var h=location.hash.slice(1);st.sel=byId(h)?h:D.start;st.view=inMed(byId(st.sel))?'med':'world';
+window.ac3dLang=function(l){lang=l==='de'?'de':'en';all()};
+lang=document.documentElement.getAttribute('data-lang')==='de'?'de':'en';all();
+})();</script>"""
+
+
+def map_data(cities):
+    """Places for the home map: project cities (name, period, status, links from city.json) plus proposals from site/map.json."""
+    m = json.load(open(os.path.join(ROOT, "site", "map.json"), encoding="utf-8"))
+    by_slug = {c["slug"]: c for c in cities}
+    featured = next(c for c in cities if c["status"] == "live")
+    places = []
+    for p in m["places"]:
+        q = {k: p[k] for k in ("id", "lat", "lon", "side", "context", "builders", "discovery", "significance", "sources")}
+        c = by_slug.get(p.get("slug"))
+        if c:
+            q.update(name={"en": c["name"][0], "de": c["name"][1]}, period={"en": c["period"][0], "de": c["period"][1]},
+                     status="live" if c["status"] == "live" else "wip", stage=None if c["status"] == "live" else stage_letter(c["slug"]))
+            if c is featured:                       # its page is the viewer
+                q["viewer"] = c.get("link", c["slug"] + "/")
+            else:
+                q["area"] = c["slug"] + "/"
+                if has_viewer(c):
+                    q["viewer"] = c["slug"] + "/viewer/"
+        else:
+            q.update(name=p["name"], period=p["period"], status="idea")
+        places.append(q)
+    missing = [c["slug"] for c in cities if c["slug"] not in {p.get("slug") for p in m["places"]}]
+    if missing:
+        sys.exit("site/map.json lacks a map entry for: " + ", ".join(missing))
+    return {"start": featured["slug"], "places": places}
+
+
 def overview(cities):
-    live = [c for c in cities if c["status"] == "live"]
-    f = live[0]                                    # featured city (Ephesos); further live cities appear as cards
-    wip = [c for c in cities if c is not f]
-    chips = "".join(f"<li>{tt(c)}</li>" for c in f["chips"])
-    cards = "".join(
-        f"""<div class="card"><div class="row"><h3><a class="stretch" href="{c["slug"]}/">{tt(c["name"])}</a></h3>{status_pill(c["status"], c["slug"])}</div>
-<div class="meta">{tt(c["period"])}</div><p>{tt(c["summary"])}</p><span class="more">{t("Open area →", "Bereich öffnen →")}</span>{f'<a class="more vlink" href="{c["slug"]}/viewer/">{t("Open 3D viewer →", "3D-Viewer öffnen →")}</a>' if has_viewer(c) else ""}</div>"""
-        for c in wip)
-    body = f"""<div class="wrap"><header class="top"><div><h1>Ancient Cities 3D</h1>
-<p class="lead">{t("Procedural 3D reconstructions of ancient cities, built with Blender and shown in the browser. Every city has its own area.", "Prozedurale 3D-Rekonstruktionen antiker Städte, mit Blender erstellt und im Browser gezeigt. Jede Stadt hat ihren eigenen Bereich.")}</p></div></header>
-<section class="feature"><div class="art">{ART}</div><div class="body"><span>{status_pill("live")}</span><h2 style="margin:0">{tt(f["name"])}</h2>
-<div style="color:var(--muted)">{tt(f["period"])}</div><p style="margin:0">{tt(f["summary"])}</p><ul class="chips">{chips}</ul>
-<a class="btn" href="{f["link"]}">{t("Open the 3D viewer →", "3D-Viewer öffnen →")}</a></div></section>
-<h2>{t("In progress", "In Arbeit")} ({len(wip)})</h2>
-<p class="lead" style="margin-top:-6px">{t("Planning stage or first model stage built. Each area shows its status.", "Planungsstand oder erste Modellstufe gebaut. Jeder Bereich zeigt seinen Stand.")}</p>
-<div class="grid" style="margin-top:16px">{cards}</div>
+    data = map_data(cities)
+    n_live = sum(p["status"] == "live" for p in data["places"])
+    n_wip = sum(p["status"] == "wip" for p in data["places"])
+    n_idea = sum(p["status"] == "idea" for p in data["places"])
+    js_data = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    noscript = "".join(f'<li><a href="{c.get("link", c["slug"] + "/") if c["status"] == "live" and c is next(x for x in cities if x["status"] == "live") else c["slug"] + "/"}">{tt(c["name"])}</a></li>' for c in cities)
+    chips = lambda attr, opts: "".join(f'<button type="button" class="chip" data-{attr}="{k}" aria-pressed="false">{t(en, de)}</button>' for k, en, de in opts)
+    body = f"""<div class="wide"><header class="top"><div><h1>Ancient Cities 3D</h1>
+<p class="lead">{t("Procedural 3D reconstructions of ancient cities, built with Blender and shown in the browser. Choose a place on the map to read its history and open its section or 3D viewer.", "Prozedurale 3D-Rekonstruktionen antiker Städte, mit Blender erstellt und im Browser gezeigt. Wählen Sie einen Ort auf der Karte, um seine Geschichte zu lesen und seinen Bereich oder 3D-Viewer zu öffnen.")}</p></div>
+<p style="margin:8px 0 0;color:var(--muted);font-size:14px">{t(f"{n_live} live · {n_wip} in progress · {n_idea} proposals", f"{n_live} live · {n_wip} in Arbeit · {n_idea} Vorschläge")}</p></header>
+<div class="bar"><div class="seg" role="group" aria-label="Filter">{chips("f", [("all", "All", "Alle"), ("live", "Live", "Live"), ("wip", "In progress", "In Arbeit"), ("idea", "Proposals", "Vorschläge")])}</div>
+<div class="seg" role="group" aria-label="Map view / Kartenausschnitt">{chips("v", [("world", "World", "Welt"), ("med", "Mediterranean", "Mittelmeer")])}</div></div>
+<section class="mapcard" aria-label="World map / Weltkarte"><div class="mapscroll"><div class="map">
+<img id="mapimg" src="weltkarte.svg" alt="" width="3600" height="1500">
+<button type="button" class="zoomrect" id="zoomrect" aria-label="Zoom to the Mediterranean / Mittelmeerraum vergrößern" hidden><span id="zoomlab"></span></button>
+<button type="button" class="chip back" id="back" hidden>{t("← World view", "← Weltansicht")}</button>
+<div id="marks"></div></div></div>
+<div class="legend"><span><span class="ldot s-live"></span>{t("Live: 3D viewer published", "Live: 3D-Viewer veröffentlicht")}</span><span><span class="ldot s-wip"></span>{t("In progress: model stages built", "In Arbeit: Modellstufen gebaut")}</span><span><span class="ldot s-idea" style="border-style:dashed"></span>{t("Proposal: not in the project yet", "Vorschlag: noch nicht im Projekt")}</span><span style="margin-left:auto">{t("Map: Natural Earth (public domain)", "Karte: Natural Earth (gemeinfrei)")}</span></div></section>
+<section class="detail" id="detail" aria-live="polite"><noscript><ul class="plain">{noscript}</ul></noscript></section>
+<section class="places" id="plist"></section>
+
 {sources_html()}
-<footer>{t("All models are reconstructions based on the listed data, not surveys. Source code and data:", "Alle Modelle sind Rekonstruktionen auf Basis der genannten Daten, keine Bauaufnahmen. Quellcode und Daten:")} <a href="{REPO_URL}">GitHub</a>.</footer></div>"""
-    return page("Ancient Cities 3D", "Procedural 3D reconstructions of ancient cities: Ephesos (live) and eight more in progress.", body, 0)
+<footer>{t("All models are reconstructions based on the listed data, not surveys. City texts on the map are checked against the Wikipedia articles named with each place. Source code and data:", "Alle Modelle sind Rekonstruktionen auf Basis der genannten Daten, keine Bauaufnahmen. Die Stadttexte der Karte sind an den bei jedem Ort genannten Wikipedia-Artikeln geprüft. Quellcode und Daten:")} <a href="{REPO_URL}">GitHub</a>.</footer></div>
+<script type="application/json" id="mapdata">{js_data}</script>
+{MAP_JS}"""
+    return page("Ancient Cities 3D", "Procedural 3D reconstructions of ancient cities on a world map, with history, builders and excavation of each place.", body, 0, extra_css=MAP_CSS)
 
 
 def has_viewer(c):
@@ -293,6 +440,7 @@ def main():
         elif os.path.exists(p):
             os.remove(p)
     open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8").write(overview(cities))
+    shutil.copyfile(os.path.join(ROOT, "site", "weltkarte.svg"), os.path.join(DOCS, "weltkarte.svg"))
     viewer()
     copy_city_viewers(cities)
     featured = next(c for c in cities if c["status"] == "live")
