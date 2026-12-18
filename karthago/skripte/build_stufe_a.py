@@ -6,6 +6,8 @@ Aufruf (Blender 5.x / bpy):
 Vereinfachungen und Platzhalter siehe daten/README.md."""
 import bpy, bmesh, json, math, os, sys
 import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import karthago_boden as BD
 from mathutils import Matrix, Vector
 
 MODE, OUT = sys.argv[-2], sys.argv[-1]
@@ -111,26 +113,6 @@ def segment(name, p, q, width, thick, material):
     return box(name, cx, cy, z - thick * 0.5, width, L, thick, ang - 90, material)
 
 
-# ------------------------------------------------------------------ Gelände
-verts, faces = [], []
-for i in range(N):
-    for j in range(N):
-        verts.append((X0 + STEP * j, Y1 - STEP * i, float(DEM[i, j])))
-for i in range(N - 1):
-    for j in range(N - 1):
-        k = i * N + j
-        faces.append((k, k + 1, k + N + 1, k + N))
-me = bpy.data.meshes.new("Gelaende"); me.from_pydata(verts, [], faces); me.update()
-for p in me.polygons: p.use_smooth = True
-add("Gelaende", me, mat("MAT_SANDSTONE_CARTHAGE"))
-
-# Meer: Ebene knapp unter 0 m, damit sie nicht mit dem Gelände flackert
-bm = bmesh.new()
-bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=N * STEP / 2)
-me = bpy.data.meshes.new("Meer"); bm.to_mesh(me); bm.free()
-for v in me.vertices: v.co.z = -0.2
-add("Meer", me, mat("MAT_MEDITERRANEAN_SEA_CARTHAGE"))
-
 # ------------------------------------------------------------------ Hauptbauten (Volumen)
 def struct_box(sid, mid, extra=""):
     s = S[sid]
@@ -159,17 +141,39 @@ print("CAR_02: Becken (r = 160 m, Tiefe 3,7 m), Ringkai, Insel")
 
 # CAR_06 Stadtmauer: Rechteck um den Ursprung, Außenmaße 850 (X) x 1100 (Y), 4 m dick, 12 m hoch
 s = S["CAR_06"]; W, L, T, HW = s["width_m"], s["length_m"], 4.0, s["height_m"]
-for nm, cx, cy, dx, dy in [("Mauer_N", 0, L / 2, W, T), ("Mauer_S", 0, -L / 2, W, T),
-                           ("Mauer_O", W / 2, 0, T, L), ("Mauer_W", -W / 2, 0, T, L)]:
-    box(f"CAR_06_{nm}", cx, cy, hz(cx, cy) - 1.0, dx, dy, HW + 1.0, 0, mat("MAT_SANDSTONE_CARTHAGE"))
-print("CAR_06: Stadtmauer als Rechteck, Verlauf angenommen")
+# Gelände unter den Bauten auf deren Unterkante einebnen, danach folgen Mauer und Straßen dem Gelände
+print("Bodenanpassung:", BD.ground_pads(list(C_K.objects), DEM, X0, Y1, STEP, hz, skip=("CAR_02", "Meer", "Gelaende")))
+for (px, py), (qx, qy), nm in [((-W / 2, L / 2), (W / 2, L / 2), "N"), ((-W / 2, -L / 2), (W / 2, -L / 2), "S"),
+                                ((W / 2, -L / 2), (W / 2, L / 2), "O"), ((-W / 2, -L / 2), (-W / 2, L / 2), "W")]:
+    BD.strip(f"CAR_06_Mauer_{nm}", (px, py), (qx, qy), T, HW, 1.5, mat("MAT_SANDSTONE_CARTHAGE"), hz, add)
+print("CAR_06: Stadtmauer als Rechteck, Verlauf angenommen, folgt dem Gelände")
 
 # ------------------------------------------------------------------ Straßen
 for rid in J["road_axes"]:
-    pts = [(w["x"], w["y"], hz(w["x"], w["y"]) + 0.2) for w in rid["waypoints_local"]]
+    pts = [(w["x"], w["y"]) for w in rid["waypoints_local"]]
     for k in range(len(pts) - 1):
-        segment(f"{rid['id']}_{k}", pts[k], pts[k + 1], rid["width_m"], 0.4, mat("MAT_LIMESTONE_PAVING_CARTHAGE"))
-print("Straßen: 2 Achsen, Raster (Cardo/Decumanus) nicht in Quelldaten, nicht gebaut")
+        BD.strip(f"{rid['id']}_{k}", pts[k], pts[k + 1], rid["width_m"], 0.3, 0.6, mat("MAT_LIMESTONE_PAVING_CARTHAGE"), hz, add)
+print("Straßen: 2 Achsen, folgen dem Gelände; Raster (Cardo/Decumanus) nicht in Quelldaten, nicht gebaut")
+
+# ------------------------------------------------------------------ Gelände
+verts, faces = [], []
+for i in range(N):
+    for j in range(N):
+        verts.append((X0 + STEP * j, Y1 - STEP * i, float(DEM[i, j])))
+for i in range(N - 1):
+    for j in range(N - 1):
+        k = i * N + j
+        faces.append((k, k + 1, k + N + 1, k + N))
+me = bpy.data.meshes.new("Gelaende"); me.from_pydata(verts, [], faces); me.update()
+for p in me.polygons: p.use_smooth = True
+add("Gelaende", me, mat("MAT_SANDSTONE_CARTHAGE"))
+
+# Meer: Ebene knapp unter 0 m, damit sie nicht mit dem Gelände flackert
+bm = bmesh.new()
+bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=N * STEP / 2)
+me = bpy.data.meshes.new("Meer"); bm.to_mesh(me); bm.free()
+for v in me.vertices: v.co.z = -0.2
+add("Meer", me, mat("MAT_MEDITERRANEAN_SEA_CARTHAGE"))
 
 # ------------------------------------------------------------------ Licht & Kameras
 L_NOON = next(l for l in J["lighting_presets"] if l["id"] == "LIGHT_CAR_MEDITERRANEAN_NOON")

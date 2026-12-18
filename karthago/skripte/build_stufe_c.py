@@ -12,6 +12,7 @@ MODE, OUT = sys.argv[-2], sys.argv[-1]
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import karthago_lib as L
+import karthago_boden as B
 from karthago_lib import S, J, hz, mat, box, cyl, segment, Frame, decal
 
 L.init("Karthago_StufeC")
@@ -31,23 +32,6 @@ def liner(f, W, L, H, inset, door_w, z0, material):
     f.wall("Fresko_W", (-hw, -hl), (-hw, hl), 0.05, h, z0 + 0.02, material)
     f.wall("Fresko_O", (hw, -hl), (hw, hl), 0.05, h, z0 + 0.02, material)
 
-
-# ------------------------------------------------------------------ Gelände & Meer (wie Stufe B)
-verts, faces = [], []
-for i in range(L.N):
-    for j in range(L.N):
-        verts.append((L.X0 + L.STEP * j, L.Y1 - L.STEP * i, float(L.DEM[i, j])))
-for i in range(L.N - 1):
-    for j in range(L.N - 1):
-        k = i * L.N + j; faces.append((k, k + 1, k + L.N + 1, k + L.N))
-me = bpy.data.meshes.new("Gelaende"); me.from_pydata(verts, [], faces); me.update()
-for p in me.polygons: p.use_smooth = True
-add_t = mat("MAT_TERRAIN")
-L.add("Gelaende", me, add_t)
-bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=L.N * L.STEP / 2)
-me = bpy.data.meshes.new("Meer"); bm.to_mesh(me); bm.free()
-for v in me.vertices: v.co.z = -0.2
-L.add("Meer", me, WATER)
 
 # ------------------------------------------------------------------ CAR_01 Byrsa: Block, Forum, Eshmun-Tempel als Hülle
 s = S["CAR_01"]; cx, cy = s["local_x_m"], s["local_y_m"]; z0 = hz(cx, cy); top = z0 + s["height_m"]
@@ -214,18 +198,23 @@ print("CAR_05: 16 Hofhäuser mit Hof, Brunnen, Zisterne und Querwand; eine Fresk
 
 # ------------------------------------------------------------------ CAR_06 Stadtmauer, Straßen (wie Stufe B)
 s = S["CAR_06"]; W6, L6, T, HW = s["width_m"], s["length_m"], 4.0, s["height_m"]
-for nm, mx, my, dx, dy in [("N", 0, L6 / 2, W6, T), ("S", 0, -L6 / 2, W6, T), ("O", W6 / 2, 0, T, L6), ("W", -W6 / 2, 0, T, L6)]:
-    box(f"CAR_06_Mauer_{nm}", mx, my, hz(mx, my) - 1.0, dx, dy, HW + 1.0, 0, SAND)
 for tx, ty in [(-W6 / 2, -L6 / 2), (W6 / 2, -L6 / 2), (-W6 / 2, L6 / 2), (W6 / 2, L6 / 2), (0, L6 / 2), (0, -L6 / 2), (-W6 / 2, 0), (W6 / 2, 0)]:
     box(f"CAR_06_Turm_{tx}_{ty}", tx, ty, hz(tx, ty) - 1.0, 9, 9, HW + 4, 0, SAND)
+
+# Gelände unter Gebäuden auf deren Unterkante einebnen (Terrassen), danach folgen Mauer und Straßen dem Gelände
+n_ob, n_pt = B.ground_pads(list(L.C_K.objects), L.DEM, L.X0, L.Y1, L.STEP, hz, skip=("CAR_02", "Dach", "Baum", "Laub", "Meer"))
+print("Bodenanpassung:", n_ob, "Objekte,", n_pt, "Rasterpunkte")
+for (px, py), (qx, qy), nm in [((-W6 / 2, L6 / 2), (W6 / 2, L6 / 2), "N"), ((-W6 / 2, -L6 / 2), (W6 / 2, -L6 / 2), "S"),
+                                ((W6 / 2, -L6 / 2), (W6 / 2, L6 / 2), "O"), ((-W6 / 2, -L6 / 2), (-W6 / 2, L6 / 2), "W")]:
+    B.strip(f"CAR_06_Mauer_{nm}", (px, py), (qx, qy), T, HW, 1.5, SAND, hz, L.add)       # folgt dem Gelände
 for x in range(-300, 301, 200):
-    segment(f"Cardo_{x}", (x, -L6 / 2, hz(x, -L6 / 2) + 0.2), (x, L6 / 2, hz(x, L6 / 2) + 0.2), 8, 0.3, PAVE)
+    B.strip(f"Cardo_{x}", (x, -L6 / 2), (x, L6 / 2), 8, 0.25, 0.6, PAVE, hz, L.add)
 for y in range(-300, 301, 200):
-    segment(f"Decumanus_{y}", (-W6 / 2, y, hz(-W6 / 2, y) + 0.2), (W6 / 2, y, hz(W6 / 2, y) + 0.2), 8, 0.3, PAVE)
+    B.strip(f"Decumanus_{y}", (-W6 / 2, y), (W6 / 2, y), 8, 0.25, 0.6, PAVE, hz, L.add)
 for rid in J["road_axes"]:
-    pts = [(w["x"], w["y"], hz(w["x"], w["y"]) + 0.2) for w in rid["waypoints_local"]]
+    pts = [(w["x"], w["y"]) for w in rid["waypoints_local"]]
     for k in range(len(pts) - 1):
-        segment(f"{rid['id']}_{k}", pts[k], pts[k + 1], rid["width_m"], 0.4, PAVE)
+        B.strip(f"{rid['id']}_{k}", pts[k], pts[k + 1], rid["width_m"], 0.3, 0.6, PAVE, hz, L.add)
 
 # ------------------------------------------------------------------ Bäume (wie Stufe B)
 LEAF = bpy.data.materials.new("Laub"); LEAF.use_nodes = True
@@ -251,6 +240,23 @@ while placed < 80 and tries < 5000:
     if hz(x, y) < 2.0: continue
     if any(math.hypot(x - S[k]["local_x_m"], y - S[k]["local_y_m"]) < 140 for k in S): continue
     tree(f"Baum_{placed}", "Olive" if placed % 3 else "Zypresse", x, y, hz(x, y)); placed += 1
+
+# ------------------------------------------------------------------ Gelände & Meer (wie Stufe B)
+verts, faces = [], []
+for i in range(L.N):
+    for j in range(L.N):
+        verts.append((L.X0 + L.STEP * j, L.Y1 - L.STEP * i, float(L.DEM[i, j])))
+for i in range(L.N - 1):
+    for j in range(L.N - 1):
+        k = i * L.N + j; faces.append((k, k + 1, k + L.N + 1, k + L.N))
+me = bpy.data.meshes.new("Gelaende"); me.from_pydata(verts, [], faces); me.update()
+for p in me.polygons: p.use_smooth = True
+add_t = mat("MAT_TERRAIN")
+L.add("Gelaende", me, add_t)
+bm = bmesh.new(); bmesh.ops.create_grid(bm, x_segments=1, y_segments=1, size=L.N * L.STEP / 2)
+me = bpy.data.meshes.new("Meer"); bm.to_mesh(me); bm.free()
+for v in me.vertices: v.co.z = -0.2
+L.add("Meer", me, WATER)
 
 # ------------------------------------------------------------------ Licht, Himmel, Kameras
 import json

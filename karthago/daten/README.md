@@ -41,6 +41,8 @@ Research package `recherche/` (ZIP `karthago_recherche`, status 05.12.2026, over
 | CAR_02 shipsheds | 24 | 30 on the island + 140 on the edge | Ennabli 1992, p. 7 (island, measured); Beschaouch 1993, Lancel 2000 (edge, reconstructed) | B/C |
 | CAR_02 quay blocks | 64 blocks 14 × 12 × 3.5 m | continuous ring quay, texture with blocks 2.30 × 0.77 m | Ennabli 1992, p. 2 (2.30 × 2.20 × 0.75 m, measured) | B |
 
+Ground fitting (since 18.12.2026, `skripte/karthago_boden.py`): the terrain under each building is levelled to the building's base, one grid step (16 m) around it (terraces). City wall and streets are bands that follow the terrain in 4 m steps. The terrain therefore differs from the Copernicus data near buildings.
+
 Amphitheatre assumed: height 30 m (3 × 10 m), major axis east–west, cavea as 8 rising rings, bays as pilasters without openings.
 
 Harbour details still assumed: island radius 70 m, shipshed size 6 × 20 m, quay width 12 m and top at 3 m, rectangular harbour not modelled (the 520 × 340 m slab of the data set was removed because it filled the basin). The model sea plane is the present sea level; the ancient level was about 0.5–1 m lower (Goiran 2025, Ennabli 1992), not modelled.
