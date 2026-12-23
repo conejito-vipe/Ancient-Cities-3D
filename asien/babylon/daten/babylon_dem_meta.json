@@ -2,16 +2,16 @@
   "description": "Synthetisches 10-m-Geländemodell für Babylon (Stufe A). Kein Original-Raster.",
   "source_note": "Höhen aus den Angaben der Datensatz-JSON (Schwemmebene 24–32 m, Flussbett ca. 21 m, Südburg-Terrasse). Annahme, keine Vermessung.",
   "grid_shape_ny_nx": [
-    201,
-    201
+    231,
+    321
   ],
   "step_m": 10.0,
   "x_range_m": [
-    -1000.0,
-    1000.0
+    -2100.0,
+    1100.0
   ],
   "y_range_m": [
-    -1000.0,
+    -1300.0,
     1000.0
   ],
   "elevation_range_m": [

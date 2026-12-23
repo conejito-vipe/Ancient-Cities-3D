@@ -16,10 +16,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "daten")
 
-N = 201            # Knoten je Achse
-STEP = 10.0        # m
-X0 = -1000.0       # x des Knotens j=0
-Y1 = 1000.0        # y des Knotens i=0 (Norden oben)
+from lage import STEP, X0, Y1, NX, NY   # Raster siehe lage.py (vergrößert für die Innenstadt nach Pedersén 2021)
 PLAIN = 27.5       # Schwemmebene, Mittelwert der Datensatz-Angaben
 RIVER_BOTTOM = 21.0
 from lage import RIVER_X, SUEDBURG_XY   # Euphrat 60 m westlich der Datensatz-Lage, siehe lage.py
@@ -43,7 +40,7 @@ def hoehe(x, y):
 
 def write_asc(path, Z):
     with open(path, "w", encoding="ascii") as f:
-        f.write(f"ncols {N}\nnrows {N}\nxllcorner {X0}\nyllcorner {Y1 - (N - 1) * STEP}\n")
+        f.write(f"ncols {NX}\nnrows {NY}\nxllcorner {X0}\nyllcorner {Y1 - (NY - 1) * STEP}\n")
         f.write(f"cellsize {STEP}\nNODATA_value -9999\n")
         for row in Z:
             f.write(" ".join(f"{v:.2f}" for v in row) + "\n")
@@ -65,8 +62,8 @@ def write_png16(path, arr):
 
 
 def main():
-    xs = X0 + STEP * np.arange(N)
-    ys = Y1 - STEP * np.arange(N)
+    xs = X0 + STEP * np.arange(NX)
+    ys = Y1 - STEP * np.arange(NY)
     GX, GY = np.meshgrid(xs, ys)
     Z = np.round(hoehe(GX, GY), 2)
     zmin, zmax = float(Z.min()), float(Z.max())
@@ -77,10 +74,10 @@ def main():
     meta = {
         "description": "Synthetisches 10-m-Geländemodell für Babylon (Stufe A). Kein Original-Raster.",
         "source_note": "Höhen aus den Angaben der Datensatz-JSON (Schwemmebene 24–32 m, Flussbett ca. 21 m, Südburg-Terrasse). Annahme, keine Vermessung.",
-        "grid_shape_ny_nx": [N, N],
+        "grid_shape_ny_nx": [NY, NX],
         "step_m": STEP,
-        "x_range_m": [X0, X0 + STEP * (N - 1)],
-        "y_range_m": [Y1 - STEP * (N - 1), Y1],
+        "x_range_m": [X0, X0 + STEP * (NX - 1)],
+        "y_range_m": [Y1 - STEP * (NY - 1), Y1],
         "elevation_range_m": [zmin, zmax],
         "heightmap_scale_m": [zmin, zmax],
         "water_level_reference_m": 22.0,
@@ -89,7 +86,7 @@ def main():
     }
     with open(os.path.join(DATA, "babylon_dem_meta.json"), "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=2)
-    print(f"DEM geschrieben: {N}x{N}, Höhe {zmin:.2f} bis {zmax:.2f} m")
+    print(f"DEM geschrieben: {NY}x{NX}, Höhe {zmin:.2f} bis {zmax:.2f} m")
 
 
 if __name__ == "__main__":

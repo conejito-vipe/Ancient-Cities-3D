@@ -31,12 +31,10 @@ J = json.load(open(os.path.join(DATA, "babylon_alles_komplett_v5.json"), encodin
 S = {s["id"]: s for s in J["structures"]}
 MAT_SRC = {m["id"]: m for m in J["pbr_materials"]}
 
-N, STEP, X0, Y1 = 201, 10.0, -1000.0, 1000.0
+from lage import STEP, X0, Y1, NX, NY, WALL_NS, WALL_EW, CITY_WALL_CENTER   # Raster und Mauer, siehe lage.py
 DEM = np.loadtxt(os.path.join(DATA, "babylon_10m_dem.asc"), skiprows=6)
 WATER_Z = 22.0
 # Stadtmauer wie Stufe C: Nordseite durch das Ischtar-Tor (Koldewey 1914, Kap. VI), Nord-Süd 1600 m (Kap. XXV)
-WALL_NS = 1600.0
-CITY_WALL_CENTER = (-250.0, 615.0 - WALL_NS / 2)
 # Ischtar-Tor: Datensatz (-347,24 / 699,3) liegt im Umriss der Südburg. Verschoben vor die Südburg
 # an die Straßenachse (Prozessionsstraße), Südkante der Südburg bei y = 637 m.
 GATE_XY = (-310.0, 615.0)
@@ -44,8 +42,8 @@ from lage import RIVER_X, BRIDGE_X, SUEDBURG_XY   # Lagekorrekturen wie Stufe C,
 
 
 def hz(x, y):
-    fj = min(max((x - X0) / STEP, 0.0), N - 1.001)
-    fi = min(max((Y1 - y) / STEP, 0.0), N - 1.001)
+    fj = min(max((x - X0) / STEP, 0.0), NX - 1.001)
+    fi = min(max((Y1 - y) / STEP, 0.0), NY - 1.001)
     j, i = int(fj), int(fi)
     tj, ti = fj - j, fi - i
     return float(DEM[i, j] * (1 - tj) * (1 - ti) + DEM[i, j + 1] * tj * (1 - ti)
@@ -188,20 +186,20 @@ def rot_to(normal):
 # ------------------------------------------------------------------ Gelände und Wasser
 def build_terrain():
     bm = bmesh.new()
-    for i in range(N):
-        for j in range(N):
+    for i in range(NY):
+        for j in range(NX):
             bm.verts.new((X0 + STEP * j, Y1 - STEP * i, float(DEM[i, j])))
     bm.verts.ensure_lookup_table()
-    for i in range(N - 1):
-        for j in range(N - 1):
-            a = bm.verts[i * N + j]; b = bm.verts[i * N + j + 1]
-            c = bm.verts[(i + 1) * N + j + 1]; d = bm.verts[(i + 1) * N + j]
+    for i in range(NY - 1):
+        for j in range(NX - 1):
+            a = bm.verts[i * NX + j]; b = bm.verts[i * NX + j + 1]
+            c = bm.verts[(i + 1) * NX + j + 1]; d = bm.verts[(i + 1) * NX + j]
             bm.faces.new((a, b, c, d))
     mesh_obj("Gelaende", bm, MATS["BODEN"])
 
 
 def build_water():
-    box("Euphrat_Wasser", RIVER_X, 0.0, WATER_Z - 0.05, 2000.0, 156.0, 0.1, 0, MATS["MAT_EUPHRATES_WATER"])   # Nord-Süd
+    box("Euphrat_Wasser", RIVER_X, Y1 - STEP * (NY - 1) / 2, WATER_Z - 0.05, STEP * (NY - 1), 156.0, 0.1, 0, MATS["MAT_EUPHRATES_WATER"])   # Nord-Süd
 
 
 # ------------------------------------------------------------------ Bauwerke
@@ -292,8 +290,8 @@ def build_structures():
     # BAB_05 Stadtbefestigung (Lage ANNAHME): innere Hauptmauer und äußere Vormauer, beide mit Zinnen
     w = S["BAB_05"]; cx, cy = CITY_WALL_CENTER
     g = (GATE_XY[0], GATE_XY[1], 22.0); off2 = 2 * (7.2 + 3.72)   # Dicken und Abstand nach Koldewey Kap. XXV
-    ring("Stadtmauer_innen", cx, cy, w["length_m"], WALL_NS, 6.5, w["height_m"], 90, MATS[w["material_primary"]], seg=40.0, zinnen=True, gap=g)
-    ring("Stadtmauer_aussen", cx, cy, w["length_m"] + off2, WALL_NS + off2, 3.72, 10.0, 90, MATS[w["material_accent"]], seg=40.0, zinnen=True, gap=g)
+    ring("Stadtmauer_innen", cx, cy, WALL_EW, WALL_NS, 6.5, w["height_m"], 90, MATS[w["material_primary"]], seg=40.0, zinnen=True, gap=g)
+    ring("Stadtmauer_aussen", cx, cy, WALL_EW + off2, WALL_NS + off2, 3.72, 10.0, 90, MATS[w["material_accent"]], seg=40.0, zinnen=True, gap=g)
 
     # BAB_06 Euphrat-Brücke: Widerlager und Mittelpfeiler, Fahrbahn
     b = S["BAB_06"]; cx, cy = BRIDGE_X, b["local_y_m"]; mat = MATS[b["material_primary"]]
@@ -364,7 +362,7 @@ def baum_frei(x, y):
         return False
     cx, cy = CITY_WALL_CENTER
     for half in (WALL_NS / 2, WALL_NS / 2 + 10.92):
-        if abs(abs(y - cy) - half) < 12 or abs(abs(x - cx) - (S["BAB_05"]["length_m"] / 2 + (half - WALL_NS / 2))) < 12:
+        if abs(abs(y - cy) - half) < 12 or abs(abs(x - cx) - (WALL_EW / 2 + (half - WALL_NS / 2))) < 12:
             return False
     return True
 
@@ -411,7 +409,7 @@ CAM_OVERRIDE = {"CAM_BAB_02_ISHTAR_GATE_PROCESSION": ((-300.0, 500.0, 38.0), (-3
 def build_cameras_and_sun():
     for c in J["camera_presets"]:
         loc, tgt = (Vector(x) for x in CAM_OVERRIDE.get(c["id"], (c["location_local"], c["target_local"])))
-        cd = bpy.data.cameras.new(c["id"]); cd.lens = c["lens_mm"]
+        cd = bpy.data.cameras.new(c["id"]); cd.lens = c["lens_mm"]; cd.clip_end = 10000.0   # ganze Stadt sichtbar
         ob = bpy.data.objects.new(c["id"], cd)
         bpy.context.collection.objects.link(ob)
         ob.location = loc

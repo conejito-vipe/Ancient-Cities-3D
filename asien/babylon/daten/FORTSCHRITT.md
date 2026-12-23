@@ -1,6 +1,6 @@
 # Babylon – Fortschritt (Stand 17.12.2026)
 
-Etwa 99 % des geplanten Umfangs.
+Etwa 99 % des geplanten Umfangs (Innenbebauung außer den Hauptbauten nicht modelliert).
 
 ## Fertig
 - Stufe A (Massing), Stufe B (Details, Texturen, Ischtar-Tor), Stufe C (Prozessionsstraße, Fotoreliefs, Stadtmauer nach Koldewey, Wandvorlagen, Ziegelverband in den Renderings).
@@ -9,8 +9,7 @@ Etwa 99 % des geplanten Umfangs.
 
 - Südburg innerhalb der Stadtmauer südwestlich des Tors, Euphrat 60 m nach Westen (Entscheidung des Nutzers), Wasserfläche Nord-Süd korrigiert.
 - Stufen A, B und C nutzen dieselben Lagen (`skripte/lage.py`).
-- Löwenstraße nördlich des Tors nach Koldewey (Kap. V) mit Kalkstein- und Brekziepflaster; Etemenanki mit Stufenmaßen nach Pedersén (2024).
+- Löwenstraße nördlich des Tors nach Koldewey (Kap. V) mit Kalkstein- und Brekziepflaster; Etemenanki mit Stufenmaßen nach Pedersén (2024); Stadtmauer 1.700 × 2.700 m nach Pedersén (2021), Gelände vergrößert.
 
 ## Offen
-- Stadtmauer auf 1.700 × 2.700 m (Pedersén 2021) noch nicht umgesetzt; braucht größeres Gelände.
 - Test auf einem echten Telefon (nur durch den Nutzer möglich).
