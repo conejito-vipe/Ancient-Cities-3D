@@ -21,8 +21,9 @@ Regel: Behördenangaben (A) haben Vorrang. Wo eine Messung am Plan klar dagegen 
 | Becken der Palästra | 23 × 35 m (Q01) gegen 32,8 × 21,8 m (Q10) | 35 × 23 m |
 | Jupitertempel, Länge | 37 m (Q02, Q26) gegen 29,5 m (Q10) | 37 × 17 m; OSM vermutlich ohne Treppe |
 | Jupitertempel, Zustand 79 | Ruine (Q02); amtlich nicht angesprochen | für 60 n. Chr. intakt |
-| Dorischer Tempel, Material | ganz aus Kalkstein (Q01, A) gegen Tuff mit Kalksteinkapitellen (Q02) | Kalkstein; mit Stuck überzogen ist der Unterschied unsichtbar |
-| Apollotempel, 48 Säulen | „Peripteros mit 48 ionischen Säulen“ (Q27) gegen korinthischen Tempel in ionischer Hofhalle (Q02) | 48 vermutlich Hofhalle; am Plan zählen |
+| Dorischer Tempel, Säulen | 1,85 m (Q02, Q45) gegen 1,185 m (Q44) | 1,185 m, 1,85 vermutlich Druckfehler |
+| Dorischer Tempel, Material | ganz aus Kalkstein (Q01, A) gegen Tuff mit Kalksteinkapitellen (Q02, Q44) | Kalkstein; mit Stuck überzogen ist der Unterschied unsichtbar |
+| Apollotempel, 48 Säulen | „Peripteros mit 48 ionischen Säulen“ (Q27) gegen korinthischen Tempel in ionischer Hofhalle (Q02) | geklärt: 48 Säulen der Hofhalle (Q44) |
 | Asklepiostempel, Bauzeit | 3.–2. Jh. v. Chr. (Q01, A) gegen Koloniezeit (Q02) | Q01 |
 | Haus des Chirurgen | Mitte 3. Jh. v. Chr. (Q01) gegen „vor 200 v. Chr.“ (Q02) | vereinbar |
 | Großes Theater, Bühnenhöhe | gut 3 Fuß (0,9 m, Q02) gegen rund 1,5 m (Q24) | offen |
@@ -34,29 +35,24 @@ Regel: Behördenangaben (A) haben Vorrang. Wo eine Messung am Plan klar dagegen 
 
 Widersprüche zu Mauer, Türmen und Toren: `mauer_tuerme_tore.md`, Abschnitt 4.
 
-## 2. Lücken
+## 2. Verbleibende Lücken
 
-**Bauwerke**
-- Gesamthöhen: Amphitheater (nur über Höhenpunkte), Theater, Thermen, Tore, Turm IX, Tempel außer Jupiter, fast alle Häuser.
-- Säulenhöhe und -durchmesser: Forum, Apollo, Fortuna Augusta, Isis, Eumachia einzeln, Quadriportikus, Forum Triangulare.
-- Dachneigungen und die meisten Dachformen (in der Tabelle als D gekennzeichnet).
-- Heutiger Erhaltungszustand nur, soweit Q01/Q02 ihn beschreiben; kein aktueller Zustandsbericht ausgewertet.
-- Umriss der Villa des Diomedes, der Insula der keuschen Liebenden und einzelner Häuser (leere Felder).
-- Badesäle der Forumsthermen und der Stabianer Thermen als Raummaße.
+Mit frei zugänglichen Quellen nicht zu schließen. Für jede Lücke steht ein Ersatzwert fest, das Modell kann beginnen.
 
-**Stadt**
-- Nicht ausgegrabene Teile: nur 46 vermutete Insulae und 42 vermutete Straßen (Q03, Q04).
-- Fassadengestaltung je Haus, Lage von Balkonen, Türen und Fenstern. PBMP bietet dafür einen Türdatensatz (`PBMP_DOOR_City_Line_003`), der nicht ausgewertet wurde.
-- Vorstädte, Hafen und Villen im Umland außer den gelisteten.
-
-**Gelände**
-- Küstenlinie und Sarno-Mündung 79 n. Chr. mit Koordinaten.
-- Meeresspiegel 79 n. Chr. im Vergleich zu heute.
-- Offene Laserdaten: Ein INSPIRE-Eintrag wurde gefunden, die Abfrage schlug fehl (siehe `offene_downloads.md`).
-
-**Material und Farbe**
-- Gemessene Farbwerte.
-- Sichtprüfung der vorgeschlagenen Texturen.
+| Lücke | Ersatz im Modell (Konfidenz D) |
+|---|---|
+| Durchmesser der Forumssäulen | am Bestandsfoto oder Plan abgleichen; Verhältnis 5:1 ist belegt |
+| Säulenhöhe Apollo, Fortuna, Forum Triangulare, Isis | übliche Verhältnisse: dorisch 7, ionisch 9, korinthisch 10 Durchmesser |
+| Säulenhöhe des dorischen Tempels | 5,3 m |
+| Gesamthöhe Kleines Theater, Torbauten, Thermen | aus belegten Innenhöhen plus Dach |
+| Höhen der meisten Häuser | Regeln in `hoehen_saeulen.md`, Abschnitt 6 |
+| Lage und Form der Obergeschosse, Balkone, Fenster | nur an Hauptstraßen, sparsam |
+| Insula IX.4 vor den Zentralthermen, Vorgänger des Forumsspeichers | typische Häuser, schlichte Mauer |
+| Nicht ausgegrabene Teile (46 vermutete Insulae) | schematische Häuser und Gärten, im Viewer als vermutet kennzeichnen |
+| Küstenlinie und Sarno-Mündung | Annahme nach `stadtplan_gelaende.md`, Abschnitt 7 |
+| Meeresspiegel um 60 n. Chr. | heutige Höhe |
+| Farbwerte für Rot, Gelb und Sarnokalk | an freien Fotos nachmessen, sobald Commons wieder erreichbar ist |
+| Umrisse einzelner Häuser und der Villa des Diomedes | OSM oder Rechteck mit belegter Fläche |
 
 ## 3. Annahmen dieses Laufs
 

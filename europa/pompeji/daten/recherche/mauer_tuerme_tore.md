@@ -74,7 +74,7 @@ Van der Graaff lässt offen, welche zwei „westlichen Türme“ das Beben traf;
 
 Wahlaufrufe und Spielanzeigen waren auf Porta Ercolano, Nola und Marina gemalt (S. 123).
 
-**Weiterhin Lücke:** Höhen der Tore und ihrer Durchgänge. Die Arbeit nennt keine Zahlen.
+Maße der Tore und Durchgänge aus älteren Fachbüchern: [`hoehen_saeulen.md`](hoehen_saeulen.md), Abschnitt 5. Gesamthöhen der Torbauten bleiben eine Lücke.
 
 ## 4. Widersprüche
 

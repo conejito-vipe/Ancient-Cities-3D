@@ -28,7 +28,7 @@ Straßen, Insulae, Bodenhöhen, Brunnen, Stadtmauer, Theater, Amphitheater, Gro�
 | Bau | Zustand um 60 | Beleg |
 |---|---|---|
 | Jupitertempel | vollständig: Podium, sechs korinthische Säulen in der Front, Giebel, Reiterstatuen an der Treppe | Q01, A; Q02, B |
-| Forum, Westseite | neue Kalksteinhalle „fast fertig“; Ost- und Südseite mit älterer Halle und den Portiken der Neubauten | Q02, B |
+| Forum, Westseite | neue Kalksteinhalle „fast fertig“ (Q44 datiert sie erst nach dem Beben); Ost- und Südseite mit älterer Halle und den Portiken der Neubauten | Q02, B |
 | Forum, Bögen und Statuen | alle Ehrenbögen und Statuen an ihrem Platz; der Ostbogen neben dem Tempel war schon abgetragen | Q01, A; Q02, B |
 | Apollotempel | ältere Fassung: Hofhalle ionisch mit dorischem Gebälk und Triglyphen, ursprünglich zweigeschossig, weiß stuckiert. Die bunte korinthische Überarbeitung kam erst nach 62 | Q02, B |
 | Venustempel | zweiter Tempel aus Marmor **fertig**, der neue große Säulenhof noch im Bau | Q02, B |
@@ -36,10 +36,10 @@ Straßen, Insulae, Bodenhöhen, Brunnen, Stadtmauer, Theater, Amphitheater, Gro�
 | Gebäude der Eumachia | vollständig, zweigeschossige Marmorhalle | Q02, B; Q01, A |
 | Larenheiligtum | vollständig mit Marmor (vor 62 gebaut) | Q01, A |
 | Tempel des Genius Augusti | vollständig | Q01, A; nach Q02 erst nach 62 gebaut |
-| Tempel der Fortuna Augusta | Vorhalle mit acht Säulen steht | Q02, B |
+| Tempel der Fortuna Augusta | Vorhalle steht; acht Säulen (Q02) oder vier vorn und je eine seitlich (Q46) | B |
 | Isistempel | Vorgängerbau: gleiche Anlage, aber 8 statt 7 Säulen an den Schmalseiten; die zwei Westräume fehlen vermutlich | Q02, B |
 | Samnitische Palästra | Säulen rundum: zehn an den Lang-, fünf an den Schmalseiten | Q02, B |
-| Dorischer Tempel | unklar, ob 62 noch intakt oder schon länger Ruine | Q02, B |
+| Dorischer Tempel | **intakt bauen, als unsicher kennzeichnen** (Entscheidung des Nutzers). Nach Q44 war er schon lange vor 62 zerstört. Hinweistext: `hoehen_saeulen.md`, Abschnitt 2 | Q44, B; Q02, B |
 | Stabianer Thermen | in Betrieb; Säulen wohl schon dick stuckiert | Q02, B |
 | Forumsthermen | Männer- und Frauenteil in Betrieb | Q01, A |
 | Castellum aquae | in Betrieb, alle Brunnen laufen | Q01, A (Ausfall erst durch das Beben) |

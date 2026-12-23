@@ -50,13 +50,13 @@ Eigene Auswertung von 1.164 Gebäudeumrissen (Q07, B): Private Häuser (mit Misc
 - Neuere Forschung betont mehrgeschossige Bauten mit Balkonen, Säulenhallen und Türmen (Q16, A). Beides passt zusammen, wenn das Modell gemischte Höhen zeigt.
 - Spätere Häuser hatten niedrigere Räume als die der Tuffzeit (Q02, B).
 
-**Annahme für die Serienbebauung (D):** Erdgeschoss 3,5–4,5 m, einzelne Obergeschosse 2,5–3 m, an Hauptstraßen öfter als in den Randvierteln. Diese Werte sind aus der Tabelle abgeleitet, nicht belegt.
+**Ersetzt durch [`hoehen_saeulen.md`](hoehen_saeulen.md), Abschnitt 6.** Frühere Annahme (D): Erdgeschoss 3,5–4,5 m, einzelne Obergeschosse 2,5–3 m, an Hauptstraßen öfter als in den Randvierteln. Diese Werte sind aus der Tabelle abgeleitet, nicht belegt.
 
 ## 4. Dächer
 
 - Flache Leistenziegel, gewöhnlich 24 × 19–20 Zoll (0,61 × 0,48–0,51 m), Fugen mit halbrunden Deckziegeln (Q02, B).
 - Atrium mit nach innen geneigtem Dach (compluvium) über dem Regenbecken (impluvium) (Q01, A).
-- Dachneigung: Lücke.
+- Dachneigung: 15 bis 20 Grad (Q47, B).
 
 ## 5. Bauten mit belegtem Grundriss und Raummaßen
 

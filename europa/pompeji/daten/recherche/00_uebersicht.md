@@ -19,6 +19,7 @@ Die ursprüngliche Empfehlung war der Zustand kurz vor dem Ausbruch 79 n. Chr., 
 | [`ergaenzung/`](ergaenzung/README.md) | Zweiter Recherchelauf: freie OSM-Umrisse als GeoJSON, Maße des Großen Theaters, weitere Räume und 15 weitere Bauten (Stand 79; Bauzeit vor dem Modellieren gegen `zeitschnitt_60.md` prüfen) |
 | [`stadtplan_gelaende.md`](stadtplan_gelaende.md) | Ausdehnung, Raster, Mauern, Tore, Höhen, Küste, Fluss, Prüfung von `standort.json` |
 | [`mauer_tuerme_tore.md`](mauer_tuerme_tore.md) | Höhen, Aufbau und Zustand 79 von Mauer, Türmen und Toren |
+| [`hoehen_saeulen.md`](hoehen_saeulen.md) | Höhen, Säulenmaße, Tore, Dachneigung; Vorgaben zum dorischen Tempel |
 | [`strassen.csv`](strassen.csv) | 69 Straßen: Länge, Fahrbahnbreite, Fassadenabstand, Richtung |
 | [`brunnen_wassertuerme.csv`](brunnen_wassertuerme.csv) | 35 Brunnen-Umrisse und 14 Wassertürme mit Koordinaten |
 | [`innenraeume_wohnen.md`](innenraeume_wohnen.md), [`raeume_masse.csv`](raeume_masse.csv) | Haustypen, Dichte, Geschosse; 141 Raummaße aus zehn Bauten |
@@ -37,14 +38,15 @@ Die ursprüngliche Empfehlung war der Zustand kurz vor dem Ausbruch 79 n. Chr., 
 | Gebäude im Plan | 1.164 | Q07 | B |
 | Einwohner | bis 11.500 nach Haushaltszählung; ältere Zahl 20.000 | Q21 | C |
 
-## Wichtigste Lücken
+## Stand der Recherche: abgeschlossen
 
-1. **Gebäudehöhen:** Nur wenige sind belegt (Basilika, Eumachia, Larenheiligtum, einige Säulen und Räume). Stadtmauer (11 m) und Türme (18,10 m) sind seit der Auswertung von Q43 belegt. Die Bühnenfront des Großen Theaters ist rund 8,5 m hoch (`ergaenzung/`). Höhen von Amphitheater, Kleinem Theater, Toren und fast allen Häusern fehlen.
-2. **Obergeschosse:** Das Vorhandensein ist gut belegt, die Form fast nie.
-3. **Küste und Sarno-Mündung 79 n. Chr.:** Die Forschung nennt keine gesicherte Linie.
-4. **Unausgegrabenes Drittel** (Teile der Regionen III, IV, V, IX, I): Nur vermutete Straßen sind bekannt.
-5. **Lizenz der PBMP-Geodaten:** nicht angegeben. Vor einer Übernahme der Geometrie ins Repo beim Projekt anfragen.
-6. **Farbwerte:** Farben sind beschrieben, aber nicht gemessen.
+Alle zehn Punkte des Auftrags sind bearbeitet. Verbleibende Lücken und feste Ersatzwerte: [`widersprueche_luecken.md`](widersprueche_luecken.md), Abschnitt 2. Die wichtigsten:
+
+1. Gesamthöhen vieler Häuser und die Form der Obergeschosse
+2. Küstenlinie und Sarno-Mündung
+3. nicht ausgegrabene Stadtteile
+4. Säulenhöhen einiger Tempel
+5. PBMP-Geodaten ohne genannte Lizenz: für Geometrie OpenStreetMap verwenden
 
 ## Vorschlag für die ersten Modellstufen (nicht umgesetzt)
 
@@ -52,4 +54,4 @@ Die ursprüngliche Empfehlung war der Zustand kurz vor dem Ausbruch 79 n. Chr., 
 - Stufe B: Forum, Theaterviertel und Amphitheater im Detail.
 - Stufe C: Innenräume in Häusern mit alter Ausstattung: Haus des Fauns, Haus des Sallust, Haus des Chirurgen, Haus der Silberhochzeit.
 
-Fortschritt Pompeji: Recherche rund 87 %, Gesamtprojekt rund 15 % (eigene Schätzung).
+Fortschritt Pompeji: Recherche abgeschlossen (100 % des Auftrags; Lücken benannt), Gesamtprojekt rund 17 % (eigene Schätzung).

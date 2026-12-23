@@ -36,27 +36,38 @@
 
 **Wandstile (Q02, B):** 1. Stil bis um 80 v. Chr. (Marmor in Stuck), 2. Stil ab 80 v. Chr. (gemalte Architektur), 3. Stil ab augusteischer Zeit, 4. Stil ab rund 50 n. Chr.; im Jahr 79 überwiegt nach 62 erneuerter 4. Stil.
 
-Farbwerte (Hex) sind nicht belegt. Vorschlag: wie bei Rom an freien Fotos messen (Abschnitt 8).
+**Weitere belegte Farben (Q44, B):** Basilika außen: hoher gelber Sockel, violettroter Gurt, darüber weiß. Forumshalle: weiß, Holzbohle unter dem Gebälk gelb, Metopen vielleicht dunkelrot. Hausfassaden an den Hauptstraßen oft aus unverputztem grauem Tuff, sonst Stuck.
+
+**Gemessene Richtwerte** (Median einer Fläche in Fotos aus Q43; heutiger, verwitterter Zustand, ohne Farbabgleich, daher Konfidenz C):
+
+| Material | Farbwert | Ort |
+|---|---|---|
+| Grauer Tuff | #909091 und #857D74 | Hof der Porta Nola; Mauer an der Porta Ercolano |
+| Lavapflaster | #555554 (Schatten) bis #B2B4B9 (helles Licht) | Via dell'Abbondanza; Porta Nocera |
+| Alter weißer Stuck | #C4BAA4 | Haus der Ceii |
+| Bruchsteinmauer | #757475 | Porta Stabia |
+
+Für frischen Stuck um 60 n. Chr. heller ansetzen (Annahme). Rot, Gelb und Sarnokalk sind nicht gemessen: Wikimedia Commons war für Abrufe gesperrt (Drosselung).
 
 ## 3. CC0-Texturen
 
-Die IDs wurden am 23.12.2026 über die Schnittstellen der Anbieter geprüft. CC0 laut Anbieter. Die Zuordnung ist eine Einschätzung nach Name und Schlagworten (D); Bilder wurden nicht verglichen.
+IDs über die Schnittstellen der Anbieter geprüft, Vorschaubilder am 23.12.2026 **angesehen**. CC0 laut Anbieter.
 
-| Zweck | ambientCG (Q33) | Poly Haven (Q34) |
+| Zweck | Empfehlung | Bemerkung |
 |---|---|---|
-| Dachziegel | RoofingTiles013A, RoofingTiles012A | clay_roof_tiles, clay_roof_tiles_02, roof_tiles_14 |
-| Lavapflaster | PavingStones070, PavingStones046 | cobblestone_large_01, volcanic_rock_tiles |
-| Weißer Stuck | Plaster001, Plaster003 | white_plaster_rough_01, painted_plaster_wall |
-| Roter und gelber Putz | PaintedPlaster017 einfärben | red_plaster_weathered, yellow_plaster |
-| Beschädigter Putz über Stein | PaintedPlaster006 | plastered_stone_wall, plaster_brick_01 |
-| Bruchsteinmauer | Rock030 | stone_wall_04, rock_wall_08 |
-| Ziegel | Bricks059 | siehe ambientCG |
-| Marmor | Marble012, Marble001 | marble_mosaic_tiles (Boden) |
-| Travertin | Travertine009, Travertine003 | – |
-| Mosaik, Estrich | Terrazzo018 | old_mosaic_floor |
-| Erde, Garten | Ground048, Ground037 | – |
+| Dachziegel | Poly Haven clay_roof_tiles_02 | halbrunde Tonziegel, passt am besten |
+| Lavapflaster | Poly Haven volcanic_rock_tiles | vieleckige dunkle Steine |
+| Bruchsteinmauer | Poly Haven stone_wall_04 | grau, unregelmäßig |
+| Quadermauer aus Tuff | Poly Haven rock_wall_08 | aufhellen |
+| Weißer Stuck | ambientCG Plaster001, Plaster003 | sauber, für den Zustand 60 |
+| Roter Putz | Poly Haven red_plaster_weathered | kräftiger einfärben |
+| Gelber Putz | Poly Haven yellow_plaster | |
+| Marmor | ambientCG Marble012 | |
+| Kalkstein, Travertin | ambientCG Travertine009 | |
+| Bodenmosaik | Poly Haven marble_mosaic_tiles | |
+| Gartenerde | ambientCG Ground048 | |
 
-Marble006 ist laut Schlagworten schwarz und daher für weißen Marmor ungeeignet (gleicher Fehler wie bei Rom).
+**Ungeeignet nach Sichtprüfung:** RoofingTiles013A (schwarz), RoofingTiles012A (moderne Form), PavingStones046/070 (kleine Würfel), Rock030 (Fels), white_plaster_rough_01 (stark verschmutzt), plaster_brick_01, plastered_stone_wall (dunkel), Terrazzo018 (modern), Bricks059 (moderne Fugen).
 
 ## 4. Statuen, Altäre, Inschriften
 
