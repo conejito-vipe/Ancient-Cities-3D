@@ -90,7 +90,7 @@ Stützmauern: Athenaterrasse bis 10,5 m (Q03). Felsabarbeitung hinter dem untere
 | 1. Jh. n. Chr. und später | Priene verliert den Hafencharakter | Q09 S. 9 | A |
 
 - **Für beide Zeitschnitte (D):** im Westen flache Lagune mit Schilf, im Osten Süßwassersee oder Sumpf, dahinter Schwemmland mit Altarmen.
-- Heutige Höhe der Ebene am Stadtfuß: 4 bis 6 m (Q01 S. 16 und 57, A; die „6“ ist im Scan undeutlich). Der antike Boden lag tiefer; ein Wert für Priene fehlt.
+- Heutige Höhe der Ebene am Stadtfuß: 4 bis 6 m (Q01 S. 16 und 57, A). Der antike Boden lag tiefer; ein Wert für Priene fehlt.
 - Der Hafen Naulochos wird von Q01 (S. 16) westlich bei Akbogaz vermutet, nicht am Stadtfuß. Q15 sieht die Westbucht als möglichen Hafen. Offen.
 - Der Mäander floss einst dicht am Stadthügel (heutiger Altarm „Eski Mendere“, Q01 S. 8, A). Wann er sich verlagerte, ist nicht überliefert.
 

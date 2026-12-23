@@ -1,6 +1,6 @@
 # Innenräume und Wohnbebauung
 
-Raummaße: [`raeume_masse.csv`](raeume_masse.csv).
+Raummaße öffentlicher Bauten und beschriebener Räume: [`raeume_masse.csv`](raeume_masse.csv). Räume der Wohnhäuser: [`raeume_haeuser.csv`](raeume_haeuser.csv).
 
 ## Haustyp
 
@@ -16,6 +16,23 @@ Daneben liegen der Thalamos (Speisezimmer mit dem besten Wandschmuck) und kleine
 - Zwei Häuser haben zwei Oeci: XXVI und XXXV.
 - Peristylhöfe kommen erst später und selten vor, zum Beispiel Haus XXXIII nach einem Brand im späten 2. Jh. v. Chr. (Q13 S. 184–185, A).
 - Läden liegen an den Hauptstraßen, vor allem östlich an der Westtorstraße (Q01 S. 295–297).
+
+## Gemessene Räume (Q28 Taf. XXI und XXII, B)
+
+`raeume_haeuser.csv` enthält 306 Räume mit Mittelpunkt in Modellkoordinaten.
+
+| Raum | Typische Größe (Median) | Spanne |
+|---|---|---|
+| Oecus (Hauptraum), 35 gemessen | 4,9 × 4,5 m | 14,7 bis 53,7 m² |
+| Laden, 20 gemessen | 4,0 × 3,5 m | |
+| Oecus Haus XXIV und XXXIII | 7,4 × 7,3 m und 7,2 × 7,0 m | |
+| Hof Haus XXXIII (Peristylphase) | 11,1 × 8,0 m | |
+
+- **Methode:** Wände automatisch erkannt, Türen geschlossen, kleinstes Rechteck je Raum. Offene Räume (Prostas, Hof) und schlecht erkannte Räume habe ich von Hand abgelesen; sie sind markiert.
+- **Genauigkeit:** Maße rund ±0,3 m, Lage rund ±3 m. Die Tafeln passen auf 0,1 bis 0,9 m zum Stadtplan.
+- **Gegenprobe:** Laut Q01 S. 287 haben die Vorhallen der Häuser XXIV und XXXIII dieselben Maße; gemessen sind beide 7,1 × 4,6 m.
+- **Unvollständig:** Räume mit zerstörten oder schraffierten (späteren) Wänden und viele Höfe fehlen. Einige Hausnummern sind auf der Tafel schwer lesbar und nach der Reihenfolge I bis XXXIII zugeordnet.
+- Die Tafeln zeigen den Grabungsbefund, also auch spätere Umbauten.
 
 ## Grundstücke und Dichte
 

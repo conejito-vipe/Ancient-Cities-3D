@@ -53,7 +53,7 @@ Die Namen existieren (über die Schnittstellen geprüft am 23.12.2026). Das Auss
 
 | Nr. | Denkmal | Maße |
 |---|---|---|
-| 1–6 | Bänke und Statuenbasen an der Nordwand der Westhalle | Nr. 5: Bank 0,38 m hoch, 1 m tief (Breite im Scan unleserlich) |
+| 1–6 | Bänke und Statuenbasen an der Nordwand der Westhalle | Nr. 5: Bank 0,38 m hoch, 0,90 m breit, 1 m tief |
 | 7–10 | vier halbrunde Exedren südlich der Hauptstraße | Durchmesser 3,60–5 m |
 | 11 | halbrunde Bank des Thrasybulos mit Bronzefiguren, Freitreppe | 2,72 m breit |
 | 12 | gerade Bank mit Porträtstatuen | 2,80 m lang |
