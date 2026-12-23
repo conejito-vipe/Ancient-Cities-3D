@@ -12,6 +12,7 @@ Unbelegte Höhen sind mit Richtwerten gefüllt und im Objektnamen mit "_RW" mark
 import json
 import math
 import os
+import sys
 
 import bpy
 import numpy as np
@@ -23,11 +24,15 @@ OUT = os.path.normpath(os.path.join(HERE, "..", "modell"))
 
 J = json.load(open(os.path.join(DATA, "rom_daten_v6.json"), encoding="utf-8"))["ephesus_3d_master"]
 DEM = np.loadtxt(os.path.join(DATA, "rom_dem_antik_stuetzpunkte_10m.asc"), skiprows=6)
+sys.path.insert(0, HERE)
+from planum import planiere
+DEM = planiere(DEM)   # Bauterrassen, siehe planum.py
 NY, NX = DEM.shape
 X0, Y1, STEP = -1200.0, 1100.0, 10.0
 S = {s["id"]: s for s in J["structures"]}
 MATS = {m["id"]: m["base_color_rgb"] + [1.0] for m in J["pbr_materials"]}
 ROUGH = {m["id"]: m["roughness"] for m in J["pbr_materials"]}
+MATS["GELAENDE_GROUND"], ROUGH["GELAENDE_GROUND"] = [0.36, 0.31, 0.20, 1.0], 1.0
 
 
 def hz(x, y):
@@ -202,7 +207,7 @@ def terrain():
         for j in range(NX - 1):
             a = i * NX + j
             f.append((a, a + NX, a + NX + 1, a + 1))  # Normale nach oben
-    return mesh_obj("Gelaende", v, f, "MAT_BASALT_SELCIO_PAVEMENT")
+    return mesh_obj("Gelaende", v, f, "GELAENDE_GROUND")
 
 
 def strip(name, pts, width, lift, mid):
@@ -406,10 +411,38 @@ for k in range(6):
 # Bäume: Pinien (Kegel) entlang Palatin und Circus (Platzierung Richtwert)
 import random
 random.seed(7)
+def pinie():
+    """Schirmpinie: Stamm, Äste und flache Kronenballen; ein gemeinsames Mesh für alle Bäume."""
+    rnd = random.Random(5); v, f, m = [], [], []
+    def rohr(p, q, r0, r1, n=6):
+        b = len(v)
+        for (x, y, z), r in ((p, r0), (q, r1)):
+            for k in range(n): v.append((x + r * math.cos(2 * math.pi * k / n), y + r * math.sin(2 * math.pi * k / n), z))
+        for k in range(n): f.append((b + k, b + (k + 1) % n, b + n + (k + 1) % n, b + n + k)); m.append(0)
+    rohr((0, 0, -0.8), (0.3, 0.1, 9.0), 0.42, 0.26)
+    for k in range(11):
+        a, q = 2.4 * k, 4.3 * math.sqrt((k + 0.3) / 11); cx, cy, cz = 0.3 + q * math.cos(a), 0.1 + q * math.sin(a), 12.6 - 0.075 * q * q + rnd.uniform(-.3, .3)
+        rohr((0.3, 0.1, 8.6), (cx, cy, cz - .4), 0.13, 0.05, 4)
+        b, R, nu, nv = len(v), rnd.uniform(1.7, 2.3), 9, 5
+        for i in range(nv + 1):
+            t = math.pi * i / nv - math.pi / 2
+            for j in range(nu):
+                w = 1 + rnd.uniform(-.16, .16); v.append((cx + R * w * math.cos(t) * math.cos(2 * math.pi * j / nu), cy + R * w * math.cos(t) * math.sin(2 * math.pi * j / nu), cz + R * .5 * w * math.sin(t)))
+        for i in range(nv):
+            for j in range(nu): f.append((b + i * nu + j, b + i * nu + (j + 1) % nu, b + (i + 1) * nu + (j + 1) % nu, b + (i + 1) * nu + j)); m.append(1)
+    me = bpy.data.meshes.new("Baum_Pinie"); me.from_pydata(v, [], f)
+    for name, c in (("Pinie_Stamm", (0.16, 0.09, 0.05, 1)), ("Pinie_Laub", (0.055, 0.095, 0.03, 1))):
+        mt = bpy.data.materials.new(name); mt.use_nodes = True; b = mt.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = c; b.inputs["Roughness"].default_value = 0.95; me.materials.append(mt)
+    for p, mi in zip(me.polygons, m): p.material_index = mi
+    return me
+
+
+PINIE = pinie()
 for k in range(40):
     tx = random.uniform(-300, 500); ty = random.uniform(-900, -150)
-    z = hz(tx, ty)
-    cone(f"Baum_{k:02d}_RW", tx, ty, z, 5.0, 14.0, "MAT_PLASTER_ROMAN", n=8)
+    if abs(tx - 182) < 115 and abs(ty + 377) < 90 or abs(tx - 33) < 330 and abs(ty + 710) < 68 or abs(tx - 265) < 18 and abs(ty + 200) < 18:
+        continue                                    # nicht im Palast, im Circus oder am Titusbogen
+    ob = bpy.data.objects.new(f"Baum_{k:02d}_RW", PINIE); ob.location = (tx, ty, hz(tx, ty)); ob.rotation_euler[2] = k * 1.7; ob.scale = [0.85 + 0.4 * ((k * 37) % 10) / 10] * 3; COL.objects.link(ob)
 
 # ----------------------------------------------------------- Stufe D: Innenräume (Richtwerte, _RW)
 def disc(name, cx, cy, z, rx, ry, mid, n=96):
@@ -482,7 +515,7 @@ gable("AulaRegia_Dach_RW", x, y, fz(x, y, 210, 160) + 20.0, 42.0, 34.0, 6.0, "MA
 # Normalen einheitlich nach außen (Innenflächen ausgenommen, ihre Richtung ist gesetzt)
 import bmesh
 for ob in bpy.data.objects:
-    if ob.type == "MESH" and "_Innen" not in ob.name:
+    if ob.type == "MESH" and "_Innen" not in ob.name and not ob.name.startswith(("Baum", "Gelaende", "ROAD_", "Tiber")):
         bm = bmesh.new(); bm.from_mesh(ob.data)
         bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
         bm.to_mesh(ob.data); bm.free()

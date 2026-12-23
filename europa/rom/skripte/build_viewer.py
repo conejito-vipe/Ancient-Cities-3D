@@ -15,6 +15,7 @@ import json
 import os
 import re
 import shutil
+import sys
 
 import numpy as np
 
@@ -40,6 +41,9 @@ TEX_MAP = {
 
 # Gelände-Höhe aus dem Stützpunkt-DEM (wie in den Bauskripten)
 _DEM = np.loadtxt(os.path.join(DATA, "rom_dem_antik_stuetzpunkte_10m.asc"), skiprows=6)
+sys.path.insert(0, HERE)
+from planum import planiere
+_DEM = planiere(_DEM)   # dieselben Bauterrassen wie im Modell
 _NY, _NX = _DEM.shape
 
 

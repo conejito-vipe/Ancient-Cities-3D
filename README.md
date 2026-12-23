@@ -68,6 +68,10 @@ docs/             generated GitHub Pages output, never edited by hand
 
 A new city: create `<continent>/<slug>/` with `city.json` and `daten/standort.json`, add the slug to `site/order.json` and an entry to `site/map.json`, then run `python3 tools/new_city.py <slug>` (real terrain and viewer data) and `python3 tools/build_site.py`. New cities get the Ephesos viewer (coordinates, minimap, walk mode, place list) from `viewer/config.json`. Published addresses stay `docs/<slug>/`, without the continent. The build stops if a folder outside this layout appears.
 
+## Project rule: level of detail
+
+The detailed Colosseum is the standard for every city and everything in it (buildings, streets, terrain, mountains, trees, grass, sand). Requirements and checks: [`tools/DETAIL_STANDARD.md`](tools/DETAIL_STANDARD.md).
+
 ## Publishing
 
 `python3 tools/build_site.py` builds `docs/` (overview, one page per city, the Ephesos viewer under `docs/ephesos/`). GitHub Pages serves the `docs/` folder of `main`. After a model change, regenerate the viewer payload first: `gzip -c -9 asien/ephesos/modell/<model>.glb | base64 -w0 > asien/ephesos/viewer/model.b64.txt`.

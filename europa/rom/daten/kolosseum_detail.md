@@ -40,3 +40,7 @@ Column diameters and spandrel heights; height of the 4th-storey entablature (cho
 `skripte/kolosseum_detail.py --web` exports one light bay per part (`viewer/kolosseum.b64.txt`, about 270 KB); `skripte/kolosseum_viewer.js` repeats and bends them along the ellipse in the browser. It replaces the simple rings of stage D in the viewer only; `rom_stufe_d.blend/.glb` are unchanged. About 500,000 triangles plus up to 12,000 instanced spectators (5,000 on phones). `skripte/kolosseum_texturen.py` bakes the block and sand textures from ambientCG CC0 maps.
 
 Assumption: the ground is levelled at 18 m under and around the building; the control-point terrain is a tilted plane there (13 to 23 m). Viewer light: sun 40 degrees high in the south-west, chosen for the picture, not for a date.
+
+## Terraces (23 December 2026)
+
+`skripte/planum.py` levels the control-point terrain under the Forum, Trajan's Forum, Palatine, Baths of Trajan, Pantheon, Arch of Titus and Colosseum. Before, buildings stood on the highest terrain point and hung up to 30 m above the slope. Levels are the median terrain height (Forum 14 m, Colosseum 18 m); they are model decisions, not sourced ancient levels.
