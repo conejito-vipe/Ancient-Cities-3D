@@ -1,0 +1,32 @@
+{
+  "status": "wip",
+  "kind": "city",
+  "name": [
+    "Ostia",
+    "Ostia"
+  ],
+  "period": [
+    "Roman port, 4th century BC – late antiquity",
+    "Römischer Hafen, 4. Jh. v. Chr. – Spätantike"
+  ],
+  "summary": [
+    "Ostia was the port city of Rome at the mouth of the Tiber, 25 km south-west of the capital. The coast silted up; today the site lies 3 km from the sea. The city stayed prosperous into late antiquity and was later abandoned. Ostia shows details of Roman urban life that are not accessible in Rome itself. Only Pompeii and Herculaneum are better preserved.",
+    "Ostia war die Hafenstadt Roms an der Tibermündung, 25 km südwestlich der Hauptstadt. Die Küste verlandete; heute liegt die Stätte 3 km vom Meer entfernt. Die Stadt blühte bis in die Spätantike und wurde später verlassen. Ostia zeigt Einzelheiten des römischen Stadtlebens, die in Rom selbst nicht zugänglich sind. Nur Pompeji und Herculaneum sind besser erhalten."
+  ],
+  "structures": [],
+  "notes": [
+    [
+      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
+      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+    ],
+    [
+      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
+      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+    ],
+    [
+      "The period shown is a working assumption until the research fixes it.",
+      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+    ]
+  ],
+  "viewer": true
+}

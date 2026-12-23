@@ -1,0 +1,32 @@
+{
+  "status": "wip",
+  "kind": "site",
+  "name": [
+    "Persepolis",
+    "Persepolis"
+  ],
+  "period": [
+    "Achaemenid Empire, c. 519–330 BC",
+    "Achämenidenreich, ca. 519–330 v. Chr."
+  ],
+  "summary": [
+    "The ceremonial capital of the Achaemenid Empire. Work began around 519 BC under Darius I; Alexander the Great took the complex in 330 BC, and fire destroyed its wooden parts. The Apadana stairways show delegations from across the empire bringing gifts to the king. UNESCO World Heritage Site since 1979.",
+    "Die zeremonielle Hauptstadt des Achämenidenreichs. Die Bauarbeiten begannen um 519 v. Chr. unter Dareios I.; Alexander der Große nahm die Anlage 330 v. Chr. ein, ein Brand zerstörte ihre Holzteile. Die Treppen der Apadana zeigen Gesandtschaften aus dem ganzen Reich, die dem König Gaben bringen. Seit 1979 UNESCO-Welterbe."
+  ],
+  "structures": [],
+  "notes": [
+    [
+      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
+      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+    ],
+    [
+      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
+      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+    ],
+    [
+      "The period shown is a working assumption until the research fixes it.",
+      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+    ]
+  ],
+  "viewer": true
+}

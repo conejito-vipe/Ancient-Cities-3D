@@ -1,0 +1,86 @@
+{
+ "Gesamt": {
+  "p": [
+   -2250.0,
+   -2700.0,
+   4481.3
+  ],
+  "t": [
+   0,
+   0,
+   2231.3
+  ],
+  "de": "Gesamtes Gebiet",
+  "en": "Whole area"
+ },
+ "Zentrum": {
+  "p": [
+   -150,
+   -330,
+   2401.3
+  ],
+  "t": [
+   0,
+   0,
+   2231.3
+  ],
+  "de": "Zentrum der Fundstätte",
+  "en": "Centre of the site"
+ },
+ "Norden": {
+  "p": [
+   0,
+   1650.0,
+   3131.3
+  ],
+  "t": [
+   0,
+   0,
+   2231.3
+  ],
+  "de": "Blick von Norden",
+  "en": "From the north"
+ },
+ "Osten": {
+  "p": [
+   1650.0,
+   0,
+   3131.3
+  ],
+  "t": [
+   0,
+   0,
+   2231.3
+  ],
+  "de": "Blick von Osten",
+  "en": "From the east"
+ },
+ "Sueden": {
+  "p": [
+   0,
+   -1650.0,
+   3131.3
+  ],
+  "t": [
+   0,
+   0,
+   2231.3
+  ],
+  "de": "Blick von Süden",
+  "en": "From the south"
+ },
+ "Westen": {
+  "p": [
+   -1650.0,
+   0,
+   3131.3
+  ],
+  "t": [
+   0,
+   0,
+   2231.3
+  ],
+  "de": "Blick von Westen",
+  "en": "From the west"
+ }
+}

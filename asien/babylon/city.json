@@ -1,0 +1,114 @@
+{
+ "status": "wip",
+ "kind": "city",
+ "name": [
+  "Babylon",
+  "Babylon"
+ ],
+ "period": [
+  "Neo-Babylonian period, c. 605–562 BC (Nebuchadnezzar II)",
+  "Neubabylonisches Reich, ca. 605–562 v. Chr. (Nebukadnezar II.)"
+ ],
+ "summary": [
+  "Massing model with details, textures and a walkable viewer (stage C): Euphrates plain, Etemenanki with six terraces and the high temple (91 m, Esagila tablet), Esagila with buttresses, crenellations and red pigment band, Ishtar Gate with arched passage, rosette friezes and photo reliefs of aurochs and mušḫuššu, lion street north of the gate after Koldewey (two 180 m lion friezes, limestone and breccia paving), Southern Palace inside the double city wall with towers, Euphrates bridge, palms and poplars.",
+  "Massenmodell mit Details, Texturen und begehbarem Viewer (Stufe C): Euphratebene, Etemenanki mit sechs Terrassen und Hochtempel (91 m, Esagila-Tafel), Esagila mit Wandvorlagen, Zinnen und rotem Pigmentband, Ischtar-Tor mit Bogendurchgang, Rosettenfriesen und Fotoreliefs von Stieren und Mušḫuššu, Löwenstraße nördlich des Tors nach Koldewey (zwei Löwenfriese von je 180 m, Pflaster aus Kalkstein und Brekzie), Südburg innerhalb der doppelten Stadtmauer mit Türmen, Euphrat-Brücke, Palmen und Pappeln."
+ ],
+ "chips": [
+  [
+   "Stage C: reliefs",
+   "Stufe C: Reliefs"
+  ],
+  [
+   "Walkable viewer",
+   "Begehbarer Viewer"
+  ],
+  [
+   "glTF + .blend",
+   "glTF + .blend"
+  ]
+ ],
+ "link": "babylon/",
+ "structures": [
+  [
+   "BAB_01",
+   "Etemenanki (stepped ziggurat, stage A massing)",
+   "Etemenanki (Stufenzikkurat, Massenmodell Stufe A)"
+  ],
+  [
+   "BAB_02",
+   "Esagila (temple precinct walls and cella)",
+   "Esagila (Tempelbezirk, Mauern und Cella)"
+  ],
+  [
+   "BAB_03",
+   "Ishtar Gate and processional way (towers, central block)",
+   "Ischtar-Tor und Prozessionsstraße (Türme, Mittelteil)"
+  ],
+  [
+   "BAB_04",
+   "Southern Palace (ring wall, throne hall block)",
+   "Südburg (Ringmauer, Thronsaal-Block)"
+  ],
+  [
+   "BAB_05",
+   "City walls (double ring, position assumed)",
+   "Stadtmauer (Doppelring, Lage angenommen)"
+  ],
+  [
+   "BAB_06",
+   "Euphrates bridge (deck, piers)",
+   "Euphrat-Brücke (Fahrbahn, Pfeiler)"
+  ]
+ ],
+ "notes": [
+  [
+   "Southern Palace terrace: data gives 44 m peak, model uses 32 m terrace.",
+   "Südburg-Terrasse: Datensatz nennt 44 m Spitze, das Modell nutzt 32 m Terrasse."
+  ],
+  [
+   "Ishtar Gate moved in front of the Southern Palace (x -310, y 615) to keep it visible; original data coordinates (-347, 699) lie inside the palace footprint.",
+   "Das Ischtar-Tor wurde vor die Südburg verschoben (x -310, y 615), damit es sichtbar ist; die Datensatz-Koordinaten (-347, 699) liegen im Umriss der Südburg."
+  ],
+  [
+   "Terrain is a synthetic 10 m grid, not a survey.",
+   "Das Gelände ist ein synthetisches 10-m-Raster, keine Vermessung."
+  ],
+  [
+   "Palms and poplars are procedural placeholders; glazed reliefs are rosette and band patterns, not animal figures.",
+   "Palmen und Pappeln sind prozedurale Platzhalter; die Glasurreliefs zeigen Rosetten- und Bandmuster."
+  ],
+  [
+   "Sources and assumptions are logged in asien/babylon/daten/QUELLEN_UND_ANNAHMEN.md (wall position, processional reliefs, DEM).",
+   "Quellen und Annahmen stehen in asien/babylon/daten/QUELLEN_UND_ANNAHMEN.md (Stadtmauer-Lage, Prozessionsreliefs, DEM)."
+  ],
+  [
+   "Relief panels use photos from Wikimedia Commons of the reconstruction in the Pergamon Museum: lions on the processional way (Mary Harrsch, CC BY 2.0), aurochs and mušḫuššu on the Ishtar Gate (Osama Shukir Muhammed Amin, CC BY-SA 4.0). Walking directions are assumptions.",
+   "Die Relieftafeln zeigen Fotos von Wikimedia Commons der Rekonstruktion im Pergamonmuseum: Löwen an der Prozessionsstraße (Mary Harrsch, CC BY 2.0), Stiere und Mušḫuššu am Ischtar-Tor (Osama Shukir Muhammed Amin, CC BY-SA 4.0). Laufrichtungen sind Annahmen."
+  ],
+  [
+   "City wall after Koldewey, The Excavations at Babylon (1914), ch. XXV: double wall with a 7.2 m gap; main wall 6.5 m thick with towers 9.5 m wide every 18.1 m (alternately 11.4 m and 8.06 m deep); second wall 3.72 m thick with towers 5.1 m wide every 20.5 m. North side runs through the Ishtar Gate (ch. VI: the gate was joined to the inner town wall). North–south length 1600 m (eastern wall 1.5–1.7 km), east–west 1400 m from the data set (assumption). Towers are placed on the outer side (assumption).",
+   "Stadtmauer nach Koldewey, The Excavations at Babylon (1914), Kap. XXV: Doppelmauer mit 7,2 m Zwischenraum; Hauptmauer 6,5 m dick mit Türmen 9,5 m breit alle 18,1 m (abwechselnd 11,4 m und 8,06 m tief); zweite Mauer 3,72 m dick mit Türmen 5,1 m breit alle 20,5 m. Die Nordseite läuft durch das Ischtar-Tor (Kap. VI: Das Tor war mit der inneren Stadtmauer verbunden). Nord-Süd-Länge 1600 m (Ostmauer 1,5–1,7 km), Ost-West 1400 m aus dem Datensatz (Annahme). Türme stehen an der Außenseite (Annahme)."
+  ],
+  [
+   "Surface articulation: buttresses every 6 m on the Esagila enclosure and every 8 m on the Southern Palace (assumption, typical Neo-Babylonian niche-and-buttress walls). Brick bond (bricks 0.33 m, courses 0.11 m) is procedural in the renderings; the viewer uses brick and clay textures.",
+   "Oberflächengliederung: Wandvorlagen alle 6 m an der Esagila-Umfassung und alle 8 m an der Südburg (Annahme, typische neubabylonische Nischengliederung). Der Ziegelverband (Ziegel 0,33 m, Lagen 0,11 m) ist in den Renderings prozedural; der Viewer nutzt Ziegel- und Lehmtexturen."
+  ],
+  [
+   "Positions changed against the data set (assumptions): the Southern Palace now lies inside the city wall, south-west of the Ishtar Gate (centre -435/465 instead of -375/777), as described by Koldewey (1914, ch. VI); the Euphrates and the bridge lie 60 m further west (x = -623 instead of -563) so the palace fits between river and gate. The river water surface now runs north–south (it ran east–west by mistake until 17.12.2026).",
+   "Gegenüber dem Datensatz verschoben (Annahmen): Die Südburg liegt jetzt innerhalb der Stadtmauer, südwestlich des Ischtar-Tors (Mitte -435/465 statt -375/777), wie bei Koldewey (1914, Kap. VI); Euphrat und Brücke liegen 60 m weiter westlich (x = -623 statt -563), damit die Burg zwischen Fluss und Tor passt. Die Wasserfläche des Euphrat verläuft jetzt Nord-Süd (bis 17.12.2026 versehentlich Ost-West)."
+  ],
+  [
+   "Lion street after Koldewey (1914, ch. V): the lion friezes line the processional way north of the Ishtar Gate, two friezes of 180 m with lions about 2 m long (60 per side), walls 7 m thick; paving of limestone flags 1.05 m square in the middle and red breccia slabs 0.66 m at the sides, joints filled with asphalt. Wall height (9 m) and width of the breccia strips are assumptions. South of the gate the street continues without lion walls (until 17.12.2026 the model had them there by mistake).",
+   "Löwenstraße nach Koldewey (1914, Kap. V): Die Löwenfriese säumen die Prozessionsstraße nördlich des Ischtar-Tors, zwei Friese von 180 m mit je etwa 2 m langen Löwen (60 je Seite), Mauern 7 m dick; Pflaster aus Kalksteinplatten 1,05 m in der Mitte und roter Brekzie 0,66 m an den Rändern, Fugen mit Asphalt. Mauerhöhe (9 m) und Breite der Brekzie-Streifen sind Annahmen. Südlich des Tors läuft die Straße ohne Löwenmauern weiter (bis 17.12.2026 standen sie im Modell irrtümlich dort)."
+  ],
+  [
+   "Etemenanki: total height and base about 91 m with seven stages (Esagila tablet); the high temple on top is 30 cubits, about 15 m (George 2005/2006). Heights of the six terraces and the temple's footprint are assumptions; per-stage figures (Schmid 1995) were not available.",
+   "Etemenanki: Gesamthöhe und Basis etwa 91 m mit sieben Stufen (Esagila-Tafel); der Hochtempel ist 30 Ellen, etwa 15 m hoch (George 2005/2006). Höhen der sechs Terrassen und Grundfläche des Tempels sind Annahmen; Stufenmaße (Schmid 1995) lagen nicht vor."
+  ]
+ ],
+ "banner": [
+  "Stage C: massing model with textures and walkable viewer (<a href=\"viewer/\">open the 3D viewer</a>). Details still in progress. <a href=\"../\">Back to all cities</a>.",
+  "Stufe C: Massenmodell mit Texturen und begehbarem Viewer (<a href=\"viewer/\">3D-Viewer öffnen</a>). Details noch in Arbeit. <a href=\"../\">Zurück zur Übersicht</a>."
+ ],
+ "viewer": true
+}

@@ -1,0 +1,32 @@
+{
+  "status": "wip",
+  "kind": "city",
+  "name": [
+    "Chang'an",
+    "Chang'an"
+  ],
+  "period": [
+    "Han dynasty, from 202 BC",
+    "Han-Dynastie, ab 202 v. Chr."
+  ],
+  "summary": [
+    "Liu Bang (Emperor Gaozu) founded the Han dynasty in 202 BC and moved his court to Chang'an in 200 BC. Under Emperor Wu it became the eastern end of the overland Silk Road. A census in AD 2 recorded 246,200 people inside the walls and 682,000 in the metropolitan region, making it one of the great cities of its time.",
+    "Liu Bang (Kaiser Gaozu) gründete 202 v. Chr. die Han-Dynastie und verlegte 200 v. Chr. seinen Hof nach Chang'an. Unter Kaiser Wu wurde die Stadt östlicher Endpunkt der Seidenstraße. Eine Volkszählung im Jahr 2 n. Chr. ergab 246.200 Menschen innerhalb der Mauern und 682.000 im Großraum; damit war sie eine der großen Städte ihrer Zeit."
+  ],
+  "structures": [],
+  "notes": [
+    [
+      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
+      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+    ],
+    [
+      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
+      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+    ],
+    [
+      "The period shown is a working assumption until the research fixes it.",
+      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+    ]
+  ],
+  "viewer": true
+}

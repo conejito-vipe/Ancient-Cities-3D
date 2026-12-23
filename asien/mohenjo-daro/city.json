@@ -1,0 +1,32 @@
+{
+  "status": "wip",
+  "kind": "city",
+  "name": [
+    "Mohenjo-daro",
+    "Mohenjo-Daro"
+  ],
+  "period": [
+    "Indus civilisation, c. 2500–1700 BC",
+    "Indus-Kultur, ca. 2500–1700 v. Chr."
+  ],
+  "summary": [
+    "Built around 2500 BC, Mohenjo-daro was one of the largest cities of the Indus Valley Civilisation, with at least 40,000 inhabitants by one estimate. It was abandoned around 1700 BC. A planned city with drains along the main streets, more than 700 wells and the Great Bath. In 1980 it became the first UNESCO World Heritage Site in South Asia.",
+    "Um 2500 v. Chr. erbaut, war Mohenjo-Daro eine der größten Städte der Indus-Kultur, nach einer Schätzung mit mindestens 40.000 Einwohnern. Um 1700 v. Chr. wurde sie verlassen. Eine Planstadt mit Abwasserkanälen entlang der Hauptstraßen, über 700 Brunnen und dem Großen Bad. 1980 wurde sie als erste Stätte Südasiens UNESCO-Welterbe."
+  ],
+  "structures": [],
+  "notes": [
+    [
+      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
+      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+    ],
+    [
+      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
+      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+    ],
+    [
+      "The period shown is a working assumption until the research fixes it.",
+      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+    ]
+  ],
+  "viewer": true
+}

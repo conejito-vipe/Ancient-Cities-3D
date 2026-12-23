@@ -1,0 +1,32 @@
+{
+  "status": "wip",
+  "kind": "city",
+  "name": [
+    "Priene",
+    "Priene"
+  ],
+  "period": [
+    "Hellenistic, from the 4th century BC",
+    "Hellenistisch, ab dem 4. Jh. v. Chr."
+  ],
+  "summary": [
+    "An Ionian city of about four to five thousand inhabitants on steep terraces below Mount Mycale. It once lay by the sea; silt from the Maeander has left it inland. Known for high-quality Hellenistic art and architecture, with separate districts for politics, culture, trade and religion.",
+    "Eine ionische Stadt mit etwa vier- bis fünftausend Einwohnern auf steilen Terrassen unterhalb der Mykale. Einst lag sie am Meer; durch die Ablagerungen des Mäander liegt sie heute im Binnenland. Bekannt für hochwertige hellenistische Kunst und Architektur, mit eigenen Vierteln für Politik, Kultur, Handel und Religion."
+  ],
+  "structures": [],
+  "notes": [
+    [
+      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
+      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+    ],
+    [
+      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
+      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+    ],
+    [
+      "The period shown is a working assumption until the research fixes it.",
+      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+    ]
+  ],
+  "viewer": true
+}

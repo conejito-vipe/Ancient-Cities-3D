@@ -1,0 +1,32 @@
+{
+  "status": "wip",
+  "kind": "city",
+  "name": [
+    "Tikal",
+    "Tikal"
+  ],
+  "period": [
+    "Classic Maya, c. AD 200–900",
+    "Klassische Maya, ca. 200–900 n. Chr."
+  ],
+  "summary": [
+    "One of the largest Maya cities, at its peak in the Classic period (c. AD 200–900), with estimates of 10,000 to 90,000 inhabitants. A long rivalry with Calakmul began in the 6th century; Tikal was defeated in 562 and won a major victory in 695. Temple pyramids rise above the rainforest; Temple IV is about 70 m high. UNESCO World Heritage Site since 1979.",
+    "Eine der größten Maya-Städte, auf ihrem Höhepunkt in der Klassik (ca. 200–900 n. Chr.), mit geschätzt 10.000 bis 90.000 Einwohnern. Im 6. Jh. begann eine lange Rivalität mit Calakmul; 562 wurde Tikal besiegt, 695 errang es einen großen Sieg. Tempelpyramiden ragen über den Regenwald; Tempel IV ist rund 70 m hoch. Seit 1979 UNESCO-Welterbe."
+  ],
+  "structures": [],
+  "notes": [
+    [
+      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
+      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+    ],
+    [
+      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
+      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+    ],
+    [
+      "The period shown is a working assumption until the research fixes it.",
+      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+    ]
+  ],
+  "viewer": true
+}

@@ -1,0 +1,32 @@
+{
+  "status": "wip",
+  "kind": "city",
+  "name": [
+    "Aksum",
+    "Aksum"
+  ],
+  "period": [
+    "Kingdom of Aksum, 1st–8th century AD",
+    "Aksumitisches Reich, 1.–8. Jh. n. Chr."
+  ],
+  "summary": [
+    "In the 1st century AD the Periplus of the Erythraean Sea already called Aksum a metropolis. It stayed the political capital until after the 8th century and was largely abandoned by the end of the 9th. Monumental stelae; the Great Stele, 33 m long, probably fell during construction. UNESCO World Heritage Site since 1980.",
+    "Schon im 1. Jh. n. Chr. nannte der Periplus des Erythräischen Meeres Aksum eine Metropole. Die Stadt blieb bis nach dem 8. Jh. politische Hauptstadt und war Ende des 9. Jh. weitgehend verlassen. Monumentale Stelen; die 33 m lange Große Stele stürzte wohl schon beim Aufrichten. Seit 1980 UNESCO-Welterbe."
+  ],
+  "structures": [],
+  "notes": [
+    [
+      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
+      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+    ],
+    [
+      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
+      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+    ],
+    [
+      "The period shown is a working assumption until the research fixes it.",
+      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+    ]
+  ],
+  "viewer": true
+}

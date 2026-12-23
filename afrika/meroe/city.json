@@ -1,0 +1,32 @@
+{
+  "status": "wip",
+  "kind": "city",
+  "name": [
+    "Meroë",
+    "Meroë"
+  ],
+  "period": [
+    "Kingdom of Kush, c. 590 BC – 4th century AD",
+    "Reich von Kusch, ca. 590 v. Chr. – 4. Jh. n. Chr."
+  ],
+  "summary": [
+    "Meroë was the capital of the Kingdom of Kush from around 590 BC until its collapse in the 4th century AD. It lies on the east bank of the Nile near Shendi in today's Sudan. More than two hundred steep pyramids in three groups. UNESCO World Heritage Site since 2011.",
+    "Meroë war von etwa 590 v. Chr. bis zum Zusammenbruch im 4. Jh. n. Chr. Hauptstadt des Reichs von Kusch. Es liegt am Ostufer des Nils bei Shendi im heutigen Sudan. Über zweihundert steile Pyramiden in drei Gruppen. Seit 2011 UNESCO-Welterbe."
+  ],
+  "structures": [],
+  "notes": [
+    [
+      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
+      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+    ],
+    [
+      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
+      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+    ],
+    [
+      "The period shown is a working assumption until the research fixes it.",
+      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+    ]
+  ],
+  "viewer": true
+}

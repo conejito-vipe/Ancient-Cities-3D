@@ -1,0 +1,32 @@
+{
+  "status": "wip",
+  "kind": "city",
+  "name": [
+    "Vijayanagara (Hampi)",
+    "Vijayanagara (Hampi)"
+  ],
+  "period": [
+    "Vijayanagara Empire, 1336–1565",
+    "Vijayanagara-Reich, 1336–1565"
+  ],
+  "summary": [
+    "The fortified capital of the Vijayanagara Empire on the Tungabhadra River in southern India, possibly the second-largest city in the world around 1500. It was destroyed in 1565 and has been in ruins since. More than 1,600 surviving remains over 4,100 hectares: forts, temples, pillared halls and water structures. UNESCO World Heritage Site.",
+    "Die befestigte Hauptstadt des Vijayanagara-Reichs am Tungabhadra in Südindien, um 1500 möglicherweise die zweitgrößte Stadt der Welt. 1565 wurde sie zerstört und ist seither Ruine. Mehr als 1.600 erhaltene Reste auf 4.100 Hektar: Festungen, Tempel, Säulenhallen und Wasserbauten. UNESCO-Welterbe."
+  ],
+  "structures": [],
+  "notes": [
+    [
+      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
+      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+    ],
+    [
+      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
+      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+    ],
+    [
+      "The period shown is a working assumption until the research fixes it.",
+      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+    ]
+  ],
+  "viewer": true
+}

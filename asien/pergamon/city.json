@@ -1,0 +1,32 @@
+{
+  "status": "wip",
+  "kind": "city",
+  "name": [
+    "Pergamon",
+    "Pergamon"
+  ],
+  "period": [
+    "Attalid capital, 281–133 BC",
+    "Hauptstadt der Attaliden, 281–133 v. Chr."
+  ],
+  "summary": [
+    "The capital of the Kingdom of Pergamon in north-western Asia Minor. Its acropolis stands on a 335 m high andesite hill that falls away steeply on three sides. Home of the Pergamon Altar, a masterpiece of Hellenistic art. UNESCO World Heritage Site since 2014.",
+    "Die Hauptstadt des Königreichs Pergamon im Nordwesten Kleinasiens. Ihre Akropolis steht auf einem 335 m hohen Andesitberg, der auf drei Seiten steil abfällt. Heimat des Pergamonaltars, eines Meisterwerks der hellenistischen Kunst. Seit 2014 UNESCO-Welterbe."
+  ],
+  "structures": [],
+  "notes": [
+    [
+      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
+      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+    ],
+    [
+      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
+      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+    ],
+    [
+      "The period shown is a working assumption until the research fixes it.",
+      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+    ]
+  ],
+  "viewer": true
+}

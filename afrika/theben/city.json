@@ -1,0 +1,32 @@
+{
+  "status": "wip",
+  "kind": "city",
+  "name": [
+    "Thebes",
+    "Theben"
+  ],
+  "period": [
+    "New Kingdom, c. 1550–1085 BC",
+    "Neues Reich, ca. 1550–1085 v. Chr."
+  ],
+  "summary": [
+    "Thebes was Egypt's capital in the early Middle Kingdom and again for most of the New Kingdom. Its patron god Amun became the main state god, and the pharaohs poured their wealth into his temples. Karnak, the Luxor Temple and, across the Nile, the Valley of the Kings, used for royal burials from about 1539 to 1075 BC. UNESCO World Heritage Site since 1979.",
+    "Theben war Hauptstadt Ägyptens im frühen Mittleren Reich und erneut über weite Teile des Neuen Reichs. Sein Stadtgott Amun wurde zum wichtigsten Staatsgott, und die Pharaonen ließen ihre Reichtümer in seine Tempel fließen. Karnak, der Luxortempel und auf der anderen Nilseite das Tal der Könige, Begräbnisort der Pharaonen von etwa 1539 bis 1075 v. Chr. Seit 1979 UNESCO-Welterbe."
+  ],
+  "structures": [],
+  "notes": [
+    [
+      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
+      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+    ],
+    [
+      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
+      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+    ],
+    [
+      "The period shown is a working assumption until the research fixes it.",
+      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+    ]
+  ],
+  "viewer": true
+}

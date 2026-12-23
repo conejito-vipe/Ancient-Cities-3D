@@ -1,0 +1,32 @@
+{
+  "status": "wip",
+  "kind": "site",
+  "name": [
+    "Olympia",
+    "Olympia"
+  ],
+  "period": [
+    "8th century BC – 4th century AD",
+    "8. Jh. v. Chr. – 4. Jh. n. Chr."
+  ],
+  "summary": [
+    "A Panhellenic sanctuary in Elis on the Peloponnese, where the Olympic Games were held every four years from the 8th century BC to the 4th century AD. Birthplace of the Olympic Games. The statue of Zeus by Pheidias was one of the Seven Wonders of the Ancient World.",
+    "Ein panhellenisches Heiligtum in Elis auf der Peloponnes, wo vom 8. Jh. v. Chr. bis zum 4. Jh. n. Chr. alle vier Jahre die Olympischen Spiele stattfanden. Ursprungsort der Olympischen Spiele. Die Zeusstatue des Phidias zählte zu den Sieben Weltwundern der Antike."
+  ],
+  "structures": [],
+  "notes": [
+    [
+      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
+      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+    ],
+    [
+      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
+      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+    ],
+    [
+      "The period shown is a working assumption until the research fixes it.",
+      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+    ]
+  ],
+  "viewer": true
+}

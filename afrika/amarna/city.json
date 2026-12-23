@@ -1,0 +1,32 @@
+{
+  "status": "wip",
+  "kind": "city",
+  "name": [
+    "Amarna",
+    "Amarna"
+  ],
+  "period": [
+    "18th Dynasty, c. 1346–1332 BC",
+    "18. Dynastie, ca. 1346–1332 v. Chr."
+  ],
+  "summary": [
+    "Akhetaten, on the east bank of the Nile in the province of Minya, was Egypt's capital in the late 18th Dynasty. It was established in 1346 BC and abandoned shortly after the king's death in 1332 BC. An Egyptian capital that was founded, lived in and given up within a few years: a rare snapshot of a royal city.",
+    "Achet-Aton am Ostufer des Nils in der Provinz Minya war in der späten 18. Dynastie Ägyptens Hauptstadt. 1346 v. Chr. gegründet, wurde es kurz nach dem Tod des Königs 1332 v. Chr. verlassen. Eine ägyptische Hauptstadt, die binnen weniger Jahre gegründet, bewohnt und aufgegeben wurde: eine seltene Momentaufnahme einer Königsstadt."
+  ],
+  "structures": [],
+  "notes": [
+    [
+      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
+      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+    ],
+    [
+      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
+      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+    ],
+    [
+      "The period shown is a working assumption until the research fixes it.",
+      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+    ]
+  ],
+  "viewer": true
+}

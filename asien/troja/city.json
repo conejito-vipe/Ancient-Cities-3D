@@ -1,0 +1,32 @@
+{
+  "status": "wip",
+  "kind": "city",
+  "name": [
+    "Troy",
+    "Troja"
+  ],
+  "period": [
+    "c. 3600 BC – AD 500",
+    "ca. 3600 v. Chr. – 500 n. Chr."
+  ],
+  "summary": [
+    "The mound of Hisarlık at the mouth of the Dardanelles was settled for about 4,000 years, from around 3600 BC to around AD 500. Late Bronze Age Troy (Troy VI–VII) is linked with the city of the Iliad. Myth meets archaeology: nine main layers lie on top of each other. UNESCO World Heritage Site since 1998.",
+    "Der Hügel Hisarlık am Eingang der Dardanellen war rund 4.000 Jahre besiedelt, von etwa 3600 v. Chr. bis etwa 500 n. Chr. Das spätbronzezeitliche Troja (Troja VI–VII) wird mit der Stadt der Ilias verbunden. Mythos trifft Archäologie: Neun Hauptschichten liegen übereinander. Seit 1998 UNESCO-Welterbe."
+  ],
+  "structures": [],
+  "notes": [
+    [
+      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
+      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+    ],
+    [
+      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
+      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+    ],
+    [
+      "The period shown is a working assumption until the research fixes it.",
+      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+    ]
+  ],
+  "viewer": true
+}

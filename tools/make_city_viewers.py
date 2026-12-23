@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """One-time import (the old viewers are overwritten): builds the walk-capable 3D viewer (with place list, coordinate HUD and minimap) for cities whose
 viewer was made from another template. Input per city: its model (modell/*_stufe_X.glb, newest stage)
-and its camera presets (parsed from the existing viewer). Output: <city>/viewer/{index.template.html,
+and its camera presets (parsed from the existing viewer). Output: <continent>/<city>/viewer/{index.template.html,
 index.html, views.json, model.b64.txt, tex/}. Base page: tools/city_viewer_template.html (the Athen HUD)."""
 import base64, glob, gzip, json, os, re, shutil, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+from build_site import cdir
 TPL = os.path.join(ROOT, "tools", "city_viewer_template.html")
-TEX_SRC = os.path.join(ROOT, "ephesos", "viewer", "tex")
+TEX_SRC = os.path.join(cdir("ephesos"), "viewer", "tex")
 
 def parse_views(slug):
     """Return list of (key, de, en, p, t) from the city's existing viewer."""
-    src = open(os.path.join(ROOT, slug, "viewer", "index.html"), encoding="utf-8").read()
+    src = open(os.path.join(cdir(slug), "viewer", "index.html"), encoding="utf-8").read()
     if slug == "karthago":
         out = []
         for m in re.finditer(r'\{ id: "([^"]+)", label: "([^"]+)", p: (\[[^\]]+\]), t: (\[[^\]]+\])', src):
@@ -34,7 +36,7 @@ def safe(k):
     return re.sub(r"[^A-Za-z0-9]", "", k) or "V"
 
 def build(slug):
-    city = json.load(open(os.path.join(ROOT, slug, "city.json"), encoding="utf-8"))
+    city = json.load(open(os.path.join(cdir(slug), "city.json"), encoding="utf-8"))
     name_en, name_de = city["name"]
     period_de, period_en = city.get("period", ["", ""])
     views = parse_views(slug)
@@ -65,7 +67,7 @@ def build(slug):
     tpl = re.sub(r'info3: ".*?",', lambda m: 'info3: %s,' % js("Texturen von ambientCG (CC0). Details: <a href=\"../../#sources\">Quellenübersicht</a>."), tpl, count=1, flags=re.S)
     tpl = re.sub(r'info3: ".*?",', lambda m: 'info3: %s,' % js("Textures from ambientCG (CC0). Details: <a href=\"../../#sources\">source overview</a>."), tpl, count=1, flags=re.S)
     tpl = tpl.replace("Athens", name_en).replace("Athen", name_de)
-    d = os.path.join(ROOT, slug, "viewer")
+    d = os.path.join(cdir(slug), "viewer")
     os.makedirs(d, exist_ok=True)
     if not tpl.lstrip().lower().startswith("<meta charset") and "<meta charset" not in tpl[:200]:
         tpl = '<meta charset="utf-8">\n' + tpl
@@ -73,14 +75,14 @@ def build(slug):
     vjs = json.dumps(vj, ensure_ascii=False, separators=(",", ":"))
     open(os.path.join(d, "views.json"), "w", encoding="utf-8").write(vjs + "\n")
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(tpl.replace("__VIEWS__", vjs))
-    glbs = sorted(glob.glob(os.path.join(ROOT, slug, "modell", "*_stufe_*.glb")))
+    glbs = sorted(glob.glob(os.path.join(cdir(slug), "modell", "*_stufe_*.glb")))
     raw = open(glbs[-1], "rb").read()
     open(os.path.join(d, "model.b64.txt"), "w").write(base64.b64encode(gzip.compress(raw, 9)).decode())
     os.makedirs(os.path.join(d, "tex"), exist_ok=True)
     for f in os.listdir(TEX_SRC):  # shared PBR set the HUD shader expects; keeps any city-own files
         if not os.path.exists(os.path.join(d, "tex", f)):
             shutil.copy(os.path.join(TEX_SRC, f), os.path.join(d, "tex", f))
-    cj = os.path.join(ROOT, slug, "city.json")
+    cj = os.path.join(cdir(slug), "city.json")
     c = json.load(open(cj, encoding="utf-8")); c["viewer"] = True
     open(cj, "w", encoding="utf-8").write(json.dumps(c, ensure_ascii=False, indent=2) + "\n")
     print(slug, "views", len(vj), "stage", os.path.basename(glbs[-1]), "bytes", len(raw))

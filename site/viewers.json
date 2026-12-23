@@ -1,5 +1,5 @@
 {
- "_comment": "Viewers built from the Ephesos template (ephesos/viewer/index.template.html) so every city looks and works the same. Views come from each city's own viewer data; texts here restate each city's own viewer notes.",
+ "_comment": "Viewers built from the Ephesos template (asien/ephesos/viewer/index.template.html) so every city looks and works the same. Views come from each city's own viewer data; texts here restate each city's own viewer notes.",
  "petra": {
   "views": "views.json",
   "start": "Gesamtstadt",
@@ -14,10 +14,10 @@
   "info": {
    "de": ["<b>Rekonstruktion, keine Vermessung.</b> Maße der Bauten sind teils belegt, teils Platzhalter.",
           "Gelände: Copernicus-DEM 30 m, auf 10 m umgerechnet (Oberflächenmodell). Innenräume von Al-Khazneh, Ad-Deir und Qasr al-Bint nach publizierten Maßen; Figuren und Reliefs sind vereinfachte Platzhalter an belegten Positionen.",
-          "Quellen: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/petra/daten\">petra/daten/</a> (belege_details.md)."],
+          "Quellen: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/asien/petra/daten\">asien/petra/daten/</a> (belege_details.md)."],
    "en": ["<b>Reconstruction, not a survey.</b> Building dimensions are partly sourced, partly placeholders.",
           "Terrain: Copernicus DEM 30 m, resampled to 10 m (surface model). Interiors of Al-Khazneh, Ad-Deir and Qasr al-Bint follow published dimensions; figures and reliefs are simplified placeholders at attested positions.",
-          "Sources: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/petra/daten\">petra/daten/</a> (belege_details.md)."]
+          "Sources: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/asien/petra/daten\">asien/petra/daten/</a> (belege_details.md)."]
   }
  },
  "angkor-wat": {
@@ -40,11 +40,11 @@
   "toggles": {"tRoof": ["Dächer und Decken", "Roofs and ceilings"]},
   "relief": true,
   "info": {
-   "de": ["<b>Stufe D:</b> Übersicht mit Innenräumen (Gang der Galerie, Zelle des Heiligtums). Gang 2,45 m, Reliefs 2 m hoch, Kammer 5 m nach Glaize (1944); Galerietiefe und Eckpavillons nach dem Plan der EFEO (1929); weitere Innenmaße sind Annahmen. Rekonstruktion auf Basis der Projektdaten, keine Vermessung. <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md\">Quellen &amp; Annahmen</a>.",
-          "Relieffotos (Wikimedia Commons): Allie Caulfield (CC BY 2.0), Anandajoti (CC BY 3.0), Photo Dharma (CC BY 2.0), Peter Pak (CC BY 2.0), Michael Gunther (CC BY-SA 4.0), Markalexander100 (CC BY-SA 3.0); bearbeitet. <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/angkor-wat/daten/relief_foto/LIZENZEN.md\">Lizenzen</a>.",
+   "de": ["<b>Stufe D:</b> Übersicht mit Innenräumen (Gang der Galerie, Zelle des Heiligtums). Gang 2,45 m, Reliefs 2 m hoch, Kammer 5 m nach Glaize (1944); Galerietiefe und Eckpavillons nach dem Plan der EFEO (1929); weitere Innenmaße sind Annahmen. Rekonstruktion auf Basis der Projektdaten, keine Vermessung. <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/asien/angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md\">Quellen &amp; Annahmen</a>.",
+          "Relieffotos (Wikimedia Commons): Allie Caulfield (CC BY 2.0), Anandajoti (CC BY 3.0), Photo Dharma (CC BY 2.0), Peter Pak (CC BY 2.0), Michael Gunther (CC BY-SA 4.0), Markalexander100 (CC BY-SA 3.0); bearbeitet. <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/asien/angkor-wat/daten/relief_foto/LIZENZEN.md\">Lizenzen</a>.",
           "Ein Klick auf ein Relief zeigt sein Motiv (nach Roveda 1999)."],
-   "en": ["<b>Stage D:</b> overview with interiors (gallery walkway, sanctuary cell). Walkway 2.45 m, reliefs 2 m high, chamber 5 m after Glaize (1944); gallery depth and corner pavilions after the EFEO plan (1929); other interior dimensions are assumptions. Reconstruction from project data, not a survey. <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md\">Sources &amp; assumptions</a>.",
-          "Relief photos (Wikimedia Commons): Allie Caulfield (CC BY 2.0), Anandajoti (CC BY 3.0), Photo Dharma (CC BY 2.0), Peter Pak (CC BY 2.0), Michael Gunther (CC BY-SA 4.0), Markalexander100 (CC BY-SA 3.0); modified. <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/angkor-wat/daten/relief_foto/LIZENZEN.md\">Licences</a>.",
+   "en": ["<b>Stage D:</b> overview with interiors (gallery walkway, sanctuary cell). Walkway 2.45 m, reliefs 2 m high, chamber 5 m after Glaize (1944); gallery depth and corner pavilions after the EFEO plan (1929); other interior dimensions are assumptions. Reconstruction from project data, not a survey. <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/asien/angkor-wat/daten/QUELLEN_UND_ANNAHMEN.md\">Sources &amp; assumptions</a>.",
+          "Relief photos (Wikimedia Commons): Allie Caulfield (CC BY 2.0), Anandajoti (CC BY 3.0), Photo Dharma (CC BY 2.0), Peter Pak (CC BY 2.0), Michael Gunther (CC BY-SA 4.0), Markalexander100 (CC BY-SA 3.0); modified. <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/blob/main/asien/angkor-wat/daten/relief_foto/LIZENZEN.md\">Licences</a>.",
           "Click a relief to see its scene (after Roveda 1999)."]
   }
  },
@@ -61,10 +61,10 @@
   "info": {
    "de": ["<b>Stufe D, Vorschau.</b> Rekonstruktion auf Basis der Datendatei und eines Copernicus-DEM (GLO-30, Oberflächenmodell). Keine Bauaufnahme.",
           "",
-          "Daten: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/machu-picchu/daten\">machu-picchu/daten/</a>."],
+          "Daten: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/suedamerika/machu-picchu/daten\">suedamerika/machu-picchu/daten/</a>."],
    "en": ["<b>Stage D, preview.</b> Reconstruction based on the data file and a Copernicus DEM (GLO-30, surface model). Not a survey.",
           "",
-          "Data: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/machu-picchu/daten\">machu-picchu/daten/</a>."]
+          "Data: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/suedamerika/machu-picchu/daten\">suedamerika/machu-picchu/daten/</a>."]
   }
  }
 }

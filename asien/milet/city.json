@@ -1,0 +1,32 @@
+{
+  "status": "wip",
+  "kind": "city",
+  "name": [
+    "Miletus",
+    "Milet"
+  ],
+  "period": [
+    "Greek and Roman city (period to be set)",
+    "Griechische und römische Stadt (Zeitschnitt offen)"
+  ],
+  "summary": [
+    "A powerful trading and port city near the mouth of the Maeander, important from the Bronze Age into the Roman period. It founded dozens of colonies around the Mediterranean and the Black Sea. Home of the philosophers Thales, Anaximander and Anaximenes; its grid plan became a model for Hellenistic and Roman cities.",
+    "Eine mächtige Handels- und Hafenstadt nahe der Mäandermündung, bedeutend von der Bronzezeit bis in die römische Zeit. Sie gründete Dutzende Kolonien am Mittelmeer und am Schwarzen Meer. Heimat der Philosophen Thales, Anaximander und Anaximenes; ihr Rasterplan wurde Vorbild für hellenistische und römische Städte."
+  ],
+  "structures": [],
+  "notes": [
+    [
+      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
+      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+    ],
+    [
+      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
+      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+    ],
+    [
+      "The period shown is a working assumption until the research fixes it.",
+      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+    ]
+  ],
+  "viewer": true
+}

@@ -1,0 +1,32 @@
+{
+  "status": "wip",
+  "kind": "city",
+  "name": [
+    "Ur",
+    "Ur"
+  ],
+  "period": [
+    "Ur III, c. 2112–2004 BC",
+    "Ur-III-Zeit, ca. 2112–2004 v. Chr."
+  ],
+  "summary": [
+    "A Sumerian city-state in southern Mesopotamia, settled from about 3800 BC. Under the Third Dynasty of Ur (c. 2112–2004 BC) it was the centre of an empire. The ziggurat and the Royal Cemetery, where Woolley found about 1,850 burials, 16 of them royal tombs from about 2600 BC.",
+    "Ein sumerischer Stadtstaat in Südmesopotamien, besiedelt ab etwa 3800 v. Chr. Unter der 3. Dynastie von Ur (ca. 2112–2004 v. Chr.) war er Zentrum eines Reiches. Die Zikkurat und der Königsfriedhof, auf dem Woolley rund 1.850 Bestattungen fand, darunter 16 Königsgräber aus der Zeit um 2600 v. Chr."
+  ],
+  "structures": [],
+  "notes": [
+    [
+      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
+      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+    ],
+    [
+      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
+      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+    ],
+    [
+      "The period shown is a working assumption until the research fixes it.",
+      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+    ]
+  ],
+  "viewer": true
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ostia | Ancient Cities 3D</title><meta name="description" content="Ostia was the port city of Rome at the mouth of the Tiber, 25 km south-west of the capital. The coast silted up; today the site lies 3 km from the sea. The city stayed prosperous into late antiquity and was later abandoned. Ostia shows details of Roman urban life that are not accessible in Rome itself. Only Pompeii and Herculaneum are better preserved.">
+<script>(function(){var d=document.documentElement,l,t;try{l=localStorage.getItem('ac3d-lang');t=localStorage.getItem('ac3d-theme')}catch(e){}
+l=l==='de'?'de':'en';d.setAttribute('data-lang',l);d.lang=l;if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})();</script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap"><style>
+:root{--bg:#f2f5f6;--fg:#14262d;--muted:#506770;--accent:#17697a;--accent-fg:#fff;--card:#fff;--line:rgba(20,38,45,.14);--wip:#8a5a00;--wip-bg:#fbefd2;--live:#0d5a43;--live-bg:#d6f1e6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1a1f;--fg:#e3eef1;--muted:#98acb4;--accent:#62bccb;--accent-fg:#0a1418;--card:#152329;--line:rgba(227,238,241,.16);--wip:#f0c76a;--wip-bg:#3a2f12;--live:#7fe0b8;--live-bg:#10382b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1a1f;--fg:#e3eef1;--muted:#98acb4;--accent:#62bccb;--accent-fg:#0a1418;--card:#152329;--line:rgba(227,238,241,.16);--wip:#f0c76a;--wip-bg:#3a2f12;--live:#7fe0b8;--live-bg:#10382b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+html[data-lang=en] [lang=de],html[data-lang=de] [lang=en]{display:none}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+header.top{padding:28px 0 8px;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,5vw,42px);letter-spacing:.01em}
+h2{font-size:22px;margin:40px 0 14px}
+h3{font-size:19px}
+.lead{color:var(--muted);max-width:60ch;margin:10px 0 0}
+body{padding-top:52px}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.pill.live{color:var(--live);background:var(--live-bg)}
+.pill.wip{color:var(--wip);background:var(--wip-bg)}
+.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:26px}
+.feature .art{min-height:220px;background:linear-gradient(160deg,#17697a 0%,#2c8a8a 45%,#d9c9a3 100%);position:relative}
+.feature .art svg{position:absolute;inset:0;width:100%;height:100%}
+.feature .body{padding:26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 11px;color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:600;border-radius:10px;padding:10px 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{position:relative;display:flex;flex-direction:column;gap:8px;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.card .stretch{color:inherit;text-decoration:none}
+.card .stretch::after{content:"";position:absolute;inset:0;border-radius:14px}
+.card .meta{color:var(--muted);font-size:14px}
+.card p{margin:0;font-size:15px}
+.card .more{margin-top:auto;font-weight:600;color:var(--accent);font-size:14px;text-decoration:none}
+.card a.vlink{position:relative;z-index:1;align-self:flex-start;margin-top:0}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+td,th{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.id{font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:var(--muted);white-space:nowrap;width:1%}
+.banner{background:var(--wip-bg);color:var(--wip);border-radius:12px;padding:12px 16px;margin-top:22px;font-weight:500}
+ul.plain{padding-left:20px;margin:0}
+ul.plain li{margin:6px 0}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0;margin:10px 0}
+details summary{cursor:pointer;padding:12px 16px;font-weight:600}
+details .in{padding:0 16px 14px}
+.src li{margin:8px 0}
+.src .lic{color:var(--muted);font-size:13.5px}
+footer{color:var(--muted);font-size:14px;padding:36px 0 48px}
+nav.crumb{padding-top:22px;font-size:14px}
+@media (max-width:720px){.feature{grid-template-columns:1fr}.feature .art{min-height:140px}}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}html{scroll-behavior:auto}}
+
+.ctl{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:50;display:flex;align-items:center;gap:2px;padding:3px;border-radius:99px;background:var(--ctl-bg,var(--card));border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.ctl button{display:grid;place-items:center;width:34px;height:30px;border:0;border-radius:99px;background:none;color:var(--muted);cursor:pointer;padding:0;opacity:.6}
+.ctl button svg{display:block;border-radius:2px}
+.ctl button[aria-pressed=true]{opacity:1;background:var(--line);color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.ctl button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ctl i{width:1px;height:18px;background:var(--line);margin:0 3px}
+</style></head><body>
+<div class="ctl" role="group" aria-label="Language and theme / Sprache und Darstellung"><button type="button" data-l="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 15 10" width="20" height="14" aria-hidden="true"><rect width="15" height="3.4" fill="#111"/><rect y="3.3" width="15" height="3.4" fill="#d00"/><rect y="6.6" width="15" height="3.4" fill="#fc0"/></svg></button><button type="button" data-l="en" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 19 10" width="20" height="14" aria-hidden="true"><rect width="19" height="10" fill="#fff"/><rect y="0.00" width="19" height="0.77" fill="#b22234"/><rect y="1.54" width="19" height="0.77" fill="#b22234"/><rect y="3.08" width="19" height="0.77" fill="#b22234"/><rect y="4.62" width="19" height="0.77" fill="#b22234"/><rect y="6.16" width="19" height="0.77" fill="#b22234"/><rect y="7.70" width="19" height="0.77" fill="#b22234"/><rect y="9.24" width="19" height="0.77" fill="#b22234"/><rect width="8" height="5.4" fill="#3c3b6e"/><circle cx="1.2" cy="1.0" r=".3" fill="#fff"/><circle cx="3.1" cy="1.0" r=".3" fill="#fff"/><circle cx="5.0" cy="1.0" r=".3" fill="#fff"/><circle cx="6.9" cy="1.0" r=".3" fill="#fff"/><circle cx="1.2" cy="2.5" r=".3" fill="#fff"/><circle cx="3.1" cy="2.5" r=".3" fill="#fff"/><circle cx="5.0" cy="2.5" r=".3" fill="#fff"/><circle cx="6.9" cy="2.5" r=".3" fill="#fff"/><circle cx="1.2" cy="4.0" r=".3" fill="#fff"/><circle cx="3.1" cy="4.0" r=".3" fill="#fff"/><circle cx="5.0" cy="4.0" r=".3" fill="#fff"/><circle cx="6.9" cy="4.0" r=".3" fill="#fff"/></svg></button><i></i><button type="button" data-t="light" title="Hell / Light" aria-label="Hell / Light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg></button><button type="button" data-t="dark" title="Dunkel / Dark" aria-label="Dunkel / Dark"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z" fill="currentColor"/></svg></button></div>
+<div class="wrap"><nav class="crumb"><a href="../">← <span lang="en">All cities</span><span lang="de">Alle Städte</span></a></nav>
+<header class="top"><div><h1><span lang="en">Ostia</span><span lang="de">Ostia</span></h1><p class="lead" style="margin-top:6px"><span lang="en">Ancient city</span><span lang="de">Antike Stadt</span> · <span lang="en">Roman port, 4th century BC – late antiquity</span><span lang="de">Römischer Hafen, 4. Jh. v. Chr. – Spätantike</span></p></div>
+<div style="display:flex;gap:10px;align-items:center"><span class="pill wip"><span lang="en">In progress</span><span lang="de">In Arbeit</span></span></div></header>
+<div class="banner"><span lang="en">The viewer shows the real terrain only. Buildings follow after the source research.</span><span lang="de">Der Viewer zeigt bisher nur das echte Gelände. Die Bauten folgen nach der Quellenrecherche.</span></div><p style="margin-top:14px"><a class="btn" href="viewer/"><span lang="en">Open the 3D viewer →</span><span lang="de">3D-Viewer öffnen →</span></a></p>
+<p style="margin-top:18px"><span lang="en">Ostia was the port city of Rome at the mouth of the Tiber, 25 km south-west of the capital. The coast silted up; today the site lies 3 km from the sea. The city stayed prosperous into late antiquity and was later abandoned. Ostia shows details of Roman urban life that are not accessible in Rome itself. Only Pompeii and Herculaneum are better preserved.</span><span lang="de">Ostia war die Hafenstadt Roms an der Tibermündung, 25 km südwestlich der Hauptstadt. Die Küste verlandete; heute liegt die Stätte 3 km vom Meer entfernt. Die Stadt blühte bis in die Spätantike und wurde später verlassen. Ostia zeigt Einzelheiten des römischen Stadtlebens, die in Rom selbst nicht zugänglich sind. Nur Pompeji und Herculaneum sind besser erhalten.</span></p>
+<h2><span lang="en">Known data issues</span><span lang="de">Bekannte Datenprobleme</span></h2><ul class="plain"><li><span lang="en">No buildings are modelled yet; plans, dimensions and image licences still have to be researched.</span><span lang="de">Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden.</span></li><li><span lang="en">The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.</span><span lang="de">Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert.</span></li><li><span lang="en">The period shown is a working assumption until the research fixes it.</span><span lang="de">Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt.</span></li></ul>
+<h2><span lang="en">Next steps</span><span lang="de">Nächste Schritte</span></h2><ol class="plain" style="padding-left:20px">
+<li><span lang="en">Verify the data with the prepared research brief: real terrain data, plans and dimensions, licences.</span><span lang="de">Die Daten mit dem vorbereiteten Rechercheauftrag prüfen: echte Geländedaten, Pläne und Maße, Lizenzen.</span></li>
+<li><span lang="en">Build terrain and structures with the Blender scripts and the building kit from the Ephesos pipeline.</span><span lang="de">Gelände und Bauwerke mit den Blender-Skripten und dem Bauteil-Kit der Ephesos-Pipeline erstellen.</span></li>
+<li><span lang="en">Publish a browser viewer in this area, with walk mode.</span><span lang="de">Einen Browser-Viewer mit Rundgang in diesem Bereich veröffentlichen.</span></li></ol>
+<footer><span lang="en">Sources are not verified yet. See the</span><span lang="de">Die Quellen sind noch nicht verifiziert. Siehe die</span> <a href="../#sources"><span lang="en">source overview</span><span lang="de">Quellenübersicht</span></a>.</footer></div>
+<script>(function(){var d=document.documentElement,c=document.querySelector('.ctl');if(!c)return;
+function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function mark(){c.querySelectorAll('[data-l]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.l===d.getAttribute('data-lang')))});c.querySelectorAll('[data-t]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===d.getAttribute('data-theme')))})}
+c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+if(b.dataset.l){d.setAttribute('data-lang',b.dataset.l);d.lang=b.dataset.l;st('ac3d-lang',b.dataset.l);if(window.ac3dLang)window.ac3dLang(b.dataset.l)}
+if(b.dataset.t){d.setAttribute('data-theme',b.dataset.t);st('ac3d-theme',b.dataset.t);if(window.ac3dTheme)window.ac3dTheme(b.dataset.t)}mark()});
+mark();if(window.ac3dLang)window.ac3dLang(d.getAttribute('data-lang'))})();</script></body></html>

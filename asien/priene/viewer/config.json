@@ -1,0 +1,41 @@
+{
+ "terrain_only": true,
+ "views": "views.json",
+ "start": "Gesamt",
+ "walk": "Zentrum",
+ "terrain": "Gelaende",
+ "terrain_tex": true,
+ "water": -1000,
+ "groups": [
+  [
+   "Übersicht",
+   "Overview",
+   [
+    "Gesamt",
+    "Zentrum"
+   ]
+  ],
+  [
+   "Himmelsrichtungen",
+   "Directions",
+   [
+    "Norden",
+    "Osten",
+    "Sueden",
+    "Westen"
+   ]
+  ]
+ ],
+ "info": {
+  "de": [
+   "<b>Nur Gelände, noch keine Bauten.</b> Die Bauwerke folgen nach der Quellenrecherche.",
+   "Gelände: Copernicus-DEM GLO-30 (30 m, heutige Oberfläche mit moderner Bebauung und Bewuchs), 3 × 3 km. Nullpunkt der Koordinaten: 37.6597°, 27.2978°.",
+   "© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt im Rahmen von COPERNICUS durch die Europäische Union und die ESA. <a href=\"../#sources\">Quellenübersicht</a>."
+  ],
+  "en": [
+   "<b>Terrain only, no buildings yet.</b> The structures follow after the source research.",
+   "Terrain: Copernicus DEM GLO-30 (30 m, present-day surface with modern buildings and vegetation), 3 × 3 km. Origin of the coordinates: 37.6597°, 27.2978°.",
+   "© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. <a href=\"../#sources\">Source overview</a>."
+  ]
+ }
+}

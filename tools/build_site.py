@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Builds the GitHub Pages site in docs/ from <city>/city.json (order: site/order.json) and the Ephesos viewer sources.
+"""Builds the GitHub Pages site in docs/ from <continent>/<city>/city.json (order: site/order.json) and the Ephesos viewer sources.
 
     python3 tools/build_site.py
 
 docs/index.html            world map of all cities (site/map.json) with history per place
 docs/<city>/index.html     one area per city (placeholder page for cities in progress)
-docs/ephesos/              the Ephesos viewer (built from ephesos/viewer/)
+docs/ephesos/              the Ephesos viewer (built from asien/ephesos/viewer/)
+
+City folders lie in one folder per continent; the published addresses stay docs/<city>/ without the continent.
 """
 import glob, html, json, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -14,6 +16,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
 REPO_URL = "https://github.com/conejito-vipe/Ancient-Cities-3D"
 E = html.escape
+CONTINENTS = ("afrika", "asien", "europa", "nordamerika", "suedamerika")
+
+
+def cpath(slug):
+    """<continent>/<slug>, the city's folder relative to the repo."""
+    hits = [f"{k}/{slug}" for k in CONTINENTS if os.path.isdir(os.path.join(ROOT, k, slug))]
+    if len(hits) != 1:
+        sys.exit(f"{slug}: expected exactly one folder <continent>/{slug}, found {hits or 'none'}")
+    return hits[0]
+
+
+def cdir(slug):
+    return os.path.join(ROOT, *cpath(slug).split("/"))
 
 
 def t(en, de):
@@ -99,7 +114,7 @@ def page(title, desc, body, depth, extra_css=""):
 
 def stage_letter(slug):
     """Letter of the newest built model stage (from modell/<city>_stufe_X.glb), or None."""
-    stages = sorted(glob.glob(os.path.join(ROOT, slug, "modell", "*_stufe_*.glb")))
+    stages = sorted(glob.glob(os.path.join(cdir(slug), "modell", "*_stufe_*.glb")))
     return os.path.basename(stages[-1]).split("_stufe_")[1][0].upper() if stages else None
 
 
@@ -118,7 +133,7 @@ ART = """<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" aria-hi
 
 
 def sources_html():
-    d = json.load(open(os.path.join(ROOT, "ephesos", "daten", "ephesus_alles_komplett_v5.json"), encoding="utf-8"))["source_research_prio_1_to_5"]
+    d = json.load(open(os.path.join(cdir("ephesos"), "daten", "ephesus_alles_komplett_v5.json"), encoding="utf-8"))["source_research_prio_1_to_5"]
     items, seen = [], set()
     for key, lst in d.items():
         for e in lst:
@@ -170,6 +185,7 @@ MAP_CSS = """
 .s-live{background:var(--live)}.s-wip{background:var(--wip)}.dot.s-idea{background:var(--card);border:2px dashed var(--muted);box-shadow:none}
 .mk.sel .dot{width:20px;height:20px;outline:3px solid var(--accent);outline-offset:2px}
 .lab{position:absolute;white-space:nowrap;font:500 12.5px/1 Inter,sans-serif;color:var(--fg);background:var(--lab);padding:4px 7px;border-radius:6px;pointer-events:none}
+.lab.off{visibility:hidden}.mk:hover,.mk:focus-visible{z-index:5}.mk:hover .lab.off,.mk:focus-visible .lab.off{visibility:visible}
 .lab-r{left:32px;top:50%;transform:translateY(-50%)}.lab-l{right:32px;top:50%;transform:translateY(-50%)}.lab-t{bottom:30px;left:50%;transform:translateX(-50%)}.lab-b{top:30px;left:50%;transform:translateX(-50%)}
 .mini{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%}
 .mini.s-idea,.ldot.s-idea{background:var(--card);border:1.5px solid var(--muted)}
@@ -221,13 +237,27 @@ function renderMap(){
     if(!med&&inMed(p)){h+='<span class="mini s-'+p.status+'" style="'+pos+'" aria-hidden="true"></span>';return}
     h+='<button type="button" class="mk'+(p.id===st.sel?' sel':'')+'" style="'+pos+'" data-id="'+p.id+'" aria-label="'+esc(T(p.name)+', '+status(p))+'"><span class="dot s-'+p.status+'"></span><span class="lab lab-'+p.side+'">'+esc(T(p.name))+'</span></button>';
   });
-  marks.innerHTML=h;
+  marks.innerHTML=h;placeLabels();
   var sm=marks.querySelector('.mk.sel'),sc=marks.closest('.mapscroll');
   if(sm&&sc.scrollWidth>sc.clientWidth)sc.scrollLeft=Math.max(0,sm.offsetLeft+22-sc.clientWidth/2);
   $('zoomrect').hidden=med;$('zoomlab').textContent=U[lang].med+n+U[lang].places;$('back').hidden=!med;
   document.querySelectorAll('[data-v]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===st.view))});
   document.querySelectorAll('[data-f]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.f===st.filter))});
 }
+// Labels: own side first, then the other sides; a label that would still cover another one or a dot stays hidden until its place is selected or hovered.
+function placeLabels(){
+  var ms=[].slice.call(marks.querySelectorAll('.mk')),box=marks.closest('.map').getBoundingClientRect(),used=[];
+  var dots=ms.map(function(m){var r=m.querySelector('.dot').getBoundingClientRect();return{m:m,l:r.left+2,r:r.right-2,t:r.top+2,b:r.bottom-2}});
+  function hit(a,b){return a.left<b.r&&a.right>b.l&&a.top<b.b&&a.bottom>b.t}
+  ms.sort(function(a,b){return b.classList.contains('sel')-a.classList.contains('sel')||(byId(b.dataset.id).status==='live')-(byId(a.dataset.id).status==='live')});
+  ms.forEach(function(m){var l=m.querySelector('.lab'),own=byId(m.dataset.id).side,ok=false;
+    [own].concat(['r','l','t','b'].filter(function(k){return k!==own})).some(function(k){l.className='lab lab-'+k;var q=l.getBoundingClientRect();
+      ok=q.left>=box.left&&q.right<=box.right&&q.top>=box.top&&q.bottom<=box.bottom&&!used.some(function(u){return hit(q,u)})&&!dots.some(function(d){return d.m!==m&&hit(q,d)});
+      if(ok)used.push({l:q.left,r:q.right,t:q.top,b:q.bottom});return ok});
+    if(!ok){l.className='lab lab-'+own+(m.classList.contains('sel')?'':' off')}});
+}
+var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(placeLabels,150)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){placeLabels()});
 function renderDetail(){
   var p=byId(st.sel),u=U[lang],b='';
   if(p.viewer)b+='<a class="btn" href="'+esc(p.viewer)+'">'+u.viewer+'</a>';
@@ -295,18 +325,19 @@ def overview(cities):
     n_idea = sum(p["status"] == "idea" for p in data["places"])
     js_data = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     noscript = "".join(f'<li><a href="{c.get("link", c["slug"] + "/") if c["status"] == "live" and c is next(x for x in cities if x["status"] == "live") else c["slug"] + "/"}">{tt(c["name"])}</a></li>' for c in cities)
+    idea_leg = f'''<span><span class="ldot s-idea" style="border-style:dashed"></span>{t("Proposal: not in the project yet", "Vorschlag: noch nicht im Projekt")}</span>''' if n_idea else ""
     chips = lambda attr, opts: "".join(f'<button type="button" class="chip" data-{attr}="{k}" aria-pressed="false">{t(en, de)}</button>' for k, en, de in opts)
     body = f"""<div class="wide"><header class="top"><div><h1>Ancient Cities 3D</h1>
 <p class="lead">{t("Procedural 3D reconstructions of ancient cities, built with Blender and shown in the browser. Choose a place on the map to read its history and open its section or 3D viewer.", "Prozedurale 3D-Rekonstruktionen antiker Städte, mit Blender erstellt und im Browser gezeigt. Wählen Sie einen Ort auf der Karte, um seine Geschichte zu lesen und seinen Bereich oder 3D-Viewer zu öffnen.")}</p></div>
-<p style="margin:8px 0 0;color:var(--muted);font-size:14px">{t(f"{n_live} live · {n_wip} in progress · {n_idea} proposals", f"{n_live} live · {n_wip} in Arbeit · {n_idea} Vorschläge")}</p></header>
-<div class="bar"><div class="seg" role="group" aria-label="Filter">{chips("f", [("all", "All", "Alle"), ("live", "Live", "Live"), ("wip", "In progress", "In Arbeit"), ("idea", "Proposals", "Vorschläge")])}</div>
+<p style="margin:8px 0 0;color:var(--muted);font-size:14px">{t(f"{n_live} live · {n_wip} in progress{f" · {n_idea} proposals" if n_idea else ""}", f"{n_live} live · {n_wip} in Arbeit{f" · {n_idea} Vorschläge" if n_idea else ""}")}</p></header>
+<div class="bar"><div class="seg" role="group" aria-label="Filter">{chips("f", [("all", "All", "Alle"), ("live", "Live", "Live"), ("wip", "In progress", "In Arbeit"), *([("idea", "Proposals", "Vorschläge")] if n_idea else [])])}</div>
 <div class="seg" role="group" aria-label="Map view / Kartenausschnitt">{chips("v", [("world", "World", "Welt"), ("med", "Mediterranean", "Mittelmeer")])}</div></div>
 <section class="mapcard" aria-label="World map / Weltkarte"><div class="mapscroll"><div class="map">
 <img id="mapimg" src="weltkarte.svg" alt="" width="3600" height="1500">
 <button type="button" class="zoomrect" id="zoomrect" aria-label="Zoom to the Mediterranean / Mittelmeerraum vergrößern" hidden><span id="zoomlab"></span></button>
 <button type="button" class="chip back" id="back" hidden>{t("← World view", "← Weltansicht")}</button>
 <div id="marks"></div></div></div>
-<div class="legend"><span><span class="ldot s-live"></span>{t("Live: 3D viewer published", "Live: 3D-Viewer veröffentlicht")}</span><span><span class="ldot s-wip"></span>{t("In progress: model stages built", "In Arbeit: Modellstufen gebaut")}</span><span><span class="ldot s-idea" style="border-style:dashed"></span>{t("Proposal: not in the project yet", "Vorschlag: noch nicht im Projekt")}</span><span style="margin-left:auto">{t("Map: Natural Earth (public domain)", "Karte: Natural Earth (gemeinfrei)")}</span></div></section>
+<div class="legend"><span><span class="ldot s-live"></span>{t("Live: 3D viewer published", "Live: 3D-Viewer veröffentlicht")}</span><span><span class="ldot s-wip"></span>{t("In progress: own section with viewer, model being built", "In Arbeit: eigener Bereich mit Viewer, Modell im Aufbau")}</span>{idea_leg}<span style="margin-left:auto">{t("Map: Natural Earth (public domain)", "Karte: Natural Earth (gemeinfrei)")}</span></div></section>
 <section class="detail" id="detail" aria-live="polite"><noscript><ul class="plain">{noscript}</ul></noscript></section>
 <section class="places" id="plist"></section>
 
@@ -318,19 +349,32 @@ def overview(cities):
 
 
 def has_viewer(c):
-    """Opt-in: a city publishes its viewer only with "viewer": true in its city.json and a built viewer/index.html."""
-    return c.get("viewer") is True and os.path.isfile(os.path.join(ROOT, c["slug"], "viewer", "index.html"))
+    """Opt-in: a city publishes its viewer only with "viewer": true in its city.json and a built viewer/index.html
+    or a viewer/config.json (viewer made from the Ephesos template)."""
+    v = os.path.join(cdir(c["slug"]), "viewer")
+    return c.get("viewer") is True and any(os.path.isfile(os.path.join(v, f)) for f in ("index.html", "config.json"))
+
+
+def viewer_config(slug):
+    """Settings for a viewer made from the Ephesos template: the city's own viewer/config.json, else site/viewers.json, else None."""
+    own = os.path.join(cdir(slug), "viewer", "config.json")
+    if os.path.isfile(own):
+        return json.load(open(own, encoding="utf-8"))
+    return json.load(open(os.path.join(ROOT, "site", "viewers.json"), encoding="utf-8")).get(slug)
 
 
 def city_banner(c):
     if c["status"] == "live" and has_viewer(c):     # live: no work-in-progress banner, only the viewer button
         return f'<p style="margin-top:14px"><a class="btn" href="viewer/">{t("Open the 3D viewer →", "3D-Viewer öffnen →")}</a></p>'
+    if has_viewer(c) and (viewer_config(c["slug"]) or {}).get("terrain_only"):
+        return f'<div class="banner">{t("The viewer shows the real terrain only. Buildings follow after the source research.", "Der Viewer zeigt bisher nur das echte Gelände. Die Bauten folgen nach der Quellenrecherche.")}</div>' \
+               f'<p style="margin-top:14px"><a class="btn" href="viewer/">{t("Open the 3D viewer →", "3D-Viewer öffnen →")}</a></p>'
     if has_viewer(c):
         return f'<div class="banner">{t("A first 3D model stage is built. Open the viewer below.", "Eine erste 3D-Modellstufe ist gebaut. Der Viewer ist unten verlinkt.")}</div>' \
                f'<p style="margin-top:14px"><a class="btn" href="viewer/">{t("Open the 3D viewer →", "3D-Viewer öffnen →")}</a></p>'
     if c.get("banner"):
         return f'<div class="banner">{tt(c["banner"])}</div>'
-    stages = sorted(glob.glob(os.path.join(ROOT, c["slug"], "modell", "*_stufe_*.glb")))
+    stages = sorted(glob.glob(os.path.join(cdir(c["slug"]), "modell", "*_stufe_*.glb")))
     if stages:
         letter = os.path.basename(stages[-1]).split("_stufe_")[1][0].upper()
         return f'<div class="banner">{t(f"Stage {letter} of the 3D model is built. The viewer follows.", f"Stufe {letter} des 3D-Modells ist gebaut. Der Viewer folgt.")}</div>'
@@ -339,22 +383,22 @@ def city_banner(c):
 
 def copy_city_viewers(cities):
     """Each city's viewer/ (built index.html and model payload, no template) is published under docs/<slug>/viewer/.
-    Cities listed in site/viewers.json get their page built from the Ephesos template instead, so all viewers match."""
-    ported = json.load(open(os.path.join(ROOT, "site", "viewers.json"), encoding="utf-8"))
+    Cities with a viewer/config.json or an entry in site/viewers.json get their page built from the Ephesos template instead, so all viewers match."""
     for c in cities:
-        src = os.path.join(ROOT, c["slug"], "viewer")
+        src = os.path.join(cdir(c["slug"]), "viewer")
         if not has_viewer(c):
             continue
         dst = os.path.join(DOCS, c["slug"], "viewer")
         shutil.rmtree(dst, ignore_errors=True)
         os.makedirs(dst, exist_ok=True)
         for name in os.listdir(src):
-            if name.endswith(".template.html") or name.startswith("."):
+            if name.endswith(".template.html") or name.startswith(".") or name in ("config.json", "README.md"):
                 continue
             path = os.path.join(src, name)
             (shutil.copytree if os.path.isdir(path) else shutil.copyfile)(path, os.path.join(dst, name))
         out = os.path.join(dst, "index.html")
-        html = ported_viewer(c, ported[c["slug"]]) if c["slug"] in ported else open(out, encoding="utf-8").read()
+        cfg = viewer_config(c["slug"])
+        html = ported_viewer(c, cfg) if cfg else open(out, encoding="utf-8").read()
         open(out, "w", encoding="utf-8").write(integrate_viewer(html, c["slug"]))
 
 
@@ -445,7 +489,7 @@ def next_steps(c):
 
 def city_footer(c):
     if c["status"] == "live":                       # live: point to the city's own sources and assumptions
-        return f'<footer>{t("Sources, licences and assumptions are listed in the", "Quellen, Lizenzen und Annahmen stehen im")} <a href="{REPO_URL}/tree/main/{c["slug"]}/daten">{t("data folder on GitHub", "Datenordner auf GitHub")}</a>.</footer>'
+        return f'<footer>{t("Sources, licences and assumptions are listed in the", "Quellen, Lizenzen und Annahmen stehen im")} <a href="{REPO_URL}/tree/main/{cpath(c["slug"])}/daten">{t("data folder on GitHub", "Datenordner auf GitHub")}</a>.</footer>'
     return f'<footer>{t("Sources are not verified yet. See the", "Die Quellen sind noch nicht verifiziert. Siehe die")} <a href="../#sources">{t("source overview", "Quellenübersicht")}</a>.</footer>'
 
 
@@ -493,7 +537,7 @@ SCALE_JS = (' + " · Abstand zum Ziel " + ',
 
 def ported_views(slug, cfg):
     """Views of a city as {key: {p, t, de, en}} in glTF coordinates, read from the city's own viewer data."""
-    src = os.path.join(ROOT, slug, "viewer")
+    src = os.path.join(cdir(slug), "viewer")
     if cfg["views"] == "views.json":                       # local x=East, y=North, z=up -> glTF (x, z, -y)
         raw = json.load(open(os.path.join(src, "views.json"), encoding="utf-8"))
         g = lambda v: [v[0], v[2], -v[1]]
@@ -511,7 +555,7 @@ def ported_views(slug, cfg):
 
 def ported_viewer(c, cfg):
     """A city viewer built from the Ephesos template: same layout, controls, HUD, walk mode on every device."""
-    slug, tpl = c["slug"], open(os.path.join(ROOT, "ephesos", "viewer", "index.template.html"), encoding="utf-8").read()
+    slug, tpl = c["slug"], open(os.path.join(cdir("ephesos"), "viewer", "index.template.html"), encoding="utf-8").read()
     key = lambda k: re.sub(r"\W", "", k)                  # keys become URL hashes: no spaces
     views = {key(k): v for k, v in ported_views(slug, cfg).items()}
     cfg = dict(cfg, groups=[[a, b, [key(k) for k in ks]] for a, b, ks in cfg["groups"]], start=key(cfg["start"]), walk=key(cfg["walk"]))
@@ -554,7 +598,13 @@ def ported_viewer(c, cfg):
     # model specifics: own UV textures and colours (no triplanar ambientCG textures), lights from the file off,
     # payload with or without gzip, terrain and categories by the city's mesh names
     rep("const COLORS = [[/marble/i, 0xe9e2d3], [/stone/i, 0xd8d2c5], [/blue/i, 0x8d969e]];", "const COLORS = [];")
-    rep("function kindOf(n) {", "function kindOf(n) { return null;")
+    if cfg.get("terrain_tex"):                             # ground texture shared with Ephesos, no copy per city
+        rep("function kindOf(n) {", 'function kindOf(n) { return /Gelaende/i.test(n) ? "terrain" : null;')
+        out = out.replace('loadTex("tex/', 'loadTex("../../ephesos/tex/')
+    else:
+        rep("function kindOf(n) {", "function kindOf(n) { return null;")
+    if "water" in cfg:                                     # sea level for walk mode and minimap (inland places: none)
+        rep("WATER = 2.4;", f'WATER = {cfg["water"]};')
     rep("if (/Gelaende/i.test(n)) m.color.setHex(0xcfd0b4); ", "")
     rep("const catOf = n => /^Baum/.test(n) ? \"baum\" : /^Haus[_\\d]/.test(n) ? \"haus\" : /Dach/.test(n) ? \"dach\"",
         "const catOf = n => /^(Baum|Busch|Palme)/.test(n) ? \"baum\" : /^Haus[_\\d]/.test(n) ? \"haus\" : /Dach|^Decke/.test(n) ? \"dach\"")
@@ -563,7 +613,7 @@ def ported_viewer(c, cfg):
         'buf = u8[0] === 0x1f ? await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer() : u8.buffer;')
     rep("scene.add(gltf.scene); prepare(gltf.scene);",
         "gltf.scene.traverse(o => { if (o.isLight) o.visible = false; }); scene.add(gltf.scene); prepare(gltf.scene);"
-        ' [["tTrees", "baum"], ["tHouses", "haus"], ["tRoof", "dach"], ["tMauer", "mauer"]].forEach(([id, k]) => { if (!cat[k].length) $(id).closest("label").hidden = true; }); $("tTex").closest("label").hidden = true;')
+        ' [["tTrees", "baum"], ["tHouses", "haus"], ["tRoof", "dach"], ["tMauer", "mauer"]].forEach(([id, k]) => { if (!cat[k].length) $(id).closest("label").hidden = true; }); ' + ('' if cfg.get("terrain_tex") else '$("tTex").closest("label").hidden = true;'))
     rep("/Gelaende|Terrain/i.test(o.name", f'/{cfg["terrain"]}/i.test(o.name')
     rep("Ein Klick auf eine Ansicht links setzt dich dorthin.", "Ein Klick auf einen Ort setzt dich dorthin.")
     rep("Clicking a view on the left places you there.", "Clicking a place puts you there.")
@@ -571,7 +621,7 @@ def ported_viewer(c, cfg):
     if not info["de"][1]:                                   # empty note line is not shown
         rep('<p class="note" data-i18n="info2"></p>', "")
     if cfg.get("relief"):                                  # Angkor: clicking a relief names its scene (labels from the city's viewer)
-        atpl = open(os.path.join(ROOT, slug, "viewer", "index.template.html"), encoding="utf-8").read()
+        atpl = open(os.path.join(cdir(slug), "viewer", "index.template.html"), encoding="utf-8").read()
         labels = re.search(r"(const MOTIV_LABEL = \{.*?\n\};\nconst WAND = \{.*?\};)", atpl, re.S).group(1)
         out = out.replace("</style>", "#motiv{position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom,0px));max-width:min(calc(100vw - 32px),440px);padding:8px 12px;font-size:13px}\n@media (max-width:760px){#motiv{bottom:max(64px,calc(env(safe-area-inset-bottom,0px) + 56px))}}\n</style>", 1)
         out = out.rstrip() + """
@@ -600,7 +650,7 @@ def ported_viewer(c, cfg):
 
 
 def viewer():
-    src = os.path.join(ROOT, "ephesos", "viewer")
+    src = os.path.join(cdir("ephesos"), "viewer")
     tpl = open(os.path.join(src, "index.template.html"), encoding="utf-8").read()
     views = open(os.path.join(src, "views.json"), encoding="utf-8").read().strip()
     out = tpl.replace("__VIEWS__", views)
@@ -624,15 +674,17 @@ def viewer():
 
 
 def load_cities():
-    """Each city is self-contained in <slug>/ (rule: development only in its own folder); site/order.json sets the page order."""
+    """Each city is self-contained in <continent>/<slug>/ (rule: development only in its own folder); site/order.json sets the page order."""
     order = json.load(open(os.path.join(ROOT, "site", "order.json"), encoding="utf-8"))
-    allowed = set(order) | {"docs", "site", "tools", ".git", ".github"}
+    allowed = set(CONTINENTS) | {"docs", "site", "tools", ".git", ".github"}
     stray = [n for n in os.listdir(ROOT) if os.path.isdir(os.path.join(ROOT, n)) and n not in allowed]
+    stray += [f"{k}/{n}" for k in CONTINENTS if os.path.isdir(os.path.join(ROOT, k)) for n in os.listdir(os.path.join(ROOT, k))
+              if os.path.isdir(os.path.join(ROOT, k, n)) and n not in order]
     if stray:
-        sys.exit("Folders outside the layout (every city needs its own folder listed in site/order.json): " + ", ".join(stray))
+        sys.exit("Folders outside the layout (every city needs its own folder <continent>/<city>/ listed in site/order.json): " + ", ".join(stray))
     cities = []
     for slug in order:
-        c = json.load(open(os.path.join(ROOT, slug, "city.json"), encoding="utf-8"))
+        c = json.load(open(os.path.join(cdir(slug), "city.json"), encoding="utf-8"))
         c["slug"] = slug
         cities.append(c)
     return cities

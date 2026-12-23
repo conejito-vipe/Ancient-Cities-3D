@@ -1,0 +1,32 @@
+{
+  "status": "wip",
+  "kind": "site",
+  "name": [
+    "Knossos",
+    "Knossos"
+  ],
+  "period": [
+    "Minoan, c. 1900–1350 BC",
+    "Minoisch, ca. 1900–1350 v. Chr."
+  ],
+  "summary": [
+    "Settled from around 7000 BC, Knossos became the centre of Minoan Crete. The first palace stood c. 1900–1700 BC; the second, c. 1700–1450 BC, marks the height of the site. After a Mycenaean phase the palace burned around 1350 BC. Often called the oldest city in Europe, with a vast palace of courtyards, storerooms and frescoes.",
+    "Ab etwa 7000 v. Chr. besiedelt, wurde Knossos zum Zentrum des minoischen Kreta. Der erste Palast stand ca. 1900–1700 v. Chr.; der zweite, ca. 1700–1450 v. Chr., markiert den Höhepunkt. Nach einer mykenischen Phase brannte der Palast um 1350 v. Chr. nieder. Oft als älteste Stadt Europas bezeichnet, mit einem großen Palast aus Höfen, Magazinen und Fresken."
+  ],
+  "structures": [],
+  "notes": [
+    [
+      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
+      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+    ],
+    [
+      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
+      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+    ],
+    [
+      "The period shown is a working assumption until the research fixes it.",
+      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+    ]
+  ],
+  "viewer": true
+}
