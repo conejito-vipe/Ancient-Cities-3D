@@ -16,6 +16,7 @@ Die ursprüngliche Empfehlung war der Zustand kurz vor dem Ausbruch 79 n. Chr., 
 |---|---|
 | [`bauwerke.csv`](bauwerke.csv) | 97 Bauten mit Koordinaten, Ausrichtung, Maßen, Bodenhöhe, Säulen, Dach, Bauzeit, Quelle und Konfidenz |
 | [`zeitschnitt_60.md`](zeitschnitt_60.md) | Was sich für den Zustand um 60 n. Chr. ändert |
+| [`ergaenzung/`](ergaenzung/README.md) | Zweiter Recherchelauf: freie OSM-Umrisse als GeoJSON, Maße des Großen Theaters, weitere Räume und 15 weitere Bauten (Stand 79; Bauzeit vor dem Modellieren gegen `zeitschnitt_60.md` prüfen) |
 | [`stadtplan_gelaende.md`](stadtplan_gelaende.md) | Ausdehnung, Raster, Mauern, Tore, Höhen, Küste, Fluss, Prüfung von `standort.json` |
 | [`mauer_tuerme_tore.md`](mauer_tuerme_tore.md) | Höhen, Aufbau und Zustand 79 von Mauer, Türmen und Toren |
 | [`strassen.csv`](strassen.csv) | 69 Straßen: Länge, Fahrbahnbreite, Fassadenabstand, Richtung |
@@ -38,7 +39,7 @@ Die ursprüngliche Empfehlung war der Zustand kurz vor dem Ausbruch 79 n. Chr., 
 
 ## Wichtigste Lücken
 
-1. **Gebäudehöhen:** Nur wenige sind belegt (Basilika, Eumachia, Larenheiligtum, einige Säulen und Räume). Stadtmauer (11 m) und Türme (18,10 m) sind seit der Auswertung von Q43 belegt. Höhen von Theatern, Amphitheater, Toren und fast allen Häusern fehlen.
+1. **Gebäudehöhen:** Nur wenige sind belegt (Basilika, Eumachia, Larenheiligtum, einige Säulen und Räume). Stadtmauer (11 m) und Türme (18,10 m) sind seit der Auswertung von Q43 belegt. Die Bühnenfront des Großen Theaters ist rund 8,5 m hoch (`ergaenzung/`). Höhen von Amphitheater, Kleinem Theater, Toren und fast allen Häusern fehlen.
 2. **Obergeschosse:** Das Vorhandensein ist gut belegt, die Form fast nie.
 3. **Küste und Sarno-Mündung 79 n. Chr.:** Die Forschung nennt keine gesicherte Linie.
 4. **Unausgegrabenes Drittel** (Teile der Regionen III, IV, V, IX, I): Nur vermutete Straßen sind bekannt.
