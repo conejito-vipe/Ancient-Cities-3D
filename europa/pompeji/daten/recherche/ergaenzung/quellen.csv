@@ -1,0 +1,31 @@
+id,titel,link,art,lizenz,konfidenz,abrufdatum
+E01,A Guide to the Pompeii Excavations (Parco Archeologico di Pompei),https://pompeiisites.org/wp-content/uploads/A-Guide-to-the-Pompeii-Excavations-2.pdf,Behoerde,"geschuetzt, nur Angaben entnommen",A,2026-12-23
+E02,"Pompeii Bibliography and Mapping Project, NavMap2: Bauten, Insulae, Tore, Tuerme, Strassen (Poehler, nach CAD der Soprintendenza, RICA-Karten 1984)",https://services.arcgis.com/2gdL2gxYNFY2TOUb/ArcGIS/rest/services/PBMP_NavMap2_InsAll/FeatureServer/0 ; https://services.arcgis.com/2gdL2gxYNFY2TOUb/ArcGIS/rest/services/PBMP_NavMap2_STR/FeatureServer/0 ; https://services.arcgis.com/2gdL2gxYNFY2TOUb/ArcGIS/rest/services/PBMP_NavMap2_STRE/FeatureServer/3,GIS-Dienst,"keine Lizenz angegeben; Geometrie nicht im Repo, nur Messwerte",B,2026-12-23
+E03,"OpenStreetMap, Ausschnitt 14.473-14.4965 E, 40.745-40.756 N","https://api.openstreetmap.org/api/0.6/map?bbox=14.473,40.745,14.4965,40.756",Geodaten,"ODbL 1.0, (c) OpenStreetMap contributors",C,2026-12-23
+E04,"PBMP NavMap2 Elevation Points (842 Hoehenpunkte, RICA-Karten, Eschebach, PARP:PS, Etani)",https://services.arcgis.com/2gdL2gxYNFY2TOUb/ArcGIS/rest/services/PBMP_NavMap2_ELP/FeatureServer/0,GIS-Dienst,keine Lizenz angegeben; nur Auswertung im Repo,B,2026-12-23
+E05,"PBMP NavMap2 Rooms, 10.498 Raumpolygone",https://services.arcgis.com/2gdL2gxYNFY2TOUb/ArcGIS/rest/services/PBMP_NavMap2_ROOM_HumanRead/FeatureServer/0,GIS-Dienst,keine Lizenz angegeben; nur Messwerte im Repo,B,2026-12-23
+E06,"R. Olsson, The water-supply system in Roman Pompeii, Lizentiatsarbeit Lund 2015",https://lucris.lub.lu.se/ws/files/6332923/8163872.pdf,Fachliteratur,"geschuetzt, frei lesbar",B,2026-12-23
+E07,"A. Mau, Pompeii: Its Life and Art, uebers. F. W. Kelsey (Project Gutenberg 42715)",https://www.gutenberg.org/ebooks/42715,Fachliteratur,gemeinfrei in den USA (Project Gutenberg),B,2026-12-23
+E08,"The Ancient Theatre Archive: Pompeii Theatre (T. Hines, Masse nach Sear)",https://ancienttheatrearchive.com/theatre/pompeii-theatre-modern-pompeii-italy,Fachdatenbank,CC BY-NC-SA,B,2026-12-23
+E09,"K. Martini, Patterns of Reconstruction at Pompeii, Abschnitt 7 (Macellum)",https://www2.iath.virginia.edu/struct/pompeii/patterns/sec-07.html,Fachliteratur,geschuetzt,B,2026-12-23
+E10,"J. Dobbins, L. Ball, The Pompeii Forum Project",https://pompeii.iath.virginia.edu/conference/bsr-sap_02/DobbTest.htm,Fachliteratur,geschuetzt,B,2026-12-23
+E11,"Wikidata, Objekte im Umkreis von 1,3 km",https://query.wikidata.org/,Datenbank,CC0,C,2026-12-23
+E12,"Produce Gardens, in: Gardens of the Roman Empire (Cambridge UP)",https://www.cambridge.org/core/product/DE6652CD0AAEDF6CF2F20158F6762F63/core-reader,Fachliteratur,"geschuetzt, frei lesbar",B,2026-12-23
+E13,"S. Vogel, M. Maerker, F. Seiler, Revised modelling of the post-AD 79 volcanic deposits ... pre-AD 79 topography of the Sarno River plain, Geologica Carpathica 62 (2011) 5-16",https://www.sav.sk/journals/uploads/01121006GeolCarp_vol62_no1_5_16.pdf,Fachliteratur,"geschuetzt, frei lesbar",B,2026-12-23
+E14,"Land 13 (2024) 1198 (Kueste, Hafen, Senke Masseria Curati)",https://mdpi.com/2073-445X/13/8/1198,Fachliteratur,CC BY (Version auf der Seite uneinheitlich: 3.0 / 4.0),B,2026-12-23
+E15,"A. Marturano u. a., Journal of Volcanology and Geothermal Research 202 (2011) 211-227",https://iris.unina.it/retrieve/17833592-61a7-445f-8d1b-b9f8a18a27aa/Marturano%20et%20al.%202011a.pdf,Fachliteratur,geschuetzt,B,2026-12-23
+E16,"C. Vignola, G. Furlan u. a., At the origins of Pompeii: the plant landscape of the Sarno River floodplain",https://link.springer.com/article/10.1007/s00334-021-00847-w,Fachliteratur,CC BY 4.0,B,2026-12-23
+E17,"M. Flohr, Database of Pompeian Houses (2018)",https://www.mikoflohr.org/pompeii/,Fachdatenbank,"geschuetzt, Zitat erbeten",B,2026-12-23
+E18,"E. Poehler, Driving the streets of Pompeii, World Archaeology 2018",https://www.world-archaeology.com/features/crosstown-traffic-driving-streets-pompeii/,Fachliteratur,geschuetzt,B,2026-12-23
+E19,Getty: When Did Vesuvius Erupt? The Evidence for and against August 24,https://www.getty.edu/news/when-did-vesuvius-erupt-august-october-24/,Museum,geschuetzt,B,2026-12-23
+E20,"The supply of the public lacus of Pompeii, Water History (2021)",https://link.springer.com/article/10.1007/s12685-021-00281-9,Fachliteratur,CC BY 4.0,B,2026-12-23
+E21,An unfinished Pompeian construction site reveals ancient Roman building technology,https://pmc.ncbi.nlm.nih.gov/articles/PMC12690119,Fachliteratur,CC BY-NC-ND 4.0,B,2026-12-23
+E22,Lund DARKLab: The Insula V 1 in Pompeii,https://darklab.lu.se/digital-collections/monuments/pompei-insula-v-1,3D-Scans,"""open access"", keine Lizenz genannt",B,2026-12-23
+E23,"ambientCG, Materialliste (API)",https://ambientcg.com/api/v2/full_json?type=Material&limit=250&sort=popular,Texturen,CC0,A,2026-12-23
+E24,"Poly Haven, Texturliste (API)",https://api.polyhaven.com/assets?type=textures,Texturen,CC0,A,2026-12-23
+E25,"PBMP NavMap2 Traffic: Pflaster (Poehler Abb. 3.1), 318 Trittsteine, Prell- und Bordsteine",https://services.arcgis.com/2gdL2gxYNFY2TOUb/ArcGIS/rest/services/PBMP_NavMap2_TRAFFIC/FeatureServer,GIS-Dienst,keine Lizenz angegeben; nur Auswertung,B,2026-12-23
+E26,"PBMP NavMap2 Tombs, 123 Graeber nach V. Campbell 2015",https://services.arcgis.com/2gdL2gxYNFY2TOUb/ArcGIS/rest/services/PBMP_NavMap2_TMB/FeatureServer/0,GIS-Dienst,keine Lizenz angegeben; nur Auswertung,B,2026-12-23
+E27,"Copernicus DEM GLO-30, im Repo als pompeji_dem_cop30.asc",../pompeji_dem_cop30.asc,Gelaende,frei mit Namensnennung (siehe README der Stadt),A,2026-12-23
+E28,"ISAW Papers 7.21: E. Poehler, Pompeii Bibliography and Mapping Resource",https://dlib.nyu.edu/awdl/isaw/isaw-papers/7/poehler/,Fachliteratur,"CC BY (gilt fuer den Artikel, nicht fuer die GIS-Daten)",B,2026-12-23
+E29,"Eigene Berechnung: Sonnenstand (Standard-Naeherungsformel, julianische Daten 79 n. Chr.)",,Berechnung,-,D,2026-12-23
+E30,"PBMP NavMap2 Street Features: 567 Bordsteine, 360 Prellsteine, 51 Rampen, 318 Trittsteine",https://services.arcgis.com/2gdL2gxYNFY2TOUb/ArcGIS/rest/services/PBMP_NavMap2_STRF/FeatureServer/0,GIS-Dienst,keine Lizenz angegeben; nur Anzahl uebernommen,B,2026-12-23
