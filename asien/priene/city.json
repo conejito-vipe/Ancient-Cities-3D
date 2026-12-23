@@ -6,8 +6,8 @@
     "Priene"
   ],
   "period": [
-    "Hellenistic, from the 4th century BC",
-    "Hellenistisch, ab dem 4. Jh. v. Chr."
+    "Hellenistic, around 100 BC",
+    "Hellenistisch, um 100 v. Chr."
   ],
   "summary": [
     "An Ionian city of about four to five thousand inhabitants on steep terraces below Mount Mycale. It once lay by the sea; silt from the Maeander has left it inland. Known for high-quality Hellenistic art and architecture, with separate districts for politics, culture, trade and religion.",
@@ -16,16 +16,20 @@
   "structures": [],
   "notes": [
     [
-      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
-      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+      "Shown around 100 BC. The western quarter was probably largely abandoned by then; it is deliberately shown inhabited.",
+      "Gezeigt wird die Zeit um 100 v. Chr. Das Westviertel war damals wohl weitgehend verlassen; es ist bewusst bewohnt dargestellt."
     ],
     [
-      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
-      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+      "Street grid, walls and public buildings follow the excavation plan of 1904 and later studies. About 60 plots in the west use the excavated wall lines. The 137 houses in unexcavated blocks are additions of the same type.",
+      "Straßenraster, Mauern und öffentliche Bauten folgen dem Grabungsplan von 1904 und neueren Arbeiten. Rund 60 Grundstücke im Westen nutzen die ausgegrabenen Mauerzüge. Die 137 Häuser in nicht ausgegrabenen Blöcken sind Ergänzungen desselben Typs."
     ],
     [
-      "The period shown is a working assumption until the research fixes it.",
-      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+      "Roofs, wall heights, furniture, plants and people are assumptions; so are the shorelines of lagoon and marsh. List: asien/priene/daten/annahmen_modell.md.",
+      "Dächer, Wandhöhen, Möbel, Pflanzen und Menschen sind Annahmen, ebenso die Ufer von Lagune und Sumpf. Liste: asien/priene/daten/annahmen_modell.md."
+    ],
+    [
+      "Terrain: heights surveyed in 1904 inside the walls, Copernicus GLO-30 outside. Textures: ambientCG (CC0) and own.",
+      "Gelände: innerhalb der Mauer die Höhen der Aufnahme von 1904, außerhalb Copernicus GLO-30. Texturen: ambientCG (CC0) und eigene."
     ]
   ],
   "viewer": true

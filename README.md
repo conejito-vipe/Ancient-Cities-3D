@@ -31,7 +31,7 @@ Overview and viewers: https://conejito-vipe.github.io/Ancient-Cities-3D/
 | Asia | [`asien/pergamon/`](asien/pergamon/) | Pergamon | planning, terrain viewer |
 | Asia | [`asien/persepolis/`](asien/persepolis/) | Persepolis | planning, terrain viewer |
 | Asia | [`asien/petra/`](asien/petra/) | Petra | in progress, stage B |
-| Asia | [`asien/priene/`](asien/priene/) | Priene | planning, terrain viewer |
+| Asia | [`asien/priene/`](asien/priene/) | Priene | in progress, stage E |
 | Asia | [`asien/troja/`](asien/troja/) | Troy | planning, terrain viewer |
 | Asia | [`asien/ur/`](asien/ur/) | Ur | planning, terrain viewer |
 | Asia | [`asien/vijayanagara/`](asien/vijayanagara/) | Vijayanagara (Hampi) | planning, terrain viewer |

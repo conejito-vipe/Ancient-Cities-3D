@@ -1,17 +1,30 @@
 # Priene
 
-Status: planning. The viewer shows the real terrain only; no buildings are modelled yet.
+Status: in progress, **stage E**: the whole town around 100 BC with interiors, vegetation and people. The western quarter is deliberately shown inhabited. Viewer: https://conejito-vipe.github.io/Ancient-Cities-3D/priene/viewer/
 
 | Folder | Content |
 |---|---|
-| `daten/` | `standort.json` (origin and extent), terrain grid, later the data set with sources |
 | `daten/recherche/` | research on plans, dimensions, materials, licences |
-| `modell/` | `priene_gelaende.glb`, later `priene_stufe_a.glb` and so on |
-| `skripte/` | Blender build scripts (bpy), paths relative to this folder |
+| `daten/annahmen_modell.md` | what is attested and what is assumed in the model |
+| `daten/plan/` | wall lines of the excavated houses, measured from the 1904 plates |
+| `daten/texturen/` | textures with sources |
+| `modell/` | `priene_stufe_e.glb` and `.blend`, `priene_gelaende.glb` (terrain only). There are no stages A to D: the highest stage was built directly |
+| `skripte/` | build scripts, see below |
 | `viewer/` | `model.b64.txt`, `views.json`, `config.json`; the page is made from the Ephesos template |
 | `renderings/` | previews |
 
-Coordinates: local metres, x = east, y = north, z = height above sea level. Origin 37.6597, 27.2978 (https://en.wikipedia.org/wiki/Priene).
-Terrain: `python3 tools/new_city.py priene` (Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved).
+Coordinates: local metres, x = east, y = north, z = height above sea level. Origin 37.6597, 27.2978.
 
-Viewer after the first building stage: `gzip -c -9 modell/priene_stufe_a.glb | base64 -w0 > viewer/model.b64.txt`, extend `views.json` and the `groups` in `config.json`, and remove `terrain_only` there. Name the terrain mesh `Gelaende`; prefixes `Baum`, `Haus_`, `Dach` and `Mauer` give the viewer its switches.
+## Build
+
+```
+pip install numpy scipy shapely mapbox_earcut opencv-python-headless pillow bpy
+cd skripte
+python3 build_stufe_e.py        # about 20 s, plus the .blend; --ohne-blend skips Blender
+python3 baue_viewer.py          # viewer data
+cd ../../.. && python3 tools/build_site.py
+```
+
+`kern.py` mesh builder and glTF writer (16-bit positions, `KHR_mesh_quantization`; needs Blender 4 or later to import) · `gelaende.py` terrain, terraces, streets · `haeuser.py` houses · `bauten.py` public buildings and walls · `ausstattung.py` columns, furniture, people, plants · `umgebung.py` landscape and placement · `erzeuge_texturen.py` textures · `lade_umland_copernicus.py` wide terrain.
+
+Terrain: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.

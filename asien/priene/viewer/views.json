@@ -1,86 +1,394 @@
 {
- "Gesamt": {
+ "Gesamtstadt": {
   "p": [
-   -1125.0,
-   -1350.0,
-   1218.6
+   -60,
+   -760,
+   330
   ],
   "t": [
-   0,
-   0,
-   93.6
+   -25,
+   -60,
+   90
   ],
-  "de": "Gesamtes Gebiet",
-  "en": "Whole area"
+  "de": "Gesamtstadt",
+  "en": "Whole city"
  },
- "Zentrum": {
+ "Stadtkern": {
   "p": [
    -150,
-   -330,
-   263.6
+   -290,
+   190
   ],
   "t": [
-   0,
-   0,
-   93.6
+   -45,
+   -80,
+   85
   ],
-  "de": "Zentrum der Fundstätte",
-  "en": "Centre of the site"
+  "de": "Stadtkern",
+  "en": "City centre"
  },
- "Norden": {
+ "Teloneia": {
   "p": [
-   0,
-   825.0,
-   543.6
+   60,
+   640,
+   455
   ],
   "t": [
-   0,
-   0,
-   93.6
+   -60,
+   -100,
+   90
   ],
-  "de": "Blick von Norden",
-  "en": "From the north"
+  "de": "Blick von der Akropolis",
+  "en": "View from the acropolis"
  },
- "Osten": {
+ "Lagune": {
   "p": [
-   825.0,
-   0,
-   543.6
+   -640,
+   -800,
+   78
   ],
   "t": [
-   0,
-   0,
-   93.6
+   -60,
+   -60,
+   72
   ],
-  "de": "Blick von Osten",
-  "en": "From the east"
+  "de": "Stadt von der Lagune",
+  "en": "City from the lagoon"
  },
- "Sueden": {
+ "Athenatempel": {
   "p": [
-   0,
-   -825.0,
-   543.6
+   -72,
+   -86,
+   112
   ],
   "t": [
-   0,
-   0,
-   93.6
+   -120,
+   -48,
+   102
   ],
-  "de": "Blick von Süden",
-  "en": "From the south"
+  "de": "Athenatempel",
+  "en": "Temple of Athena"
  },
- "Westen": {
+ "Tempelfront": {
   "p": [
-   -825.0,
-   0,
-   543.6
+   -74,
+   -24,
+   106
+  ],
+  "t": [
+   -112,
+   -46,
+   102
+  ],
+  "de": "Tempelfront und Altar",
+  "en": "Temple front and altar"
+ },
+ "Athenahalle": {
+  "p": [
+   -60,
+   -108,
+   87
+  ],
+  "t": [
+   -105,
+   -66,
+   96
+  ],
+  "de": "Athenahalle und Terrasse",
+  "en": "Athena stoa and terrace"
+ },
+ "Agora": {
+  "p": [
+   -50,
+   -170,
+   104
+  ],
+  "t": [
+   -18,
+   -112,
+   82
+  ],
+  "de": "Agora",
+  "en": "Agora"
+ },
+ "HeiligeHalle": {
+  "p": [
+   -40,
+   -112,
+   86.2
   ],
   "t": [
    0,
-   0,
-   93.6
+   -84,
+   84.4
   ],
-  "de": "Blick von Westen",
-  "en": "From the west"
+  "de": "Heilige Halle",
+  "en": "Sacred Stoa"
+ },
+ "Asklepios": {
+  "p": [
+   52,
+   -147,
+   86
+  ],
+  "t": [
+   33,
+   -130,
+   82
+  ],
+  "de": "Heiligtum des Asklepios oder Zeus",
+  "en": "Sanctuary of Asklepios or Zeus"
+ },
+ "Theater": {
+  "p": [
+   -20,
+   -12,
+   112
+  ],
+  "t": [
+   8,
+   28,
+   97
+  ],
+  "de": "Theater",
+  "en": "Theatre"
+ },
+ "Proskenion": {
+  "p": [
+   9,
+   33,
+   99
+  ],
+  "t": [
+   5,
+   7,
+   94
+  ],
+  "de": "Bühnenhaus des Theaters",
+  "en": "Stage building"
+ },
+ "Buleuterion": {
+  "p": [
+   10,
+   -100,
+   100
+  ],
+  "t": [
+   29,
+   -64,
+   87
+  ],
+  "de": "Buleuterion",
+  "en": "Bouleuterion"
+ },
+ "Aegypter": {
+  "p": [
+   140,
+   -62,
+   104
+  ],
+  "t": [
+   120,
+   -26,
+   88
+  ],
+  "de": "Heiligtum der ägyptischen Götter",
+  "en": "Sanctuary of the Egyptian gods"
+ },
+ "Demeter": {
+  "p": [
+   -104,
+   88,
+   147
+  ],
+  "t": [
+   -146,
+   112,
+   131
+  ],
+  "de": "Demeterheiligtum",
+  "en": "Sanctuary of Demeter"
+ },
+ "Stadion": {
+  "p": [
+   -6,
+   -322,
+   62
+  ],
+  "t": [
+   80,
+   -262,
+   34
+  ],
+  "de": "Stadion",
+  "en": "Stadium"
+ },
+ "Gymnasion": {
+  "p": [
+   -2,
+   -334,
+   64
+  ],
+  "t": [
+   -34,
+   -290,
+   38
+  ],
+  "de": "Unteres Gymnasion",
+  "en": "Lower gymnasium"
+ },
+ "Westviertel": {
+  "p": [
+   -345,
+   -170,
+   118
+  ],
+  "t": [
+   -245,
+   -95,
+   60
+  ],
+  "de": "Westviertel",
+  "en": "Western quarter"
+ },
+ "Westtorstrasse": {
+  "p": [
+   -222,
+   -106.2,
+   67.4
+  ],
+  "t": [
+   -190,
+   -103.4,
+   67.3
+  ],
+  "de": "Westtorstraße",
+  "en": "West Gate Street"
+ },
+ "Haus33": {
+  "p": [
+   -196,
+   -9,
+   104
+  ],
+  "t": [
+   -173,
+   18,
+   89
+  ],
+  "de": "Haus XXXIII",
+  "en": "House XXXIII"
+ },
+ "Westtor": {
+  "p": [
+   -374,
+   -112,
+   58
+  ],
+  "t": [
+   -333,
+   -104,
+   50
+  ],
+  "de": "Westtor",
+  "en": "West Gate"
+ },
+ "Osttor": {
+  "p": [
+   272,
+   50,
+   66
+  ],
+  "t": [
+   237,
+   28,
+   57
+  ],
+  "de": "Osttor",
+  "en": "East Gate"
+ },
+ "Quellentor": {
+  "p": [
+   322,
+   -186,
+   38
+  ],
+  "t": [
+   290,
+   -157,
+   27
+  ],
+  "de": "Quellentor",
+  "en": "Spring Gate"
+ },
+ "Akropolis": {
+  "p": [
+   -470,
+   640,
+   420
+  ],
+  "t": [
+   -290,
+   540,
+   368
+  ],
+  "de": "Akropolismauer",
+  "en": "Acropolis wall"
+ },
+ "TempelInnen": {
+  "p": [
+   -118.6,
+   -46.2,
+   101.2
+  ],
+  "t": [
+   -131.6,
+   -47,
+   100.6
+  ],
+  "de": "Athenatempel, Kultbild",
+  "en": "Temple of Athena, cult statue"
+ },
+ "HalleInnen": {
+  "p": [
+   -52,
+   -86.0,
+   84.9
+  ],
+  "t": [
+   0,
+   -82.6,
+   84.6
+  ],
+  "de": "Heilige Halle, innen",
+  "en": "Sacred Stoa, interior"
+ },
+ "BuleuterionInnen": {
+  "p": [
+   23.5,
+   -70.8,
+   88.0
+  ],
+  "t": [
+   31.5,
+   -60,
+   85
+  ],
+  "de": "Buleuterion, innen",
+  "en": "Bouleuterion, interior"
+ },
+ "HausInnen": {
+  "p": [
+   -209.2,
+   -114.8,
+   67.9
+  ],
+  "t": [
+   -213.6,
+   -109.6,
+   66.4
+  ],
+  "de": "Haus XXIV, Hauptraum",
+  "en": "House XXIV, main room"
  }
 }

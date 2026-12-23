@@ -163,8 +163,8 @@ body.walk #geo{bottom:46px}
 <canvas id="mini" width="340" height="340"></canvas>
 <div id="scale"><div class="bar" id="scBar"></div><span id="scTxt"></span></div>
 <script>
-const VIEWS = {"Gesamt": {"p": [-1125.0, 1218.6, 1350.0], "t": [0, 93.6, 0]}, "Zentrum": {"p": [-150, 263.6, 330], "t": [0, 93.6, 0]}, "Norden": {"p": [0, 543.6, -825.0], "t": [0, 93.6, 0]}, "Osten": {"p": [825.0, 543.6, 0], "t": [0, 93.6, 0]}, "Sueden": {"p": [0, 543.6, 825.0], "t": [0, 93.6, 0]}, "Westen": {"p": [-825.0, 543.6, 0], "t": [0, 93.6, 0]}};
-const LIST = [["Übersicht", [["Gesamt", "Gesamtes Gebiet"], ["Zentrum", "Zentrum der Fundstätte"]]], ["Himmelsrichtungen", [["Norden", "Blick von Norden"], ["Osten", "Blick von Osten"], ["Sueden", "Blick von Süden"], ["Westen", "Blick von Westen"]]]];
+const VIEWS = {"Gesamtstadt": {"p": [-60, 330, 760], "t": [-25, 90, 60]}, "Stadtkern": {"p": [-150, 190, 290], "t": [-45, 85, 80]}, "Teloneia": {"p": [60, 455, -640], "t": [-60, 90, 100]}, "Lagune": {"p": [-640, 78, 800], "t": [-60, 72, 60]}, "Athenatempel": {"p": [-72, 112, 86], "t": [-120, 102, 48]}, "Tempelfront": {"p": [-74, 106, 24], "t": [-112, 102, 46]}, "Athenahalle": {"p": [-60, 87, 108], "t": [-105, 96, 66]}, "Agora": {"p": [-50, 104, 170], "t": [-18, 82, 112]}, "HeiligeHalle": {"p": [-40, 86.2, 112], "t": [0, 84.4, 84]}, "Asklepios": {"p": [52, 86, 147], "t": [33, 82, 130]}, "Theater": {"p": [-20, 112, 12], "t": [8, 97, -28]}, "Proskenion": {"p": [9, 99, -33], "t": [5, 94, -7]}, "Buleuterion": {"p": [10, 100, 100], "t": [29, 87, 64]}, "Aegypter": {"p": [140, 104, 62], "t": [120, 88, 26]}, "Demeter": {"p": [-104, 147, -88], "t": [-146, 131, -112]}, "Stadion": {"p": [-6, 62, 322], "t": [80, 34, 262]}, "Gymnasion": {"p": [-2, 64, 334], "t": [-34, 38, 290]}, "Westviertel": {"p": [-345, 118, 170], "t": [-245, 60, 95]}, "Westtorstrasse": {"p": [-222, 67.4, 106.2], "t": [-190, 67.3, 103.4]}, "Haus33": {"p": [-196, 104, 9], "t": [-173, 89, -18]}, "Westtor": {"p": [-374, 58, 112], "t": [-333, 50, 104]}, "Osttor": {"p": [272, 66, -50], "t": [237, 57, -28]}, "Quellentor": {"p": [322, 38, 186], "t": [290, 27, 157]}, "Akropolis": {"p": [-470, 420, -640], "t": [-290, 368, -540]}, "TempelInnen": {"p": [-118.6, 101.2, 46.2], "t": [-131.6, 100.6, 47]}, "HalleInnen": {"p": [-52, 84.9, 86.0], "t": [0, 84.6, 82.6]}, "BuleuterionInnen": {"p": [23.5, 88.0, 70.8], "t": [31.5, 85, 60]}, "HausInnen": {"p": [-209.2, 67.9, 114.8], "t": [-213.6, 66.4, 109.6]}};
+const LIST = [["Übersicht", [["Gesamtstadt", "Gesamtstadt"], ["Stadtkern", "Stadtkern"], ["Teloneia", "Blick von der Akropolis"], ["Lagune", "Stadt von der Lagune"]]], ["Athenaheiligtum", [["Athenatempel", "Athenatempel"], ["Tempelfront", "Tempelfront und Altar"], ["Athenahalle", "Athenahalle und Terrasse"]]], ["Öffentliche Bauten", [["Agora", "Agora"], ["HeiligeHalle", "Heilige Halle"], ["Asklepios", "Heiligtum des Asklepios oder Zeus"], ["Buleuterion", "Buleuterion"], ["Theater", "Theater"], ["Proskenion", "Bühnenhaus des Theaters"], ["Aegypter", "Heiligtum der ägyptischen Götter"], ["Demeter", "Demeterheiligtum"], ["Stadion", "Stadion"], ["Gymnasion", "Unteres Gymnasion"]]], ["Wohnen und Straßen", [["Westviertel", "Westviertel"], ["Westtorstrasse", "Westtorstraße"], ["Haus33", "Haus XXXIII"]]], ["Mauer und Tore", [["Westtor", "Westtor"], ["Osttor", "Osttor"], ["Quellentor", "Quellentor"], ["Akropolis", "Akropolismauer"]]], ["Innenräume", [["TempelInnen", "Athenatempel, Kultbild"], ["HalleInnen", "Heilige Halle, innen"], ["BuleuterionInnen", "Buleuterion, innen"], ["HausInnen", "Haus XXIV, Hauptraum"]]]];
 // Blockout-Körper, die nahe Ansichten verdecken würden
 const HIDE = {};
 
@@ -172,28 +172,28 @@ const $ = id => document.getElementById(id);
 
 // ---- Sprache (de/en); Umschalter kommt aus dem gemeinsamen Seiten-Schalter
 const TX = {
-  de: { sub: "Hellenistisch, ab dem 4. Jh. v. Chr.", infoAria: "Hinweise zum Modell", canvasAria: "3D-Modell: Priene", viewsAria: "Ansichten", jumpAria: "Springen", jump: "Sprung",
-    info1: "<b>Nur Gelände, noch keine Bauten.</b> Die Bauwerke folgen nach der Quellenrecherche.",
-    info2: "Gelände: Copernicus-DEM GLO-30 (30 m, heutige Oberfläche mit moderner Bebauung und Bewuchs), 3 × 3 km. Nullpunkt der Koordinaten: 37.6597°, 27.2978°.",
-    info3: "© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt im Rahmen von COPERNICUS durch die Europäische Union und die ESA. <a href=\"../../#sources\">Quellenübersicht</a>.",
+  de: { sub: "Hellenistisch, um 100 v. Chr.", infoAria: "Hinweise zum Modell", canvasAria: "3D-Modell: Priene", viewsAria: "Ansichten", jumpAria: "Springen", jump: "Sprung",
+    info1: "<b>Priene um 100 v. Chr., Rekonstruktion.</b> Das Westviertel war damals wohl weitgehend verlassen; es ist hier bewusst <b>bewohnt</b> dargestellt.",
+    info2: "Grundrisse im Westen nach den Grabungsplänen von 1904. Häuser in nicht ausgegrabenen Blöcken, Dächer, Wandhöhen, Möbel, Pflanzen und Figuren sind Ergänzungen. Der Schalter „Dächer“ öffnet die Häuser.",
+    info3: "Quellen und Annahmen: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/asien/priene/daten\">asien/priene/daten/</a> Gelände: © DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt im Rahmen von COPERNICUS durch die Europäische Union und die ESA. Texturen: ambientCG (CC0).",
     walkStart: "Rundgang starten", walkEnd: "Rundgang beenden", pers3: "Ansicht: 3. Person", pers1: "Ansicht: 1. Person",
     walkNote: "WASD / Pfeile: gehen · Shift: rennen · Leertaste: springen · Ziehen: umsehen · Mausrad: Abstand · V: Perspektive. Ein Klick auf einen Ort setzt dich dorthin.",
-    display: "Anzeige", tTrees: "Bäume", tHouses: "Wohnhäuser (schematisch)", tRoof: "Dächer", tMauer: "Stadtmauer (angenommen)", tTex: "Texturen",
+    display: "Anzeige", tTrees: "Bäume und Büsche", tHouses: "Wohnhäuser", tRoof: "Dächer", tMauer: "Stadtmauer", tTex: "Texturen",
     hintOrbit: "Ziehen: drehen · Scrollen / Pinch: zoomen · Rechtsklick / zwei Finger: verschieben", hintWalk: "WASD gehen · Shift rennen · Leertaste springen · Ziehen umsehen · V Perspektive",
     places: "Orte", loading: "Modell wird geladen", unpack: "Modell wird entpackt …", build: "Szene wird aufgebaut …", terrain: "Gelände wird vorbereitet …", failed: "Das Modell konnte nicht geladen werden.", broken: "Das Modell ist beschädigt oder nicht lesbar.",
     cam: "Kamera", tgt: "Ziel", look: "Blick", east: "Ost", north: "Nord", height: "Höhe", tilt: "Neigung", copy: "Position kopieren", copied: "Kopiert", pos: "Position:", dirs: ["N", "NO", "O", "SO", "S", "SW", "W", "NW"] },
-  en: { sub: "Hellenistic, from the 4th century BC", infoAria: "Notes on the model", canvasAria: "3D model: Priene", viewsAria: "Views", jumpAria: "Jump", jump: "Jump",
-    info1: "<b>Terrain only, no buildings yet.</b> The structures follow after the source research.",
-    info2: "Terrain: Copernicus DEM GLO-30 (30 m, present-day surface with modern buildings and vegetation), 3 × 3 km. Origin of the coordinates: 37.6597°, 27.2978°.",
-    info3: "© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. <a href=\"../../#sources\">Source overview</a>.",
+  en: { sub: "Hellenistic, around 100 BC", infoAria: "Notes on the model", canvasAria: "3D model: Priene", viewsAria: "Views", jumpAria: "Jump", jump: "Jump",
+    info1: "<b>Priene around 100 BC, a reconstruction.</b> The western quarter was probably largely abandoned by then; it is deliberately shown <b>inhabited</b>.",
+    info2: "Ground plans in the west follow the excavation plans of 1904. Houses in unexcavated blocks, roofs, wall heights, furniture, plants and figures are additions. The “Roofs” switch opens the houses.",
+    info3: "Sources and assumptions: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/asien/priene/daten\">asien/priene/daten/</a> Terrain: © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. Textures: ambientCG (CC0).",
     walkStart: "Start walk-through", walkEnd: "End walk-through", pers3: "View: 3rd person", pers1: "View: 1st person",
     walkNote: "WASD / arrows: walk · Shift: run · Space: jump · Drag: look around · Mouse wheel: distance · V: perspective. Clicking a place puts you there.",
-    display: "Display", tTrees: "Trees", tHouses: "Houses (schematic)", tRoof: "Roofs", tMauer: "City wall (assumed)", tTex: "Textures",
+    display: "Display", tTrees: "Trees and shrubs", tHouses: "Houses", tRoof: "Roofs", tMauer: "City wall", tTex: "Textures",
     hintOrbit: "Drag: rotate · Scroll / pinch: zoom · Right-click / two fingers: pan", hintWalk: "WASD walk · Shift run · Space jump · Drag look · V perspective",
     places: "Places", loading: "Loading model", unpack: "Unpacking model …", build: "Building scene …", terrain: "Preparing terrain …", failed: "The model could not be loaded.", broken: "The model is damaged or unreadable.",
     cam: "Camera", tgt: "Target", look: "Heading", east: "East", north: "North", height: "Height", tilt: "Tilt", copy: "Copy position", copied: "Copied", pos: "Position:", dirs: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] }
 };
-const EN_LIST = {"Übersicht": "Overview", "Himmelsrichtungen": "Directions", "Gesamt": "Whole area", "Zentrum": "Centre of the site", "Norden": "From the north", "Osten": "From the east", "Sueden": "From the south", "Westen": "From the west"};
+const EN_LIST = {"Übersicht": "Overview", "Athenaheiligtum": "Sanctuary of Athena", "Öffentliche Bauten": "Public buildings", "Wohnen und Straßen": "Houses and streets", "Mauer und Tore": "Wall and gates", "Innenräume": "Interiors", "Gesamtstadt": "Whole city", "Stadtkern": "City centre", "Teloneia": "View from the acropolis", "Lagune": "City from the lagoon", "Athenatempel": "Temple of Athena", "Tempelfront": "Temple front and altar", "Athenahalle": "Athena stoa and terrace", "Agora": "Agora", "HeiligeHalle": "Sacred Stoa", "Asklepios": "Sanctuary of Asklepios or Zeus", "Theater": "Theatre", "Proskenion": "Stage building", "Buleuterion": "Bouleuterion", "Aegypter": "Sanctuary of the Egyptian gods", "Demeter": "Sanctuary of Demeter", "Stadion": "Stadium", "Gymnasion": "Lower gymnasium", "Westviertel": "Western quarter", "Westtorstrasse": "West Gate Street", "Haus33": "House XXXIII", "Westtor": "West Gate", "Osttor": "East Gate", "Quellentor": "Spring Gate", "Akropolis": "Acropolis wall", "TempelInnen": "Temple of Athena, cult statue", "HalleInnen": "Sacred Stoa, interior", "BuleuterionInnen": "Bouleuterion, interior", "HausInnen": "House XXIV, main room"};
 let LANG = document.documentElement.getAttribute("data-lang") === "de" ? "de" : "en";
 const L = k => TX[LANG][k];
 let lmsgFn = () => "", hintKey = "hintOrbit", persThird = true, navLabels = [], navGroups = [];
@@ -293,20 +293,20 @@ function loadTex(url, fill) {
   return t;
 }
 function texFor(kind) {
-  if (!texCache[kind]) { const t = loadTex("../../ephesos/tex/tex_" + kind + ".jpg", "#ffffff"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.encoding = THREE.LinearEncoding; texCache[kind] = t; }
+  if (!texCache[kind]) { const t = loadTex("tex/tex_" + kind + ".jpg", "#ffffff"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.encoding = THREE.LinearEncoding; texCache[kind] = t; }
   return texCache[kind];
 }
 const rCache = {};
 function rFor(kind) {
-  if (!rCache[kind]) { const t = loadTex("../../ephesos/tex/tex_" + kind + "_r.jpg", "#ffffff"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; rCache[kind] = t; }
+  if (!rCache[kind]) { const t = loadTex("tex/tex_" + kind + "_r.jpg", "#ffffff"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; rCache[kind] = t; }
   return rCache[kind];
 }
 const nCache = {};
 function nFor(kind) {
-  if (!nCache[kind]) { const t = loadTex("../../ephesos/tex/tex_" + kind + "_n.jpg", "#8080ff"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; nCache[kind] = t; }
+  if (!nCache[kind]) { const t = loadTex("tex/tex_" + kind + "_n.jpg", "#8080ff"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; nCache[kind] = t; }
   return nCache[kind];
 }
-function kindOf(n) { return /Gelaende/i.test(n) ? "terrain" : null;
+function kindOf(n) { return null;
   if (/^boden_/.test(n)) return "boden";
   if (/Gelaende|Umland/i.test(n)) return "terrain"; if (/Strasse/i.test(n)) return "paving"; if (/terra/i.test(n)) return "tile"; if (/brick/i.test(n)) return "brick";
   if (/plaster/i.test(n)) return "plaster"; if (/marble|blue/i.test(n)) return "marble"; if (/stone|^Mat_/i.test(n)) return "stone"; return null;
@@ -385,8 +385,8 @@ async function load() {
   } catch (e) { console.error(e); setMsg(() => L("failed")); return; }
   setMsg(() => L("build")); await new Promise(r => setTimeout(r, 30));
   new THREE.GLTFLoader().parse(buf, "", gltf => {
-    gltf.scene.traverse(o => { if (o.isLight) o.visible = false; }); scene.add(gltf.scene); prepare(gltf.scene); [["tTrees", "baum"], ["tHouses", "haus"], ["tRoof", "dach"], ["tMauer", "mauer"]].forEach(([id, k]) => { if (!cat[k].length) $(id).closest("label").hidden = true; });  setSun(); setup();
-    const start = (location.hash || "").slice(1); goTo(VIEWS[start] ? start : "Gesamt", true);
+    gltf.scene.traverse(o => { if (o.isLight) o.visible = false; }); scene.add(gltf.scene); prepare(gltf.scene); [["tTrees", "baum"], ["tHouses", "haus"], ["tRoof", "dach"], ["tMauer", "mauer"]].forEach(([id, k]) => { if (!cat[k].length) $(id).closest("label").hidden = true; }); $("tTex").closest("label").hidden = true; setSun(); setup();
+    const start = (location.hash || "").slice(1); goTo(VIEWS[start] ? start : "Stadtkern", true);
     $("bar").firstElementChild.style.width = "100%"; $("loader").hidden = true;
   }, err => { setMsg(() => L("broken")); console.error(err); });
 }
@@ -395,7 +395,7 @@ async function load() {
 // ---- Rundgang (Avatar, 1./3. Person)
 const walk = { on: false, third: true, pos: new THREE.Vector3(), vy: 0, yaw: 0, pitch: -0.15, dist: 4.5, face: 0, speed: 0, phase: 0, grounded: true };
 const keys = {}, joy = { x: 0, y: 0 }; let jumpReq = false, hf = null, terr = [], solids = [];
-const GRID = 2, STEP = 0.6, EYE = 1.65, WATER = -1000;
+const GRID = 2, STEP = 0.6, EYE = 1.65, WATER = 0.6;
 const rc = new THREE.Raycaster(), DOWN = new THREE.Vector3(0, -1, 0), _o = new THREE.Vector3(), _d = new THREE.Vector3();
 const avatar = (() => {
   const g = new THREE.Group(), M = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
@@ -460,7 +460,7 @@ function blocked(dx, dz, len) {
 function spawnFrom(v) {
   const p = new THREE.Vector3(...v.p), t = new THREE.Vector3(...v.t);
   let s = p.distanceTo(t) < 150 ? p : t;
-  if (!(terrainH(s.x, s.z) > WATER + 0.3)) s = new THREE.Vector3(...VIEWS["Zentrum"].p);
+  if (!(terrainH(s.x, s.z) > WATER + 0.3)) s = new THREE.Vector3(...VIEWS["Westtorstrasse"].p);
   walk.pos.set(s.x, terrainH(s.x, s.z), s.z); walk.pos.y = Math.max(walk.pos.y, groundAt(s.x, s.z, walk.pos.y + 3) || 0); walk.vy = 0;
   const f = t.clone().sub(p); walk.yaw = Math.atan2(-f.x, -f.z); walk.face = walk.yaw; walk.pitch = -0.12;
 }
@@ -471,7 +471,7 @@ function startWalk() {
     if (!hf) setup(); else refreshSolids();
     walk.on = true; document.body.classList.add("walk"); controls.enabled = false;
     camera.fov = 70; camera.near = 0.25; camera.updateProjectionMatrix(); camera.rotation.order = "YXZ";
-    spawnFrom(current && VIEWS[current] ? { p: camera.position.toArray(), t: controls.target.toArray() } : VIEWS["Zentrum"]);
+    spawnFrom(current && VIEWS[current] ? { p: camera.position.toArray(), t: controls.target.toArray() } : VIEWS["Westtorstrasse"]);
     Object.values(btns).forEach(b => b.setAttribute("aria-current", "false"));
     avatar.visible = walk.third; hintKey = "hintWalk"; $("hint").textContent = L(hintKey); $("loader").hidden = true; canvas.focus();
   }, 30);
