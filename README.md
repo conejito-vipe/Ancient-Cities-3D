@@ -17,7 +17,7 @@ Overview and viewers: https://conejito-vipe.github.io/Ancient-Cities-3D/
 | Europe | [`europa/olympia/`](europa/olympia/) | Olympia | planning, terrain viewer |
 | Europe | [`europa/ostia/`](europa/ostia/) | Ostia | planning, terrain viewer |
 | Europe | [`europa/pompeji/`](europa/pompeji/) | Pompeii | planning, terrain viewer |
-| Europe | [`europa/rom/`](europa/rom/) | Rome | in progress, stage D |
+| Europe | [`europa/rom/`](europa/rom/) | Rome | in progress, stage E |
 | Asia | [`asien/angkor-wat/`](asien/angkor-wat/) | Angkor Wat | in progress, stage D |
 | Asia | [`asien/babylon/`](asien/babylon/) | Babylon | in progress, stage C |
 | Asia | [`asien/changan/`](asien/changan/) | Chang'an | planning, terrain viewer |

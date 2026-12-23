@@ -10,8 +10,8 @@
   "Kaiserzeit, ca. 100–150 n. Chr. (laut Datendatei)"
  ],
  "summary": [
-  "Imperial Rome with eight landmark structures from the data file.",
-  "Das kaiserzeitliche Rom mit acht Wahrzeichen aus der Datendatei."
+  "Imperial Rome in the detail standard: Forum, Trajan's Forum, Pantheon, Colosseum, Circus Maximus, imperial palace, Baths of Trajan, dwellings, streets and landscape.",
+  "Das kaiserzeitliche Rom im Detailstandard: Forum, Trajansforum, Pantheon, Kolosseum, Circus Maximus, Kaiserpalast, Trajansthermen, Wohnviertel, Straßen und Landschaft."
  ],
  "structures": [
   [
@@ -46,51 +46,27 @@
   ],
   [
    "ROM_07",
-   "Arch of Titus and Basilica of Maxentius",
-   "Titusbogen und Maxentiusbasilika"
+   "Arch of Titus",
+   "Titusbogen"
   ],
   [
    "ROM_08",
-   "Baths of Caracalla",
-   "Caracalla-Thermen"
+   "Baths of Trajan",
+   "Trajansthermen"
   ]
  ],
  "notes": [
   [
-   "The terrain is synthetic: the referenced DEM and heightmap files were not delivered.",
-   "Das Gelände ist synthetisch: die referenzierten DEM- und Heightmap-Dateien liegen nicht vor."
+   "Stage E (23 December 2026): all large buildings rebuilt with real arches, columns, cornices and tiled roofs; 839 blocks of dwellings, paved streets, trees, grass, Tiber and hills on the horizon.",
+   "Stufe E (23.12.2026): alle Großbauten neu mit echten Bögen, Säulen, Gesimsen und Ziegeldächern; 839 Wohnblöcke, gepflasterte Straßen, Bäume, Gras, Tiber und Berge am Horizont."
   ],
   [
-   "Anachronisms for the AD 100–150 slice: Baths of Caracalla (AD 212–216) and Basilica of Maxentius (from c. AD 306).",
-   "Anachronismen für den Zeitschnitt 100–150 n. Chr.: Caracalla-Thermen (212–216) und Maxentiusbasilika (ab ca. 306)."
+   "Main sizes are sourced. Dwellings, interior layouts, many heights, colours and planting are assumptions; the full list is in daten/stufe_e.md and daten/kolosseum_detail.md.",
+   "Die Hauptmaße sind belegt. Wohnhäuser, Grundrisse im Inneren, viele Höhen, Farben und Bepflanzung sind Annahmen; vollständige Liste in daten/stufe_e.md und daten/kolosseum_detail.md."
   ],
   [
-   "The Pantheon bounding box covers the rotunda only; the portico needs its own dimensions.",
-   "Die Pantheon-Bounding-Box umfasst nur die Rotunde; der Portikus braucht eigene Maße."
-  ],
-  [
-   "Stage A blockout built: terrain from the anchored model, eight structures as volumes, roads, Tiber, cameras, sun.",
-   "Stufe A (Blockout) gebaut: Gelände aus dem Stützpunkt-Modell, acht Bauwerke als Volumen, Straßen, Tiber, Kameras, Sonne."
-  ],
-  [
-   "Stage B (details, mid level): colonnades, Pantheon columns, Circus spina and metae, Colosseum pilasters, trees. Unbelegte Maße als Richtwerte markiert.",
-   "Stufe B (Details, mittlerer Detailgrad): Säulenhallen, Pantheon-Säulen, Circus-Spina und Metae, Kolosseum-Pilaster, Bäume. Unbelegte Maße als Richtwerte markiert."
-  ],
-  [
-   "Stage C (textures, CC0 from ambientCG; Pantheon rotunda as hollow ring with floor). Interiors beyond the Pantheon not yet built.",
-   "Stufe C (Texturen CC0 von ambientCG; Pantheon-Rotunde als Hohlring mit Innenboden). Innenräume über das Pantheon hinaus noch nicht gebaut."
-  ],
-  [
-   "Stage D (interiors, Richtwerte marked _RW): Pantheon dome with oculus, Colosseum arena and four tiers, Basilica Ulpia nave (no roof, section). Browser viewer published (opt-in).",
-   "Stufe D (Innenräume, Richtwerte mit _RW): Pantheon-Kuppel mit Oculus, Kolosseum-Arena und vier Ränge, Basilica-Ulpia-Schiff (ohne Dach, Schnitt). Browser-Viewer veröffentlicht (Opt-in)."
-  ],
-  [
-   "Stage D extended: Aula Regia on the Palatine and the Baths of Trajan interior hall (open section, column grid, RW). Viewer has a back link and a CC0 ground texture.",
-   "Stufe D erweitert: Aula Regia auf dem Palatin und Innenhalle der Trajansthermen (offener Schnitt, Säulenraster, RW). Viewer mit Rücklink und CC0-Gelände-Textur."
-  ],
-  [
-   "Roofs (assumed, can be switched off) on the Basilica Ulpia and the Aula Regia; Palatine palace split around a courtyard; material colours adjusted from photo samples (Colosseum, Trajan's Column, Pantheon); white marble texture fixed.",
-   "Dächer (Annahme, abschaltbar) auf Basilica Ulpia und Aula Regia; Palatin-Palast um einen Hof geteilt; Materialfarben nach Fotoproben angepasst (Kolosseum, Trajanssäule, Pantheon); Textur für weißen Marmor korrigiert."
+   "The terrain is a control-point model, levelled under large buildings and graded along streets.",
+   "Das Gelände ist ein Stützpunkt-Modell, unter Großbauten eingeebnet und entlang der Straßen angeglichen."
   ]
  ],
  "viewer": true
