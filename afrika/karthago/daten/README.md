@@ -51,7 +51,20 @@ Detail pass after `tools/DETAIL_STANDARD.md` (23.12.2026, stage C and viewer). A
 - 145 people for scale on the Byrsa, at the Baths, theatre, amphitheatre, in the streets and on the ring quay.
 - Horizon: hill band at 10 km, heights scaled from the real distance: Boukornine (576 m, about 18 km SSE), Cap Bon hills (ESE), hills around Tunis (SW–W); sea to the north and east. Schematic.
 - Low morning sun from the south-east (35°) and lower exposure in the viewer.
-- Shipsheds are instances of one shed (phone performance); about 450,000 triangles in total.
+- Shipsheds are instances of one shed (phone performance).
+
+Second detail pass (23.12.2026):
+- Street grid: insulae 35 × 141 m (Wikipedia "Roman Carthage", no inline citation, confidence C). Assumed: grid parallel to the axes, cardo and decumanus maximus crossing on the Byrsa, streets 6 m (maximi 12 m), long side north–south. Replaces the 200 m grid and the two diagonal road axes of the data set (they started inside the Byrsa block and pointed at the old harbour and Baths positions).
+- Streets end before buildings (obstacles: Byrsa with stairs, Tophet, harbour, Baths, theatre, amphitheatre). Sections steeper than 12 % are stairs (step height ≤ 0.17 m). Four monumental stairs (14 m wide) lead up to the Byrsa platform on the maximi (assumption).
+- About 1,200 houses in the insulae: three types (one or two storeys) in three plaster colours, door to the street, windows, cornice, tiled roof; shared meshes. Assumed.
+- City wall with four gates (arch, gate towers) on the maximi; the gate positions follow the assumed grid.
+- Theatre: cavea diameter 105 m (Wikipedia "List of Roman theatres", confidence C); 30 seat rows of 0.75 m, orchestra, stage and a 22 m scaenae frons with two column storeys (assumed; stage on the north side).
+- Amphitheatre: 24 tiers and 54 arcade bays in three storeys with round arches (bay count and storeys sourced, arch sizes assumed).
+- Baths: roof terrace over the whole building, barrel vault over the central hall (rise 6 m, assumed), pilasters every 10 m and blind arches over the windows.
+- Byrsa platform: crowning cornice and buttresses every 8 m (assumed). Wooden door leaves in all buildings except the shipsheds.
+- About 1.06 million triangles; viewer download 7.7 MB.
+
+Stages A and B are kept as intermediate stages (blockout and first details); the viewer and the site use stage C.
 
 Ground fitting (since 18.12.2026, `skripte/karthago_boden.py`): the terrain under each building is levelled to the building's base, one grid step (16 m) around it (terraces). City wall and streets are bands that follow the terrain in 4 m steps. The terrain therefore differs from the Copernicus data near buildings.
 

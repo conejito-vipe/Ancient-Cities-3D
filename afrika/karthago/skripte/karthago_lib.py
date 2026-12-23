@@ -202,6 +202,14 @@ def ering(name, cx, cy, a_in, b_in, a_out, b_out, z0, h, material, az_deg=0.0, s
     return add(name, me, material)
 
 
+def holz():
+    import bpy
+    if "Holz_Tuer" in bpy.data.materials: return bpy.data.materials["Holz_Tuer"]
+    m = bpy.data.materials.new("Holz_Tuer"); m.use_nodes = True
+    b = m.node_tree.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (0.34, 0.22, 0.13, 1); b.inputs["Roughness"].default_value = 0.7
+    return m
+
+
 _COLMESH = {}
 
 
@@ -279,7 +287,7 @@ class Frame:
             if H - lo > 0.05:
                 self.wall(f"{name}_F{k}_oben", a0, a1, t, H - lo, z0 + lo, material)
 
-    def shell(self, name, W, L, H, t, mat_w, door_w=5.0, door_h=3.2, roof=True, mat_roof=None, windows=None, pitch=22.0):
+    def shell(self, name, W, L, H, t, mat_w, door_w=5.0, door_h=3.2, roof=True, mat_roof=None, windows=None, pitch=22.0, doors=True):
         """Geschlossenes Rechteck (W lokal X, L lokal Y), Tür in der Südwand, Sockel und Gesims.
         windows = (Fenster je Wand, Breite, Höhe, [Brüstungshöhen]) für Nord-, West- und Ostwand.
         roof: Satteldach mit Ziegeln (Objekt "..._Dach", im Viewer abschaltbar), Giebel in Wandmaterial."""
@@ -288,6 +296,14 @@ class Frame:
         self.wall(f"{name}_Wand_S_links", (-hw, -hl), (-door_w / 2, -hl), t, H, z, mat_w)
         self.wall(f"{name}_Wand_S_rechts", (door_w / 2, -hl), (hw, -hl), t, H, z, mat_w)
         self.wall(f"{name}_Sturz", (-door_w / 2, -hl), (door_w / 2, -hl), t, H - door_h, z + door_h, mat_w)
+        if doors:                                                       # zwei Holzflügel, 70° nach innen geöffnet
+            lw = door_w / 2
+            for sg in (-1, 1):
+                hx, hy = sg * door_w / 2, -hl + t / 2
+                dx, dy = -sg * math.cos(math.radians(70)), math.sin(math.radians(70))
+                cx_, cy_ = self.w(hx + dx * lw / 2, hy + dy * lw / 2)
+                box(f"{name}_Tuer_{'l' if sg < 0 else 'r'}", cx_, cy_, z + 0.02, lw, 0.08, door_h - 0.05,
+                    self.az + math.degrees(math.atan2(dy, dx)), holz())
         sides = [("N", (-hw, hl), (hw, hl), W), ("W", (-hw, -hl), (-hw, hl), L), ("O", (hw, -hl), (hw, hl), L)]
         for nm, p, q, ln in sides:
             if windows:

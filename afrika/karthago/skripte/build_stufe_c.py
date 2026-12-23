@@ -14,7 +14,9 @@ sys.path.insert(0, HERE)
 import karthago_lib as L
 import karthago_boden as B
 import karthago_natur as NAT
+import karthago_bauten as KB
 from karthago_lib import S, J, hz, mat, box, cyl, segment, Frame, decal
+from karthago_bauten import inside
 
 L.init("Karthago_StufeC")
 rnd = random.Random(11)
@@ -37,6 +39,14 @@ def liner(f, W, L, H, inset, door_w, z0, material):
 # ------------------------------------------------------------------ CAR_01 Byrsa: Block, Forum, Eshmun-Tempel als Hülle
 s = S["CAR_01"]; cx, cy = s["local_x_m"], s["local_y_m"]; z0 = hz(cx, cy); top = z0 + s["height_m"]
 box("CAR_01_Block", cx, cy, z0, s["width_m"], s["length_m"], s["height_m"], s["azimuth_deg"], SAND)
+bf = Frame(cx, cy, s["azimuth_deg"], z0); bw, bl = s["width_m"] / 2, s["length_m"] / 2
+for nm, p, q in [("N", (-bw, bl), (bw, bl)), ("S", (-bw, -bl), (bw, -bl)), ("W", (-bw, -bl), (-bw, bl)), ("O", (bw, -bl), (bw, bl))]:
+    bf.wall(f"CAR_01_Block_Gesims_{nm}", p, q, 1.4, 0.8, z0 + s["height_m"] - 0.8, SAND)        # Kranzgesims der Plattform
+    ln = math.hypot(q[0] - p[0], q[1] - p[1])
+    for k in range(1, int(ln / 8)):                                    # Stützpfeiler alle 8 m (Annahme)
+        u = k * 8 / ln; px_, py_ = p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u
+        bf.wall(f"CAR_01_Block_Pfeiler_{nm}_{k}", (px_ - 0.6 * (q[0] != p[0]), py_ - 0.6 * (q[1] != p[1])),
+                (px_ + 0.6 * (q[0] != p[0]), py_ + 0.6 * (q[1] != p[1])), 1.6, s["height_m"] - 0.8, z0, SAND)
 for k, ox in enumerate([-1, 1]):
     box(f"CAR_01_Terrasse{k}", cx + ox * (s["width_m"] / 2 + 6), cy, z0 - 4, 12, s["length_m"] * 0.8, s["height_m"] * 0.6, 0, SAND)
 for ix in range(-9, 10):
@@ -98,7 +108,7 @@ def _proto(build):
             bpy.ops.object.join()
         out[key] = grp[0]
     return out
-P_SHED = _proto(lambda: Frame(0, 0, 0, 0.0).shell("Proto_Schiffshaus", 6, 20, 6, 0.5, SAND, door_w=4, door_h=3.2, roof=True))
+P_SHED = _proto(lambda: Frame(0, 0, 0, 0.0).shell("Proto_Schiffshaus", 6, 20, 6, 0.5, SAND, door_w=4, door_h=3.2, roof=True, doors=False))
 def _boat():
     fb = Frame(0, 0, 0, 0.0)
     fb.local_box("Proto_Boot", 0, 0, 2.2, 16, 0.9, 0.1, SAND)          # Rumpf, vereinfacht
@@ -122,8 +132,39 @@ th = Frame(cx, cy, s["azimuth_deg"], z0)
 th.shell("CAR_03_Thermen", W, Lt, H, 1.2, MARB, door_w=6, door_h=4.5, roof=False, windows=(6, 4.0, 6.0, [8.0, 18.0]))   # Thermenfenster (Annahme)
 liner(th, W, Lt, H, 1.2 / 2 + 0.03, 6, z0, FRESCO)
 # Stufenweises Dach (Dach-Objekte, im Viewer ausblendbar)
-box("CAR_03_Dach_Stufe1", cx, cy, z0 + H, W * 0.75, Lt * 0.85, 4.0, s["azimuth_deg"], MARB)
-box("CAR_03_Dach_Stufe2", cx, cy, z0 + H + 4.0, W * 0.5, Lt * 0.6, 3.0, s["azimuth_deg"], MARB)
+box("CAR_03_Dach_Stufe1", cx, cy, z0 + H, W - 1.2, Lt - 1.2, 4.0, s["azimuth_deg"], MARB)   # Dachterrasse über dem ganzen Bau
+# Tonnengewölbe über der Mittelhalle (Stich 6 m, Annahme), ersetzt die zweite Dachstufe
+_v, _f = [], []
+for k in range(25):
+    a = math.pi * k / 24
+    for sy_ in (-1, 1):
+        lx, lz = -math.cos(a) * W * 0.25, math.sin(a) * 6.0
+        _v.append((*th.w(lx, sy_ * Lt * 0.3), z0 + H + 4.0 + lz))
+for k in range(24):
+    i = 2 * k; _f.append((i, i + 2, i + 3, i + 1))
+_f.append(tuple(range(0, 50, 2))); _f.append(tuple(range(49, 0, -2)))
+_me = bpy.data.meshes.new("CAR_03_Dach_Gewoelbe"); _me.from_pydata(_v, [], _f); _me.update()
+_bm = bmesh.new(); _bm.from_mesh(_me); bmesh.ops.recalc_face_normals(_bm, faces=_bm.faces); _bm.to_mesh(_me); _bm.free()
+L.add("CAR_03_Dach_Gewoelbe", _me, PLAS)
+for nm_, p_, q_ in [("N", (-W / 2, Lt / 2), (W / 2, Lt / 2)), ("S", (-W / 2, -Lt / 2), (W / 2, -Lt / 2)), ("W", (-W / 2, -Lt / 2), (-W / 2, Lt / 2)), ("O", (W / 2, -Lt / 2), (W / 2, Lt / 2))]:
+    th.wall(f"CAR_03_Dach_Stufe1_Gesims_{nm_}", p_, q_, 1.6, 0.6, z0 + H + 3.4, MARB)
+# Wandgliederung: Pilaster alle 10 m, Blendbögen über den Fenstern (wie die Fenster der Schale: 4 bzw. 6 je Wand, 2 Reihen)
+ARCH = KB.arch_ring_mesh("Bogen_Thermenfenster", 2.0, 0.7, MARB, L.project_uv)
+hw3, hl3, tt = W / 2, Lt / 2, 1.2
+for nm, p, q, ln in [("N", (-hw3, hl3), (hw3, hl3), W), ("W", (-hw3, -hl3), (-hw3, hl3), Lt), ("O", (hw3, -hl3), (hw3, hl3), Lt), ("S", (-hw3, -hl3), (hw3, -hl3), W)]:
+    ux, uy = (q[0] - p[0]) / ln, (q[1] - p[1]) / ln
+    ox, oy = (0, 1) if nm == "N" else (0, -1) if nm == "S" else (-1, 0) if nm == "W" else (1, 0)
+    for k in range(1, int(ln / 10)):
+        cxl, cyl_ = p[0] + ux * 10 * k + ox * (tt / 2 + 0.25), p[1] + uy * 10 * k + oy * (tt / 2 + 0.25)
+        th.local_box(f"CAR_03_Pilaster_{nm}_{k}", cxl, cyl_, 1.2 if ux else 0.5, 0.5 if ux else 1.2, H - 0.35, z0, MARB)
+    if nm == "S": continue
+    n = max(1, round(6 * ln / max(W, Lt)))
+    for k in range(n):
+        s_ = ln * (k + 0.5) / n
+        wx, wy = th.w(p[0] + ux * s_ + ox * (tt / 2 + 0.15), p[1] + uy * s_ + oy * (tt / 2 + 0.15))
+        rot = math.radians(th.az) + (0 if nm == "N" else math.pi / 2)
+        for sill in (8.0, 18.0):
+            NAT.instance(L.C_K, ARCH, f"CAR_03_Blendbogen_{nm}_{k}_{int(sill)}", wx, wy, z0 + sill + 6.0, rot)
 # Raumfolge in Längsrichtung (typologisch): Apodyterium, Frigidarium, Tepidarium, Caldarium
 for py in (-60, -25, 10):
     th.partition(f"CAR_03_Trennwand_{py}", (-W / 2, py), (W / 2, py), 0.6, H - 2, z0, FRESCO, gap_w=4.0)
@@ -153,13 +194,22 @@ print("CAR_03: Hülle, Raumfolge (Apodyterium bis Caldarium), Bodenmosaike, Frig
 
 # ------------------------------------------------------------------ CAR_04 Theater: offene Cavea (wie Stufe B)
 s = S["CAR_04"]; cx, cy = s["local_x_m"], s["local_y_m"]; z0 = hz(cx, cy)
-steps = 5; r_out = min(s["width_m"], s["length_m"]) / 2; h_step = s["height_m"] / steps
-for k in range(steps):
-    r = r_out - k * (r_out - 16) / steps
-    cyl(f"CAR_04_Cavea_{k}", cx, cy, z0 + k * h_step, r, h_step, SAND, 48)
-box("CAR_04_Scaenae", cx, cy + r_out + 2, z0, 40, 10, 14, s["azimuth_deg"], SAND)
-for k in range(8):
-    L.column(f"CAR_04_Saeule_{k}", cx - 18 + k * 5.2, cy + r_out + 9, z0, 0.6, 12, MARB, 12)
+# Durchmesser der Cavea 105 m (Wikipedia, List of Roman theatres). Annahmen: Ausrichtung (Bühne im Norden), 30 Sitzreihen
+# zu 0,75 m, Orchestra-Radius 12 m, Bühne 1,5 m hoch, Scaenae frons 22 m mit zwei Säulengeschossen.
+R_TH, R_OR, ROWS, RISE = 52.5, 12.0, 30, 0.75
+KB.arc_ring("CAR_04_Orchestra", cx, cy, 0.1, R_OR + 3, z0, 0.2, 180, 360, MARB, L.add, seg=32)
+for k in range(ROWS):
+    r0 = R_OR + 3 + (R_TH - 2 - R_OR - 3) * k / ROWS
+    KB.arc_ring(f"CAR_04_Sitzreihe_{k}", cx, cy, r0, R_TH - 2, z0, RISE * (k + 1), 180, 360, SAND, L.add, seg=40)
+KB.arc_ring("CAR_04_Aussenwand", cx, cy, R_TH - 2, R_TH, z0, RISE * ROWS + 2.5, 180, 360, SAND, L.add, seg=40)
+box("CAR_04_Buehne", cx, cy + 4, z0, 2 * R_OR * 2.8, 8, 1.5, 0, MARB)
+box("CAR_04_Scaenae", cx, cy + 9.5, z0, 2 * R_TH * 0.85, 3, 22, 0, SAND)
+for k in range(14):
+    x_ = cx - 39 + k * 6
+    L.column(f"CAR_04_Saeule_{k}", x_, cy + 7.2, z0 + 1.5, 0.5, 9.0, MARB)
+    L.column(f"CAR_04_Saeule_oben_{k}", x_, cy + 7.2, z0 + 11.5, 0.4, 7.0, MARB)
+box("CAR_04_Gebaelk_unten", cx, cy + 7.2, z0 + 10.5, 84, 1.6, 1.0, 0, MARB)
+box("CAR_04_Gebaelk_oben", cx, cy + 7.2, z0 + 18.5, 84, 1.4, 0.9, 0, MARB)
 
 # ------------------------------------------------------------------ Amphitheater (eigener Bau, nicht im Datensatz)
 # Lage 36.856336 N, 10.314921 E und Außenachsen 156 x 128 m (Wikipedia "List of Roman amphitheatres"; Außenmaße auch AMVPPC);
@@ -169,16 +219,24 @@ AX, AY = -746.4, 357.8; az0 = hz(AX, AY)
 A_OUT, B_OUT, A_AR, B_AR, H_AM = 78.0, 64.0, 32.33, 18.35, 30.0
 box("CAR_04_Amphi_Arena", AX, AY, az0 - 0.3, 2 * A_AR, 2 * B_AR, 0.3, 0, mat("MAT_TERRAIN"))   # Arenaboden (rechteckig unter der Ellipse)
 L.ering("CAR_04_Amphi_Podium", AX, AY, A_AR, B_AR, A_AR + 1.0, B_AR + 1.0, az0, 2.5, SAND)
-for k in range(8):                                                   # Cavea: 8 Ringe, nach außen ansteigend
-    f0, f1 = k / 8, (k + 1) / 8
+for k in range(24):                                                  # Cavea: 24 Ränge, nach außen ansteigend
+    f0, f1 = k / 24, (k + 1) / 24
     ai, bi = A_AR + 1 + (A_OUT - 4 - A_AR - 1) * f0, B_AR + 1 + (B_OUT - 4 - B_AR - 1) * f0
     ao, bo = A_AR + 1 + (A_OUT - 4 - A_AR - 1) * f1, B_AR + 1 + (B_OUT - 4 - B_AR - 1) * f1
     L.ering(f"CAR_04_Amphi_Cavea_{k}", AX, AY, ai, bi, ao, bo, az0, 2.5 + (H_AM - 4.5) * f1, SAND)
-L.ering("CAR_04_Amphi_Fassade", AX, AY, A_OUT - 4, B_OUT - 4, A_OUT, B_OUT, az0, H_AM, SAND)
-for k in range(54):                                                  # 54 Joche: Pfeilervorlagen an der Fassade
-    t = 2 * math.pi * k / 54
-    box(f"CAR_04_Amphi_Pfeiler_{k}", AX + (A_OUT + 0.4) * math.cos(t), AY + (B_OUT + 0.4) * math.sin(t), az0, 1.6, 0.8, H_AM,
-        math.degrees(math.atan2(A_OUT * math.sin(t), B_OUT * math.cos(t))) + 90, MARB)
+# Fassade: 54 Arkadenjoche in drei Geschossen (Joche und Geschosse belegt, Bogenmaße Annahme), gleich lange Joche auf der Ellipse
+_pts = [(A_OUT - 2) * math.cos(2 * math.pi * i / 2000) for i in range(2001)]
+_ell = [((A_OUT - 2) * math.cos(2 * math.pi * i / 2000), (B_OUT - 2) * math.sin(2 * math.pi * i / 2000)) for i in range(2001)]
+_cum = [0.0]
+for i in range(2000): _cum.append(_cum[-1] + math.hypot(_ell[i + 1][0] - _ell[i][0], _ell[i + 1][1] - _ell[i][1]))
+_P = _cum[-1]; BAY = _P / 54
+JOCH = KB.arch_bay_mesh("Amphi_Joch", BAY + 0.35, BAY * 0.58, H_AM / 3, 3, 4.0, SAND, L.project_uv)
+_i = 0
+for k in range(54):
+    target = BAY * (k + 0.5)
+    while _cum[_i + 1] < target: _i += 1
+    ex, ey = _ell[_i]; tx_, ty_ = _ell[_i + 1][0] - ex, _ell[_i + 1][1] - ey
+    NAT.instance(L.C_K, JOCH, f"CAR_04_Amphi_Joch_{k}", AX + ex, AY + ey, az0, math.atan2(ty_, tx_))
 print("Amphitheater: 156 x 128 m, Arena 64,7 x 36,7 m, 54 Joche (Höhe 30 m angenommen)")
 print("CAR_04: Cavea offen (kein Innenraum), Bühnenwand")
 
@@ -220,23 +278,85 @@ print("CAR_05: 16 Hofhäuser mit Hof, Brunnen, Zisterne und Querwand; eine Fresk
 
 # ------------------------------------------------------------------ CAR_06 Stadtmauer, Straßen (wie Stufe B)
 s = S["CAR_06"]; W6, L6, T, HW = s["width_m"], s["length_m"], 4.0, s["height_m"]
-for tx, ty in [(-W6 / 2, -L6 / 2), (W6 / 2, -L6 / 2), (-W6 / 2, L6 / 2), (W6 / 2, L6 / 2), (0, L6 / 2), (0, -L6 / 2), (-W6 / 2, 0), (W6 / 2, 0)]:
+# Straßenraster: Insulae 35 x 141 m (Wikipedia "Roman Carthage", ohne Einzelbeleg, Konfidenz C). Annahmen: Raster
+# achsparallel, Cardo und Decumanus maximus kreuzen sich auf der Byrsa, Straßen 6 m (maximi 12 m) breit, Langseite Nord-Süd.
+BX, BY = S["CAR_01"]["local_x_m"], S["CAR_01"]["local_y_m"]
+INS_X, INS_Y, ST_W, ST_MAX = 35.0, 141.0, 6.0, 12.0
+xs = [BX + (INS_X + ST_W) * i for i in range(-30, 31) if abs(BX + (INS_X + ST_W) * i) < W6 / 2 - 10]
+ys = [BY + (INS_Y + ST_W) * j for j in range(-10, 11) if abs(BY + (INS_Y + ST_W) * j) < L6 / 2 - 10]
+s5 = S["CAR_05"]
+OBST = [("rect", BX, BY, S["CAR_01"]["width_m"] + 26, S["CAR_01"]["length_m"] + 6, 0),            # Byrsa mit Seitenterrassen
+        ("rect", s5["local_x_m"], s5["local_y_m"], W5 + 6, L5 + 6, 0),                            # Tophet-Viertel
+        ("ell", S["CAR_02"]["local_x_m"], S["CAR_02"]["local_y_m"], R_COTHON + 20, R_COTHON + 20),
+        ("rect", S["CAR_03"]["local_x_m"], S["CAR_03"]["local_y_m"], S["CAR_03"]["width_m"] + 30, S["CAR_03"]["length_m"] + 30, S["CAR_03"]["azimuth_deg"]),
+        ("ell", S["CAR_04"]["local_x_m"], S["CAR_04"]["local_y_m"], 58, 58), ("ell", AX, AY, A_OUT + 6, B_OUT + 6)]
+# Wohnhäuser in den Insulae: drei Bautypen in drei Putzfarben als Vorlagen (Instanzen), Tür zur Straße; Maße Annahme
+TYPES = [(21, 15, 7.0, [1.4]), (21, 15, 10.5, [1.4, 4.8]), (21, 13, 7.0, [1.4])]
+COLS = [PLAS, mat("PLAS_OCKER"), mat("PLAS_ROT")]
+PROTO = {}
+for ti, (hw_, hl_, hh_, sills) in enumerate(TYPES):
+    for ci, cm in enumerate(COLS):
+        PROTO[(ti, ci)] = KB.proto(lambda hw_=hw_, hl_=hl_, hh_=hh_, sills=sills, cm=cm: Frame(0, 0, 0, 0.0).shell(
+            "Proto_Haus", hw_, hl_, hh_, 0.5, cm, door_w=2.0, door_h=2.5, roof=True, windows=(2, 0.9, 1.2, sills)), bpy.context.temp_override)
+rh = random.Random(77); nh = 0
+for i in range(len(xs) - 1):
+    for j in range(len(ys) - 1):
+        x0i, y0j = xs[i] + ST_W / 2, ys[j] + ST_W / 2
+        for c in range(2):
+            for r in range(6):
+                hx_ = x0i + 8.75 + c * 17.5; hy_ = y0j + 11.75 + r * 23.5
+                if inside(OBST, hx_, hy_) or inside(OBST, hx_ + 9, hy_ + 12) or inside(OBST, hx_ - 9, hy_ - 12): continue
+                zs = [hz(hx_ + dx, hy_ + dy) for dx in (-8, 8) for dy in (-11, 11)]
+                if min(zs) < 1.5 or max(zs) - min(zs) > 4.0: continue        # zu steil oder am Wasser: kein Haus
+                ti, ci = rh.randrange(3), rh.randrange(3)
+                rot = math.radians(-90 if c == 0 else 90)                     # Tür zur nächsten Nord-Süd-Straße
+                for key, suf in ((False, ""), (True, "_Dach")):
+                    NAT.instance(L.C_K, PROTO[(ti, ci)][key], f"Haus_I{i}_{j}_{c}{r}{suf}", hx_, hy_, sum(zs) / 4, rot)
+                nh += 1
+print("Wohnhäuser in den Insulae:", nh)
+# Ecktürme; Tortürme an den vier Toren (auf Cardo und Decumanus maximus)
+GATES = [("N", BX, L6 / 2, 0), ("S", BX, -L6 / 2, 0), ("W", -W6 / 2, BY, 90), ("O", W6 / 2, BY, 90)]
+for tx, ty in [(-W6 / 2, -L6 / 2), (W6 / 2, -L6 / 2), (-W6 / 2, L6 / 2), (W6 / 2, L6 / 2)]:
     box(f"CAR_06_Turm_{tx}_{ty}", tx, ty, hz(tx, ty) - 1.0, 9, 9, HW + 4, 0, SAND)
+for nm, gx, gy, gaz in GATES:
+    for sg in (-1, 1):
+        ox_, oy_ = (sg * 12.5, 0) if gaz == 0 else (0, sg * 12.5)
+        box(f"CAR_06_Torturm_{nm}_{sg}", gx + ox_, gy + oy_, hz(gx + ox_, gy + oy_) - 1.0, 9, 9, HW + 4, 0, SAND)
 
 # Gelände unter Gebäuden auf deren Unterkante einebnen (Terrassen), danach folgen Mauer und Straßen dem Gelände
 n_ob, n_pt = B.ground_pads(list(L.C_K.objects), L.DEM, L.X0, L.Y1, L.STEP, hz, skip=("CAR_02", "Dach", "Baum", "Laub", "Meer"))
 print("Bodenanpassung:", n_ob, "Objekte,", n_pt, "Rasterpunkte")
-for (px, py), (qx, qy), nm in [((-W6 / 2, L6 / 2), (W6 / 2, L6 / 2), "N"), ((-W6 / 2, -L6 / 2), (W6 / 2, -L6 / 2), "S"),
-                                ((W6 / 2, -L6 / 2), (W6 / 2, L6 / 2), "O"), ((-W6 / 2, -L6 / 2), (-W6 / 2, L6 / 2), "W")]:
-    B.strip(f"CAR_06_Mauer_{nm}", (px, py), (qx, qy), T, HW, 1.5, SAND, hz, L.add)       # folgt dem Gelände
-for x in range(-300, 301, 200):
-    NAT.street(B.strip, f"Cardo_{x}", (x, -L6 / 2), (x, L6 / 2), 8, mat("STREET"), PAVE, hz, L.add)
-for y in range(-300, 301, 200):
-    NAT.street(B.strip, f"Decumanus_{y}", (-W6 / 2, y), (W6 / 2, y), 8, mat("STREET"), PAVE, hz, L.add)
-for rid in J["road_axes"]:
-    pts = [(w["x"], w["y"]) for w in rid["waypoints_local"]]
-    for k in range(len(pts) - 1):
-        NAT.street(B.strip, f"{rid['id']}_{k}", pts[k], pts[k + 1], rid["width_m"], mat("STREET"), PAVE, hz, L.add)
+# Mauer mit Toröffnungen (8 m) und Torbögen
+TORBOGEN = KB.arch_bay_mesh("Torbogen", 16.0, 8.0, HW + 2, 1, T + 1, SAND, L.project_uv)
+corners = {"N": ((-W6 / 2, L6 / 2), (W6 / 2, L6 / 2)), "S": ((-W6 / 2, -L6 / 2), (W6 / 2, -L6 / 2)),
+           "W": ((-W6 / 2, -L6 / 2), (-W6 / 2, L6 / 2)), "O": ((W6 / 2, -L6 / 2), (W6 / 2, L6 / 2))}
+for nm, gx, gy, gaz in GATES:
+    (px, py), (qx, qy) = corners[nm]
+    if gaz == 0:
+        B.strip(f"CAR_06_Mauer_{nm}_a", (px, py), (gx - 8, gy), T, HW, 1.5, SAND, hz, L.add); B.strip(f"CAR_06_Mauer_{nm}_b", (gx + 8, gy), (qx, qy), T, HW, 1.5, SAND, hz, L.add)
+    else:
+        B.strip(f"CAR_06_Mauer_{nm}_a", (px, py), (gx, gy - 8), T, HW, 1.5, SAND, hz, L.add); B.strip(f"CAR_06_Mauer_{nm}_b", (gx, gy + 8), (qx, qy), T, HW, 1.5, SAND, hz, L.add)
+    NAT.instance(L.C_K, TORBOGEN, f"CAR_06_Tor_{nm}", gx, gy, hz(gx, gy) - 0.5, math.radians(gaz))
+# Freitreppen zur Byrsa an den vier Seiten (auf den maximi; Annahme), Straßen enden an ihrem Fuß
+btop = hz(BX, BY) + S["CAR_01"]["height_m"]
+for nm, ex_, ey_, ux_, uy_ in [("N", BX, BY + S["CAR_01"]["length_m"] / 2, 0, 1), ("S", BX, BY - S["CAR_01"]["length_m"] / 2, 0, -1),
+                                ("W", BX - S["CAR_01"]["width_m"] / 2, BY, -1, 0), ("O", BX + S["CAR_01"]["width_m"] / 2, BY, 1, 0)]:
+    foot, run = KB.stair_up(f"CAR_01_Freitreppe_{nm}", (ex_, ey_), (ux_, uy_), 14.0, btop, hz, L.add, MARB)
+    OBST.append(("rect", ex_ + ux_ * run / 2, ey_ + uy_ * run / 2, (16 if ux_ == 0 else run + 2), (run + 2 if ux_ == 0 else 16), 0))
+    print("Freitreppe", nm, "Länge", round(run, 1), "m")
+# Straßen: enden vor Gebäuden und Treppen; steiler als 12 % werden Treppen
+nst = 0
+for x in xs:
+    wdt = ST_MAX if abs(x - BX) < 1 else ST_W
+    ext = 15 if abs(x - BX) < 1 else -T
+    for a_, b_ in KB.clip((x, -L6 / 2 - ext), (x, L6 / 2 + ext), OBST):
+        nst += KB.street_run(f"Cardo_{round(x)}_{round(a_[1])}", a_, b_, wdt, 0.5 if wdt < 10 else 1.0, 0.2, mat("STREET"), PAVE, hz, L.add)
+for y in ys:
+    wdt = ST_MAX if abs(y - BY) < 1 else ST_W
+    ext = 15 if abs(y - BY) < 1 else -T
+    for a_, b_ in KB.clip((-W6 / 2 - ext, y), (W6 / 2 + ext, y), OBST):
+        nst += KB.street_run(f"Decumanus_{round(y)}_{round(a_[0])}", a_, b_, wdt, 0.5 if wdt < 10 else 1.0, 0.2, mat("STREET"), PAVE, hz, L.add)
+print("Straßen:", len(xs), "Cardines,", len(ys), "Decumani; Treppenstufen in steilen Straßen:", nst)
 
 # ------------------------------------------------------------------ Pflanzen und Menschen (geteilte Meshes = Instanzen)
 SP = NAT.species_meshes()

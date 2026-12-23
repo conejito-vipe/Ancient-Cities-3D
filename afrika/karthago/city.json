@@ -55,12 +55,12 @@
    "Bilder: Stelen Louvre AO 23538 und AO 23981, Fotos Shonagon (CC0); Steintextur nach einem Foto von Carole Raddato (CC BY-SA 4.0). Übrige Texturen prozedural."
   ],
   [
-   "Assumptions: wall course, 200 m street grid, island radius, shipshed size, interiors and furniture, relief placement and size, amphitheatre height (30 m) and orientation. Open: Byrsa height (the 62 m of the data set is not supported).",
-   "Annahmen: Mauerverlauf, 200-m-Straßenraster, Inselradius, Größe der Schiffshäuser, Innenräume und Möbel, Lage und Größe der Reliefs, Höhe (30 m) und Ausrichtung des Amphitheaters. Offen: Byrsa-Höhe (die 62 m der Datei sind nicht belegt)."
+   "Assumptions: wall course and gates, grid orientation and street widths, island radius, shipshed size, houses, interiors and furniture, relief placement and size, amphitheatre height (30 m) and orientation, theatre orientation. Open: Byrsa height (the 62 m of the data set is not supported).",
+   "Annahmen: Mauerverlauf und Tore, Ausrichtung des Rasters und Straßenbreiten, Inselradius, Größe der Schiffshäuser, Wohnhäuser, Innenräume und Möbel, Lage und Größe der Reliefs, Höhe (30 m) und Ausrichtung des Amphitheaters, Ausrichtung des Theaters. Offen: Byrsa-Höhe (die 62 m der Datei sind nicht belegt)."
   ],
   [
-   "Detail pass (23.12.2026, after the project's detail standard): columns with base and capital, cornices, tiled roofs, windows, coloured houses, paved streets with kerbs, ground types, olive trees, palms, cypresses, grass, people and a hill horizon. Typological, listed as assumptions in daten/README.md.",
-   "Detailstufe (23.12.2026, nach dem Detail-Standard des Projekts): Säulen mit Basis und Kapitell, Gesimse, Ziegeldächer, Fenster, farbige Häuser, gepflasterte Straßen mit Bordstein, Bodenarten, Ölbäume, Palmen, Zypressen, Gras, Menschen und Horizont mit Höhenzügen. Typologisch, als Annahmen in daten/README.md aufgeführt."
+   "Detail level after the project's detail standard (23.12.2026): street grid of 35 × 141 m insulae with about 1,200 houses, paved streets with kerbs and stairs on steep sections, monumental stairs to the Byrsa, city gates, theatre (105 m) with seat rows and scaenae frons, amphitheatre arcades, articulated Baths, columns with base and capital, tiled roofs, ground types, plants, people and a hill horizon. Typological details are listed as assumptions in daten/README.md.",
+   "Detailgrad nach dem Detail-Standard des Projekts (23.12.2026): Straßenraster aus Insulae von 35 × 141 m mit rund 1.200 Häusern, gepflasterte Straßen mit Bordstein und Treppen an steilen Stellen, Freitreppen zur Byrsa, Stadttore, Theater (105 m) mit Sitzreihen und Bühnenwand, Arkaden am Amphitheater, gegliederte Thermen, Säulen mit Basis und Kapitell, Ziegeldächer, Bodenarten, Pflanzen, Menschen und Horizont mit Höhenzügen. Typologische Details sind als Annahmen in daten/README.md aufgeführt."
   ],
   [
    "<a href=\"viewer/\">Open the 3D viewer</a>. <a href=\"../\">Back to all cities</a>.",
