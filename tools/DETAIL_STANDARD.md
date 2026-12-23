@@ -27,3 +27,15 @@ Set by the project owner on 23 December 2026: the detailed Colosseum (`europa/ro
 ## Deutsch (Kurzfassung)
 
 Vorgabe des Projektinhabers vom 23.12.2026: Der Detailgrad des neuen Kolosseums gilt für **alle** Städte und für alles darin: Gebäude, Straßen, Gelände, Bäume, Berge, Gras, Sand. Einfache Quader, Kegel und einfarbiger Boden sind nur Zwischenstände. Nichts schwebt, nichts versinkt, auch Wege, Treppen und Bäume nicht; Maße nur nach Quellen, Annahmen werden aufgeführt; es muss auf dem Handy laufen; jedes Ergebnis wird als Bild geprüft.
+
+## People, statues, animals and the avatar (all cities)
+
+The detail level applies to every element, without exception.
+
+- Every city uses the shared figures from `tools/figures/`: people, statues, riders, horses and the walk-through avatar. No city keeps figures made of boxes, cylinders or cones.
+- Bodies have correct anatomy (face, hands, feet) and natural poses. Clothing has real folds, simulated as fabric over the posed body.
+- Dress, hair and colours follow the culture and period of the city (tunic, toga and stola for Rome; chiton and himation for Greek cities; the city's own dress elsewhere). The source goes into the city's `daten/` file; undocumented choices are marked as assumptions.
+- Men, women, children and old people appear, in several poses and colours, so that no two neighbours look alike.
+- Statues use the same bodies in marble or bronze, on a plinth, with clothing and pose that fit the documented type.
+- The avatar is dressed for the city, walks with a real gait and casts a shadow.
+- Figures have reduced versions for distance and phones; close to the viewer the full version is shown.
