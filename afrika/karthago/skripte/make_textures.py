@@ -199,7 +199,44 @@ def quay(rng):
     save("quay", col, h, 0.75 + 0.15 * g + 0.1 * joint, 3.0)
 
 
+def roof_tiles(rng):
+    """Dachziegel (tegulae und imbrices): 8 Reihen x 5 Bahnen je Kachel (3 m), Wulst der Deckziegel, Tonvariation."""
+    n = fbm(rng, 8, 4)
+    y = (np.arange(N)[:, None] / N * 8) % 1; x = (np.arange(N)[None, :] / N * 5) % 1
+    row = (np.arange(N)[:, None] / N * 8).astype(int); col = (np.arange(N)[None, :] / N * 5).astype(int)
+    rib = np.exp(-((x - 0.5) / 0.09) ** 2)                            # Deckziegel (imbrex) in der Bahnmitte
+    step = np.clip((1 - y) * 1.2, 0, 1) * 0.25                         # Überlappung der Reihen
+    tone = 0.85 + 0.3 * rng.random((8, 5))[np.broadcast_to(row % 8, (N, N)), np.broadcast_to(col % 5, (N, N))]
+    h = 0.6 * rib + step + 0.1 * n
+    base = np.array([0.66, 0.36, 0.22])[None, None, :] * 255
+    col_ = base * (tone * (0.85 + 0.25 * rib - 0.3 * (y < 0.04)))[..., None] * (0.92 + 0.1 * n[..., None])
+    save("dachziegel", col_, h, 0.7 + 0.1 * n, 3.0)
+
+
+def street_slabs(rng):
+    """Römisches Straßenpflaster: unregelmäßige Kalksteinplatten (Voronoi, etwa 0,8-1,2 m bei 4 m Kachel), Fugen."""
+    pts = rng.random((22, 2)); pts = np.concatenate([pts + [dx, dy] for dx in (-1, 0, 1) for dy in (-1, 0, 1)])
+    yy, xx = np.mgrid[0:N, 0:N] / N
+    d = np.sqrt((xx[..., None] - pts[:, 0]) ** 2 + (yy[..., None] - pts[:, 1]) ** 2)
+    srt = np.sort(d, axis=-1); idx = np.argmin(d, axis=-1) % 22
+    joint = (srt[..., 1] - srt[..., 0]) < 0.012
+    n = fbm(rng, 8, 4); tone = 0.8 + 0.3 * rng.random(22)[idx]
+    h = 0.4 * n + 0.4 * (~joint) - 0.2 * joint
+    col_ = np.array([0.72, 0.70, 0.64])[None, None, :] * 255 * (tone * (0.9 + 0.15 * n))[..., None] * np.where(joint[..., None], 0.55, 1.0)
+    save("pflaster", col_, h, 0.75 + 0.1 * n + 0.1 * joint, 3.0)
+
+
+def plaster_colours(rng):
+    """Putzfarben der Wohnhäuser: Ocker und helles Rot (Kalkputz mit Erdpigmenten; Farbwahl Annahme)."""
+    for name, rgb in (("putz_ocker", (0.86, 0.72, 0.50)), ("putz_rot", (0.80, 0.55, 0.46))):
+        n = fbm(rng, 6, 4); g = fbm(rng, 24, 2)
+        cracks = np.abs(vnoise(rng, 16) - 0.5) < 0.012
+        h = 0.25 * n + 0.1 * g - 0.3 * cracks
+        col_ = np.array(rgb)[None, None, :] * 255 * (0.94 + 0.08 * n[..., None]) * (1 - 0.12 * cracks[..., None])
+        save(name, col_, h, 0.65 + 0.1 * g, 1.5)
+
+
 if __name__ == "__main__":
     rng = np.random.default_rng(42)
-    for f in (sandstone, relief, marble, granite, paving, plaster, terrain, mosaic, fresco, quay):
+    for f in (sandstone, relief, marble, granite, paving, plaster, terrain, mosaic, fresco, quay, roof_tiles, street_slabs, plaster_colours):
         f(rng)

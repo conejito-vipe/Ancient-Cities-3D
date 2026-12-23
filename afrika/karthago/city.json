@@ -59,6 +59,10 @@
    "Annahmen: Mauerverlauf, 200-m-Straßenraster, Inselradius, Größe der Schiffshäuser, Innenräume und Möbel, Lage und Größe der Reliefs, Höhe (30 m) und Ausrichtung des Amphitheaters. Offen: Byrsa-Höhe (die 62 m der Datei sind nicht belegt)."
   ],
   [
+   "Detail pass (23.12.2026, after the project's detail standard): columns with base and capital, cornices, tiled roofs, windows, coloured houses, paved streets with kerbs, ground types, olive trees, palms, cypresses, grass, people and a hill horizon. Typological, listed as assumptions in daten/README.md.",
+   "Detailstufe (23.12.2026, nach dem Detail-Standard des Projekts): Säulen mit Basis und Kapitell, Gesimse, Ziegeldächer, Fenster, farbige Häuser, gepflasterte Straßen mit Bordstein, Bodenarten, Ölbäume, Palmen, Zypressen, Gras, Menschen und Horizont mit Höhenzügen. Typologisch, als Annahmen in daten/README.md aufgeführt."
+  ],
+  [
    "<a href=\"viewer/\">Open the 3D viewer</a>. <a href=\"../\">Back to all cities</a>.",
    "<a href=\"viewer/\">3D-Viewer öffnen</a>. <a href=\"../\">Zurück zur Übersicht</a>."
   ]

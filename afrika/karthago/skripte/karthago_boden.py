@@ -64,4 +64,5 @@ def ground_pads(objects, DEM, X0, Y1, STEP, hz, skip=(), max_above=8.0):
         used += 1
     m = ~np.isnan(best_z)
     DEM[m] = best_z[m]
+    ground_pads.mask = m                                              # bebaute Fläche (für Bodenarten und Bewuchs)
     return used, int(m.sum())

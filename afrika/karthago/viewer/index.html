@@ -185,7 +185,7 @@ window.ac3dLang = l => { LANG = l; if (ready) applyLang(); };
 const canvas = $("stage");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.8;   // Karthago: helle Marmor- und Putzflächen nicht überstrahlen
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene(); const SKY = new THREE.Color(0xbcd2e2); scene.background = null; scene.fog = new THREE.FogExp2(0xc9d9e4, 0.00016);
 const camera = new THREE.PerspectiveCamera(45, 1, 0.4, 14000);
@@ -206,7 +206,7 @@ function buildSky() {
   try { const sc = new THREE.Scene(), sk = skyMesh.clone(); sk.material = skyMesh.material; sc.add(sk); const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(sc, 0, 1, 30000).texture; pm.dispose(); } catch (err) { console.warn("Umgebungslicht nicht verfügbar", err); }
 }
 function setSun() {
-  const az = THREE.MathUtils.degToRad(180), el = THREE.MathUtils.degToRad(70);   // Sonne fest: Mittag (12 Uhr), hoch im Süden
+  const az = THREE.MathUtils.degToRad(135), el = THREE.MathUtils.degToRad(35);   // Karthago: tiefe Vormittagssonne aus Südost (Detail-Standard)
   sunVec.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
   updateShadow(); buildSky();
 }

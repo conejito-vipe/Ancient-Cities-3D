@@ -41,6 +41,18 @@ Research package `recherche/` (ZIP `karthago_recherche`, status 05.12.2026, over
 | CAR_02 shipsheds | 24 | 30 on the island + 140 on the edge | Ennabli 1992, p. 7 (island, measured); Beschaouch 1993, Lancel 2000 (edge, reconstructed) | B/C |
 | CAR_02 quay blocks | 64 blocks 14 × 12 × 3.5 m | continuous ring quay, texture with blocks 2.30 × 0.77 m | Ennabli 1992, p. 2 (2.30 × 2.20 × 0.75 m, measured) | B |
 
+Detail pass after `tools/DETAIL_STANDARD.md` (23.12.2026, stage C and viewer). All of it is typological, not sourced:
+- Columns with plinth, torus, tapering shaft in four drums, necking, bell capital and abacus (simplified Corinthian); identical columns share one mesh.
+- Buildings with plinth (0.5 m) and cornice (0.35 m), tiled gable roofs (pitch 22°) on houses, temple, kiosk and shipsheds; window openings in the houses (one or two storeys), the kiosk and the Baths (two rows, 4 × 6 m).
+- Houses in white, ochre and pale red plaster.
+- Streets with irregular limestone slabs and kerbs (0.5 m wide, 0.2 m high).
+- Ground types baked from slope, height and building pads: sand on the coast, rock on steep slopes, earth on built ground, dry grass and grass.
+- Plants as shared meshes: 180 olive trees outside the wall, 70 date palms on the coast, 50 cypresses inside the wall, about 470 shrubs and 5,000 grass tufts near the main sites.
+- 145 people for scale on the Byrsa, at the Baths, theatre, amphitheatre, in the streets and on the ring quay.
+- Horizon: hill band at 10 km, heights scaled from the real distance: Boukornine (576 m, about 18 km SSE), Cap Bon hills (ESE), hills around Tunis (SW–W); sea to the north and east. Schematic.
+- Low morning sun from the south-east (35°) and lower exposure in the viewer.
+- Shipsheds are instances of one shed (phone performance); about 450,000 triangles in total.
+
 Ground fitting (since 18.12.2026, `skripte/karthago_boden.py`): the terrain under each building is levelled to the building's base, one grid step (16 m) around it (terraces). City wall and streets are bands that follow the terrain in 4 m steps. The terrain therefore differs from the Copernicus data near buildings.
 
 Amphitheatre assumed: height 30 m (3 × 10 m), major axis east–west, cavea as 8 rising rings, bays as pilasters without openings.

@@ -40,7 +40,8 @@ DEM[(_d < R_COTHON) & (_d > R_INSEL)] = Z_BECKEN
 TEXSETS = {"MAT_SANDSTONE_CARTHAGE": ("sandstone", 6.0), "MAT_MARBLE_CARTHAGE": ("marble", 4.0),
            "MAT_GRANITE_CARTHAGE": ("granite", 4.0), "MAT_LIMESTONE_PAVING_CARTHAGE": ("paving", 3.0),
            "MAT_PLASTER_LIME_CARTHAGE": ("plaster", 4.0), "MAT_TERRAIN": ("terrain", 40.0),
-           "MOSAIC": ("mosaic", 2.0), "FRESCO": ("fresco", 3.0), "RELIEF": ("relief", 2.0), "STELE": ("stele", 1.0), "QUAY": ("quay", 4.6), "STELE_TANIT": ("stele_tanit", 1.0), "STELE_GRANATAPFEL": ("stele_granatapfel", 1.0)}
+           "MOSAIC": ("mosaic", 2.0), "FRESCO": ("fresco", 3.0), "RELIEF": ("relief", 2.0), "STELE": ("stele", 1.0), "QUAY": ("quay", 4.6), "STELE_TANIT": ("stele_tanit", 1.0), "STELE_GRANATAPFEL": ("stele_granatapfel", 1.0),
+           "ROOF": ("dachziegel", 3.0), "STREET": ("pflaster", 4.0), "PLAS_OCKER": ("putz_ocker", 3.0), "PLAS_ROT": ("putz_rot", 3.0)}
 
 C_K = None
 _img = {}
@@ -167,7 +168,7 @@ def merge_objects():
     import bpy
     groups = {}
     for ob in list(C_K.objects):
-        if ob.type != "MESH" or not ob.data.materials:
+        if ob.type != "MESH" or not ob.data.materials or ob.data.users > 1:   # Instanzen (geteilte Meshes) bleiben einzeln
             continue
         pre = "_".join(ob.name.split("_")[:2]) if ob.name.startswith("CAR_") else ob.name.split("_")[0]
         key = (pre, ob.data.materials[0].name, "Dach" in ob.name)
@@ -200,6 +201,39 @@ def ering(name, cx, cy, a_in, b_in, a_out, b_out, z0, h, material, az_deg=0.0, s
     bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
     return add(name, me, material)
 
+
+_COLMESH = {}
+
+
+def column(name, x, y, z0, r, h, material, seg=None):
+    """Säule mit Plinthe, Wulst, Schaft mit Verjüngung, Halsring, Kapitell (Kelch) und Abakus; gleiche Säulen teilen ein
+    Mesh (im Viewer als Instanzen). Proportionen nach der korinthischen Ordnung vereinfacht (Annahme)."""
+    import bpy
+    key = (round(r, 3), round(h, 3), material.name)
+    if key not in _COLMESH:
+        bm = bmesh.new()
+        def ring(z0_, z1_, r0, r1, n=20):
+            bmesh.ops.create_cone(bm, cap_ends=True, segments=n, radius1=r0, radius2=r1, depth=z1_ - z0_,
+                                  matrix=Matrix.Translation((0, 0, (z0_ + z1_) / 2)))
+        def sq(z0_, z1_, s):
+            bmesh.ops.create_cube(bm, size=1.0, matrix=Matrix.Translation((0, 0, (z0_ + z1_) / 2)) @ Matrix.Diagonal((s, s, z1_ - z0_, 1)))
+        hb, hc = 0.06 * h, 0.11 * h                                    # Basis- und Kapitellhöhe
+        sq(0, hb * 0.35, 2.6 * r)                                       # Plinthe
+        ring(hb * 0.35, hb * 0.7, 1.25 * r, 1.25 * r)                   # Wulst (Torus vereinfacht)
+        ring(hb * 0.7, hb, 1.1 * r, 1.0 * r)
+        for k in range(4):                                              # Schaft in 4 Trommeln, Verjüngung auf 0,85 r
+            z0_, z1_ = hb + (h - hb - hc) * k / 4, hb + (h - hb - hc) * (k + 1) / 4
+            ring(z0_, z1_, r * (1 - 0.15 * k / 4), r * (1 - 0.15 * (k + 1) / 4))
+        ring(h - hc, h - hc + 0.08 * hc, 0.95 * r, 0.95 * r)            # Halsring
+        ring(h - hc + 0.08 * hc, h - 0.18 * hc, 0.85 * r, 1.25 * r, 16) # Kelch (Akanthus vereinfacht)
+        sq(h - 0.18 * hc, h, 2.8 * r)                                   # Abakus
+        me = bpy.data.meshes.new(f"Saeule_{key[0]}_{key[1]}_{material.name}"); bm.to_mesh(me); bm.free()
+        if "tile" in material: project_uv(me, material["tile"])
+        me.materials.append(material)
+        _COLMESH[key] = me
+    ob = bpy.data.objects.new(name, _COLMESH[key]); ob.location = (x, y, z0); C_K.objects.link(ob)
+    return ob
+
 def segment(name, p, q, width, thick, material):
     L = math.hypot(q[0] - p[0], q[1] - p[1])
     ang = math.degrees(math.atan2(q[1] - p[1], q[0] - p[0]))
@@ -223,19 +257,73 @@ class Frame:
         phi = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
         return box(name, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, z0, t, L, h, phi - 90, material)
 
-    def shell(self, name, W, L, H, t, mat_w, door_w=5.0, door_h=3.2, roof=True, mat_roof=None):
-        """Geschlossenes Rechteck (W lokal X, L lokal Y), Tür in der Südwand; Dach als eigenes Objekt."""
+    def wall_open(self, name, p, q, t, H, z0, material, n, ww, wh, sills):
+        """Wand mit n Fensteröffnungen (Breite ww, Höhe wh) je Reihe; sills = Brüstungshöhen über z0 (eine je Geschoss)."""
+        (px, py), (qx, qy) = p, q
+        Lw = math.hypot(qx - px, qy - py)
+        if n <= 0 or Lw < n * (ww + 0.8):
+            return self.wall(name, p, q, t, H, z0, material)
+        pt = lambda s: (px + (qx - px) * s / Lw, py + (qy - py) * s / Lw)
+        cs = [Lw * (k + 0.5) / n for k in range(n)]
+        edges = [0.0] + [e for c in cs for e in (c - ww / 2, c + ww / 2)] + [Lw]
+        for k in range(0, len(edges), 2):                              # volle Pfeiler zwischen den Fenstern
+            if edges[k + 1] - edges[k] > 0.05:
+                self.wall(f"{name}_Pfeiler_{k // 2}", pt(edges[k]), pt(edges[k + 1]), t, H, z0, material)
+        for k, c in enumerate(cs):                                     # Brüstungen und Stürze über der Öffnung
+            a0, a1 = pt(c - ww / 2), pt(c + ww / 2)
+            lo = 0.0
+            for r, s in enumerate(sills):
+                if s - lo > 0.05:
+                    self.wall(f"{name}_F{k}_{r}_unten", a0, a1, t, s - lo, z0 + lo, material)
+                lo = s + wh
+            if H - lo > 0.05:
+                self.wall(f"{name}_F{k}_oben", a0, a1, t, H - lo, z0 + lo, material)
+
+    def shell(self, name, W, L, H, t, mat_w, door_w=5.0, door_h=3.2, roof=True, mat_roof=None, windows=None, pitch=22.0):
+        """Geschlossenes Rechteck (W lokal X, L lokal Y), Tür in der Südwand, Sockel und Gesims.
+        windows = (Fenster je Wand, Breite, Höhe, [Brüstungshöhen]) für Nord-, West- und Ostwand.
+        roof: Satteldach mit Ziegeln (Objekt "..._Dach", im Viewer abschaltbar), Giebel in Wandmaterial."""
         z = self.z0
         hw, hl = W / 2, L / 2
         self.wall(f"{name}_Wand_S_links", (-hw, -hl), (-door_w / 2, -hl), t, H, z, mat_w)
         self.wall(f"{name}_Wand_S_rechts", (door_w / 2, -hl), (hw, -hl), t, H, z, mat_w)
         self.wall(f"{name}_Sturz", (-door_w / 2, -hl), (door_w / 2, -hl), t, H - door_h, z + door_h, mat_w)
-        self.wall(f"{name}_Wand_N", (-hw, hl), (hw, hl), t, H, z, mat_w)
-        self.wall(f"{name}_Wand_W", (-hw, -hl), (-hw, hl), t, H, z, mat_w)
-        self.wall(f"{name}_Wand_O", (hw, -hl), (hw, hl), t, H, z, mat_w)
+        sides = [("N", (-hw, hl), (hw, hl), W), ("W", (-hw, -hl), (-hw, hl), L), ("O", (hw, -hl), (hw, hl), L)]
+        for nm, p, q, ln in sides:
+            if windows:
+                n, ww, wh, sills = windows
+                self.wall_open(f"{name}_Wand_{nm}", p, q, t, H, z, mat_w, max(1, round(n * ln / max(W, L))), ww, wh, sills)
+            else:
+                self.wall(f"{name}_Wand_{nm}", p, q, t, H, z, mat_w)
+        # Sockel (0,5 m, 0,1 m vorstehend) und Gesims (0,35 m, 0,25 m vorstehend), Profil vereinfacht
+        for nm, p, q in [("N", (-hw, hl), (hw, hl)), ("W", (-hw, -hl), (-hw, hl)), ("O", (hw, -hl), (hw, hl)),
+                         ("S1", (-hw, -hl), (-door_w / 2, -hl)), ("S2", (door_w / 2, -hl), (hw, -hl))]:
+            self.wall(f"{name}_Sockel_{nm}", p, q, t + 0.2, 0.5, z, mat_w)
+        for nm, p, q in [("N", (-hw, hl), (hw, hl)), ("S", (-hw, -hl), (hw, -hl)), ("W", (-hw, -hl), (-hw, hl)), ("O", (hw, -hl), (hw, hl))]:
+            self.wall(f"{name}_Gesims_{nm}", p, q, t + 0.5, 0.35, z + H - 0.35, mat_w)
         if roof:
-            cx, cy = self.w(0, 0)
-            box(f"{name}_Dach", cx, cy, z + H, W + 0.6, L + 0.6, 0.8, self.az, mat_roof or mat_w)
+            self.gable(f"{name}_Dach", W, L, z + H, mat("ROOF"), mat_w, pitch)
+
+    def gable(self, name, W, L, zb, mat_roof, mat_gable, pitch=22.0, over=0.5):
+        """Satteldach als geschlossenes Prisma (Unterseite = Decke), First über der längeren Seite; Giebeldreiecke extra."""
+        import bpy
+        along_y = L >= W
+        a = (W if along_y else L) / 2 + over                            # halbe Spannweite quer zum First
+        b = (L if along_y else W) / 2 + over                            # halbe Länge entlang des Firsts
+        r = a * math.tan(math.radians(pitch))
+        loc = (lambda u, v: (u, v)) if along_y else (lambda u, v: (v, u))   # u quer, v entlang
+        def P(u, v, zz):
+            x, y = loc(u, v); wx, wy = self.w(x, y); return (wx, wy, zz)
+        v = [P(-a, -b, zb), P(a, -b, zb), P(0, -b, zb + r), P(-a, b, zb), P(a, b, zb), P(0, b, zb + r)]
+        f = [(0, 2, 1), (3, 4, 5), (0, 3, 5, 2), (1, 2, 5, 4), (0, 1, 4, 3)]
+        me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.update()
+        bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+        add(name, me, mat_roof)
+        for k, s in enumerate((-1, 1)):                                 # Giebelfelder in Wandmaterial, 2 cm vor dem Dach
+            bb = (b - over + 0.02) * s
+            gv = [P(-a + over, bb, zb), P(a - over, bb, zb), P(0, bb, zb + r * (a - over) / a)]
+            gm = bpy.data.meshes.new(f"{name}_Giebel_{k}"); gm.from_pydata(gv, [], [(0, 1, 2) if s < 0 else (0, 2, 1)]); gm.update()
+            add(f"{name.replace('_Dach', '')}_Giebel_{k}", gm, mat_gable)
 
     def partition(self, name, p, q, t, h, z0, mat_w, gap_w=4.0):
         """Innenwand mit Durchgang in der Mitte."""
