@@ -39,3 +39,13 @@ The detail level applies to every element, without exception.
 - Statues use the same bodies in marble or bronze, on a plinth, with clothing and pose that fit the documented type.
 - The avatar is dressed for the city, walks with a real gait and casts a shadow.
 - Figures have reduced versions for distance and phones; close to the viewer the full version is shown.
+
+## Phone interface (binding for all cities)
+
+The 3D view has priority. On phones every viewer shows the same interface, defined once in `tools/mobile_bar.py` and added by `tools/build_site.py`; no city builds its own.
+
+- One slim, translucent bar at the bottom: Places, Map, Display, Walk (Exit during a walk). The camera coordinates (east, north, height) are always visible in a small box at the top right edge; a tap copies them. Nothing else stays on the screen permanently.
+- Places, map, layers, language, light/dark, notes, sources and the way back to the overview are in a sheet that opens from the bar and closes on a tap into the scene.
+- During a walk only a translucent stick (left) and a small jump button (right) are added. Hints appear for a few seconds, without keyboard or mouse shortcuts.
+- At least 80 % of the scene stays free, in portrait and landscape.
+- New controls go into the sheet, never on top of the scene. Desktop keeps its panels.
