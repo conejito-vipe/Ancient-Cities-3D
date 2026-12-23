@@ -163,8 +163,8 @@ body.walk #geo{bottom:46px}
 <canvas id="mini" width="340" height="340"></canvas>
 <div id="scale"><div class="bar" id="scBar"></div><span id="scTxt"></span></div>
 <script>
-const VIEWS = {"gesamt": {"p": [-1100.0, 1500.0, -900.0], "t": [0.0, 420.0, -0.0]}, "hauptplatz": {"p": [25.0, 425.0, 35.0], "t": [-32.0, 426.0, -33.0]}, "intihuatana": {"p": [-60.0, 440.0, 10.0], "t": [-32.5, 420.0, -33.3]}, "sonnentempel": {"p": [-84.57867965644036, 425.6, 45.3208152801713], "t": [-86.7, 423.0, 33.3]}, "morgen": {"p": [-35.0, 458.0, 140.0], "t": [-25.0, 433.0, -180.0]}};
-const LIST = [["Übersicht", [["gesamt", "Gesamt"], ["morgen", "Blick Huayna Picchu"]]], ["Bauwerke", [["hauptplatz", "Hauptplatz"], ["intihuatana", "Intihuatana"], ["sonnentempel", "Sonnentempel"]]]];
+const VIEWS = {"gesamt": {"p": [-1100.0, 1500.0, -900.0], "t": [0.0, 420.0, -0.0]}, "hauptplatz": {"p": [25.0, 425.0, 35.0], "t": [-32.0, 426.0, -33.0]}, "intihuatana": {"p": [-60.0, 440.0, 10.0], "t": [-32.5, 420.0, -33.3]}, "sonnentempel": {"p": [-84.57867965644036, 425.6, 45.3208152801713], "t": [-86.7, 423.0, 33.3]}, "wohnviertel": {"p": [175.0, 425.0, 95.0], "t": [45.0, 396.0, 55.0]}, "morgen": {"p": [-35.0, 458.0, 140.0], "t": [-25.0, 433.0, -180.0]}};
+const LIST = [["Übersicht", [["gesamt", "Gesamt"], ["morgen", "Blick Huayna Picchu"]]], ["Bauwerke", [["hauptplatz", "Hauptplatz"], ["intihuatana", "Intihuatana"], ["sonnentempel", "Sonnentempel"], ["wohnviertel", "Wohnviertel"]]]];
 // Blockout-Körper, die nahe Ansichten verdecken würden
 const HIDE = {};
 
@@ -193,7 +193,7 @@ const TX = {
     places: "Places", loading: "Loading model", unpack: "Unpacking model …", build: "Building scene …", terrain: "Preparing terrain …", failed: "The model could not be loaded.", broken: "The model is damaged or unreadable.",
     cam: "Camera", tgt: "Target", look: "Heading", east: "East", north: "North", height: "Height", tilt: "Tilt", copy: "Copy position", copied: "Copied", pos: "Position:", dirs: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] }
 };
-const EN_LIST = {"Übersicht": "Overview", "Bauwerke": "Structures", "gesamt": "Overview", "hauptplatz": "Main plaza", "intihuatana": "Intihuatana", "sonnentempel": "Sun Temple", "morgen": "View to Huayna Picchu"};
+const EN_LIST = {"Übersicht": "Overview", "Bauwerke": "Structures", "gesamt": "Overview", "hauptplatz": "Main plaza", "intihuatana": "Intihuatana", "sonnentempel": "Sun Temple", "wohnviertel": "Residential quarter", "morgen": "View to Huayna Picchu"};
 let LANG = document.documentElement.getAttribute("data-lang") === "de" ? "de" : "en";
 const L = k => TX[LANG][k];
 let lmsgFn = () => "", hintKey = "hintOrbit", persThird = true, navLabels = [], navGroups = [];

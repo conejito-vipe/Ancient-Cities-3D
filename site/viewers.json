@@ -55,7 +55,7 @@
   "terrain": "Gelaende",
   "groups": [
    ["Übersicht", "Overview", ["gesamt", "morgen"]],
-   ["Bauwerke", "Structures", ["hauptplatz", "intihuatana", "sonnentempel"]]
+   ["Bauwerke", "Structures", ["hauptplatz", "intihuatana", "sonnentempel", "wohnviertel"]]
   ],
   "toggles": {"tTrees": ["Bäume", "Trees"], "tHouses": ["Häuser", "Houses"]},
   "info": {

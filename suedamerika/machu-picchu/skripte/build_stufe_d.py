@@ -29,7 +29,7 @@ Z0 = 2020.0
 STEP, X0, Y1 = 10.0, -800.0, 900.0
 LEAN = 4.0
 TERRACE_MAX_SLOPE = 48.0      # degrees; steeper ground stays natural slope
-HOUSE_MAX_DROP = 6.0          # metres; no house where the terrain falls more than this across its platform
+HOUSE_MAX_DROP = 7.5          # metres; no house where the terrain falls more than this across its platform
 
 J = json.load(open(os.path.join(DATA, "machu_picchu_alles_komplett_v5.json")))["ephesus_3d_master"]
 DEM = np.loadtxt(os.path.join(DATA, "machu_picchu_dem_cop30_10m.asc"), skiprows=6)
@@ -222,6 +222,41 @@ def gable_roof(name, cx, cy, top_z, sx, sy, az, mat):
     return o
 
 
+def house_roof(prefix, cx, cy, top_z, span, length, az):
+    """Stone gable (triangular prism) under two thatch slabs with overhang; the ridge runs across the azimuth."""
+    pitch = math.tan(math.radians(40))
+    hl, hs, rh = length / 2, span / 2, span / 2 * pitch
+    out = []
+    for part, mat in (("Giebel", "MAT_GRANITE_RUBBLE_MORTAR"), ("Dach", "MAT_THATCH_GRASS_ROOF")):
+        if part == "Giebel":
+            sec = [[(-hs, 0.0), (hs, 0.0), (0.0, rh)]]
+            ext = hl
+        else:
+            e, th = hs + 0.45, 0.3                 # eaves overhang, thatch thickness
+            sec = [[(sg * e, -0.45 * pitch), (0.0, rh), (0.0, rh + th / 0.766), (sg * e, -0.45 * pitch + th / 0.766)] for sg in (-1, 1)]
+            ext = hl + 0.35
+        verts, faces = [], []
+        for pts in sec:
+            n, m = len(verts), len(pts)
+            verts += [(-ext, v, z) for v, z in pts] + [(ext, v, z) for v, z in pts]
+            faces += [tuple(n + i for i in range(m)), tuple(n + m + i for i in reversed(range(m)))]
+            faces += [(n + i, n + m + i, n + m + (i + 1) % m, n + (i + 1) % m) for i in range(m)]
+        me = bpy.data.meshes.new(f"{prefix}_{part}")
+        me.from_pydata(verts, [], faces)
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.to_mesh(me)
+        bm.free()
+        planar_uv(me)
+        me.materials.append(MAT[mat])
+        o = link(bpy.data.objects.new(f"{prefix}_{part}", me))
+        o.location = (cx, cy, top_z)
+        o.rotation_euler = (0.0, 0.0, math.radians(-az))
+        out.append(o)
+    return out
+
+
 def box(name, cx, cy, cz, sx, sy, sz, az, mat):
     """Plain box (meters, no scale): sx across, sy along azimuth, sz high; centre at (cx, cy, cz)."""
     return tapered_block(name, cx, cy, cz - sz / 2, sx, sy, sz, az, mat, lean=0.0)
@@ -371,7 +406,10 @@ def rock_mound(name, cx, cy, base_z, sx, sy, sh, seed):
     for v in bm.verts:
         v.co *= 1.0 + rnd.uniform(-0.18, 0.18)
         if v.co.z < 0:
-            v.co.z *= 0.2
+            r = math.hypot(v.co.x, v.co.y)          # lower half: straight sides deep into the slope, no overhang
+            if r > 0.05:
+                v.co.x, v.co.y = v.co.x / r, v.co.y / r
+            v.co.z *= 3.0
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()
@@ -436,6 +474,8 @@ for s in J["structures"]:
     base = max(fhi, hi - 0.35 * h) + 0.05     # door side above ground; the hill may cover a third of the back wall at most
     foot = base - lo + 1.0
     s["base"] = base
+    if sid == "MP_07":         # condor temple: built below as terraces with two chambers
+        continue
     primary = MAT[s["material_primary"]]
     nm = f"{sid}_{s['name'][:24].replace(' ', '_')}"
     if sid == "MP_02":          # curved tower wall: half ring, radius = length / 2
@@ -458,10 +498,6 @@ for s in J["structures"]:
         boolean_cut(wall, pocket(f"{sid}_Tuer_Ausschnitt", x, y, az, base, 0.0, front, 1.0, 1.9, depth=4.0))
         for k, turn in enumerate((-50.0, 50.0)):     # two trapezoidal windows (positions are assumptions)
             boolean_cut(wall, pocket(f"{sid}_Fenster{k+1}_Ausschnitt", x, y, az + turn, base + 2.0, 0.0, front, 0.8, 1.2, depth=4.0))
-    elif sid == "MP_07":       # two doors
-        for k, u in enumerate((-s["width_m"] / 4, s["width_m"] / 4)):
-            boolean_cut(wall, pocket(f"{sid}_Tuer{k+1}_Ausschnitt", x, y, az, base, u, front, 1.0, 1.9))
-            painted_frame(f"{sid}_Tuer{k+1}", x, y, az, base, u, front, 1.0, 1.9)
 
 # Intihuatana monolith on top of MP_01
 m1 = S["MP_01"]
@@ -485,30 +521,62 @@ f = S["MP_06"]
 FOUNTAINS = LineString([along(f["local_x_m"], f["local_y_m"], f["azimuth_deg"], t) for t in (-f["length_m"] / 2, f["length_m"] / 2)])
 KEEP_OUT = unary_union([b.buffer(2.0) for b in BLOCKS.values()] + [r.buffer(1.8) for r in ROADS.values()]
                        + [FOUNTAINS.buffer(2.0)])
-house_n = 0
+DISTRICT = footprint(k["local_x_m"], k["local_y_m"], k["width_m"], k["length_m"], kaz)
+LANE = LineString([local_to_world(k["local_x_m"], k["local_y_m"], kaz, u, 6.0) for u in (-k["width_m"] / 2, k["width_m"] / 2)])
+stepped_path("MP_05_Gasse", list(LANE.coords), 1.6, MAT["MAT_GRANITE_RUBBLE_MORTAR"], tread=0.4,
+             skip=unary_union([b.buffer(0.3) for b in BLOCKS.values()]))
+taken = unary_union([KEEP_OUT, LANE.buffer(1.2)])
+
+# Rows of houses along the contour lines, long side parallel to the slope, door and patio on the downhill side.
+# Rows start at the top; after three houses one place stays open as a paved courtyard. Positions are assumptions.
+H_L, H_S, H_H = 8.0, 5.2, 2.8                  # house length along the slope, depth, wall height
+P_L, P_S, P_V = 8.8, 7.7, 0.95                 # platform length, depth, shift towards the valley
+house_n = yard_n = 0
 PLATFORMS = []
-skipped = {"Hang": 0, "Bauwerk/Weg": 0}
-for iu in range(-3, 4):
-    for iv in range(-4, 5):
-        if (iu + iv) % 3 == 0:                # courtyards
+hx = np.arange(DISTRICT.bounds[0], DISTRICT.bounds[2] + 1, 2.0)
+hy = np.arange(DISTRICT.bounds[1], DISTRICT.bounds[3] + 1, 2.0)
+group = 0
+contours = contourpy.contour_generator(hx, hy, np.array([[ground(a, b) for a in hx] for b in hy]))
+for level in np.arange(432.0, 355.0, -0.5):
+    for ln in contours.lines(level):
+        if len(ln) < 2:
             continue
-        x, y = local_to_world(k["local_x_m"], k["local_y_m"], kaz, iu * 13.0, iv * 13.0)
-        px, py = local_to_world(x, y, kaz, 0.0, 0.8)
-        pf = footprint(px, py, 7.4, 11.6, kaz)
-        lo, hi = ground_range(px, py, 7.4, 11.6, kaz)
-        if hi - lo > HOUSE_MAX_DROP or pf.intersects(KEEP_OUT):
-            skipped["Hang" if hi - lo > HOUSE_MAX_DROP else "Bauwerk/Weg"] += 1
-            continue
-        base = max(hi - 0.8, (lo + hi) / 2) + 0.05
-        hn = f"Haus_{house_n:02d}"
-        tapered_block(f"{hn}_Podest", px, py, base - 0.3, 7.4, 11.6, 0.3, kaz, MAT["MAT_GRANITE_RUBBLE_MORTAR"],
-                      lean=0.0, foot=base - lo + 0.5)
-        wall = tapered_block(hn, x, y, base, 6.0, 9.0, 2.8, kaz, MAT["MAT_GRANITE_RUBBLE_MORTAR"])
-        gable_roof(f"{hn}_Dach", x, y, base + 2.8, 6.0, 9.0, kaz, MAT["MAT_THATCH_GRASS_ROOF"])
-        boolean_cut(wall, pocket(f"{hn}_Ausschnitt", x, y, kaz, base, 0.0, 4.5, 0.9, 1.7))
-        painted_frame(hn, x, y, kaz, base, 0.0, 4.5, 0.9, 1.7)
-        PLATFORMS.append(pf)
-        house_n += 1
+        ln = LineString(ln)
+        d = 0.0
+        while d < ln.length:
+            p = ln.interpolate(d)
+            d += 0.5
+            sx_, sy_ = ground(p.x + 8, p.y) - ground(p.x - 8, p.y), ground(p.x, p.y + 8) - ground(p.x, p.y - 8)
+            haz = math.degrees(math.atan2(-sx_, -sy_)) % 360           # downhill direction
+            px, py = local_to_world(p.x, p.y, haz, 0.0, P_V)
+            pf = footprint(px, py, P_L, P_S, haz)
+            if not DISTRICT.contains(pf) or pf.buffer(0.5).intersects(taken):
+                continue
+            lo, hi = ground_range(px, py, P_L, P_S, haz)
+            if hi - lo > HOUSE_MAX_DROP:
+                continue
+            patio = ground_range(*local_to_world(p.x, p.y, haz, 0.0, H_S / 2 + 1.1), P_L, 2.2, haz)[1]
+            base = max(hi - 1.7, patio, (lo + hi) / 2) + 0.05          # the hill covers at most 1.7 m of the back wall
+            hn = f"Haus_{house_n:02d}"
+            tapered_block(f"{hn}_Podest", px, py, base - 0.3, P_L, P_S, 0.3, haz, MAT["MAT_GRANITE_RUBBLE_MORTAR"],
+                          lean=0.0, foot=base - lo + 0.5)
+            group += 1
+            taken = unary_union([taken, pf, footprint(px, py, P_L + 1.2, 1.0, haz)])
+            d += P_L
+            if group % 4 == 0:                                       # courtyard: platform without a house
+                pod = bpy.data.objects[f"{hn}_Podest"]
+                pod.name = pod.data.name = f"MP_05_Hof_{yard_n:02d}"
+                yard_n += 1
+                continue
+            wall = tapered_block(hn, p.x, p.y, base, H_L, H_S, H_H, haz, MAT["MAT_GRANITE_RUBBLE_MORTAR"], lean=2.0)
+            house_roof(hn, p.x, p.y, base + H_H, H_S - 0.2, H_L - 0.2, haz)
+            boolean_cut(wall, pocket(f"{hn}_Ausschnitt", p.x, p.y, haz, base, 0.0, H_S / 2, 0.9, 1.7))
+            for u in (-2.4, 2.4):
+                boolean_cut(wall, pocket(f"{hn}_Fenster", p.x, p.y, haz, base + 1.0, u, H_S / 2, 0.55, 0.75))
+            painted_frame(hn, p.x, p.y, haz, base, 0.0, H_S / 2, 0.9, 1.7)
+            join(f"{hn}_Rahmen", [bpy.data.objects[f"{hn}_{q}"] for q in ("RahmenL", "RahmenR", "Rahmen_Sturz")])
+            PLATFORMS.append(pf)
+            house_n += 1
 
 # ---------------------------------------------------------------- terraces (MP_04): flat steps along the contour lines
 # Between two contours (step = height_m of the data file) the ground is filled up to the upper contour, so each wall
@@ -516,8 +584,8 @@ for iu in range(-3, 4):
 t = S["MP_04"]
 rect = footprint(t["local_x_m"], t["local_y_m"], t["width_m"], t["length_m"], t["azimuth_deg"])
 free = rect.difference(unary_union([KEEP_OUT, footprint(k["local_x_m"], k["local_y_m"], k["width_m"], k["length_m"], kaz, 1.0)]
-                                   + [p.buffer(1.5) for p in PLATFORMS]))
-bx0, by0, bx1, by1 = rect.bounds
+                                   + [LANE.buffer(1.2)]))
+bx0, by0, bx1, by1 = unary_union([rect, BLOCKS["MP_07"]]).bounds
 xs, ys = np.arange(bx0 - 5, bx1 + 5, 2.0), np.arange(by0 - 5, by1 + 5, 2.0)
 Z = np.array([[ground(xx, yy) for xx in xs] for yy in ys])
 gy, gx = np.gradient(Z, 2.0)
@@ -546,6 +614,26 @@ for lev in np.arange(math.floor(Z.min() / dz) * dz, Z.max(), dz):
         TERR.append(p)
         terr_n += 1
 TERRACES = unary_union(TERR)
+
+# ---------------------------------------------------------------- condor temple (MP_07): terraces and two chambers
+# "angrenzende Steinraeume / Kammern" of the data file; step height and chamber size and position are assumptions.
+C_STEP = 2.0
+for n, lev in enumerate(np.arange(math.floor(Z.min() / C_STEP) * C_STEP, Z.max(), C_STEP)):
+    g = bands(Z, lev, lev + C_STEP).intersection(BLOCKS["MP_07"])
+    for q, p in enumerate(g.geoms if hasattr(g, "geoms") else [g]):
+        if p.geom_type == "Polygon" and p.area > 4:
+            prism(f"MP_07_Stufe_{n:02d}_{q}", p.simplify(0.1), float(lev) - 1.0, float(lev) + C_STEP,
+                  MAT["MAT_GRANITE_ASHLAR_INCA"], MAT["MAT_ANDEAN_TERRACE_GRASS"])
+for q, v in enumerate((-9.0, 7.0)):
+    x, y = local_to_world(m7["local_x_m"], m7["local_y_m"], m7["azimuth_deg"], 0.0, v)
+    haz = math.degrees(math.atan2(ground(x - 8, y) - ground(x + 8, y), ground(x, y - 8) - ground(x, y + 8))) % 360
+    lo, hi = ground_range(x, y, 9.0, 6.0, haz)
+    base = math.floor(hi / C_STEP) * C_STEP + 0.05
+    nm = f"MP_07_Kammer{q+1}"
+    wall = tapered_block(nm, x, y, base, 9.0, 6.0, 3.5, haz, MAT["MAT_GRANITE_ASHLAR_INCA"], foot=base - lo + 0.5)
+    for u, w_, h_, z_ in ((0.0, 1.0, 1.9, 0.0), (-2.8, 0.6, 0.9, 1.1), (2.8, 0.6, 0.9, 1.1)):
+        boolean_cut(wall, pocket(f"{nm}_Ausschnitt", x, y, haz, base + z_, u, 3.0, w_, h_))
+    painted_frame(nm, x, y, haz, base, 0.0, 3.0, 1.0, 1.9)
 
 # ---------------------------------------------------------------- fountain cascade (MP_06): 16 basins and a water channel
 for kk in range(16):
@@ -726,7 +814,7 @@ bpy.ops.export_scene.gltf(filepath=os.path.join(MODELL, "machu_picchu_stufe_d.gl
 bad = []
 bpy.context.view_layer.update()
 for ob in bpy.data.objects:
-    if ob.type != "MESH" or ob.name == "Gelaende" or any(w in ob.name for w in ("Dach", "Rahmen", "Monolith", "Becken")):
+    if ob.type != "MESH" or ob.name == "Gelaende" or any(w in ob.name for w in ("Dach", "Giebel", "Rahmen", "Monolith", "Becken")):
         continue
     if "Heiliger_Platz" in ob.name or "Intihuatana" in ob.name:
         if ob.name[-2:] in ("_2", "_3"):
@@ -734,7 +822,7 @@ for ob in bpy.data.objects:
     if ob.name.startswith("Haus_") and not ob.name.endswith("Podest"):
         continue                                    # stands on its platform
     pts = [ob.matrix_world @ v.co for v in ob.data.vertices]
-    if ob.name[:4] in ("Baum", "Fels") or "Fels" in ob.name or "Kondor" in ob.name or "ROAD" in ob.name or "inne" in ob.name:
+    if ob.name[:4] in ("Baum", "Fels") or "Fels" in ob.name or "Kondor" in ob.name or "ROAD" in ob.name or "Gasse" in ob.name or "inne" in ob.name:
         worst = min(p.z - ground(p.x, p.y) for p in pts)             # free shapes and stepped paths: lowest point
     else:
         zmin = min(p.z for p in pts)                                  # walls: every point of the bottom edge
@@ -742,6 +830,5 @@ for ob in bpy.data.objects:
     if worst > 0.05:
         bad.append((ob.name, round(worst, 2)))
 print("schwebend:", len(bad), bad[:12])
-print("ausgelassene Haeuser:", skipped)
 print("Terrassen:", terr_n, "Flaeche", round(TERRACES.area), "m2; Stufe", t["height_m"], "m")
-print("fertig: Stufe D,", house_n, "Haeuser,", n_rocks, "Felsbloecke,", n_trees, "Baeume")
+print("fertig: Stufe D,", house_n, "Haeuser,", yard_n, "Hoefe,", n_rocks, "Felsbloecke,", n_trees, "Baeume")

@@ -24,8 +24,8 @@
    "Gelände: Copernicus GLO-30 (Oberflächenmodell mit Bewuchs und Gebäuden), nicht das synthetische Raster der Datendatei."
   ],
   [
-   "Roofs, heights, openings, house positions and terrace lines are reconstruction assumptions. The model shows 44 terrace areas in 3.5 m steps and 20 houses; the claim of over 700 terraces is only partly represented.",
-   "Dächer, Höhen, Öffnungen, Hauspositionen und Terrassenverlauf sind Rekonstruktionsannahmen. Das Modell zeigt 44 Terrassenflächen in 3,5-m-Stufen und 20 Häuser; die Angabe von über 700 Terrassen ist nur teilweise abgebildet."
+   "Roofs, heights, openings, house positions and terrace lines are reconstruction assumptions. The model shows 44 terrace areas in 3.5 m steps, 63 houses and 21 courtyards; the claim of over 700 terraces is only partly represented.",
+   "Dächer, Höhen, Öffnungen, Hauspositionen und Terrassenverlauf sind Rekonstruktionsannahmen. Das Modell zeigt 44 Terrassenflächen in 3,5-m-Stufen, 63 Häuser und 21 Höfe; die Angabe von über 700 Terrassen ist nur teilweise abgebildet."
   ],
   [
    "Textures: masonry and thatch generated procedurally, ground and rock recoloured from ambientCG (CC0). The model ends at the 1.6 × 1.8 km grid boundary.",
