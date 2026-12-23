@@ -38,6 +38,11 @@ The western quarter was probably largely abandoned after about 140/130 BC (Q11, 
 | Plants | plane, poplar, willow, fig, almond, vine observed 1895–1898 (Q01); olive and cypress added as typical |
 | Marble | light grey, less blue than described in Q02 so that details stay readable |
 
+## Still open
+
+- People and statues are simple own figures. The detail standard asks for the shared figures from `tools/figures/`; that folder does not exist yet (23 December 2026). They are placed under the names `Person_*` and `Statue_*` and can be swapped.
+- Koenigs 2016 for the temple (roof, final measurements); licences of individual Commons photos.
+
 ## Terrain and licences
 
 Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Grids: 15 m (±1.5 km) and 200 m (±13 km, `priene_umland_200m.asc`). Textures: [`texturen/README.md`](texturen/README.md).
