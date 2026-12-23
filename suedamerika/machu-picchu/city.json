@@ -10,8 +10,8 @@
   "Inka, 15. Jh. n. Chr."
  ],
  "summary": [
-  "Inca mountain citadel: terrain from Copernicus GLO-30, seven structures with curved and tapered walls, kancha houses, terraces, fountains, stone details and CC0 photo materials. Stage D preview with browser viewer.",
-  "Inka-Bergstadt: Gelände aus Copernicus GLO-30, sieben Bauwerke mit gebogener und geneigter Mauer, Kancha-Häuser, Terrassen, Brunnen, Steindetails und CC0-Fotomaterialien. Vorschau Stufe D mit Browser-Viewer."
+  "Inca mountain citadel: terrain from Copernicus GLO-30 with grass, forest and rock by slope, terraces along the contour lines, masonry walls, stepped paths, fountains and kancha houses on platforms. Stage D preview with browser viewer.",
+  "Inka-Bergstadt: Gelände aus Copernicus GLO-30 mit Gras, Wald und Fels je nach Hangneigung, Terrassen entlang der Höhenlinien, Mauerwerk, Stufenwege, Brunnen und Kancha-Häuser auf Podesten. Vorschau Stufe D mit Browser-Viewer."
  ],
  "structures": [],
  "notes": [
@@ -24,12 +24,12 @@
    "Gelände: Copernicus GLO-30 (Oberflächenmodell mit Bewuchs und Gebäuden), nicht das synthetische Raster der Datendatei."
   ],
   [
-   "Roofs, heights and openings are reconstruction assumptions; the claim of over 700 terraces is only partly represented.",
-   "Dächer, Höhen und Öffnungen sind Rekonstruktionsannahmen; die Angabe von über 700 Terrassen ist nur teilweise abgebildet."
+   "Roofs, heights, openings, house positions and terrace lines are reconstruction assumptions. The model shows 44 terrace areas in 3.5 m steps and 20 houses; the claim of over 700 terraces is only partly represented.",
+   "Dächer, Höhen, Öffnungen, Hauspositionen und Terrassenverlauf sind Rekonstruktionsannahmen. Das Modell zeigt 44 Terrassenflächen in 3,5-m-Stufen und 20 Häuser; die Angabe von über 700 Terrassen ist nur teilweise abgebildet."
   ],
   [
-   "Textures: ambientCG (CC0). Terrain edge: the model ends at the 1.6 × 1.8 km grid boundary.",
-   "Texturen: ambientCG (CC0). Geländerand: das Modell endet am Rand des 1,6 × 1,8 km großen Rasters."
+   "Textures: masonry and thatch generated procedurally, ground and rock recoloured from ambientCG (CC0). The model ends at the 1.6 × 1.8 km grid boundary.",
+   "Texturen: Mauerwerk und Stroh prozedural erzeugt, Boden und Fels aus ambientCG (CC0) umgefärbt. Das Modell endet am Rand des 1,6 × 1,8 km großen Rasters."
   ]
  ],
  "viewer": true
