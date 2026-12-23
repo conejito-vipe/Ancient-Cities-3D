@@ -1,0 +1,28 @@
+id,titel,link,art,lizenz,konfidenz,abrufdatum,stand
+Q01,"Wiegand, Th. / Schrader, H.: Priene. Ergebnisse der Ausgrabungen und Untersuchungen in den Jahren 1895–1898 (Berlin 1904), mit Plan 1:1000",https://archive.org/details/prieneergebnisse00wieg,Grabungspublikation,"Erschienen 1904; in den USA gemeinfrei. Für die EU Todesjahre aller Mitarbeiter (u. a. Kummer, Wilberg) vor Abbildungsübernahme prüfen",A,2026-12-23,"Volltext in Auszügen, Plan ausgemessen; Volltext-Link: https://archive.org/stream/prieneergebnisse00wieg/prieneergebnisse00wieg_djvu.txt"
+Q02,"Kienlin, A. von: Die Agora von Priene (Dissertation TU München, 2004)",https://mediatum.ub.tum.de/doc/601008/601008.pdf,"Dissertation, Bauaufnahme","frei zugänglich; keine offene Lizenz gefunden, nur Maße zitiert",A,2026-12-23,Maß- und Rekonstruktionskapitel gelesen
+Q03,"Hennemeyer, A.: Das Athenaheiligtum von Priene. Die Nebenbauten (Dissertation TU München, 2006)",https://mediatum.ub.tum.de/doc/625569/file.pdf,"Dissertation, Bauaufnahme","frei zugänglich; keine offene Lizenz gefunden, nur Maße zitiert",A,2026-12-23,"Kapitel zu Halle, Propylon, Stadtraster und Bauphasen gelesen"
+Q04,"OpenStreetMap, Ausschnitt Priene",https://www.openstreetmap.org/way/32255943,Geodaten,"ODbL 1.0, © OpenStreetMap-Mitwirkende",C,2026-12-23,Umrisse ausgewertet
+Q05,"Rezension zu Koenigs, W.: Der Athenatempel von Priene (2016), BMCR 2017.06.31",https://bmcr.brynmawr.edu/2017/2017.06.31,Rezension der Grabungspublikation,urheberrechtlich geschützt,B,2026-12-23,gelesen
+Q06,Perseus: Priene (Site),http://www.perseus.tufts.edu/hopper/artifact?name=Priene&object=site,Fachdatenbank,urheberrechtlich geschützt,B,2026-12-23,gelesen
+Q07,"Perseus Art & Archaeology: Priene, Theater",https://perseus-aa.github.io/items/aa_350.html,Fachdatenbank,urheberrechtlich geschützt,B,2026-12-23,gelesen
+Q08,"Whitman College, Ancient Theatre Archive: Priene",https://www.whitman.edu/theatre/theatretour/priene/priene.htm,Fachseite,Weitergabe unverändert mit Nennung erlaubt,C,2026-12-23,gelesen
+Q09,"Raeck, W.: Vom Main zum Mäander (Forschung Frankfurt 2/2005)",https://www.forschung-frankfurt.uni-frankfurt.de/36050392/forschung-frankfurt-ausgabe-2-2005-vom-main-zum-maander.pdf,Bericht des Grabungsleiters,urheberrechtlich geschützt,A,2026-12-23,gelesen
+Q10,Prienebericht 2009 (Raeck / Rumscheid),https://www.fb09.uni-frankfurt.de/45407720/Prienebericht_2009.pdf,Grabungsbericht,urheberrechtlich geschützt,A,2026-12-23,gelesen
+Q11,Prienebericht 2003 (Raeck),https://www.fb09.uni-frankfurt.de/45407646/Prienebericht_2003.pdf,Grabungsbericht,urheberrechtlich geschützt,A,2026-12-23,gelesen
+Q12,Prienebericht 2010 (Raeck / Rumscheid),https://www.fb09.uni-frankfurt.de/45407736/Prienebericht-2010.doc,Grabungsbericht,urheberrechtlich geschützt,A,2026-12-23,deutscher Teil gelesen
+Q13,Bericht zur Kampagne 1998 (Koenigs / Raeck),https://www.fb09.uni-frankfurt.de/57750398/KST_21_2_1998_Bericht.pdf,Grabungsbericht,urheberrechtlich geschützt,A,2026-12-23,gelesen
+Q14,Bericht zur Kampagne 2013 (Raeck / Mert / Filges),https://www.fb09.uni-frankfurt.de/57750412/KST_36_3_2013_Bericht.pdf,Grabungsbericht,urheberrechtlich geschützt,A,2026-12-23,gelesen
+Q15,"Brückner, H. u. a.: Holocene coastal evolution of western Anatolia (CIESM Monographs 24)",https://ciesm.org/online/monographs/24/WM_24_51_56.pdf,Fachaufsatz,urheberrechtlich geschützt,B,2026-12-23,gelesen
+Q16,"Brückner, H. (CIESM Science Series 3)",https://ciesm.org/online/monographs/CSS-3/CSS_3_63_74.pdf,Fachaufsatz,urheberrechtlich geschützt,B,2026-12-23,gelesen
+Q17,"Brückner, H. u. a.: On the Lion Harbour and other Harbours in Miletos (2014)",https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Turkey/Miletos-Br%C3%BCckner2014.pdf,Fachaufsatz,urheberrechtlich geschützt,B,2026-12-23,Stellen zu Priene gelesen
+Q18,"Giovannini / Verdiani / Cardinali: Priene, a Monumental Disaster in the Aegean (Heritage 2024, 7(8), 4538–4561)",https://www.mdpi.com/2571-9408/7/8/214,Fachaufsatz,"CC BY (Metadaten 3.0, Zusammenfassung 4.0: vor Nutzung prüfen); Scandaten nicht frei",B,2026-12-23,teilweise gelesen
+Q19,Wikipedia: Priene,https://en.wikipedia.org/wiki/Priene,Enzyklopädie,CC BY-SA 4.0,C,2026-12-23,gelesen
+Q20,Wikipedia: Temple of Athena Polias (Priene),https://en.wikipedia.org/wiki/Temple_of_Athena_Polias_(Priene),Enzyklopädie,CC BY-SA 4.0,C,2026-12-23,gelesen
+Q21,Wikipedia: Priene Synagogue,https://en.wikipedia.org/wiki/Priene_Synagogue,Enzyklopädie,CC BY-SA 4.0,C,2026-12-23,gelesen
+Q22,"Özgenel, L.: Priene: The Apogee of the Hellenistic Domestic Architecture in Anatolia",https://www.transanatolie.com/English/Turkey/Architecture/priene.htm,Aufsatz,urheberrechtlich geschützt,B,2026-12-23,gelesen
+Q23,Universität Bonn: Priene. Wohnen in einer hellenistischen Stadt,https://www.iak.uni-bonn.de/de/institut/abteilungen/klassische-archaeologie/forschung-1/projekte/priene-wohnen-in-einer-hellenistischen-stadt,Projektseite,urheberrechtlich geschützt,B,2026-12-23,gelesen
+Q24,ambientCG (Texturen),https://ambientcg.com/,Texturbibliothek,CC0 1.0,A,2026-12-23,"Asset-Namen über die Schnittstelle geprüft, Aussehen nicht"
+Q25,Poly Haven (Texturen),https://polyhaven.com/textures,Texturbibliothek,CC0 1.0,A,2026-12-23,"Asset-Namen über die Schnittstelle geprüft, Aussehen nicht"
+Q26,Copernicus DEM GLO-30 (Datei im Stadtordner),../priene_dem_cop30.asc,Höhenmodell,"© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, Copernicus",A,2026-12-23,mit 65 Höhenpunkten verglichen
+Q27,Wikimedia Commons: Category:Priene,https://commons.wikimedia.org/wiki/Category:Priene,Bildsammlung,je Datei verschieden; Lizenz und Urheber vor Nutzung an der Dateiseite ablesen,C,2026-12-23,"Kategorien gesichtet, Einzelbilder nicht"

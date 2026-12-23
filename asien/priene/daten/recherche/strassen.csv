@@ -1,0 +1,22 @@
+name,richtung,achse_x_m,achse_y_m,breite_m,quelle,konfidenz_breite,konfidenz_lage
+Gasse 16,Nord-Süd (Steilstraße),-301.6,,"3,28–3,40",Q01 S. 48; Lage: Plan 1904,A,B
+Gasse 15,Nord-Süd (Steilstraße),-262.5,,"3,39",Q01 S. 48; Lage: Plan 1904,A,B
+Gasse 14,Nord-Süd (Steilstraße),-222.5,,"3,30",Q01 S. 48; Lage: Plan 1904,A,B
+Gasse 13,Nord-Süd (Steilstraße),-184.3,,,Lage: Plan 1904,,B
+Gasse 12 (Treppengasse westlich des Tempels),Nord-Süd (Steilstraße),-145.3,,"3,90 / 2,50 (Q03, oberer Teil)",Q01 S. 48; Lage: Plan 1904,A,B
+Gasse 11 (im Heiligtum aufgegeben),Nord-Süd (Steilstraße),-104.8,,"3,72 (Q03, errechnet)",Q01 S. 48; Lage: Plan 1904,A,B
+Gasse 10 (Agora–Athenaheiligtum),Nord-Süd (Steilstraße),-64.8,,,Lage: Plan 1904,,B
+"Gasse 9, Mittelgasse / Cardo",Nord-Süd (Steilstraße),-23.3,,"5,55–5,60",Q01 S. 48; Lage: Plan 1904,A,B
+Gasse 8 (Buleuterion–Theater),Nord-Süd (Steilstraße),16.7,,"3,50–3,58",Q01 S. 48; Lage: Plan 1904,A,B
+Gasse 7 (östlich Prytaneion),Nord-Süd (Steilstraße),58.5,,"4,30",Q01 S. 48; Lage: Plan 1904,A,B
+Gasse 6,Nord-Süd (Steilstraße),98.0,,,Lage: Plan 1904,,B
+Gasse 5,Nord-Süd (Steilstraße),138.7,,,Lage: Plan 1904,,B
+Gasse 4,Nord-Süd (Steilstraße),178.2,,,Lage: Plan 1904,,B
+Gasse 3,Nord-Süd (Steilstraße),218.2,,,Lage: Plan 1904,,B
+Gasse 2,Nord-Süd (Steilstraße),258.4,,,Lage: Plan 1904,,B
+Obere Straße,Ost-West (Hauptstraße),,50.3,,Lage: Plan 1904,,B
+Theaterstraße,Ost-West (Hauptstraße),,0.0,"3,20–3,44 (Ost, Treppenteil); 4,20–4,40 (West)",Q01 S. 48; Lage: Plan 1904,A,B
+Athenastraße,Ost-West (Hauptstraße),,-51.5,"3,64–4,35 (Q01); 4,36–4,45 (Q03)",Q01 S. 48; Q03 S. 185; Lage: Plan 1904,A,B
+Westtorstraße,Ost-West (Hauptstraße),,-104.3,"7,00–7,35",Q01 S. 48; Lage: Plan 1904,A,B
+Quellentorstraße,Ost-West (Hauptstraße),,-158.6,"5,60–6,18",Q01 S. 48; Lage: Plan 1904,A,B
+Untere Straße,Ost-West (Hauptstraße),,-210.3,,Lage: Plan 1904,,B

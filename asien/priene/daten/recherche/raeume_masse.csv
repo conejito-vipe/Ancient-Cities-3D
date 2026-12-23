@@ -1,0 +1,26 @@
+bau,raum,laenge_m,breite_m,hoehe_m,ausstattung,quelle,konfidenz
+Athenatempel,Cella,"14,79","9,38",,"Lehm-/Plattenboden; Marmorpflaster wohl Mitte 2. Jh. v. Chr.; Schwelle 0,74 m über der Vorhalle","Q01 S. 86, 110, 226",A
+Athenatempel,Vorhalle (Pronaos),"8,84","9,38",,"Türöffnung 4,73 m breit; zwei Säulen in antis","Q01 S. 86, 110",A
+Athenatempel,Hinterhalle (Opisthodom),"3,54","9,38",,später mit Marmortür verschlossen,"Q01 S. 86, 116",A
+Athenatempel,Kultbildbasis,"7,60 (Breite)","3,50",,"Fundamentkern 5,20 × 3,30 m, 1,50 m vor der Rückwand; Kultbild wohl um 155 v. Chr.; Bildhöhe rund 20 Fuß (Newton)",Q01 S. 110–111,A
+Heilige Halle,"Hauptsaal, zweischiffig","116,40","12,49","5,52 (ionische Innensäulen)","24 Innensäulen, Lehmestrich, Dekrete an den Schmalwänden",Q01 S. 193–203;Q02 S. 78,A
+Heilige Halle,Kammern (15),"3,62","4,33–4,42","Tür 3,05","12 mit Tür, 3 als Exedren mit 3,15 m Öffnung; rotbraune Quader über weißen Orthostaten","Q01 S. 193, 202–203",A
+Südhalle der Agora,Mittelsaal,48,"12,98","5,30 (Innensäulen)","neun dorische Innensäulen; Schutzwand 2,46 m zwischen den Frontsäulen","Q01 S. 189–192;Q02 S. 26, 29",A
+Südhalle der Agora,größtes Zimmer,10,5,,,Q01 S. 189,A
+Westhalle der Agora,größtes / kleinstes Zimmer,"8,60 / 3,50","4,20",,,Q01 S. 189,A
+Osthalle der Agora,Zimmer,"4,80",4–5,,Untergeschossräume außen als Läden,Q01 S. 189,A
+Buleuterion,Sitzraum,"20,25","21,18","rund 8,9 über Euthynterie","Sitzstufen 0,37–0,39 m hoch, 16 Reihen Nord, 10 Ost, 10 West; Boden gestampfter Lehm",Q01 S. 221–226;Q02 S. 98,A
+Buleuterion,Altarplatz,"5,00","3,65",,"Altar 1,08 × 1,08 m, 0,71 m hoch, reich verziert",Q01 S. 224,A
+Buleuterion,Pfeiler (ursprünglich),"0,54","0,68",rund 5,"Achsweite 3,06 m; später um rund 2 m nach innen versetzt",Q01 S. 226–227;Q02 S. 100,A
+Prytaneion (Kaiserzeit),Hof,7,7,,"je drei Säulen pro Seite, Durchmesser 0,51 m; Herd im Südostzimmer",Q01 S. 232–233,A
+Demetertempel,Cella,"11,72","6,45",,"Podium an der Rückwand 1 m breit, 1,23 m hoch; Tür 1,67 m; Lehmestrich mit Kieseln",Q01 S. 151–154,A
+Heiliges Haus,Saal,19,"9,20",,"drei Stützen, Durchmesser 0,70 m; Podium 1,20 m hoch im Osten",Q01 S. 173–177,A
+Unteres Gymnasion,Ephebeion (Mittelsaal),,,"rund 9 (Q01, geschätzt)","Lücke: Raummaße nur in Plan Taf. XIX; zwei ionische Säulen, Nische 3,72 m breit; Wände mit Schülernamen",Q01 S. 268–272,B
+Unteres Gymnasion,Waschraum (Loutron),,,,"Becken 0,94–0,95 m hoch, Löwenkopfspeier; Fußwannen 0,19 m tief",Q01 S. 270–271,A
+Haus XXXIII (Phase Prostashaus),Grundstück,31,"17,50",,"Eingangsgang fast 7 m lang, Haustür mehr als 2 m zurückgesetzt; Prothyron 2,10 × 2,26 m","Q01 S. 234, 285, 325",A
+Haus XXXIII,Prostas / Oecus,,,"5,50–6,00","Oecus genau quadratisch (Q01); zwei dorische Säulen, Joch 2,36 m (Q13); Nebengang 0,80 × 3,50 m, vermutlich Treppe","Q01 S. 287, 303;Q13 S. 185",B
+Haus XXVI,Grundstück,"23,80",20,,zwei Oeci; Speisezimmer mit Kieselmosaik und erhöhtem Rand von 1 m,"Q01 S. 234, 295, 303",A
+Haus XXXV,Rückwand der Oeci,,,"mindestens 4,10","Steinsockel innen 1,25 m, darüber Lehmziegel",Q01 S. 302,A
+Haus XX,kleiner Raum,,,"mindestens 3,60",,Q01 S. 303,A
+"Bürgerhaus, ein Haus",Bad,"1,82","1,06",,"Tonwanne 1,08 × 0,51 m",Q01 S. 292,A
+Haus XXIV,öffentliche Latrine (vermutet),3,3,,von der Gasse zugänglich,Q01 S. 294,A
