@@ -33,6 +33,7 @@ with rasterio.open(TIF) as src:
     rows, cols = rowcol(tr, LON.ravel(), LAT.ravel(), op=lambda v: v)
     rows = np.asarray(rows, dtype=float).reshape(LAT.shape)
     cols = np.asarray(cols, dtype=float).reshape(LAT.shape)
+    rows, cols = rows - 0.5, cols - 0.5      # pixel edges -> pixel centres (fixed 23.12.2026: the grid was about 15 m off)
 
 r0 = np.clip(np.floor(rows).astype(int), 0, arr.shape[0] - 2)
 c0 = np.clip(np.floor(cols).astype(int), 0, arr.shape[1] - 2)

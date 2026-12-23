@@ -1,6 +1,6 @@
 """Builds the Machu Picchu browser viewer: viewer/index.html (self-contained page) and viewer/model.b64.txt (glTF payload).
 
-Run after build_stufe_d.py:  python3 -I skripte/baue_viewer.py
+Run after build_stufe_e.py:  python3 -I skripte/baue_viewer.py
 The page loads three.js r128 and GLTFLoader from cdn.jsdelivr.net (same version as the Ephesos viewer).
 
 Camera anchors are in local metres (Z = elevation - 2020 m). glTF is Y-up, so a Blender point (x, y, z)
@@ -10,7 +10,7 @@ import base64, gzip, json, math, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MP = os.path.abspath(os.path.join(HERE, ".."))
-GLB = os.path.join(MP, "modell", "machu_picchu_stufe_d.glb")
+GLB = os.path.join(MP, "modell", "machu_picchu_stufe_e.glb")
 VIEWER = os.path.join(MP, "viewer")
 os.makedirs(VIEWER, exist_ok=True)
 
@@ -19,20 +19,19 @@ with open(os.path.join(VIEWER, "model.b64.txt"), "w", encoding="ascii") as f:
     f.write(b64)
 
 # view anchors (Blender local coordinates)
-def sonnen_cam():
-    cx, cy, a, u, v = -86.7, -33.3, math.radians(45), 10.0, -7.0
-    return (cx + u * math.cos(a) + v * math.sin(a), cy - u * math.sin(a) + v * math.cos(a), 425.6)
-
 VIEWS = [
     # key, label DE, label EN, camera position, target
-    ("gesamt", "Gesamt", "Overview", (-1100.0, 900.0, 1500.0), (0.0, 0.0, 420.0)),
-    ("hauptplatz", "Hauptplatz", "Main plaza", (25.0, -35.0, 425.0), (-32.0, 33.0, 426.0)),
-    ("intihuatana", "Intihuatana", "Intihuatana", (-52.0, 0.0, 437.0), (-32.5, 33.3, 423.0)),
-    ("sonnentempel", "Sonnentempel", "Sun Temple", (-108.0, -45.0, 429.0), (-86.7, -33.3, 424.5)),
-    ("hoehle", "Höhle unter dem Sonnentempel", "Cave below the Sun Temple", (-103.0, -27.0, 421.0), (-90.0, -32.3, 419.6)),
-    ("kondor", "Kondortempel", "Temple of the Condor", (76.0, -62.0, 401.0), (58.0, -69.5, 391.5)),
-    ("wohnviertel", "Wohnviertel", "Residential quarter", (175.0, -95.0, 425.0), (45.0, -55.0, 396.0)),
-    ("morgen", "Blick Huayna Picchu", "View to Huayna Picchu", (-35.0, -140.0, 458.0), (-25.0, 180.0, 433.0)),
+    ("gesamt", "Gesamt", "Overview", (330.0, -330.0, 660.0), (0.0, -10.0, 410.0)),
+    ("klassisch", "Klassischer Blick", "Classic view", (22.0, -262.0, 482.0), (-45.0, 120.0, 408.0)),
+    ("hauptplatz", "Hauptplatz", "Main plaza", (-14.0, -40.0, 422.0), (-50.0, 80.0, 414.0)),
+    ("heiligerplatz", "Haupttempel und Heiliger Platz", "Principal Temple and Sacred Plaza", (-37.5, -80.0, 433.0), (-40.5, -54.0, 422.5)),
+    ("intihuatana", "Intihuatana", "Intihuatana", (-62.0, -36.0, 440.0), (-74.0, 3.0, 424.0)),
+    ("sonnentempel", "Sonnentempel", "Sun Temple", (48.0, -98.0, 420.0), (26.0, -110.0, 415.0)),
+    ("kondor", "Kondortempel", "Temple of the Condor", (68.0, -48.0, 409.0), (50.0, -54.0, 399.5)),
+    ("portale", "Drei-Portale-Palast", "Palace of the Three Doorways", (-48.0, 22.0, 427.0), (-10.0, 44.0, 418.0)),
+    ("wohnviertel", "Wohnviertel", "Residential quarter", (75.0, 20.0, 428.0), (15.0, 45.0, 412.0)),
+    ("felsen", "Heiliger Felsen", "Sacred Rock", (-98.0, 138.0, 422.5), (-84.5, 152.5, 417.5)),
+    ("huayna", "Blick Huayna Picchu", "View to Huayna Picchu", (-40.0, -20.0, 432.0), (-130.0, 420.0, 470.0)),
 ]
 
 def to_three(p):
@@ -77,8 +76,8 @@ button[aria-pressed=true],button:hover{border-color:var(--accent);color:var(--ac
 <canvas id="c"></canvas>
 <div id="status"><span lang="de">Modell wird geladen …</span><span lang="en" style="display:none">Loading model …</span></div>
 <div id="info">
-  <span lang="de"><b>Stufe D, Vorschau.</b> Rekonstruktion auf Basis der Datendatei und eines Copernicus-DEM (GLO-30, Oberflächenmodell). Keine Bauaufnahme. Ziehen dreht, Rad zoomt, Schaltflächen springen zu Ansichten.</span>
-  <span lang="en" style="display:none"><b>Stage D, preview.</b> Reconstruction based on the data file and a Copernicus DEM (GLO-30, surface model). Not a survey. Drag to orbit, wheel to zoom, buttons jump to views.</span>
+  <span lang="de"><b>Stufe E, Vorschau.</b> Rekonstruktion auf Basis der Datendatei und eines Copernicus-DEM (GLO-30, Oberflächenmodell). Keine Bauaufnahme. Ziehen dreht, Rad zoomt, Schaltflächen springen zu Ansichten.</span>
+  <span lang="en" style="display:none"><b>Stage E, preview.</b> Reconstruction based on the data file and a Copernicus DEM (GLO-30, surface model). Not a survey. Drag to orbit, wheel to zoom, buttons jump to views.</span>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>

@@ -1,6 +1,6 @@
 # Machu Picchu (Machu Picchu)
 
-Status: in progress. Stage D built (sculpted outcrops, curved MP_02 wall, real openings, painted frames). Browser viewer published via `tools/build_site.py`. Preview level, not survey-accurate.
+Status: in progress. **Stage E is current** (23.12.2026): the city stands on its mapped plan. Stages A to D used the coordinates of the data file, which are up to about 135 m off; they are kept for reference only. Preview level, not survey-accurate.
 
 All development of this city's model lives in this folder and is edited only here:
 
@@ -102,13 +102,38 @@ This replaces the corresponding points of stages B to D above:
 
 Conflict: Gibaja (p. 332) calls the Temple of the Three Windows, the Sun Temple and the Intihuatana group unfinished; Lumbreras describes a conical roof. The model shows the finished state; roofs can be switched off in the viewer.
 
-Not modelled for lack of a sourced position or size: Sacred Rock (natural outcrop about 3 m high, Lumbreras p. 219), Principal Temple, Three Doorways group.
+(The monuments missing here were added in stage E.)
 
 - A. Gibaja, "Aspectos constructivos en Machupicchu", in: Astete/Bastante (eds.), Machupicchu. Investigaciones interdisciplinarias I, Cusco 2020, pp. 327-333: https://www.machupicchu.gob.pe/wp-content/uploads/2022/02/10-Art.-Aspectos-constructivos-en-Machupicchu.pdf
 - L. G. Lumbreras, "Machu Piqchu, el mausoleo del emperador" (2005), reprinted ibid. II, Cusco 2020, pp. 193-222: https://www.machupicchu.gob.pe/wp-content/uploads/2022/02/26-Art.-Machu-Piqchu-el-mausoleo-del-emperador.pdf
 - https://es.wikipedia.org/wiki/Machu_Picchu, https://es.wikipedia.org/wiki/Intihuatana_de_Machu_Picchu
 
 Open: test on a real phone (owner).
+
+## Stage E: mapped plan
+
+Build: `python3 -I skripte/erzeuge_texturen.py`, `python3 -I skripte/build_stufe_e.py`, `python3 -I skripte/baue_viewer.py`, then `python3 tools/build_site.py`. Input data: `skripte/lade_osm.py`, `lade_dem_copernicus.py`, `lade_umland_copernicus.py`, `urubamba_verlauf.py`.
+
+**Why the plan changed.** Against the ruins mapped in OpenStreetMap the data file places the Sun Temple about 135 m, the Three Windows about 90 m and the Intihuatana about 50 m from their real position. The terrain grid was also about 15 m off (pixel edge instead of pixel centre) and is corrected. Check: the main plaza now lies level within about 1 m.
+
+| Element | Model | Source | Assumption |
+|---|---|---|---|
+| Houses | 94 buildings on mapped footprints (longest and shortest side of the footprint) | OpenStreetMap (ODbL) | wall height, roof, openings, plaster |
+| Terraces | level strip behind each of 166 mapped wall sections, up to the next wall or 7 m | OpenStreetMap; height from the terrain | fill depth where no next wall is mapped |
+| Principal Temple | three walls open to the plaza; 7 niches in the back wall, 5 on each side; altar 4.27 m (14 feet); no roof | Bingham 1922, p. 322; Lumbreras pp. 216-217; about 12 × 8 m: boletomachupicchu.com (tour site); mapped 10.8 × 9.3 m | wall height 3.8 m, wall thickness, niche size |
+| Annex (House of the Ornaments) | small three-walled room behind the temple | OpenStreetMap | height |
+| Temple of the Three Windows | three windows in the east wall, open to the plaza | Bingham 1922, p. 322; footprint OpenStreetMap | window size, roof (data file) |
+| Sacred Rock | slab 3 m high, 7 m wide, on a low pedestal; two gabled wayranas at a square court | Lumbreras pp. 218-219; width: boletomachupicchu.com; place OpenStreetMap | outline, thickness; set about 4 m from the mapped point to close the court |
+| Three Doorways | west front 50 m with three double-jamb doorways | Lumbreras p. 220; buildings OpenStreetMap | door spacing, wall height |
+| Sun Temple | as in stage D, 8.8 m wide after the mapped footprint (data file: 10.5 m); cave towards the mapped "Tumba Real" | OpenStreetMap, Lumbreras | rock size |
+| City gate, granite chaos, funerary rock | at the mapped points | OpenStreetMap | shape and size |
+| Fountains | 16 basins along the mapped channel | number: data file, es.wikipedia; line: OpenStreetMap | basin size, spacing |
+
+Limits: OpenStreetMap maps part of the ruins (es.wikipedia: at least 172 enclosures); several mapped paths are today's visitor paths; modern buildings are left out.
+
+- OpenStreetMap extract and licence: `daten/osm/`
+- H. Bingham, Inca Land, Boston 1922 (public domain): https://www.gutenberg.org/files/10772/10772-h/10772-h.htm
+- https://www.boletomachupicchu.com/plaza-sagrada-machu-picchu/, https://www.boletomachupicchu.com/templos-machu-picchu-peru/
 
 ## Sources and limits
 

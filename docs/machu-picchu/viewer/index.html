@@ -163,8 +163,8 @@ body.walk #geo{bottom:46px}
 <canvas id="mini" width="340" height="340"></canvas>
 <div id="scale"><div class="bar" id="scBar"></div><span id="scTxt"></span></div>
 <script>
-const VIEWS = {"gesamt": {"p": [-1100.0, 1500.0, -900.0], "t": [0.0, 420.0, -0.0]}, "hauptplatz": {"p": [25.0, 425.0, 35.0], "t": [-32.0, 426.0, -33.0]}, "intihuatana": {"p": [-52.0, 437.0, -0.0], "t": [-32.5, 423.0, -33.3]}, "sonnentempel": {"p": [-108.0, 429.0, 45.0], "t": [-86.7, 424.5, 33.3]}, "hoehle": {"p": [-103.0, 421.0, 27.0], "t": [-90.0, 419.6, 32.3]}, "kondor": {"p": [76.0, 401.0, 62.0], "t": [58.0, 391.5, 69.5]}, "wohnviertel": {"p": [175.0, 425.0, 95.0], "t": [45.0, 396.0, 55.0]}, "morgen": {"p": [-35.0, 458.0, 140.0], "t": [-25.0, 433.0, -180.0]}};
-const LIST = [["Übersicht", [["gesamt", "Gesamt"], ["morgen", "Blick Huayna Picchu"]]], ["Bauwerke", [["hauptplatz", "Hauptplatz"], ["intihuatana", "Intihuatana"], ["sonnentempel", "Sonnentempel"], ["hoehle", "Höhle unter dem Sonnentempel"], ["kondor", "Kondortempel"], ["wohnviertel", "Wohnviertel"]]]];
+const VIEWS = {"gesamt": {"p": [330.0, 660.0, 330.0], "t": [0.0, 410.0, 10.0]}, "klassisch": {"p": [22.0, 482.0, 262.0], "t": [-45.0, 408.0, -120.0]}, "hauptplatz": {"p": [-14.0, 422.0, 40.0], "t": [-50.0, 414.0, -80.0]}, "heiligerplatz": {"p": [-37.5, 433.0, 80.0], "t": [-40.5, 422.5, 54.0]}, "intihuatana": {"p": [-62.0, 440.0, 36.0], "t": [-74.0, 424.0, -3.0]}, "sonnentempel": {"p": [48.0, 420.0, 98.0], "t": [26.0, 415.0, 110.0]}, "kondor": {"p": [68.0, 409.0, 48.0], "t": [50.0, 399.5, 54.0]}, "portale": {"p": [-48.0, 427.0, -22.0], "t": [-10.0, 418.0, -44.0]}, "wohnviertel": {"p": [75.0, 428.0, -20.0], "t": [15.0, 412.0, -45.0]}, "felsen": {"p": [-98.0, 422.5, -138.0], "t": [-84.5, 417.5, -152.5]}, "huayna": {"p": [-40.0, 432.0, 20.0], "t": [-130.0, 470.0, -420.0]}};
+const LIST = [["Übersicht", [["gesamt", "Gesamt"], ["klassisch", "Klassischer Blick"], ["huayna", "Blick Huayna Picchu"]]], ["Bauwerke", [["hauptplatz", "Hauptplatz"], ["heiligerplatz", "Haupttempel und Heiliger Platz"], ["intihuatana", "Intihuatana"], ["sonnentempel", "Sonnentempel"], ["kondor", "Kondortempel"], ["portale", "Drei-Portale-Palast"], ["wohnviertel", "Wohnviertel"], ["felsen", "Heiliger Felsen"]]]];
 // Blockout-Körper, die nahe Ansichten verdecken würden
 const HIDE = {};
 
@@ -173,7 +173,7 @@ const $ = id => document.getElementById(id);
 // ---- Sprache (de/en); Umschalter kommt aus dem gemeinsamen Seiten-Schalter
 const TX = {
   de: { sub: "Inka, 15. Jh. n. Chr.", infoAria: "Hinweise zum Modell", canvasAria: "3D-Modell: Machu Picchu", viewsAria: "Ansichten", jumpAria: "Springen", jump: "Sprung",
-    info1: "<b>Stufe D, Vorschau.</b> Rekonstruktion auf Basis der Datendatei und eines Copernicus-DEM (GLO-30, Oberflächenmodell). Keine Bauaufnahme. produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    info1: "<b>Stufe E, Vorschau.</b> Rekonstruktion auf dem Lageplan von OpenStreetMap und einem Copernicus-DEM (GLO-30, Oberflächenmodell). Lageplan: Ruinen, Terrassenmauern, Treppen und Wege © OpenStreetMap-Mitwirkende (ODbL), openstreetmap.org/copyright. Keine Bauaufnahme. produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
     info2: "",
     info3: "Daten: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/suedamerika/machu-picchu/daten\">suedamerika/machu-picchu/daten/</a>.",
     walkStart: "Rundgang starten", walkEnd: "Rundgang beenden", pers3: "Ansicht: 3. Person", pers1: "Ansicht: 1. Person",
@@ -183,7 +183,7 @@ const TX = {
     places: "Orte", loading: "Modell wird geladen", unpack: "Modell wird entpackt …", build: "Szene wird aufgebaut …", terrain: "Gelände wird vorbereitet …", failed: "Das Modell konnte nicht geladen werden.", broken: "Das Modell ist beschädigt oder nicht lesbar.",
     cam: "Kamera", tgt: "Ziel", look: "Blick", east: "Ost", north: "Nord", height: "Höhe", tilt: "Neigung", copy: "Position kopieren", copied: "Kopiert", pos: "Position:", dirs: ["N", "NO", "O", "SO", "S", "SW", "W", "NW"] },
   en: { sub: "Inca, 15th century AD", infoAria: "Notes on the model", canvasAria: "3D model: Machu Picchu", viewsAria: "Views", jumpAria: "Jump", jump: "Jump",
-    info1: "<b>Stage D, preview.</b> Reconstruction based on the data file and a Copernicus DEM (GLO-30, surface model). Not a survey. produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
+    info1: "<b>Stage E, preview.</b> Reconstruction on the OpenStreetMap plan and a Copernicus DEM (GLO-30, surface model). Layout: ruins, terrace walls, stairs and paths © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright. Not a survey. produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.",
     info2: "",
     info3: "Data: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/suedamerika/machu-picchu/daten\">suedamerika/machu-picchu/daten/</a>.",
     walkStart: "Start walk-through", walkEnd: "End walk-through", pers3: "View: 3rd person", pers1: "View: 1st person",
@@ -193,7 +193,7 @@ const TX = {
     places: "Places", loading: "Loading model", unpack: "Unpacking model …", build: "Building scene …", terrain: "Preparing terrain …", failed: "The model could not be loaded.", broken: "The model is damaged or unreadable.",
     cam: "Camera", tgt: "Target", look: "Heading", east: "East", north: "North", height: "Height", tilt: "Tilt", copy: "Copy position", copied: "Copied", pos: "Position:", dirs: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] }
 };
-const EN_LIST = {"Übersicht": "Overview", "Bauwerke": "Structures", "gesamt": "Overview", "hauptplatz": "Main plaza", "intihuatana": "Intihuatana", "sonnentempel": "Sun Temple", "hoehle": "Cave below the Sun Temple", "kondor": "Temple of the Condor", "wohnviertel": "Residential quarter", "morgen": "View to Huayna Picchu"};
+const EN_LIST = {"Übersicht": "Overview", "Bauwerke": "Structures", "gesamt": "Overview", "klassisch": "Classic view", "hauptplatz": "Main plaza", "heiligerplatz": "Principal Temple and Sacred Plaza", "intihuatana": "Intihuatana", "sonnentempel": "Sun Temple", "kondor": "Temple of the Condor", "portale": "Palace of the Three Doorways", "wohnviertel": "Residential quarter", "felsen": "Sacred Rock", "huayna": "View to Huayna Picchu"};
 let LANG = document.documentElement.getAttribute("data-lang") === "de" ? "de" : "en";
 const L = k => TX[LANG][k];
 let lmsgFn = () => "", hintKey = "hintOrbit", persThird = true, navLabels = [], navGroups = [];
@@ -386,7 +386,7 @@ async function load() {
   setMsg(() => L("build")); await new Promise(r => setTimeout(r, 30));
   new THREE.GLTFLoader().parse(buf, "", gltf => {
     gltf.scene.traverse(o => { if (o.isLight) o.visible = false; }); scene.add(gltf.scene); prepare(gltf.scene); [["tTrees", "baum"], ["tHouses", "haus"], ["tRoof", "dach"], ["tMauer", "mauer"]].forEach(([id, k]) => { if (!cat[k].length) $(id).closest("label").hidden = true; }); $("tTex").closest("label").hidden = true; setSun(); setup();
-    const start = (location.hash || "").slice(1); goTo(VIEWS[start] ? start : "gesamt", true);
+    const start = (location.hash || "").slice(1); goTo(VIEWS[start] ? start : "klassisch", true);
     $("bar").firstElementChild.style.width = "100%"; $("loader").hidden = true;
   }, err => { setMsg(() => L("broken")); console.error(err); });
 }

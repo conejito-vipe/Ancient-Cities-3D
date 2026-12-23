@@ -17,8 +17,8 @@ for step, half, sigma in ((50, 3000, 0.0), (200, 9000, 2.0)):
     X, Y = np.meshgrid(xs, ys)
     c, r = inv * (LON0 + X / (111320.0 * math.cos(math.radians(LAT0))), LAT0 + Y / 110574.0)
     a = gaussian_filter(arr, sigma) if sigma else arr
-    # same index convention as lade_dem_copernicus.py (rowcol without half-pixel shift), so the grids join
-    Z = map_coordinates(a, [r, c], order=1)
+    # index of pixel centres, as in lade_dem_copernicus.py
+    Z = map_coordinates(a, [r - 0.5, c - 0.5], order=1)
     out = os.path.join(DATA, f"machu_picchu_umland_{step}m.asc")
     with open(out, "w") as f:
         f.write(f"ncols {len(xs)}\nnrows {len(ys)}\nxllcorner {-half}\nyllcorner {-half}\ncellsize {step}\nNODATA_value -9999\n")
