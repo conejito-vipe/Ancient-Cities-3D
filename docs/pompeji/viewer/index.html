@@ -163,8 +163,8 @@ body.walk #geo{bottom:46px}
 <canvas id="mini" width="340" height="340"></canvas>
 <div id="scale"><div class="bar" id="scBar"></div><span id="scTxt"></span></div>
 <script>
-const VIEWS = {"Gesamt": {"p": [-1125.0, 1156.8, 1350.0], "t": [0, 31.8, 0]}, "Zentrum": {"p": [-150, 201.8, 330], "t": [0, 31.8, 0]}, "Norden": {"p": [0, 481.8, -825.0], "t": [0, 31.8, 0]}, "Osten": {"p": [825.0, 481.8, 0], "t": [0, 31.8, 0]}, "Sueden": {"p": [0, 481.8, 825.0], "t": [0, 31.8, 0]}, "Westen": {"p": [-825.0, 481.8, 0], "t": [0, 31.8, 0]}};
-const LIST = [["Übersicht", [["Gesamt", "Gesamtes Gebiet"], ["Zentrum", "Zentrum der Fundstätte"]]], ["Himmelsrichtungen", [["Norden", "Blick von Norden"], ["Osten", "Blick von Osten"], ["Sueden", "Blick von Süden"], ["Westen", "Blick von Westen"]]]];
+const VIEWS = {"Gesamt": {"p": [-330.0, 429.9, 640.0], "t": [170.0, 29.7, -90.0]}, "Norden": {"p": [-420.0, 135.7, -520.0], "t": [-120.0, 36.4, -200.0]}, "Osten": {"p": [980.0, 136.1, -60.0], "t": [680.0, 18.6, -110.0]}, "Strassen": {"p": [-330.0, 158.6, -330.0], "t": [-130.0, 35.7, -60.0]}, "Forum": {"p": [-93.6, 42.2, 127.1], "t": [-125.9, 39.4, 20.3]}, "ForumAugenhoehe": {"p": [-93.5, 34.9, 111.9], "t": [-127.8, 32.5, 21.0]}, "ForumSued": {"p": [-128.5, 46.6, 39.8], "t": [-77.3, 34.7, 124.6]}, "ForumHalle": {"p": [-100.7, 35.7, 132.3], "t": [-127.1, 34.0, 69.7]}, "ForumLuft": {"p": [-103.1, 91.7, 222.4], "t": [-110.4, 34.1, 51.7]}, "Apollo": {"p": [-122.1, 36.5, 102.4], "t": [-145.9, 35.7, 83.3]}, "Basilika": {"p": [-113.2, 36.2, 131.7], "t": [-165.1, 34.8, 152.6]}, "Tribunal": {"p": [-149.2, 36.2, 150.7], "t": [-166.0, 35.8, 153.0]}, "Macellum": {"p": [-137.2, 61.6, -22.7], "t": [-83.9, 35.7, -11.0]}, "Eumachia": {"p": [-84.9, 63.0, 113.2], "t": [-45.1, 33.4, 65.5]}, "Venus": {"p": [-191.4, 45.6, 224.8], "t": [-189.3, 36.0, 176.5]}, "Theater": {"p": [177.6, 28.2, 116.8], "t": [204.3, 10.2, 144.5]}, "Theaterviertel": {"p": [206.2, 78.3, 236.0], "t": [199.6, 15.2, 130.7]}, "Buehne": {"p": [199.1, 18.4, 145.7], "t": [184.8, 17.6, 116.6]}, "Odeon": {"p": [234.6, 19.9, 122.0], "t": [252.1, 15.4, 136.5]}, "Quadriportikus": {"p": [233.6, 15.9, 214.6], "t": [230.0, 14.6, 161.5]}, "DorischerTempel": {"p": [193.8, 27.7, 198.1], "t": [160.8, 26.9, 191.5]}, "Isis": {"p": [190.5, 24.6, 84.6], "t": [181.6, 24.3, 93.0]}, "Amphitheater": {"p": [670.3, 57.0, -113.3], "t": [762.1, 12.4, -137.2]}, "Arena": {"p": [750.0, 14.4, -165.1], "t": [783.3, 13.0, -121.1]}, "Palaestra": {"p": [555.7, 61.4, -120.9], "t": [654.3, 18.9, -76.3]}, "PortaErcolano": {"p": [-454.0, 43.9, -215.2], "t": [-418.0, 42.9, -203.0]}, "PortaMarina": {"p": [-318.0, 39.4, 177.3], "t": [-249.2, 35.8, 162.0]}, "PortaVesuvio": {"p": [-145.7, 50.0, -325.5], "t": [-156.0, 44.6, -366.0]}, "Turm": {"p": [-290.0, 53.8, -355.0], "t": [-300.0, 48.8, -285.0]}, "Graeber": {"p": [602.4, 21.3, 104.7], "t": [662.1, 15.0, 78.9]}, "Abbondanza": {"p": [323.7, 27.2, -86.2], "t": [392.3, 25.2, -127.5]}, "Thermen": {"p": [96.3, 48.9, 37.7], "t": [122.6, 25.6, -7.0]}, "Faun": {"p": [-129.6, 75.7, -70.2], "t": [-131.9, 35.9, -152.5]}, "FaunAtrium": {"p": [-120.9, 37.3, -113.8], "t": [-127.8, 36.9, -127.8]}, "FaunPeristyl": {"p": [-148.6, 38.3, -153.5], "t": [-141.4, 37.4, -190.2]}, "Menander": {"p": [339.0, 50.6, 95.7], "t": [320.9, 20.9, 33.1]}, "Weinberg": {"p": [640.0, 37.6, -300.0], "t": [705.0, 19.5, -245.0]}, "Mysterien": {"p": [-767.9, 62.8, -337.2], "t": [-727.2, 27.8, -409.8]}};
+const LIST = [["Übersicht", [["Gesamt", "Gesamte Stadt"], ["Strassen", "Regio VI und Forum"], ["Norden", "Von Norden, Nordmauer"], ["Osten", "Von Osten, Amphitheater"]]], ["Forum", [["Forum", "Forum mit Jupitertempel"], ["ForumAugenhoehe", "Forum auf Augenhöhe"], ["ForumSued", "Forum nach Süden"], ["ForumHalle", "Säulenhalle am Forum"], ["ForumLuft", "Forum von oben"], ["Apollo", "Apollotempel"], ["Basilika", "Basilika innen"], ["Tribunal", "Basilika, Tribunal"], ["Macellum", "Macellum"], ["Eumachia", "Gebäude der Eumachia"], ["Venus", "Venustempel (Hof im Bau)"]]], ["Theaterviertel", [["Theaterviertel", "Theaterviertel"], ["Theater", "Großes Theater"], ["Buehne", "Großes Theater, von der Bühne"], ["Odeon", "Kleines Theater innen"], ["Quadriportikus", "Quadriportikus"], ["DorischerTempel", "Dorischer Tempel (unsicher)"], ["Isis", "Isistempel"]]], ["Amphitheater und Sport", [["Amphitheater", "Amphitheater"], ["Arena", "Amphitheater, Arena"], ["Palaestra", "Große Palästra"]]], ["Mauern, Tore, Gräber", [["PortaMarina", "Porta Marina und Vorstadtthermen"], ["PortaErcolano", "Porta Ercolano"], ["PortaVesuvio", "Porta Vesuvio und Castellum"], ["Turm", "Stadtmauer mit Türmen XI und XII"], ["Graeber", "Gräberstraße vor der Porta Nocera"]]], ["Straßen und Häuser", [["Abbondanza", "Via dell'Abbondanza"], ["Faun", "Haus des Fauns"], ["FaunAtrium", "Haus des Fauns, Atrium"], ["FaunPeristyl", "Haus des Fauns, Peristyl"], ["Menander", "Haus des Menander"], ["Thermen", "Stabianer Thermen"], ["Weinberg", "Weinberg am Amphitheater (II.5)"], ["Mysterien", "Mysterienvilla"]]]];
 // Blockout-Körper, die nahe Ansichten verdecken würden
 const HIDE = {};
 
@@ -172,28 +172,28 @@ const $ = id => document.getElementById(id);
 
 // ---- Sprache (de/en); Umschalter kommt aus dem gemeinsamen Seiten-Schalter
 const TX = {
-  de: { sub: "Römisch, bis 79 n. Chr.", infoAria: "Hinweise zum Modell", canvasAria: "3D-Modell: Pompeji", viewsAria: "Ansichten", jumpAria: "Springen", jump: "Sprung",
-    info1: "<b>Nur Gelände, noch keine Bauten.</b> Die Bauwerke folgen nach der Quellenrecherche.",
-    info2: "Gelände: Copernicus-DEM GLO-30 (30 m, heutige Oberfläche mit moderner Bebauung und Bewuchs), 3 × 3 km. Nullpunkt der Koordinaten: 40.7500°, 14.4861°.",
-    info3: "© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt im Rahmen von COPERNICUS durch die Europäische Union und die ESA. <a href=\"../../#sources\">Quellenübersicht</a>.",
+  de: { sub: "Römisch, um 60 n. Chr. (unbeschädigt)", infoAria: "Hinweise zum Modell", canvasAria: "3D-Modell: Pompeji", viewsAria: "Ansichten", jumpAria: "Springen", jump: "Sprung",
+    info1: "<b>Pompeji um 60 n. Chr., unbeschädigt</b>, vor dem Erdbeben von 62. Die Mauern der ausgegrabenen Häuser folgen dem echten Grundriss, die Höhen der öffentlichen Bauten den Fachbüchern.",
+    info2: "<b>Annahmen:</b> Häuser in den nicht ausgegrabenen Teilen (vor allem Regio III, IV, V und IX), Dächer, Obergeschosse, Wandfarben, Möblierung und Bepflanzung. Der Dorische Tempel ist intakt gezeigt, das ist unsicher.",
+    info3: "Mauerlinien: © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap-Mitwirkende</a>, ODbL. Gelände: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt durch die EU und die ESA; in der Stadt antike Bodenhöhen. Texturen: Poly Haven, ambientCG (CC0). <a href=\"../../#sources\">Quellenübersicht</a>.",
     walkStart: "Rundgang starten", walkEnd: "Rundgang beenden", pers3: "Ansicht: 3. Person", pers1: "Ansicht: 1. Person",
     walkNote: "WASD / Pfeile: gehen · Shift: rennen · Leertaste: springen · Ziehen: umsehen · Mausrad: Abstand · V: Perspektive. Ein Klick auf einen Ort setzt dich dorthin.",
-    display: "Anzeige", tTrees: "Bäume", tHouses: "Wohnhäuser (schematisch)", tRoof: "Dächer", tMauer: "Stadtmauer (angenommen)", tTex: "Texturen",
+    display: "Anzeige", tTrees: "Bäume und Reben", tHouses: "Wohnhäuser", tRoof: "Dächer", tMauer: "Stadtmauer und Türme", tTex: "Texturen",
     hintOrbit: "Ziehen: drehen · Scrollen / Pinch: zoomen · Rechtsklick / zwei Finger: verschieben", hintWalk: "WASD gehen · Shift rennen · Leertaste springen · Ziehen umsehen · V Perspektive",
     places: "Orte", loading: "Modell wird geladen", unpack: "Modell wird entpackt …", build: "Szene wird aufgebaut …", terrain: "Gelände wird vorbereitet …", failed: "Das Modell konnte nicht geladen werden.", broken: "Das Modell ist beschädigt oder nicht lesbar.",
     cam: "Kamera", tgt: "Ziel", look: "Blick", east: "Ost", north: "Nord", height: "Höhe", tilt: "Neigung", copy: "Position kopieren", copied: "Kopiert", pos: "Position:", dirs: ["N", "NO", "O", "SO", "S", "SW", "W", "NW"] },
-  en: { sub: "Roman, until AD 79", infoAria: "Notes on the model", canvasAria: "3D model: Pompeii", viewsAria: "Views", jumpAria: "Jump", jump: "Jump",
-    info1: "<b>Terrain only, no buildings yet.</b> The structures follow after the source research.",
-    info2: "Terrain: Copernicus DEM GLO-30 (30 m, present-day surface with modern buildings and vegetation), 3 × 3 km. Origin of the coordinates: 40.7500°, 14.4861°.",
-    info3: "© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. <a href=\"../../#sources\">Source overview</a>.",
+  en: { sub: "Roman, about AD 60 (undamaged)", infoAria: "Notes on the model", canvasAria: "3D model: Pompeii", viewsAria: "Views", jumpAria: "Jump", jump: "Jump",
+    info1: "<b>Pompeii about AD 60, undamaged</b>, before the earthquake of 62. The walls of the excavated houses follow the real ground plan, the heights of the public buildings follow the archaeological literature.",
+    info2: "<b>Assumptions:</b> houses in the unexcavated parts (mainly Regiones III, IV, V and IX), roofs, upper floors, wall colours, furnishing and planting. The Doric temple is shown intact, which is uncertain.",
+    info3: "Wall lines: © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, ODbL. Terrain: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided by the EU and ESA; ancient ground heights inside the city. Textures: Poly Haven, ambientCG (CC0). <a href=\"../../#sources\">Source overview</a>.",
     walkStart: "Start walk-through", walkEnd: "End walk-through", pers3: "View: 3rd person", pers1: "View: 1st person",
     walkNote: "WASD / arrows: walk · Shift: run · Space: jump · Drag: look around · Mouse wheel: distance · V: perspective. Clicking a place puts you there.",
-    display: "Display", tTrees: "Trees", tHouses: "Houses (schematic)", tRoof: "Roofs", tMauer: "City wall (assumed)", tTex: "Textures",
+    display: "Display", tTrees: "Trees and vines", tHouses: "Houses", tRoof: "Roofs", tMauer: "City wall and towers", tTex: "Textures",
     hintOrbit: "Drag: rotate · Scroll / pinch: zoom · Right-click / two fingers: pan", hintWalk: "WASD walk · Shift run · Space jump · Drag look · V perspective",
     places: "Places", loading: "Loading model", unpack: "Unpacking model …", build: "Building scene …", terrain: "Preparing terrain …", failed: "The model could not be loaded.", broken: "The model is damaged or unreadable.",
     cam: "Camera", tgt: "Target", look: "Heading", east: "East", north: "North", height: "Height", tilt: "Tilt", copy: "Copy position", copied: "Copied", pos: "Position:", dirs: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] }
 };
-const EN_LIST = {"Übersicht": "Overview", "Himmelsrichtungen": "Directions", "Gesamt": "Whole area", "Zentrum": "Centre of the site", "Norden": "From the north", "Osten": "From the east", "Sueden": "From the south", "Westen": "From the west"};
+const EN_LIST = {"Übersicht": "Overview", "Forum": "Forum with the Temple of Jupiter", "Theaterviertel": "Theatre district", "Amphitheater und Sport": "Amphitheatre and sports", "Mauern, Tore, Gräber": "Walls, gates, tombs", "Straßen und Häuser": "Streets and houses", "Gesamt": "Whole city", "Norden": "From the north, northern wall", "Osten": "From the east, amphitheatre", "Strassen": "Regio VI and forum", "ForumAugenhoehe": "Forum at eye level", "ForumSued": "Forum, looking south", "ForumHalle": "Forum colonnade", "ForumLuft": "Forum from above", "Apollo": "Temple of Apollo", "Basilika": "Basilica, interior", "Tribunal": "Basilica, tribunal", "Macellum": "Macellum", "Eumachia": "Building of Eumachia", "Venus": "Temple of Venus (court under construction)", "Theater": "Large Theatre", "Buehne": "Large Theatre from the stage", "Odeon": "Small Theatre, interior", "Quadriportikus": "Quadriporticus", "DorischerTempel": "Doric temple (uncertain)", "Isis": "Temple of Isis", "Amphitheater": "Amphitheatre", "Arena": "Amphitheatre, arena", "Palaestra": "Large Palaestra", "PortaErcolano": "Porta Ercolano", "PortaMarina": "Porta Marina and Suburban Baths", "PortaVesuvio": "Porta Vesuvio and castellum", "Turm": "City wall with towers XI and XII", "Graeber": "Street of tombs outside Porta Nocera", "Abbondanza": "Via dell'Abbondanza", "Thermen": "Stabian Baths", "Faun": "House of the Faun", "FaunAtrium": "House of the Faun, atrium", "FaunPeristyl": "House of the Faun, peristyle", "Menander": "House of the Menander", "Weinberg": "Vineyard near the amphitheatre (II.5)", "Mysterien": "Villa of the Mysteries"};
 let LANG = document.documentElement.getAttribute("data-lang") === "de" ? "de" : "en";
 const L = k => TX[LANG][k];
 let lmsgFn = () => "", hintKey = "hintOrbit", persThird = true, navLabels = [], navGroups = [];
@@ -371,6 +371,109 @@ function prepare(root) {
   }
   return { meshes: meshes.length, inst };
 }
+// ---- Pompeii additions to the shared viewer (inserted by tools/build_site.py, config key "extra")
+// 1. model payload: undo delta + byte planes (skripte/kit.py, pack), then parse the normal GLB
+{ const parse = THREE.GLTFLoader.prototype.parse;
+  THREE.GLTFLoader.prototype.parse = function (buf, ...r) {
+    const u8 = new Uint8Array(buf);
+    if (u8[0] === 65 && u8[1] === 67 && u8[2] === 70 && u8[3] === 49) {
+      const hl = new DataView(buf).getUint32(4, true), filt = JSON.parse(new TextDecoder().decode(u8.subarray(8, 8 + hl))), out = u8.slice(8 + hl);
+      for (const [o, n, st, u] of filt) {
+        const src = out.slice(o, o + n * st);
+        for (let b = 0; b < st; b++) for (let i = 0, p = o + b, q = b * n; i < n; i++, p += st, q++) out[p] = src[q];
+        const A = u === 1 ? out.subarray(o, o + n * st) : u === 2 ? new Uint16Array(out.buffer, o, n * st / 2) : new Uint32Array(out.buffer, o, n * st / 4), k = st / u;
+        for (let i = k; i < A.length; i++) A[i] += A[i - k];
+      }
+      buf = out.buffer;
+    }
+    return parse.call(this, buf, ...r);
+  };
+}
+// 2. textures: [tile size in m, strength, mode]; mode 1 = aligned to the face (walls, roofs), 0 = triplanar (curved parts, ground)
+const TEXP = { dach: [2.6, 1, 1], lava: [3.2, .9, 0], bruch: [2.6, .9, 1], tuff: [3.0, .85, 1], mosaik: [1.4, .7, 0], putz: [2.4, .8, 1], marmor: [2.4, .55, 1], travertin: [2.4, .75, 0], erde: [3.0, .8, 0], ziegel: [1.0, .8, 1], Gelaende: [7, .75, 0], holz: [1.2, .5, 1], laub: [1.6, .9, 0] };
+const TEXFILE = { ziegel: "../../ephesos/tex/tex_brick", Gelaende: "tex/tex_erde", holz: "tex/tex_putz", laub: "tex/tex_erde" };
+function kindOf(n) { const k = n.replace(/^boden_/, "").replace(/_s$/, ""); return TEXP[k] ? n.replace(/^boden_/, "") : null; }
+const pTex = {};
+function pLoad(k, suf, fill) {
+  const u = (TEXFILE[k] || "tex/tex_" + k) + suf + ".jpg";
+  if (!pTex[u]) { const t = loadTex(u, fill); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.encoding = THREE.LinearEncoding; pTex[u] = t; }
+  return pTex[u];
+}
+function applyTex(m, name) {
+  const k = name.replace(/_s$/, ""), [sc, st, md] = TEXP[k], mode = /_s$/.test(name) ? 0 : md;
+  m.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, { tpTex: { value: pLoad(k, "", "#cccccc") }, tpN: { value: pLoad(k, "_n", "#8080ff") }, tpR: { value: pLoad(k, "_r", "#cccccc") }, tpS: { value: 1 / sc }, tpK: { value: st }, tpOn: texU });
+    sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vWP; varying vec3 vWN;")
+      .replace("#include <begin_vertex>", `#include <begin_vertex>
+      vec4 wp4 = vec4(transformed, 1.0); vec3 on_ = objectNormal;
+      #ifdef USE_INSTANCING
+      wp4 = instanceMatrix * wp4; on_ = mat3(instanceMatrix) * on_;
+      #endif
+      wp4 = modelMatrix * wp4; vWP = wp4.xyz; vWN = normalize(mat3(modelMatrix) * on_);`);
+    const head = "varying vec3 vWP; varying vec3 vWN; uniform sampler2D tpTex, tpN, tpR; uniform float tpS, tpK, tpOn;\n";
+    let col, nor, rou;
+    if (mode) {                                       // u runs horizontally along the face, v up the wall or the roof slope
+      const fr = "vec3 fn = normalize(vWN); vec3 fu = abs(fn.y) > .985 ? vec3(.545, 0., .839) : normalize(cross(vec3(0., 1., 0.), fn)); vec3 fv = cross(fn, fu); vec2 fuv = vec2(dot(vWP, fu), dot(vWP, fv)) * tpS;\n";
+      col = `{ ${fr} vec3 tc = pow(texture2D(tpTex, fuv).rgb, vec3(2.2)) * .8; diffuseColor.rgb *= mix(vec3(1.0), tc, tpK * tpOn); }`;
+      nor = `{ ${fr} vec3 q = texture2D(tpN, fuv).xyz * 2.0 - 1.0; vec3 wn = normalize(fu * q.x + fv * q.y + fn * q.z); wn = normalize(mix(fn, wn, .9 * tpOn)); normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz) * (gl_FrontFacing ? 1. : -1.); }`;
+      rou = `{ ${fr} roughnessFactor = clamp(roughnessFactor * mix(1.0, texture2D(tpR, fuv).r * 1.5, tpOn), 0.04, 1.0); }`;
+    } else {
+      const w = "vec3 bw = pow(abs(vWN), vec3(4.0)); bw /= (bw.x + bw.y + bw.z + 1e-4);\n", R = p => `mat2(.839, .545, -.545, .839) * vWP.${p} * tpS`;
+      col = `{ ${w} vec3 tc = texture2D(tpTex, vWP.zy * tpS).rgb * bw.x + texture2D(tpTex, ${R("xz")}).rgb * bw.y + texture2D(tpTex, vWP.xy * tpS).rgb * bw.z; diffuseColor.rgb *= mix(vec3(1.0), pow(tc, vec3(2.2)) * .8, tpK * tpOn); }`;
+      nor = `{ ${w} vec3 q = (texture2D(tpN, ${R("xz")}).xyz * 2.0 - 1.0) * bw.y; vec3 wn = normalize(vWN + vec3(q.x, 0., q.y) * .8 * tpOn); normal = normalize((viewMatrix * vec4(wn, 0.0)).xyz); }`;
+      rou = `{ roughnessFactor = clamp(roughnessFactor * mix(1.0, texture2D(tpR, vWP.xz * tpS).r * 1.5, tpOn), 0.04, 1.0); }`;
+    }
+    sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\n" + head).replace("#include <color_fragment>", "#include <color_fragment>\n" + col).replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>\n" + nor).replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\n" + rou);
+  };
+  m.envMapIntensity = .24; m.customProgramCacheKey = () => "pompeji" + mode; m.needsUpdate = true;
+}
+renderer.toneMappingExposure = .82; scene.traverse(o => { if (o.isHemisphereLight) o.intensity = .42; });
+// 3. sun: noon on 24 August, 61 degrees (daten/recherche/materialien_ausstattung.md)
+function setSun() { const el = THREE.MathUtils.degToRad(61.4); sunVec.set(-.10 * Math.cos(el), Math.sin(el), Math.cos(el)).normalize(); updateShadow(); buildSky(); }
+// 4. "uncertain" note at the Doric temple
+{ const box = document.createElement("div"); box.id = "unsicher"; box.className = "panel"; box.setAttribute("role", "status"); box.hidden = true;
+  box.style.cssText = "position:fixed;z-index:8;left:50%;transform:translateX(-50%);bottom:max(64px,calc(env(safe-area-inset-bottom,0px) + 56px));width:min(calc(100vw - 32px),460px);padding:9px 13px;font-size:13px;line-height:1.4";
+  document.body.appendChild(box);
+  const TXT = { de: "<b>Dorischer Tempel: unsicher.</b> Der Tempel ist hier intakt gezeigt. Um 60 n. Chr. war er wahrscheinlich schon verfallen und durch ein kleines Heiligtum ersetzt. Säulenhöhe und Dach sind Annahmen.",
+    en: "<b>Doric temple: uncertain.</b> Shown intact. By about AD 60 the temple had probably decayed and been replaced by a small shrine. Column height and roof are assumptions." };
+  const T = new THREE.Vector3(160.8, 26, 191.5); let last = "";
+  setInterval(() => { const p = walk.on ? walk.pos : controls.target, on = p.distanceTo(T) < (walk.on ? 45 : 30) && camera.position.distanceTo(T) < 160;
+    if (on && last !== LANG) { box.innerHTML = TXT[LANG]; last = LANG; } if (box.hidden === on) box.hidden = !on; }, 400);
+}
+
+// 5. walk mode: grid index for the large merged meshes, so that ground and wall tests stay fast on phones
+{ const GC = 3, orig = THREE.Mesh.prototype.raycast, a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), hit = new THREE.Vector3(), sph = new THREE.Sphere();
+  function build(m) {
+    const pos = m.geometry.attributes.position, idx = m.geometry.index, n = pos.count, W = new Float32Array(n * 3), v = new THREE.Vector3(), cells = new Map();
+    for (let i = 0; i < n; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld); W[3 * i] = v.x; W[3 * i + 1] = v.y; W[3 * i + 2] = v.z; }
+    for (let t = 0; t < idx.count; t += 3) {
+      const i = idx.getX(t) * 3, j = idx.getX(t + 1) * 3, k = idx.getX(t + 2) * 3;
+      const x0 = Math.floor(Math.min(W[i], W[j], W[k]) / GC), x1 = Math.floor(Math.max(W[i], W[j], W[k]) / GC), z0 = Math.floor(Math.min(W[i + 2], W[j + 2], W[k + 2]) / GC), z1 = Math.floor(Math.max(W[i + 2], W[j + 2], W[k + 2]) / GC);
+      for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) { const q = (x + 4096) * 8192 + z + 4096, l = cells.get(q); if (l) l.push(t); else cells.set(q, [t]); }
+    }
+    return { W, cells };
+  }
+  THREE.Mesh.prototype.raycast = function (rc, out) {
+    const g = this.geometry, o = rc.ray.origin, d = rc.ray.direction;
+    if (this.isInstancedMesh || !g.index || g.index.count < 1500 || !(rc.far < 100)) return orig.call(this, rc, out);
+    if (!g.boundingSphere) g.computeBoundingSphere();
+    sph.copy(g.boundingSphere).applyMatrix4(this.matrixWorld); if (o.distanceTo(sph.center) > sph.radius + rc.far) return;
+    const ex = o.x + d.x * rc.far, ez = o.z + d.z * rc.far, x0 = Math.floor(Math.min(o.x, ex) / GC), x1 = Math.floor(Math.max(o.x, ex) / GC), z0 = Math.floor(Math.min(o.z, ez) / GC), z1 = Math.floor(Math.max(o.z, ez) / GC);
+    if ((x1 - x0 + 1) * (z1 - z0 + 1) > 40) return orig.call(this, rc, out);
+    const S = this.userData.grid || (this.userData.grid = build(this)), W = S.W, ix = g.index, cull = this.material.side !== THREE.DoubleSide; let best = null;
+    for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) {
+      const l = S.cells.get((x + 4096) * 8192 + z + 4096); if (!l) continue;
+      for (const t of l) {
+        a.fromArray(W, ix.getX(t) * 3); b.fromArray(W, ix.getX(t + 1) * 3); c.fromArray(W, ix.getX(t + 2) * 3);
+        if (!rc.ray.intersectTriangle(a, b, c, cull, hit)) continue;
+        const dist = o.distanceTo(hit); if (dist < rc.near || dist > rc.far || best && best.distance <= dist) continue;
+        best = { distance: dist, point: hit.clone(), object: this, faceIndex: t / 3 };
+      }
+    }
+    if (best) out.push(best);
+  };
+}
+
 async function load() {
   let buf;
   try {
@@ -395,7 +498,7 @@ async function load() {
 // ---- Rundgang (Avatar, 1./3. Person)
 const walk = { on: false, third: true, pos: new THREE.Vector3(), vy: 0, yaw: 0, pitch: -0.15, dist: 4.5, face: 0, speed: 0, phase: 0, grounded: true };
 const keys = {}, joy = { x: 0, y: 0 }; let jumpReq = false, hf = null, terr = [], solids = [];
-const GRID = 2, STEP = 0.6, EYE = 1.65, WATER = 0.3;
+const GRID = 2, STEP = 0.6, EYE = 1.65, WATER = -50;
 const rc = new THREE.Raycaster(), DOWN = new THREE.Vector3(0, -1, 0), _o = new THREE.Vector3(), _d = new THREE.Vector3();
 const avatar = (() => {
   const g = new THREE.Group(), M = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
@@ -460,7 +563,7 @@ function blocked(dx, dz, len) {
 function spawnFrom(v) {
   const p = new THREE.Vector3(...v.p), t = new THREE.Vector3(...v.t);
   let s = p.distanceTo(t) < 150 ? p : t;
-  if (!(terrainH(s.x, s.z) > WATER + 0.3)) s = new THREE.Vector3(...VIEWS["Zentrum"].p);
+  if (!(terrainH(s.x, s.z) > WATER + 0.3)) s = new THREE.Vector3(...VIEWS["ForumAugenhoehe"].p);
   walk.pos.set(s.x, terrainH(s.x, s.z), s.z); walk.pos.y = Math.max(walk.pos.y, groundAt(s.x, s.z, walk.pos.y + 3) || 0); walk.vy = 0;
   const f = t.clone().sub(p); walk.yaw = Math.atan2(-f.x, -f.z); walk.face = walk.yaw; walk.pitch = -0.12;
 }
@@ -471,7 +574,7 @@ function startWalk() {
     if (!hf) setup(); else refreshSolids();
     walk.on = true; document.body.classList.add("walk"); controls.enabled = false;
     camera.fov = 70; camera.near = 0.25; camera.updateProjectionMatrix(); camera.rotation.order = "YXZ";
-    spawnFrom(current && VIEWS[current] ? { p: camera.position.toArray(), t: controls.target.toArray() } : VIEWS["Zentrum"]);
+    spawnFrom(current && VIEWS[current] ? { p: camera.position.toArray(), t: controls.target.toArray() } : VIEWS["ForumAugenhoehe"]);
     Object.values(btns).forEach(b => b.setAttribute("aria-current", "false"));
     avatar.visible = walk.third; hintKey = "hintWalk"; $("hint").textContent = L(hintKey); $("loader").hidden = true; canvas.focus();
   }, 30);

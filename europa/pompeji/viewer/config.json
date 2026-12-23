@@ -1,41 +1,111 @@
 {
- "terrain_only": true,
  "views": "views.json",
  "start": "Gesamt",
- "walk": "Zentrum",
+ "walk": "ForumAugenhoehe",
  "terrain": "Gelaende",
  "terrain_tex": true,
- "water": 0.3,
+ "extra": "extra.js",
+ "water": -50,
  "groups": [
   [
    "Übersicht",
    "Overview",
    [
     "Gesamt",
-    "Zentrum"
+    "Strassen",
+    "Norden",
+    "Osten"
    ]
   ],
   [
-   "Himmelsrichtungen",
-   "Directions",
+   "Forum",
+   "Forum",
    [
-    "Norden",
-    "Osten",
-    "Sueden",
-    "Westen"
+    "Forum",
+    "ForumAugenhoehe",
+    "ForumSued",
+    "ForumHalle",
+    "ForumLuft",
+    "Apollo",
+    "Basilika",
+    "Tribunal",
+    "Macellum",
+    "Eumachia",
+    "Venus"
+   ]
+  ],
+  [
+   "Theaterviertel",
+   "Theatre district",
+   [
+    "Theaterviertel",
+    "Theater",
+    "Buehne",
+    "Odeon",
+    "Quadriportikus",
+    "DorischerTempel",
+    "Isis"
+   ]
+  ],
+  [
+   "Amphitheater und Sport",
+   "Amphitheatre and sports",
+   [
+    "Amphitheater",
+    "Arena",
+    "Palaestra"
+   ]
+  ],
+  [
+   "Mauern, Tore, Gräber",
+   "Walls, gates, tombs",
+   [
+    "PortaMarina",
+    "PortaErcolano",
+    "PortaVesuvio",
+    "Turm",
+    "Graeber"
+   ]
+  ],
+  [
+   "Straßen und Häuser",
+   "Streets and houses",
+   [
+    "Abbondanza",
+    "Faun",
+    "FaunAtrium",
+    "FaunPeristyl",
+    "Menander",
+    "Thermen",
+    "Weinberg",
+    "Mysterien"
    ]
   ]
  ],
+ "toggles": {
+  "tHouses": [
+   "Wohnhäuser",
+   "Houses"
+  ],
+  "tMauer": [
+   "Stadtmauer und Türme",
+   "City wall and towers"
+  ],
+  "tTrees": [
+   "Bäume und Reben",
+   "Trees and vines"
+  ]
+ },
  "info": {
   "de": [
-   "<b>Nur Gelände, noch keine Bauten.</b> Die Bauwerke folgen nach der Quellenrecherche.",
-   "Gelände: Copernicus-DEM GLO-30 (30 m, heutige Oberfläche mit moderner Bebauung und Bewuchs), 3 × 3 km. Nullpunkt der Koordinaten: 40.7500°, 14.4861°.",
-   "© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt im Rahmen von COPERNICUS durch die Europäische Union und die ESA. <a href=\"../#sources\">Quellenübersicht</a>."
+   "<b>Pompeji um 60 n. Chr., unbeschädigt</b>, vor dem Erdbeben von 62. Die Mauern der ausgegrabenen Häuser folgen dem echten Grundriss, die Höhen der öffentlichen Bauten den Fachbüchern.",
+   "<b>Annahmen:</b> Häuser in den nicht ausgegrabenen Teilen (vor allem Regio III, IV, V und IX), Dächer, Obergeschosse, Wandfarben, Möblierung und Bepflanzung. Der Dorische Tempel ist intakt gezeigt, das ist unsicher.",
+   "Mauerlinien: © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap-Mitwirkende</a>, ODbL. Gelände: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt durch die EU und die ESA; in der Stadt antike Bodenhöhen. Texturen: Poly Haven, ambientCG (CC0). <a href=\"../#sources\">Quellenübersicht</a>."
   ],
   "en": [
-   "<b>Terrain only, no buildings yet.</b> The structures follow after the source research.",
-   "Terrain: Copernicus DEM GLO-30 (30 m, present-day surface with modern buildings and vegetation), 3 × 3 km. Origin of the coordinates: 40.7500°, 14.4861°.",
-   "© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. <a href=\"../#sources\">Source overview</a>."
+   "<b>Pompeii about AD 60, undamaged</b>, before the earthquake of 62. The walls of the excavated houses follow the real ground plan, the heights of the public buildings follow the archaeological literature.",
+   "<b>Assumptions:</b> houses in the unexcavated parts (mainly Regiones III, IV, V and IX), roofs, upper floors, wall colours, furnishing and planting. The Doric temple is shown intact, which is uncertain.",
+   "Wall lines: © <a href=\"https://www.openstreetmap.org/copyright\">OpenStreetMap contributors</a>, ODbL. Terrain: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided by the EU and ESA; ancient ground heights inside the city. Textures: Poly Haven, ambientCG (CC0). <a href=\"../#sources\">Source overview</a>."
   ]
  }
 }

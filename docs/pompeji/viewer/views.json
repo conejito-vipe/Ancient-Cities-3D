@@ -1,86 +1,534 @@
 {
  "Gesamt": {
   "p": [
-   -1125.0,
-   -1350.0,
-   1156.8
+   -330.0,
+   -640.0,
+   429.9
   ],
   "t": [
-   0,
-   0,
-   31.8
+   170.0,
+   90.0,
+   29.7
   ],
-  "de": "Gesamtes Gebiet",
-  "en": "Whole area"
- },
- "Zentrum": {
-  "p": [
-   -150,
-   -330,
-   201.8
-  ],
-  "t": [
-   0,
-   0,
-   31.8
-  ],
-  "de": "Zentrum der Fundstätte",
-  "en": "Centre of the site"
+  "de": "Gesamte Stadt",
+  "en": "Whole city"
  },
  "Norden": {
   "p": [
-   0,
-   825.0,
-   481.8
+   -420.0,
+   520.0,
+   135.7
   ],
   "t": [
-   0,
-   0,
-   31.8
+   -120.0,
+   200.0,
+   36.4
   ],
-  "de": "Blick von Norden",
-  "en": "From the north"
+  "de": "Von Norden, Nordmauer",
+  "en": "From the north, northern wall"
  },
  "Osten": {
   "p": [
-   825.0,
-   0,
-   481.8
+   980.0,
+   60.0,
+   136.1
   ],
   "t": [
-   0,
-   0,
-   31.8
+   680.0,
+   110.0,
+   18.6
   ],
-  "de": "Blick von Osten",
-  "en": "From the east"
+  "de": "Von Osten, Amphitheater",
+  "en": "From the east, amphitheatre"
  },
- "Sueden": {
+ "Strassen": {
   "p": [
-   0,
-   -825.0,
-   481.8
+   -330.0,
+   330.0,
+   158.6
   ],
   "t": [
-   0,
-   0,
-   31.8
+   -130.0,
+   60.0,
+   35.7
   ],
-  "de": "Blick von Süden",
-  "en": "From the south"
+  "de": "Regio VI und Forum",
+  "en": "Regio VI and forum"
  },
- "Westen": {
+ "Forum": {
   "p": [
-   -825.0,
-   0,
-   481.8
+   -93.6,
+   -127.1,
+   42.2
   ],
   "t": [
-   0,
-   0,
-   31.8
+   -125.9,
+   -20.3,
+   39.4
   ],
-  "de": "Blick von Westen",
-  "en": "From the west"
+  "de": "Forum mit Jupitertempel",
+  "en": "Forum with the Temple of Jupiter"
+ },
+ "ForumAugenhoehe": {
+  "p": [
+   -93.5,
+   -111.9,
+   34.9
+  ],
+  "t": [
+   -127.8,
+   -21.0,
+   32.5
+  ],
+  "de": "Forum auf Augenhöhe",
+  "en": "Forum at eye level"
+ },
+ "ForumSued": {
+  "p": [
+   -128.5,
+   -39.8,
+   46.6
+  ],
+  "t": [
+   -77.3,
+   -124.6,
+   34.7
+  ],
+  "de": "Forum nach Süden",
+  "en": "Forum, looking south"
+ },
+ "ForumHalle": {
+  "p": [
+   -100.7,
+   -132.3,
+   35.7
+  ],
+  "t": [
+   -127.1,
+   -69.7,
+   34.0
+  ],
+  "de": "Säulenhalle am Forum",
+  "en": "Forum colonnade"
+ },
+ "ForumLuft": {
+  "p": [
+   -103.1,
+   -222.4,
+   91.7
+  ],
+  "t": [
+   -110.4,
+   -51.7,
+   34.1
+  ],
+  "de": "Forum von oben",
+  "en": "Forum from above"
+ },
+ "Apollo": {
+  "p": [
+   -122.1,
+   -102.4,
+   36.5
+  ],
+  "t": [
+   -145.9,
+   -83.3,
+   35.7
+  ],
+  "de": "Apollotempel",
+  "en": "Temple of Apollo"
+ },
+ "Basilika": {
+  "p": [
+   -113.2,
+   -131.7,
+   36.2
+  ],
+  "t": [
+   -165.1,
+   -152.6,
+   34.8
+  ],
+  "de": "Basilika innen",
+  "en": "Basilica, interior"
+ },
+ "Tribunal": {
+  "p": [
+   -149.2,
+   -150.7,
+   36.2
+  ],
+  "t": [
+   -166.0,
+   -153.0,
+   35.8
+  ],
+  "de": "Basilika, Tribunal",
+  "en": "Basilica, tribunal"
+ },
+ "Macellum": {
+  "p": [
+   -137.2,
+   22.7,
+   61.6
+  ],
+  "t": [
+   -83.9,
+   11.0,
+   35.7
+  ],
+  "de": "Macellum",
+  "en": "Macellum"
+ },
+ "Eumachia": {
+  "p": [
+   -84.9,
+   -113.2,
+   63.0
+  ],
+  "t": [
+   -45.1,
+   -65.5,
+   33.4
+  ],
+  "de": "Gebäude der Eumachia",
+  "en": "Building of Eumachia"
+ },
+ "Venus": {
+  "p": [
+   -191.4,
+   -224.8,
+   45.6
+  ],
+  "t": [
+   -189.3,
+   -176.5,
+   36.0
+  ],
+  "de": "Venustempel (Hof im Bau)",
+  "en": "Temple of Venus (court under construction)"
+ },
+ "Theater": {
+  "p": [
+   177.6,
+   -116.8,
+   28.2
+  ],
+  "t": [
+   204.3,
+   -144.5,
+   10.2
+  ],
+  "de": "Großes Theater",
+  "en": "Large Theatre"
+ },
+ "Theaterviertel": {
+  "p": [
+   206.2,
+   -236.0,
+   78.3
+  ],
+  "t": [
+   199.6,
+   -130.7,
+   15.2
+  ],
+  "de": "Theaterviertel",
+  "en": "Theatre district"
+ },
+ "Buehne": {
+  "p": [
+   199.1,
+   -145.7,
+   18.4
+  ],
+  "t": [
+   184.8,
+   -116.6,
+   17.6
+  ],
+  "de": "Großes Theater, von der Bühne",
+  "en": "Large Theatre from the stage"
+ },
+ "Odeon": {
+  "p": [
+   234.6,
+   -122.0,
+   19.9
+  ],
+  "t": [
+   252.1,
+   -136.5,
+   15.4
+  ],
+  "de": "Kleines Theater innen",
+  "en": "Small Theatre, interior"
+ },
+ "Quadriportikus": {
+  "p": [
+   233.6,
+   -214.6,
+   15.9
+  ],
+  "t": [
+   230.0,
+   -161.5,
+   14.6
+  ],
+  "de": "Quadriportikus",
+  "en": "Quadriporticus"
+ },
+ "DorischerTempel": {
+  "p": [
+   193.8,
+   -198.1,
+   27.7
+  ],
+  "t": [
+   160.8,
+   -191.5,
+   26.9
+  ],
+  "de": "Dorischer Tempel (unsicher)",
+  "en": "Doric temple (uncertain)"
+ },
+ "Isis": {
+  "p": [
+   190.5,
+   -84.6,
+   24.6
+  ],
+  "t": [
+   181.6,
+   -93.0,
+   24.3
+  ],
+  "de": "Isistempel",
+  "en": "Temple of Isis"
+ },
+ "Amphitheater": {
+  "p": [
+   670.3,
+   113.3,
+   57.0
+  ],
+  "t": [
+   762.1,
+   137.2,
+   12.4
+  ],
+  "de": "Amphitheater",
+  "en": "Amphitheatre"
+ },
+ "Arena": {
+  "p": [
+   750.0,
+   165.1,
+   14.4
+  ],
+  "t": [
+   783.3,
+   121.1,
+   13.0
+  ],
+  "de": "Amphitheater, Arena",
+  "en": "Amphitheatre, arena"
+ },
+ "Palaestra": {
+  "p": [
+   555.7,
+   120.9,
+   61.4
+  ],
+  "t": [
+   654.3,
+   76.3,
+   18.9
+  ],
+  "de": "Große Palästra",
+  "en": "Large Palaestra"
+ },
+ "PortaErcolano": {
+  "p": [
+   -454.0,
+   215.2,
+   43.9
+  ],
+  "t": [
+   -418.0,
+   203.0,
+   42.9
+  ],
+  "de": "Porta Ercolano",
+  "en": "Porta Ercolano"
+ },
+ "PortaMarina": {
+  "p": [
+   -318.0,
+   -177.3,
+   39.4
+  ],
+  "t": [
+   -249.2,
+   -162.0,
+   35.8
+  ],
+  "de": "Porta Marina und Vorstadtthermen",
+  "en": "Porta Marina and Suburban Baths"
+ },
+ "PortaVesuvio": {
+  "p": [
+   -145.7,
+   325.5,
+   50.0
+  ],
+  "t": [
+   -156.0,
+   366.0,
+   44.6
+  ],
+  "de": "Porta Vesuvio und Castellum",
+  "en": "Porta Vesuvio and castellum"
+ },
+ "Turm": {
+  "p": [
+   -290.0,
+   355.0,
+   53.8
+  ],
+  "t": [
+   -300.0,
+   285.0,
+   48.8
+  ],
+  "de": "Stadtmauer mit Türmen XI und XII",
+  "en": "City wall with towers XI and XII"
+ },
+ "Graeber": {
+  "p": [
+   602.4,
+   -104.7,
+   21.3
+  ],
+  "t": [
+   662.1,
+   -78.9,
+   15.0
+  ],
+  "de": "Gräberstraße vor der Porta Nocera",
+  "en": "Street of tombs outside Porta Nocera"
+ },
+ "Abbondanza": {
+  "p": [
+   323.7,
+   86.2,
+   27.2
+  ],
+  "t": [
+   392.3,
+   127.5,
+   25.2
+  ],
+  "de": "Via dell'Abbondanza",
+  "en": "Via dell'Abbondanza"
+ },
+ "Thermen": {
+  "p": [
+   96.3,
+   -37.7,
+   48.9
+  ],
+  "t": [
+   122.6,
+   7.0,
+   25.6
+  ],
+  "de": "Stabianer Thermen",
+  "en": "Stabian Baths"
+ },
+ "Faun": {
+  "p": [
+   -129.6,
+   70.2,
+   75.7
+  ],
+  "t": [
+   -131.9,
+   152.5,
+   35.9
+  ],
+  "de": "Haus des Fauns",
+  "en": "House of the Faun"
+ },
+ "FaunAtrium": {
+  "p": [
+   -120.9,
+   113.8,
+   37.3
+  ],
+  "t": [
+   -127.8,
+   127.8,
+   36.9
+  ],
+  "de": "Haus des Fauns, Atrium",
+  "en": "House of the Faun, atrium"
+ },
+ "FaunPeristyl": {
+  "p": [
+   -148.6,
+   153.5,
+   38.3
+  ],
+  "t": [
+   -141.4,
+   190.2,
+   37.4
+  ],
+  "de": "Haus des Fauns, Peristyl",
+  "en": "House of the Faun, peristyle"
+ },
+ "Menander": {
+  "p": [
+   339.0,
+   -95.7,
+   50.6
+  ],
+  "t": [
+   320.9,
+   -33.1,
+   20.9
+  ],
+  "de": "Haus des Menander",
+  "en": "House of the Menander"
+ },
+ "Weinberg": {
+  "p": [
+   640.0,
+   300.0,
+   37.6
+  ],
+  "t": [
+   705.0,
+   245.0,
+   19.5
+  ],
+  "de": "Weinberg am Amphitheater (II.5)",
+  "en": "Vineyard near the amphitheatre (II.5)"
+ },
+ "Mysterien": {
+  "p": [
+   -767.9,
+   337.2,
+   62.8
+  ],
+  "t": [
+   -727.2,
+   409.8,
+   27.8
+  ],
+  "de": "Mysterienvilla",
+  "en": "Villa of the Mysteries"
  }
 }

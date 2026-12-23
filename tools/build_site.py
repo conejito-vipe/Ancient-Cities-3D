@@ -393,7 +393,7 @@ def copy_city_viewers(cities):
         shutil.rmtree(dst, ignore_errors=True)
         os.makedirs(dst, exist_ok=True)
         for name in os.listdir(src):
-            if name.endswith(".template.html") or name.startswith(".") or name in ("config.json", "README.md"):
+            if name.endswith(".template.html") or name.startswith(".") or name in ("config.json", "README.md", "extra.js"):
                 continue
             path = os.path.join(src, name)
             (shutil.copytree if os.path.isdir(path) else shutil.copyfile)(path, os.path.join(dst, name))
@@ -621,6 +621,8 @@ def ported_viewer(c, cfg):
     rep(SCALE_JS[0], SCALE_JS[1])
     if not info["de"][1]:                                   # empty note line is not shown
         rep('<p class="note" data-i18n="info2"></p>', "")
+    if cfg.get("extra"):                                   # opt-in: the city's own script (textures, payload decoder, notes), overrides template functions
+        rep("async function load() {", open(os.path.join(cdir(slug), "viewer", cfg["extra"]), encoding="utf-8").read() + "\nasync function load() {")
     if cfg.get("relief"):                                  # Angkor: clicking a relief names its scene (labels from the city's viewer)
         atpl = open(os.path.join(cdir(slug), "viewer", "index.template.html"), encoding="utf-8").read()
         labels = re.search(r"(const MOTIV_LABEL = \{.*?\n\};\nconst WAND = \{.*?\};)", atpl, re.S).group(1)

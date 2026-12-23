@@ -1,32 +1,44 @@
 {
-  "status": "wip",
-  "kind": "city",
-  "name": [
-    "Pompeii",
-    "Pompeji"
+ "status": "wip",
+ "kind": "city",
+ "name": [
+  "Pompeii",
+  "Pompeji"
+ ],
+ "period": [
+  "Roman, about AD 60 (undamaged)",
+  "Römisch, um 60 n. Chr. (unbeschädigt)"
+ ],
+ "summary": [
+  "A Roman country town on the Bay of Naples with an estimated 10,000 to 20,000 inhabitants. The model shows it about AD 60, before the earthquake of 62 and the eruption of 79. The walls of the excavated houses follow the real ground plan room by room; forum, theatres, baths, amphitheatre, city wall and tombs are modelled from published measurements, and streets and houses can be walked through. UNESCO World Heritage Site since 1997.",
+  "Eine römische Landstadt am Golf von Neapel mit geschätzt 10.000 bis 20.000 Einwohnern. Das Modell zeigt sie um 60 n. Chr., vor dem Erdbeben von 62 und dem Ausbruch von 79. Die Mauern der ausgegrabenen Häuser folgen Raum für Raum dem echten Grundriss; Forum, Theater, Thermen, Amphitheater, Stadtmauer und Gräber sind nach veröffentlichten Maßen gebaut, Straßen und Häuser sind begehbar. Seit 1997 UNESCO-Welterbe."
+ ],
+ "structures": [],
+ "notes": [
+  [
+   "<b>Uncertain:</b> the Doric temple on the Triangular Forum is shown intact. By about AD 60 it had probably decayed and been replaced by a small shrine. Column height and roof are assumptions.",
+   "<b>Unsicher:</b> Der Dorische Tempel auf dem Forum Triangulare ist intakt gezeigt. Um 60 n. Chr. war er wahrscheinlich schon verfallen und durch ein kleines Heiligtum ersetzt. Säulenhöhe und Dach sind Annahmen."
   ],
-  "period": [
-    "Roman, until AD 79",
-    "Römisch, bis 79 n. Chr."
+  [
+   "Assumptions: all houses in the unexcavated parts (mainly Regiones III, IV, V and IX), parcels without mapped inner walls, roofs, upper floors, windows, wall colours, shop counters and planting. The ground plan of the excavated houses is the state of AD 79.",
+   "Annahmen: alle Häuser in den nicht ausgegrabenen Teilen (vor allem Regio III, IV, V und IX), Parzellen ohne kartierte Innenmauern, Dächer, Obergeschosse, Fenster, Wandfarben, Ladentheken und Bepflanzung. Der Grundriss der ausgegrabenen Häuser ist der Stand von 79 n. Chr."
   ],
-  "summary": [
-    "A Roman country town on the Bay of Naples with an estimated 10,000 to 20,000 inhabitants. A severe earthquake struck in AD 62; in AD 79 the eruption of Vesuvius buried the city under 4 to 6 m of ash and pumice. The only archaeological site that gives a complete picture of an ancient Roman city: houses, frescoes, shops and graffiti. UNESCO World Heritage Site since 1997.",
-    "Eine römische Landstadt am Golf von Neapel mit geschätzt 10.000 bis 20.000 Einwohnern. 62 n. Chr. traf sie ein schweres Erdbeben; 79 n. Chr. begrub der Ausbruch des Vesuvs die Stadt unter 4 bis 6 m Asche und Bims. Die einzige Grabungsstätte, die ein vollständiges Bild einer römischen Stadt gibt: Häuser, Fresken, Läden und Wandinschriften. Seit 1997 UNESCO-Welterbe."
+  [
+   "Wall lines, city wall, tombs and streets: © OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright).",
+   "Mauerlinien, Stadtmauer, Gräber und Straßen: © OpenStreetMap-Mitwirkende, ODbL 1.0 (https://www.openstreetmap.org/copyright)."
   ],
-  "structures": [],
-  "notes": [
-    [
-      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
-      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
-    ],
-    [
-      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
-      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
-    ],
-    [
-      "The period shown is a working assumption until the research fixes it.",
-      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
-    ]
+  [
+   "Terrain: ancient ground heights inside the city wall, present-day surface outside (Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA). The ancient coastline and the river Sarno are not reconstructed.",
+   "Gelände: antike Bodenhöhen innerhalb der Stadtmauer, außerhalb die heutige Oberfläche (Copernicus DEM GLO-30, © DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt im Rahmen von COPERNICUS durch die Europäische Union und die ESA). Antike Küste und Sarno sind nicht rekonstruiert."
   ],
-  "viewer": true
+  [
+   "Dimensions: Overbeck/Mau 1884, Mau 1900 and 1902, Breton 1869, van der Graaff 2013, Pompeii Bibliography and Mapping Project and others; every value with source and confidence is in the research folder of the city on GitHub. Textures: Poly Haven and ambientCG (CC0).",
+   "Maße: Overbeck/Mau 1884, Mau 1900 und 1902, Breton 1869, van der Graaff 2013, Pompeii Bibliography and Mapping Project und andere; jeder Wert steht mit Quelle und Konfidenz im Recherche-Ordner der Stadt auf GitHub. Texturen: Poly Haven und ambientCG (CC0)."
+  ]
+ ],
+ "viewer": true,
+ "banner": [
+  "Stage D of the 3D model is built: whole city, public buildings, interiors, textures. Open the viewer below.",
+  "Stufe D des 3D-Modells ist gebaut: ganze Stadt, öffentliche Bauten, Innenräume, Texturen. Der Viewer ist unten verlinkt."
+ ]
 }
