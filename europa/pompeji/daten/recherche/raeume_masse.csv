@@ -1,0 +1,142 @@
+bau,raum_code,funktion,laenge_m,breite_m,flaeche_m2,funktion_quelle,masse_quelle,konfidenz_masse,konfidenz_funktion
+VI.15.1 Haus der Vettier,m,Garten,28.7,13.3,368.4,Q02,Q08,B,B
+VI.15.1 Haus der Vettier,l,Säulenhalle des Peristyls,27.8,4.9,130.4,Q02,Q08,B,B
+VI.15.1 Haus der Vettier,c,Atrium,9.1,9.0,74.8,Q02,Q08,B,B
+VI.15.1 Haus der Vettier,q,Saal der Eroten und Psychen,9.3,5.6,51.8,Q02,Q08,B,B
+VI.15.1 Haus der Vettier,v,Nebenatrium,11.7,5.4,44.3,Q02,Q08,B,B
+VI.15.1 Haus der Vettier,r,kleiner Raum am Peristyl,9.3,4.8,39.9,Q02,Q08,B,B
+VI.15.1 Haus der Vettier,s,kleines Peristyl,9.2,4.3,37.4,Q02,Q08,B,B
+VI.15.1 Haus der Vettier,p,Speiseraum,6.4,3.8,23.6,Q02,Q08,B,B
+VI.15.1 Haus der Vettier,n,Speiseraum,4.9,3.8,17.7,Q02,Q08,B,B
+VI.15.1 Haus der Vettier,t,Speiseraum,5.3,3.4,17.3,Q02,Q08,B,B
+VI.15.1 Haus der Vettier,h,Ala,4.4,4.0,16.7,Q02,Q08,B,B
+VI.15.1 Haus der Vettier,w,Küche,3.9,3.7,13.3,Q02,Q08,B,B
+VI.15.1 Haus der Vettier,o,kleiner Raum am Peristyl,4.9,3.0,13.0,Q02,Q08,B,B
+VI.15.1 Haus der Vettier,i,Ala,3.9,3.6,12.2,Q02,Q08,B,B
+VI.15.1 Haus der Vettier,u,Schlafraum,3.8,3.4,11.2,Q02,Q08,B,B
+VI.15.1 Haus der Vettier,a,Vestibül,2.7,1.9,4.7,Q02,Q08,B,B
+VI.1.10 Haus des Chirurgen,05,Atrium,9.9,9.0,77.1,Q02,Q08,B,B
+VI.1.10 Haus des Chirurgen,20,Garten,10.7,6.8,61.6,Q02,Q08,B,B
+VI.1.10 Haus des Chirurgen,10,Speiseraum,9.0,5.2,42.1,Q02,Q08,B,B
+VI.1.10 Haus des Chirurgen,07,Tablinum,5.6,4.3,23.3,Q02,Q08,B,B
+VI.1.10 Haus des Chirurgen,09,Speiseraum,5.2,4.7,22.9,Q02,Q08,B,B
+VI.1.10 Haus des Chirurgen,16,Säulenhalle,7.4,3.5,22.9,Q02,Q08,B,B
+VI.1.10 Haus des Chirurgen,18,Treppe zum Obergeschoss,10.3,3.1,19.0,Q02,Q08,B,B
+VI.1.10 Haus des Chirurgen,19,Raum mit Gartenfenster,5.2,4.5,17.5,Q02,Q08,B,B
+VI.1.10 Haus des Chirurgen,13,Küche,4.7,4.0,15.6,Q02,Q08,B,B
+VI.1.10 Haus des Chirurgen,08a,Ala,8.9,2.6,12.9,Q02,Q08,B,B
+VI.1.10 Haus des Chirurgen,01,Fauces,4.0,2.4,8.9,Q02,Q08,B,B
+VI.1.10 Haus des Chirurgen,08,Ala,3.3,2.9,8.7,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,10,Tuskisches Atrium,15.5,9.8,144.4,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,24,Garten,19.2,6.1,90.3,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,32,Garten Privattrakt,11.3,8.3,83.2,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,21,Säulenhalle zum Garten,20.2,6.8,65.0,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,06,Mühlenraum der Bäckerei,16.0,4.8,55.7,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,35,Speiseraum,7.7,5.7,38.5,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,19,Tablinum,5.5,5.5,30.1,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,02,Laden,5.9,5.4,28.1,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,13,Speiseraum,7.1,4.0,25.4,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,09,Küche,6.0,5.0,24.6,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,31,Säulenhalle Privattrakt,7.7,3.0,22.7,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,01,Fauces,5.6,3.2,16.9,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,17,Ala,5.5,3.4,16.3,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,25,Gartentriclinium,4.7,4.1,15.7,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,07,Backofen,4.3,2.7,10.7,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,20,Andron,5.8,1.9,10.3,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,36,Küche,3.9,3.4,10.3,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,12,Vorraum,3.8,3.4,8.6,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,34,Schlafraum,3.6,2.7,8.4,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,08,Knetraum,3.5,2.2,7.2,Q02,Q08,B,B
+VI.2.4 Haus des Sallust,33,Schlafraum,3.1,2.6,7.1,Q02,Q08,B,B
+VI.6.1 Haus des Pansa,21,Säulenhalle/Garten,33.3,31.4,944.7,Q02,Q08,B,B
+VI.6.1 Haus des Pansa,09,Peristyl,20.6,15.9,315.1,Q02,Q08,B,B
+VI.6.1 Haus des Pansa,02,Atrium,14.7,9.7,138.8,Q02,Q08,B,B
+VI.6.1 Haus des Pansa,15,Oecus,11.1,7.7,83.5,Q02,Q08,B,B
+VI.6.1 Haus des Pansa,13,Speiseraum,9.7,5.4,50.6,Q02,Q08,B,B
+VI.6.1 Haus des Pansa,20,Wagenraum,9.0,5.4,46.0,Q02,Q08,B,B
+VI.6.1 Haus des Pansa,05,Tablinum,5.2,5.1,26.1,Q02,Q08,B,B
+VI.6.1 Haus des Pansa,19,Küche,6.2,3.9,20.2,Q02,Q08,B,B
+VI.6.1 Haus des Pansa,04,Ala,3.9,3.6,13.6,Q02,Q08,B,B
+VI.6.1 Haus des Pansa,01,Fauces,5.9,2.4,13.4,Q02,Q08,B,B
+VI.6.1 Haus des Pansa,10,Gang zum Hinterausgang,8.6,1.5,11.4,Q02,Q08,B,B
+VI.6.1 Haus des Pansa,06,Andron,5.8,1.7,9.6,Q02,Q08,B,B
+VI.12.2 Haus des Fauns,39,,34.9,32.4,1030.4,,Q08,B,
+VI.12.2 Haus des Fauns,54,,24.2,14.7,343.1,,Q08,B,
+VI.12.2 Haus des Fauns,27,,16.0,10.5,161.4,,Q08,B,
+VI.12.2 Haus des Fauns,40,,32.1,4.6,142.3,,Q08,B,
+VI.12.2 Haus des Fauns,07,,12.2,10.5,123.8,,Q08,B,
+VI.12.2 Haus des Fauns,36,,19.6,5.4,64.2,,Q08,B,
+VI.12.2 Haus des Fauns,36,,19.3,5.1,60.0,,Q08,B,
+VI.12.2 Haus des Fauns,25,,9.2,5.9,48.8,,Q08,B,
+VI.12.2 Haus des Fauns,37,,8.6,5.5,46.4,,Q08,B,
+VI.12.2 Haus des Fauns,01,,7.5,5.8,37.2,,Q08,B,
+VI.12.2 Haus des Fauns,33,,6.3,5.5,33.9,,Q08,B,
+VI.12.2 Haus des Fauns,34,,6.7,5.5,33.6,,Q08,B,
+VI.12.2 Haus des Fauns,19,,19.8,2.1,33.2,,Q08,B,
+VI.12.2 Haus des Fauns,24,,5.8,5.5,29.2,,Q08,B,
+VI.12.2 Haus des Fauns,35,,5.9,5.5,29.0,,Q08,B,
+I.10.4 Haus des Menander,c,,27.6,23.5,436.4,,Q08,B,
+I.10.4 Haus des Menander,50,,14.9,12.0,141.8,,Q08,B,
+I.10.4 Haus des Menander,34,,17.3,8.6,127.0,,Q08,B,
+I.10.4 Haus des Menander,18,,12.1,8.0,93.0,,Q08,B,
+I.10.4 Haus des Menander,b,,10.3,7.7,77.2,,Q08,B,
+I.10.4 Haus des Menander,41,,8.6,8.0,42.8,,Q08,B,
+I.10.4 Haus des Menander,29,,7.5,5.6,36.7,,Q08,B,
+I.10.4 Haus des Menander,12,,8.8,4.0,34.1,,Q08,B,
+I.10.4 Haus des Menander,46,,6.6,5.4,31.3,,Q08,B,
+I.10.4 Haus des Menander,08,,5.7,5.1,28.3,,Q08,B,
+I.10.4 Haus des Menander,53,,12.8,11.7,27.0,,Q08,B,
+I.10.4 Haus des Menander,19,,5.6,5.4,26.7,,Q08,B,
+I.10.4 Haus des Menander,49,,12.2,4.7,25.2,,Q08,B,
+I.10.4 Haus des Menander,44,,7.2,4.1,24.9,,Q08,B,
+I.10.4 Haus des Menander,03,,5.8,4.5,23.4,,Q08,B,
+V.1.26 Haus des Caecilius Iucundus,l,,16.4,15.1,198.3,,Q08,B,
+V.1.26 Haus des Caecilius Iucundus,b,,11.9,8.8,99.9,,Q08,B,
+V.1.26 Haus des Caecilius Iucundus,o,,8.0,6.3,48.5,,Q08,B,
+V.1.26 Haus des Caecilius Iucundus,i,,6.3,5.8,35.1,,Q08,B,
+V.1.26 Haus des Caecilius Iucundus,m,,5.9,3.8,19.9,,Q08,B,
+V.1.26 Haus des Caecilius Iucundus,u,,5.6,3.3,17.9,,Q08,B,
+V.1.26 Haus des Caecilius Iucundus,c,,3.8,3.7,12.7,,Q08,B,
+V.1.26 Haus des Caecilius Iucundus,d,,3.8,3.7,12.5,,Q08,B,
+V.1.26 Haus des Caecilius Iucundus,e,,3.8,3.6,12.1,,Q08,B,
+V.1.26 Haus des Caecilius Iucundus,r,,4.0,3.1,12.0,,Q08,B,
+V.1.26 Haus des Caecilius Iucundus,h,,3.6,3.3,10.0,,Q08,B,
+V.1.26 Haus des Caecilius Iucundus,s,,4.2,3.1,9.9,,Q08,B,
+V.1.26 Haus des Caecilius Iucundus,a,,4.9,2.1,9.5,,Q08,B,
+V.1.26 Haus des Caecilius Iucundus,t,,3.6,3.1,9.5,,Q08,B,
+V.1.26 Haus des Caecilius Iucundus,p,,4.0,3.1,9.4,,Q08,B,
+II.2.2 Haus des Octavius Quartio,l,,62.3,33.3,1852.6,,Q08,B,
+II.2.2 Haus des Octavius Quartio,02,,15.7,10.4,127.1,,Q08,B,
+II.2.2 Haus des Octavius Quartio,g,,10.7,7.9,75.6,,Q08,B,
+II.2.2 Haus des Octavius Quartio,i,,13.9,4.8,61.7,,Q08,B,
+II.2.2 Haus des Octavius Quartio,h,,6.3,5.9,32.8,,Q08,B,
+II.2.2 Haus des Octavius Quartio,k,,5.6,5.0,25.8,,Q08,B,
+II.2.2 Haus des Octavius Quartio,c,,5.5,4.4,21.6,,Q08,B,
+II.2.2 Haus des Octavius Quartio,07,,6.1,3.5,18.1,,Q08,B,
+II.2.2 Haus des Octavius Quartio,04,,5.4,3.7,17.2,,Q08,B,
+II.2.2 Haus des Octavius Quartio,03,,4.4,3.7,14.8,,Q08,B,
+II.2.2 Haus des Octavius Quartio,05,,5.2,4.6,14.5,,Q08,B,
+II.2.2 Haus des Octavius Quartio,b,,3.8,3.7,13.0,,Q08,B,
+II.2.2 Haus des Octavius Quartio,f,,4.1,3.6,12.8,,Q08,B,
+II.2.2 Haus des Octavius Quartio,a,,3.7,3.7,12.6,,Q08,B,
+II.2.2 Haus des Octavius Quartio,e,,3.5,2.9,8.9,,Q08,B,
+VII.5 Forumsthermen,701,,9.6,5.1,47.1,,Q08,B,
+VII.5 Forumsthermen,101,,9.5,4.9,46.3,,Q08,B,
+VII.5 Forumsthermen,201,,9.7,4.7,43.5,,Q08,B,
+VII.5 Forumsthermen,001,,9.4,4.6,42.6,,Q08,B,
+VII.5 Forumsthermen,601,,9.4,4.6,41.6,,Q08,B,
+VII.5 Forumsthermen,501,,8.1,4.9,35.8,,Q08,B,
+VII.5 Forumsthermen,301,,7.4,4.8,34.9,,Q08,B,
+VII.5 Forumsthermen,801,,7.6,4.6,33.9,,Q08,B,
+VII.5 Forumsthermen,901,,8.0,4.2,29.4,,Q08,B,
+VII.5 Forumsthermen,302,,2.5,2.1,5.0,,Q08,B,
+VII.5 Forumsthermen,502,,2.7,1.7,3.5,,Q08,B,
+VII.5 Forumsthermen,902,,2.4,1.4,3.1,,Q08,B,
+VII.12.18 Lupanar,19-20A,,6.1,1.8,8.7,,Q08,B,
+VII.12.18 Lupanar,19-20G,,5.2,1.9,7.1,,Q08,B,
+VII.12.18 Lupanar,19-20E,,4.0,2.0,5.8,,Q08,B,
+VII.12.18 Lupanar,19-20F,,4.7,1.5,5.5,,Q08,B,
+VII.12.18 Lupanar,19-20C,,3.0,1.9,5.0,,Q08,B,
+VII.12.18 Lupanar,19-20B,,3.1,1.5,4.4,,Q08,B,
+VII.12.18 Lupanar,19-20D,,2.9,1.9,4.4,,Q08,B,
+VII.12.18 Lupanar,19-20-01,,3.8,1.1,3.2,,Q08,B,
