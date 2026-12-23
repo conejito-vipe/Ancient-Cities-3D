@@ -49,7 +49,7 @@ function detGround(b) {                   // ground types by map, slope and nois
   m.name = "Detail_Boden"; return m;
 }
 function buildDetail(root) {
-  root.updateMatrixWorld(true); const info = JSON.parse(root.userData.stadt), P = {}, keep = [];
+  root.updateMatrixWorld(true); const info = JSON.parse(root.userData.stadt); window.AC_FIG_DATA = { inst: info.inst, ways: info.ways }; const P = {}, keep = [];
   for (const o of root.children.slice()) {
     const ms = []; o.traverse(c => { if (c.isMesh) ms.push(c); }); const pr = o.name.match(/^P_(.+)__(\d)$/) || (o.userData.proto && [0, o.userData.proto, o.userData.lod]);
     if (pr) { (P[pr[1]] = P[pr[1]] || [])[+pr[2]] = ms; continue; }

@@ -34,6 +34,8 @@ Wikipedia gives about 50 m for the roof of the Basilica Ulpia; the model has 34.
 - Hills on the horizon: position and height approximate the Alban, Tiburtine and Sabine mountains and the Janiculum; not measured terrain.
 - Terrain: control-point model, levelled under large buildings and graded along the streets.
 
+- People: 957 standing figures in groups and 394 passers-by; number, places, dress colours and routes are assumptions. Statue types (togatus, commander, draped woman, rider, four-horse chariot) are generic; which statue stood where is not documented here. Figures and their sources: `tools/figures/README.md`.
+
 ## Checks
 
 The build script stops if a street surface lies below the terrain or a street edge ends above it (last run: surface 0.08 to 2.55 m above the terrain mesh, lower edges at least 1.14 m below it).

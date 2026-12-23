@@ -30,6 +30,11 @@ def mat(n):
     return MC[n]
 INST = {}                                         # prototype -> [x, y, z, rot, sx, sy, sz]
 CK = {"cm": ("corinth", "E_marble_0", "E_marble_0"), "cg": ("corinth", "E_marble_0", "E_granite_0"), "cr": ("corinth", "E_marble_0", "E_granite_1"), "cy": ("corinth", "E_marble_0", "E_marble_1"), "cp": ("corinth", "E_marble_0", "E_marble_2"), "im": ("ionic", "E_marble_0", "E_marble_0"), "ig": ("ionic", "E_marble_0", "E_granite_0"), "tt": ("tuscan", "E_stone_1", "E_ashlar_0")}
+WAYS, WALKS = {"geht_mann": [], "geht_frau": [], "geht_mann2": []}, []
+def FIG(k, j, s_):                                # statues come from tools/figures/ (statues.bin); riders and teams are gilded
+    if k == "Reiter": return "Fig_gold_st_reiter"
+    if k == "Quadriga": return "Fig_gold_st_quadriga"
+    return "Fig_" + ("st_toga", "st_panzer", "st_goettin")[(j * 7 + len(WAYS)) % 3] if k == "Statue" else k
 class Bld:
     def __init__(s, name): s.name, s.m, s.r, s.c, s.i = name, Mesh(), Mesh(), [], []
     def col(s, k, x, y, z, H, r): s.c.append((k, x, y, z, H, r))
@@ -39,7 +44,7 @@ class Bld:
     def put(s, x, y, z, rot=0.0):
         c, sn = math.cos(rot), math.sin(rot)
         for k, a, b, h, H, r in s.c: INST.setdefault("S_" + k, []).append([x + a * c - b * sn, y + a * sn + b * c, z + h, rot, r / .5, r / .5, H / 10])
-        for k, a, b, h, ro, sx, sy, sz in s.i: INST.setdefault(k, []).append([x + a * c - b * sn, y + a * sn + b * c, z + h, rot + ro, sx, sy, sz])
+        for j_, (k, a, b, h, ro, sx, sy, sz) in enumerate(s.i): INST.setdefault(FIG(k, j_, sx), []).append([x + a * c - b * sn, y + a * sn + b * c, z + h, rot + ro, sx, sy, sz])
         for nm, m in ((s.name, s.m), (s.name + "_Dach", s.r)):
             if m.q: w = Mesh(); w.place(m, x, y, z, rot); to_blender(nm, w, mat, COLL)
         print("%-22s %7d Flaechen, %d Saeulen" % (s.name, s.m.faces() + s.r.faces(), len(s.c)), flush=True)
@@ -383,7 +388,7 @@ def road(pts, w, stop=None):
             t = run[min(i + 1, len(run) - 1)] - run[max(i - 1, 0)]; t = t / np.linalg.norm(t); n_ = np.array((t[1], -t[0])); h = max(hz(*(p + n_ * o + t * q)) for o in np.linspace(-w / 2 - 2.4, w / 2 + 2.4, 7) for q in (-1.8, 0, 1.8)) + .06; A.append((p, n_, h))
         sec = [(-w / 2 - 2.6, -3.2, "E_stone_1"), (-w / 2 - 2.4, .24, "E_slab_1"), (-w / 2 - .35, .22, "E_stone_1"), (-w / 2, .24, "E_stone_1"), (-w / 2, .02, "E_basalt_0"), (0, .12, "E_basalt_0"), (w / 2, .02, "E_stone_1"), (w / 2, .24, "E_stone_1"), (w / 2 + .35, .22, "E_slab_1"), (w / 2 + 2.4, .24, "E_stone_1"), (w / 2 + 2.6, -3.2, None)]
         for (o0, h0, m_), (o1, h1, _) in zip(sec[:-1], sec[1:]): sm.grid([[(p[0] + n_[0] * o, p[1] + n_[1] * o, h + dh) for o, dh in ((o0, h0), (o1, h1))] for p, n_, h in A], m_)
-        run.clear()
+        WALKS.append([(p[0], p[1], n_[0], n_[1], h + .24, w / 2 + 1.35) for p, n_, h in A]); run.clear()
     for p in P:
         if any(a - 3 < p[0] < b_ + 3 and c - 3 < p[1] < d_ + 3 for a, b_, c, d_ in ZONES0): flush()
         else: run.append(p)
@@ -466,19 +471,6 @@ PRO = []
 for k, (o_, c_, s_) in CK.items(): proto("S_" + k, column(o_, c_, s_), column(o_, c_, s_, 1))
 for i in range(8): proto("Haus_%d" % i, block(i), block(i, lod=1), block(i, lod=2))
 for k in ("pinie", "zypresse", "eiche", "olive"): proto("Baum_" + k, tree(k), tree(k, 1))
-def figure(m_="E_marble_0", lod=0):
-    f = Mesh(); n_ = 12 if not lod else 5; f.lathe((0, 0, 0), [(.27, 0), (.25, .5), (.20, .95), (.21, 1.12), (.24, 1.36), (.20, 1.46), (.07, 1.52), (.06, 1.58)], m_, n_, sy=.72); f.lathe((0, .02, 1.56), [(.05, 0), (.09, .07), (.10, .15), (.08, .24), (.01, .29)], m_, n_ - 3 if not lod else 4)
-    if not lod:
-        f.grid([[((.26 + .03 * math.cos(a * 7 + t * 9)) * math.cos(a), .20 * (1 + .1 * math.cos(a * 7)) * math.sin(a), 1.2 + .22 * math.cos(a) - t * (.5 + .3 * math.cos(a))) for t in (0, .3, .6, 1)] for a in np.linspace(0, 2 * pi, 16, endpoint=False)], m_, True, cu=True)
-        for p, q in (((-.23, 0, 1.38), (-.31, -.05, 1.05)), ((-.31, -.05, 1.05), (-.22, -.27, .98)), ((.23, 0, 1.38), (.32, 0, 1.06)), ((.32, 0, 1.06), (.27, -.08, .80))): f.beam(p, q, .10, .10, m_)
-    return f
-proto("Statue", figure(), figure(lod=1))
-def horse(m_, x=0):
-    f = Mesh(); f.grid([[(x + r_ * math.cos(a), y, z_ + r_ * 1.15 * math.sin(a)) for y, r_, z_ in ((.75, .05, 1.25), (.7, .28, 1.22), (.2, .30, 1.15), (-.4, .32, 1.18), (-.75, .22, 1.35), (-1.0, .17, 1.7), (-1.2, .13, 1.95), (-1.55, .10, 1.72), (-1.62, .02, 1.7))] for a in np.linspace(0, 2 * pi, 8, endpoint=False)], m_, True, cu=True)
-    for dx, y, up in ((-.17, .6, 0), (.17, .6, 0), (-.17, -.45, 0), (.17, -.45, .5)): f.beam((x + dx, y, 1.1), (x + dx, y - up * .5, .55 + up * .4), .13, .13, m_); f.beam((x + dx, y - up * .5, .6 + up * .4), (x + dx, y - up * .3, .05 + up * .5), .09, .09, m_)
-    return f
-rd = horse("E_gold_0"); rd.place(figure("E_gold_0"), 0, .1, .95, 0, .85); rd.box(-.7, .7, -1.3, 1.0, -.02, .06, "E_marble_0"); proto("Reiter", rd)
-qd = Mesh(); [qd.place(horse("E_gold_0", x), 0, -.9, 0) for x in (-1.05, -.35, .35, 1.05)]; qd.lathe((0, 1.4, .55), [(.65, 0), (.68, .9)], "E_gold_0", 8, 0, pi * 2, sy=.7); qd.place(figure("E_gold_0"), 0, 1.5, .7); [qd.lathe((s_ * .8, 1.5, .5), [(.01, -.05)] * 2, "E_gold_0", 4) for s_ in ()]; qd.box(-1.7, 1.7, -2.6, 2.2, -.05, .06, "E_marble_0"); proto("Quadriga", qd)
 jo = Mesh(); z = 0
 for lv, h in enumerate((8.2, 7.0, 6.2)):          # one bay of the Circus facade, 7 m
     wall(jo, (-3.5, 0), (3.5, 0), z - (.4 if lv == 0 else 0), z + h, 1.6, [(1.5, 5.5, z + (.0 if lv == 0 else .9), z + h - 2.0, "a")], "E_ashlar_0", frame="E_ashlar_0", back=False); jo.quad((3.5, -.02, z), (3.5, -.02, z), (3.5, -.02, z), (3.5, -.02, z), "E_ashlar_0") if False else None
@@ -488,8 +480,43 @@ wall(jo, (-3.5, 0), (3.5, 0), z, 28.0, .9, [(2.6, 4.4, z + 2.0, z + 4.0, "w")], 
 jl = Mesh(); jl.quad((-3.5, 0, -.4), (3.5, 0, -.4), (3.5, 0, 28), (-3.5, 0, 28), "E_ashlar_0"); jl.quad((-3.5, .9, 28), (-3.5, .9, 21), (3.5, .9, 21), (3.5, .9, 28), "E_ashlar_0"); z = 0
 for h in (8.2, 7.0, 6.2): jl.quad((-2, -.05, z + .5), (2, -.05, z + .5), (2, -.05, z + h - 2.2), (-2, -.05, z + h - 2.2), "E_dark_0"); z += h
 proto("Circusjoch", jo, jl)
+# people (tools/figures/): passers-by on the pavements, groups on squares, courts and in halls
+bpy.context.view_layer.update(); DG = bpy.context.evaluated_depsgraph_get()
+from mathutils import Vector as Vec
+def free(x, y, z):
+    """floor under the feet and nothing within reach (pillars, walls, plinths)"""
+    if any(math.hypot(x - v[0], y - v[1]) < .9 + .5 * v[4] * (k.startswith("Fig_st") or k.startswith("Fig_gold")) * 1.6 for k, l in INST.items() if k[:2] in ("S_", "Fi") for v in l if abs(v[2] - z) < 6): return None
+    h = sc.ray_cast(DG, Vec((x, y, z + 1.6)), Vec((0, 0, -1)), distance=2.4)
+    if not h[0]: return None
+    for a in range(6):
+        if sc.ray_cast(DG, Vec((x, y, h[1].z + .9)), Vec((math.cos(a * pi / 3), math.sin(a * pi / 3), 0)), distance=.55)[0]: return None
+    return h[1].z + .012
+KINDS = ["mann_tunika", "mann_zeigt", "mann_toga", "alter_toga", "frau_palla", "frau_stola", "kind", "geht"]
+def group(x, y, z, n, toga=.3):
+    for i in range(n):
+        a = 2 * pi * i / n + rng.uniform(-.3, .3); r_ = 0 if n == 1 else .62 + .12 * n; px_, py_ = x + r_ * math.cos(a), y + r_ * math.sin(a); f = free(px_, py_, z)
+        if f is None: continue
+        k = rng.choice(["mann_toga", "alter_toga"]) if rng.random() < toga else rng.choice(["mann_tunika", "mann_tunika", "mann_zeigt", "frau_palla", "frau_stola", "frau_stola", "kind"])
+        INST.setdefault("Fig_" + k, []).append([px_, py_, f, a - pi / 2 + rng.uniform(-.35, .35) if n > 1 else rng.uniform(0, 6.28)] + [rng.uniform(.95, 1.05)] * 3)
+def area(x0, x1, y0, y1, z, n, toga=.3):
+    for _ in range(n): group(rng.uniform(x0, x1), rng.uniform(y0, y1), z, int(rng.choice([1, 2, 2, 3, 3, 4])), toga)
+CXY = PL.CX, PL.CY
+area(-70, 85, -34, 34, 14, 46, .5); area(-70, 15, -92, -60, 15.2, 9, .6); area(CXY[0]["tr"] - 42, CXY[0]["tr"] + 42, CXY[1]["tr"] - 50, CXY[1]["tr"] + 50, LV["Trajansforum"], 42, .5)
+area(CXY[0]["pan"] - 26, CXY[0]["pan"] + 26, CXY[1]["pan"] + 40, CXY[1]["pan"] + 120, LV["Pantheon"], 26, .4); area(CXY[0]["pan"] - 16, CXY[0]["pan"] + 16, CXY[1]["pan"] - 16, CXY[1]["pan"] + 16, LV["Pantheon"] + 1.3, 7, .5)
+area(CXY[0]["th"] - 150, CXY[0]["th"] + 150, CXY[1]["th"] - 160, CXY[1]["th"] + 160, LV["Trajansthermen"], 60, .15); area(CXY[0]["pal"] - 95, CXY[0]["pal"] + 95, CXY[1]["pal"] - 75, CXY[1]["pal"] + 75, LV["Palatin"], 30, .6)
+for w_ in WALKS:                                  # pavements: walkers in both directions, small groups standing
+    L_ = [0]; [L_.append(L_[-1] + math.hypot(b_[0] - a_[0], b_[1] - a_[1])) for a_, b_ in zip(w_[:-1], w_[1:])]
+    if L_[-1] < 25: continue
+    for sd in (-1, 1):
+        line = [(p[0] + sd * p[2] * p[5], p[1] + sd * p[3] * p[5], p[4]) for p in w_]
+        for k_ in range(int(L_[-1] / 38)):
+            u0 = rng.uniform(0, max(1, L_[-1] - 90)); seg_ = [[round(float(c), 2) for c in q] for q, l_ in zip(line, L_) if u0 <= l_ <= u0 + 90]
+            if len(seg_) > 1: WAYS[rng.choice(["geht_mann", "geht_frau", "geht_mann2"])].append(seg_)
+        for k_ in range(int(L_[-1] / 75)):
+            i_ = int(rng.integers(0, len(line))); group(line[i_][0], line[i_][1], line[i_][2], int(rng.choice([2, 2, 3])), .15)
+print("Menschen", sum(len(v) for k, v in INST.items() if k.startswith("Fig_") and "st_" not in k), "Gehende", sum(map(len, WAYS.values())), "Statuen", sum(len(v) for k, v in INST.items() if "st_" in k))
 # export: static city + prototypes + instance table
-sc["stadt"] = json.dumps({"inst": {k: [[round(float(c), 3) for c in t] for t in v] for k, v in INST.items()}, "ground": [X0, X1, Y0, Y1]}, separators=(",", ":"))
+sc["stadt"] = json.dumps({"inst": {k: [[round(float(c), 3) for c in t] for t in v] for k, v in INST.items()}, "ways": WAYS, "ground": [X0, X1, Y0, Y1]}, separators=(",", ":"))
 VIEW = os.path.join(ROOT, "viewer"); tmp = os.path.join(ROOT, "modell", "rom_stufe_e.glb"); bpy.ops.export_scene.gltf(filepath=tmp, export_format="GLB", export_extras=True, export_texcoords=False)
 raw = open(tmp, "rb").read(); open(os.path.join(VIEW, "model.b64.txt"), "w").write(base64.b64encode(gzip.compress(raw, 9)).decode()); print("GLB %.1f MB, Paket %.1f MB" % (len(raw) / 1e6, os.path.getsize(os.path.join(VIEW, "model.b64.txt")) / 1e6))
 fs = {o["proto"] + str(o["lod"]): len(o.data.polygons) for o in PRO}; print({k: v for k, v in fs.items()}); print("statisch", sum(len(o.data.polygons) for o in bpy.data.objects) - sum(fs.values()), "Instanzen", {k: len(v) for k, v in INST.items()})
@@ -498,6 +525,7 @@ from mathutils import Matrix, Euler
 for o in PRO: o.hide_render = True; o.hide_set(True) if False else None; o.location = (0, 0, -500)
 P0 = {o["proto"]: o for o in PRO if o["lod"] == 0}
 for k, v in INST.items():
+    if k not in P0: continue                      # figures live in tools/figures/
     cn = bpy.data.collections.new(k); COLL.children.link(cn)
     for i, (x, y, z, a, sx, sy, sz) in enumerate(v): o = bpy.data.objects.new("%s_%04d" % (k, i), P0[k].data); o.location = (x, y, z); o.rotation_euler = (0, 0, a); o.scale = (sx, sy, sz); cn.objects.link(o)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "modell", "rom_stufe_e.blend"), compress=True); print("fertig", {k: round(v, 1) for k, v in LV.items()})

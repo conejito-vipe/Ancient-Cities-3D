@@ -149,6 +149,9 @@ def sources_html():
             lic_de = "Lizenz unbestätigt" if lic.lower().startswith("unbest") else "Lizenz: " + lic
             items.append(f'<li><a href="{E(url)}" rel="noopener">{E(e.get("fund", url))}</a><br><span class="lic">{t(E(lic_en), E(lic_de))}</span></li>')
     tools = [
+        ("MakeHuman: body, shapes and rig of the people and statues (tools/figures/)", "MakeHuman: Körper, Formen und Skelett der Menschen und Statuen (tools/figures/)", "https://github.com/makehumancommunity/makehuman", "CC0 1.0"),
+        ("Poly Haven: Horse Statue 01 (horses)", "Poly Haven: Horse Statue 01 (Pferde)", "https://polyhaven.com/a/horse_statue_01", "CC0 1.0"),
+        ("Poly Haven: Marble Bust 01 (heads of male statues)", "Poly Haven: Marble Bust 01 (Köpfe männlicher Statuen)", "https://polyhaven.com/a/marble_bust_01", "CC0 1.0"),
         ("ambientCG: PBR textures (colour, normal, roughness), used in the Ephesos viewer", "ambientCG: PBR-Texturen (Farbe, Normal, Rauheit), im Ephesos-Viewer verwendet", "https://ambientcg.com/", "CC0 1.0"),
         ("three.js r128: 3D rendering in the browser", "three.js r128: 3D-Darstellung im Browser", "https://threejs.org/", "MIT"),
         ("Blender (bpy): procedural modelling and glTF export", "Blender (bpy): prozedurale Modellierung und glTF-Export", "https://www.blender.org/", "GPL"),
@@ -415,6 +418,19 @@ html[data-lang=de] body [lang=de],html[data-lang=en] body [lang=en]{display:reve
 """
 
 
+def figures_tag(html, depth):
+    """Shared people, statues and avatar (tools/figures/), loaded by every viewer from docs/assets/figures/"""
+    import hashlib
+    src, dst = os.path.join(ROOT, "tools", "figures"), os.path.join(DOCS, "assets", "figures")
+    os.makedirs(dst, exist_ok=True)
+    h = hashlib.md5()
+    for f, a in (("figures.js", src), ("walker.bin", os.path.join(src, "data")), ("people.bin", os.path.join(src, "data")), ("statues.bin", os.path.join(src, "data"))):
+        b = open(os.path.join(a, f), "rb").read(); h.update(b); open(os.path.join(dst, f), "wb").write(b)
+    html = re.sub(r"<!-- figures -->.*?\n", "", html)
+    i = html.rfind("</body>"); i = i if i >= 0 else len(html)
+    return html[:i] + f'\n<!-- figures --><script src="{"../" * depth}assets/figures/figures.js?v={h.hexdigest()[:8]}"></script>\n' + html[i:]
+
+
 def integrate_viewer(html, slug):
     """Same controls on every viewer, added when the site is built (city folders stay untouched):
     language and theme switch (DE/US flags, sun/moon) with the stored choice, and the coordinate HUD + minimap
@@ -476,7 +492,7 @@ def integrate_viewer(html, slug):
                 sys.exit("no OrbitControls line for the HUD in " + slug)
         i = body_end(html)
         html = html[:i] + "\n" + hud.BLOCK + "\n" + html[i:]
-    return mobile_bar.inject(html)                   # phone interface: bar at the bottom, the same in every city
+    return mobile_bar.inject(figures_tag(html, 2))                   # phone interface: bar at the bottom, the same in every city
 
 
 def next_steps(c):
@@ -670,7 +686,7 @@ def viewer():
     out = out.rstrip() + "\n" + FOOT_JS + "\n"
     dst = os.path.join(DOCS, "ephesos")
     os.makedirs(dst, exist_ok=True)
-    open(os.path.join(dst, "index.html"), "w", encoding="utf-8").write('<meta charset="utf-8">\n' + mobile_bar.inject(out))
+    open(os.path.join(dst, "index.html"), "w", encoding="utf-8").write('<meta charset="utf-8">\n' + mobile_bar.inject(figures_tag(out, 1)))
     shutil.copyfile(os.path.join(src, "model.b64.txt"), os.path.join(dst, "model.b64.txt"))
     shutil.rmtree(os.path.join(dst, "tex"), ignore_errors=True)
     shutil.copytree(os.path.join(src, "tex"), os.path.join(dst, "tex"))

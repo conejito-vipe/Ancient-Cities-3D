@@ -348,7 +348,7 @@ async function load() {
   let buf;
   try {
     const res = await fetch("model.b64.txt"); if (!res.ok) throw new Error(res.status);
-    const total = +res.headers.get("Content-Length") || 5336272;
+    const total = +res.headers.get("Content-Length") || 5414172;
     const rd = res.body.getReader(), dec = new TextDecoder(), parts = []; let got = 0;
     for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(dec.decode(value, { stream: true })); got += value.length;
       $("bar").firstElementChild.style.width = Math.min(90, got / total * 90) + "%"; setMsg(() => L("loading") + ": " + (got / 1048576).toFixed(1) + " MB"); }
@@ -422,14 +422,14 @@ function buildKolosseum(src) {
   const Y = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), mt = new THREE.Matrix4(), sc = new THREE.Vector3(), ps = new THREE.Vector3(), W = PER / 80;
   const inst = (geo, mat, list, colors, sh) => { const im = new THREE.InstancedMesh(geo, mat, list.length); list.forEach((e, i) => { q.setFromAxisAngle(Y, e[3]); mt.compose(ps.set(e[0], e[1], e[2]), q, sc.setScalar(e[4])); im.setMatrixAt(i, mt); if (colors) im.setColorAt(i, colors[i]); }); im.frustumCulled = false; im.castShadow = im.receiveShadow = !!sh; return im; };
   const st = []; for (const h of info.statues) for (let i = 0; i < 80; i++) { plan(i * W, -1.15, o); st.push([o.x, KOL.y + h, o.z, Math.atan2(-o.nx, -o.nz), 1.95]); }     // figures face -z in glTF space
-  for (const m of figs.KF_Statue) root.add(inst(m.geometry, MT.marble, st, null, true));
+  KOL.statues = st; KOL.oldStatues = figs.KF_Statue.map(m => { const i = inst(m.geometry, MT.marble, st, null, true); root.add(i); return i; });
   const phone = mobile() || matchMedia("(pointer:coarse)").matches, want = phone ? 5000 : 12000, CL = [0xd2c8b4, 0xbfae92, 0xddd5c6, 0x8f7a55, 0x6f5237, 0xcabda3, 0x7a251d, 0xa58a58, 0x4c5a6b, 0xc6c1b6, 0x8a3f28].map(c => new THREE.Color(c)), SK = [0x9a6a4a, 0xb07d5c, 0x7d5238].map(c => new THREE.Color(c)), HA = [0x1c1410, 0x2c1d14, 0x5a5048].map(c => new THREE.Color(c));
   const seats = []; for (const [x, z, c] of info.seats) { plan(0, info.in + x, o); let len = 0; const a = {}, gap = [.95, .56, .54, .56, .60][c]; for (let s = 0; s < PER;) { plan(s, info.in + x, o); plan(s + .5, info.in + x, a); const k = Math.hypot(a.x - o.x, a.z - o.z) / .5;
       if (!((c === 1 || c === 2) && info.stairs.some(v => Math.abs(((s - v + PER * 1.5) % PER) - PER / 2) < .8)) && !(c === 0 && [PER / 4, 3 * PER / 4].some(v => Math.abs(s - v) < 9))) seats.push([o.x, KOL.y + z, o.z, Math.atan2(o.nx, o.nz) + (Math.random() - .5) * .35, .94 + Math.random() * .14]); s += gap / k; } }
   for (let i = seats.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [seats[i], seats[j]] = [seats[j], seats[i]]; }
   seats.length = Math.min(seats.length, want); const half = seats.length >> 1, crowd = new THREE.Group(); crowd.name = "Zuschauer"; const pick = a => a[Math.floor(Math.random() * a.length)], cm = std(0xc4b8a8, .95);
   [["KF_Zuschauer_0", seats.slice(0, half)], ["KF_Zuschauer_1", seats.slice(half)]].forEach(([k, l]) => (figs[k] || []).forEach(m => { const nm = m.material.name; crowd.add(inst(m.geometry, cm, l, l.map(() => pick(/skin/.test(nm) ? SK : /hair/.test(nm) ? HA : CL)))); }));
-  root.add(crowd); KOL.crowd = crowd; scene.add(root); root.updateMatrixWorld(true);
+  root.add(crowd); KOL.crowd = crowd; KOL.seats = seats; KOL.crowds = [figs.KF_Zuschauer_0.length, figs.KF_Zuschauer_1.length].map((n, i) => crowd.children.slice(i ? figs.KF_Zuschauer_0.length : 0, i ? undefined : n)); scene.add(root); root.updateMatrixWorld(true);
   scene.traverse(n => { if (/^Kolosseum_(Rang|Pilaster|Arena)/.test(n.name)) n.visible = false; });
   KOL.root = root; KOL.ready = true; refreshSolids();
 }
@@ -489,7 +489,7 @@ function detGround(b) {                   // ground types by map, slope and nois
   m.name = "Detail_Boden"; return m;
 }
 function buildDetail(root) {
-  root.updateMatrixWorld(true); const info = JSON.parse(root.userData.stadt), P = {}, keep = [];
+  root.updateMatrixWorld(true); const info = JSON.parse(root.userData.stadt); window.AC_FIG_DATA = { inst: info.inst, ways: info.ways }; const P = {}, keep = [];
   for (const o of root.children.slice()) {
     const ms = []; o.traverse(c => { if (c.isMesh) ms.push(c); }); const pr = o.name.match(/^P_(.+)__(\d)$/) || (o.userData.proto && [0, o.userData.proto, o.userData.lod]);
     if (pr) { (P[pr[1]] = P[pr[1]] || [])[+pr[2]] = ms; continue; }
