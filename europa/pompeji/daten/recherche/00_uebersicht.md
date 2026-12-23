@@ -22,6 +22,7 @@ Folge für das Modell: Die Stadt war nach dem Beben von 62 noch Baustelle (Q01, 
 |---|---|
 | [`bauwerke.csv`](bauwerke.csv) | 97 Bauten mit Koordinaten, Ausrichtung, Maßen, Bodenhöhe, Säulen, Dach, Bauzeit, Quelle und Konfidenz |
 | [`stadtplan_gelaende.md`](stadtplan_gelaende.md) | Ausdehnung, Raster, Mauern, Tore, Höhen, Küste, Fluss, Prüfung von `standort.json` |
+| [`mauer_tuerme_tore.md`](mauer_tuerme_tore.md) | Höhen, Aufbau und Zustand 79 von Mauer, Türmen und Toren |
 | [`strassen.csv`](strassen.csv) | 69 Straßen: Länge, Fahrbahnbreite, Fassadenabstand, Richtung |
 | [`brunnen_wassertuerme.csv`](brunnen_wassertuerme.csv) | 35 Brunnen-Umrisse und 14 Wassertürme mit Koordinaten |
 | [`innenraeume_wohnen.md`](innenraeume_wohnen.md), [`raeume_masse.csv`](raeume_masse.csv) | Haustypen, Dichte, Geschosse; 141 Raummaße aus zehn Bauten |
@@ -42,7 +43,7 @@ Folge für das Modell: Die Stadt war nach dem Beben von 62 noch Baustelle (Q01, 
 
 ## Wichtigste Lücken
 
-1. **Gebäudehöhen:** Nur wenige sind belegt (Basilika, Eumachia, Larenheiligtum, einige Säulen und Räume). Höhen von Theatern, Amphitheater, Türmen, Toren und fast allen Häusern fehlen.
+1. **Gebäudehöhen:** Nur wenige sind belegt (Basilika, Eumachia, Larenheiligtum, einige Säulen und Räume). Stadtmauer (11 m) und Türme (18,10 m) sind seit der Auswertung von Q43 belegt. Höhen von Theatern, Amphitheater, Toren und fast allen Häusern fehlen.
 2. **Obergeschosse:** Das Vorhandensein ist gut belegt, die Form fast nie.
 3. **Küste und Sarno-Mündung 79 n. Chr.:** Die Forschung nennt keine gesicherte Linie.
 4. **Unausgegrabenes Drittel** (Teile der Regionen III, IV, V, IX, I): Nur vermutete Straßen sind bekannt.
@@ -55,4 +56,4 @@ Folge für das Modell: Die Stadt war nach dem Beben von 62 noch Baustelle (Q01, 
 - Stufe B: Forum, Theaterviertel und Amphitheater im Detail.
 - Stufe C: Haus der Vettier, Haus des Pansa, Haus des Sallust und Haus des Chirurgen mit Innenräumen (Raumfunktion und Maße belegt).
 
-Fortschritt Pompeji: Recherche rund 85 %, Gesamtprojekt rund 15 % (eigene Schätzung).
+Fortschritt Pompeji: Recherche rund 87 %, Gesamtprojekt rund 15 % (eigene Schätzung).

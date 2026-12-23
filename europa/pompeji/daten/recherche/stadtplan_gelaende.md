@@ -59,20 +59,23 @@ Alle Werte: [`strassen.csv`](strassen.csv). Mau nennt für die Mercurstraße am 
 
 ## 4. Mauern, Türme, Tore
 
+Einzelheiten und Zustand 79: [`mauer_tuerme_tore.md`](mauer_tuerme_tore.md).
+
 | Teil | Angabe | Quelle | Konfidenz |
 |---|---|---|---|
 | Mauerlänge | über 3.200 m | Q01 | A |
 | Aufbau | zwei Schalen, rund 15 Fuß (4,6 m) auseinander, je 28 Zoll (0,71 m) dick, Erdkern, innen Erdwall | Q02 | B |
 | Schalenabstand (früh) | rund 4 m bei der Orthostatenmauer | Q21 | C |
-| Wehrgang | 26–28 Fuß (7,9–8,5 m) hoch; innere Schale rund 16 Fuß (4,9 m) höher | Q02 | B |
+| Gesamthöhe, Nordseite | 11 m | Q43 | B |
+| Wehrgang | 26–28 Fuß (7,9–8,5 m) hoch; innere Schale rund 16 Fuß (4,9 m) höher, 79 weitgehend verschwunden | Q02; Q43 | B |
 | Erhaltene Höhe | 7 m vor der Porta Ercolano | Q01 | A |
 | Material | Tuff- und Kalksteinquader, Ausbesserung in Lava-Bruchstein, verputzt | Q02 | B |
 | Türme | zwölf aus opus incertum, kurz vor 89 v. Chr. | Q29 | A |
 | Turmgrundfläche | rund 31 × 25 Fuß (9,4 × 7,6 m); im Plan 8,8–10,8 × 7,4–8,0 m | Q02; Q03 | B |
-| Turmaufbau | zwei gewölbte Geschosse, Zinnenterrasse; Boden des Obergeschosses auf Wehrganghöhe | Q02 | B |
+| Turmaufbau | drei Geschosse, 18,10 m bis zum First, Satteldach (Q43); nach Mau zwei Geschosse und Zinnenterrasse | Q43; Q02 | B |
 | Südwestseite | Mauer durch Häuser überbaut | Q02, Q01 | B, A |
 
-Kartiert sind die Türme II, III, V bis XII (Q03). Turm I und IV stehen nur in OSM (Q10, C: 40.748146 N, 14.487509 E und 40.750460 N, 14.495249 E).
+Kartiert sind die Türme II, III, V bis XII (Q03). Turm IV steht nur in OSM (Q10, C: 40.750460 N, 14.495249 E). Turm I ist nicht ausgegraben; Q43 vermutet ihn an der Westspitze des Forum Triangulare.
 
 **Tore:** Marina, Ercolano, Vesuvio, Nola, Sarno, Nocera, Stabia. Eine „Porta di Capua“ führt OSM; amtlich ist nur ein archaisches Tor an der Stelle von Turm IX (Q29, A). Koordinaten in `bauwerke.csv` (M01–M08). Beispiel Porta Stabia: äußerer Durchgang rund 12 Fuß (3,7 m) breit, dann offener Hof, dann zweites Gewölbe mit Torflügeln (Q02, B).
 

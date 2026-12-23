@@ -32,10 +32,12 @@ Regel: Behördenangaben (A) haben Vorrang. Wo eine Messung am Plan klar dagegen 
 | Obergeschosse | vollständige selten (Q02) gegen Stadt mit vielen Geschossen (Q16, A) | gemischte Höhen |
 | Koordinaten | PBMP liegt rund 4,4 m südlich von OSM | PBMP korrigiert |
 
+Widersprüche zu Mauer, Türmen und Toren: `mauer_tuerme_tore.md`, Abschnitt 4.
+
 ## 2. Lücken
 
 **Bauwerke**
-- Gesamthöhen: Amphitheater (nur über Höhenpunkte), Theater, Thermen, Türme, Tore, Tempel außer Jupiter, fast alle Häuser.
+- Gesamthöhen: Amphitheater (nur über Höhenpunkte), Theater, Thermen, Tore, Turm IX, Tempel außer Jupiter, fast alle Häuser.
 - Säulenhöhe und -durchmesser: Forum, Apollo, Fortuna Augusta, Isis, Eumachia einzeln, Quadriportikus, Forum Triangulare.
 - Dachneigungen und die meisten Dachformen (in der Tabelle als D gekennzeichnet).
 - Heutiger Erhaltungszustand nur, soweit Q01/Q02 ihn beschreiben; kein aktueller Zustandsbericht ausgewertet.
