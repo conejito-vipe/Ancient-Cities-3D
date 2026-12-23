@@ -2,25 +2,20 @@
 
 Stand: 23.12.2026. Nur Recherche, noch kein Modell. Konfidenz: A Grabungspublikation/Behörde, B Fachliteratur/Museum, C Wikipedia/OSM, D Annahme. Quellen-IDs (Q01 …) stehen in [`quellen.csv`](quellen.csv).
 
-## Empfohlener Zeitschnitt
+## Zeitschnitt
 
-**Pompeji kurz vor dem Ausbruch, Spätsommer 79 n. Chr.** (24. August, Vormittag; Datum A, siehe unten)
+**Entschieden (Nutzer, 23.12.2026): Pompeji unbeschädigt, um 60 n. Chr.**, vor dem Erdbeben von 62. Einzelheiten und Abweichungen vom Plan: [`zeitschnitt_60.md`](zeitschnitt_60.md).
 
-Gründe:
-- Grundrisse, Straßen, Brunnen, Bodenhöhen und Ausstattung sind genau für diesen Zustand erhalten. Straßen, Räume und Höhenpunkte liegen als Geodaten vor (Q03–Q09, B).
-- Amtlicher Führer und Mau beschreiben jeden wichtigen Bau in diesem Zustand (Q01, A; Q02, B).
+Die ursprüngliche Empfehlung war der Zustand kurz vor dem Ausbruch 79 n. Chr., weil er am besten belegt ist. Angaben zu 79 bleiben als Beleg in den Dateien stehen; für das Modell gelten `modell_60` und `zustand_60`.
 
-Folge für das Modell: Die Stadt war nach dem Beben von 62 noch Baustelle (Q01, A). Der Jupitertempel lag in Trümmern (Q02, B), der Venustempel bestand aus fünf Quaderlagen (Q02, B), die Zentralthermen waren unfertig (Q01, A).
-
-**Alternative: um 60 n. Chr., vor dem Beben von 62.** Forum und Tempel wären vollständig und eindrucksvoller. Dafür fehlt für viele Bauten der Beleg, wie sie vor den Reparaturen aussahen. Vorschlag: Stadt im Zustand 79 bauen und den intakten Jupitertempel (Rekonstruktion nach Mau) als abschaltbare Variante anlegen.
-
-**Datum:** Amtlich gilt der 24. August 79 (Q01, A). Die These „24. Oktober“ hat laut einem Beitrag im E-Journal des Parks keine handschriftliche Grundlage (berichtet in Q18, C). Für das Modell ändert das Sonnenstand und Vegetation.
+**Datum des Ausbruchs (nur zur Information):** Amtlich gilt der 24. August 79 (Q01, A). Die These „24. Oktober“ hat laut einem Beitrag im E-Journal des Parks keine handschriftliche Grundlage (berichtet in Q18, C).
 
 ## Was vorliegt
 
 | Datei | Inhalt |
 |---|---|
 | [`bauwerke.csv`](bauwerke.csv) | 97 Bauten mit Koordinaten, Ausrichtung, Maßen, Bodenhöhe, Säulen, Dach, Bauzeit, Quelle und Konfidenz |
+| [`zeitschnitt_60.md`](zeitschnitt_60.md) | Was sich für den Zustand um 60 n. Chr. ändert |
 | [`stadtplan_gelaende.md`](stadtplan_gelaende.md) | Ausdehnung, Raster, Mauern, Tore, Höhen, Küste, Fluss, Prüfung von `standort.json` |
 | [`mauer_tuerme_tore.md`](mauer_tuerme_tore.md) | Höhen, Aufbau und Zustand 79 von Mauer, Türmen und Toren |
 | [`strassen.csv`](strassen.csv) | 69 Straßen: Länge, Fahrbahnbreite, Fassadenabstand, Richtung |
@@ -54,6 +49,6 @@ Folge für das Modell: Die Stadt war nach dem Beben von 62 noch Baustelle (Q01, 
 
 - Stufe A: Straßen, Insulae und die 97 Bauten als Volumen auf dem antiken Boden.
 - Stufe B: Forum, Theaterviertel und Amphitheater im Detail.
-- Stufe C: Haus der Vettier, Haus des Pansa, Haus des Sallust und Haus des Chirurgen mit Innenräumen (Raumfunktion und Maße belegt).
+- Stufe C: Innenräume in Häusern mit alter Ausstattung: Haus des Fauns, Haus des Sallust, Haus des Chirurgen, Haus der Silberhochzeit.
 
 Fortschritt Pompeji: Recherche rund 87 %, Gesamtprojekt rund 15 % (eigene Schätzung).

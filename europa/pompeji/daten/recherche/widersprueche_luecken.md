@@ -20,7 +20,7 @@ Regel: Behördenangaben (A) haben Vorrang. Wo eine Messung am Plan klar dagegen 
 | Große Palästra | Platz rund 140 × 140 m (Q01, A) gegen Umriss 158,7 × 116,3 m (Q07) und Hof 127,6 × 98,0 m (Q10) | **Ausnahme:** Plan verwenden; „ungefähr 140 × 140 m“ passt nicht zum Grundriss |
 | Becken der Palästra | 23 × 35 m (Q01) gegen 32,8 × 21,8 m (Q10) | 35 × 23 m |
 | Jupitertempel, Länge | 37 m (Q02, Q26) gegen 29,5 m (Q10) | 37 × 17 m; OSM vermutlich ohne Treppe |
-| Jupitertempel, Zustand 79 | Ruine (Q02); amtlich nicht angesprochen | Ruine, Variante intakt |
+| Jupitertempel, Zustand 79 | Ruine (Q02); amtlich nicht angesprochen | für 60 n. Chr. intakt |
 | Dorischer Tempel, Material | ganz aus Kalkstein (Q01, A) gegen Tuff mit Kalksteinkapitellen (Q02) | Kalkstein; mit Stuck überzogen ist der Unterschied unsichtbar |
 | Apollotempel, 48 Säulen | „Peripteros mit 48 ionischen Säulen“ (Q27) gegen korinthischen Tempel in ionischer Hofhalle (Q02) | 48 vermutlich Hofhalle; am Plan zählen |
 | Asklepiostempel, Bauzeit | 3.–2. Jh. v. Chr. (Q01, A) gegen Koloniezeit (Q02) | Q01 |
@@ -61,7 +61,7 @@ Widersprüche zu Mauer, Türmen und Toren: `mauer_tuerme_tore.md`, Abschnitt 4.
 ## 3. Annahmen dieses Laufs
 
 1. **Kein Werkzeug `add_repo`:** Das Repo war bereits geklont, Schreibzugriff vorhanden. Geändert wurde nur `daten/recherche/`.
-2. **Zeitschnitt** 24. August 79, Zustand der Baustelle.
+2. **Zeitschnitt:** zunächst 24. August 79 angenommen; vom Nutzer am 23.12.2026 auf „unbeschädigt, um 60 n. Chr.“ geändert (`zeitschnitt_60.md`).
 3. **Zusätzliche Dateien** (`strassen.csv`, `brunnen_wassertuerme.csv`, `raeume_masse.csv`), weil sie das Modellieren erleichtern.
 4. **PBMP:** Nur Messwerte und Punktlagen übernommen, keine Geometrie, da keine offene Lizenz angegeben ist.
 5. **OSM:** Werte mit `Q10` stammen aus OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0). Bei Veröffentlichung Namensnennung mitführen.

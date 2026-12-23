@@ -2,6 +2,8 @@
 
 Hauptquelle: Ivo van der Graaff, *The City Walls of Pompeii* (Dissertation, University of Texas at Austin, 2013), Q43, Konfidenz B. Vom Nutzer am 23.12.2026 als PDF geliefert, urheberrechtlich geschützt und nicht im Repo. Seitenzahlen = gedruckte Seiten. „Gemessen“ heißt: aus einer Abbildung mit Maßstab abgelesen, Genauigkeit rund ±0,2 m.
 
+**Hinweis:** Das Modell zeigt die Stadt um 60 n. Chr. unbeschädigt. Die Zustandstabellen unten gelten für 79 und nur als Beleg; Vorgaben für 60 in [`zeitschnitt_60.md`](zeitschnitt_60.md).
+
 ## 1. Mauer
 
 | Bauteil | Wert | Beleg |
@@ -42,7 +44,7 @@ Hauptquelle: Ivo van der Graaff, *The City Walls of Pompeii* (Dissertation, Univ
 
 ### Zustand 79 je Turm
 
-| Turm | Zustand | Seite | Modellvorschlag |
+| Turm | Zustand | Seite | Vorschlag bei Zeitschnitt 79 |
 |---|---|---|---|
 | I | nicht ausgegraben; vermutet an der Westspitze des Forum Triangulare | 131 | weglassen |
 | II | nach dem Kolonieausbau umgenutzt, große rechteckige Öffnungen | 195 | ganze Höhe unsicher |

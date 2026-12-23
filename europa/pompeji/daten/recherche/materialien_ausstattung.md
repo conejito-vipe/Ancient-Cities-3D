@@ -1,5 +1,7 @@
 # Materialien, Farben, Ausstattung, Vegetation, Licht, 3D-Modelle
 
+**Zeitschnitt um 60 n. Chr.:** Säulen mit buntem unterem Drittel und bunte Gebälke gehören überwiegend in die Zeit nach 62 und sind sparsam zu verwenden, siehe [`zeitschnitt_60.md`](zeitschnitt_60.md).
+
 ## 1. Baumaterial
 
 | Material | Verwendung | Quelle | Konfidenz |
