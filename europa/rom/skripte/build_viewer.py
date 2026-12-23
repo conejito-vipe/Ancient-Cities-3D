@@ -75,14 +75,17 @@ def views_local():
         "Palatin": ((-18, -527, hz(182, -377) + 90), (182, -377, hz(182, -377) + 15)),
         "Titusbogen": ((265, -260, hz(265, -200) + 25), (265, -200, hz(265, -200) + 8)),
         "Trajansthermen": ((610, -370, hz(910, -70) + 200), (910, -70, hz(910, -70) + 5)),
-        "KolosseumArena": ((572 - 35, -255, fz(572, -255, 87, 55) + 2), (602, -250, fz(572, -255, 87, 55) + 14)),
+        # Kolosseum, Detailfassung (kolosseum_viewer.js): Platzhöhe 18 m, Mitte 572/-255
+        "Kolosseum": ((572 + 128, -255 - 122, 18 + 5), (572 + 8, -255 + 2, 18 + 19)),
+        "KolosseumFassade": ((572 + 62, -255 - 96, 18 + 1.8), (572 + 34, -255 - 62, 18 + 17)),
+        "KolosseumArena": ((572 - 71.5, -255 - 9, 18 + 33.2), (572 + 28, -255 + 6, 18 + 15)),
+        "KolosseumSand": ((572 - 30, -255 + 3, 18 + 1.8), (572 + 20, -255 - 4, 18 + 14)),
         "PantheonInnen": ((-696.08, 663.1, hz(-696, 677) + 1.7), (-696.08, 683.1, hz(-696, 677) + 25)),
         "PalatinInnen": ((182.31 - 15, -377.4, fz(182.31, -377.4, 210, 160) + 2), (182.31 + 10, -377.4, fz(182.31, -377.4, 210, 160) + 10)),
         "ThermenInnen": ((910 - 120, -70, fz(910, -70, 330, 340) + 2), (910 - 60, -70, fz(910, -70, 330, 340) + 8)),
         "BasilicaInnen": ((-141, 460, fz(-91, 458, 117, 55) + 2), (-51, 458, fz(-91, 458, 117, 55) + 10)),
     }
-    for key, cid in [("Forum", "CAM_ROM_01_FORUM_PALATINE"), ("Kolosseum", "CAM_ROM_02_COLOSSEUM"),
-                     ("Pantheon", "CAM_ROM_03_PANTHEON_MARSELD")]:
+    for key, cid in [("Forum", "CAM_ROM_01_FORUM_PALATINE"), ("Pantheon", "CAM_ROM_03_PANTHEON_MARSELD")]:
         v[key] = cam_json(cid)
     return v
 
@@ -100,7 +103,7 @@ HIDE = {"BasilicaInnen": ["Basilica_Dach_RW"], "PalatinInnen": ["AulaRegia_Dach_
 
 LIST = [
     ["Übersicht", [["Gesamtstadt", "Gesamtstadt"], ["Forum", "Forum Romanum"], ["Circus", "Circus Maximus"]]],
-    ["Monumente", [["Kolosseum", "Kolosseum"], ["KolosseumArena", "Kolosseum, Arena"], ["Pantheon", "Pantheon"],
+    ["Monumente", [["Kolosseum", "Kolosseum"], ["KolosseumFassade", "Kolosseum, Fassade"], ["KolosseumArena", "Kolosseum, Ränge"], ["KolosseumSand", "Kolosseum, in der Arena"], ["Pantheon", "Pantheon"],
                    ["PantheonInnen", "Pantheon, Innenraum"], ["Trajansforum", "Trajansforum"],
                    ["BasilicaInnen", "Basilica Ulpia, Innenraum"]]],
     ["Weitere Bauten", [["Palatin", "Palatin"], ["PalatinInnen", "Palatin, Aula Regia (innen)"], ["Titusbogen", "Titusbogen"],
@@ -110,7 +113,7 @@ LIST = [
 EN_LIST = {
     "Übersicht": "Overview", "Monumente": "Monuments", "Weitere Bauten": "More buildings",
     "Gesamtstadt": "Whole city", "Forum": "Roman Forum", "Circus": "Circus Maximus",
-    "Kolosseum": "Colosseum", "KolosseumArena": "Colosseum, arena", "Pantheon": "Pantheon",
+    "Kolosseum": "Colosseum", "KolosseumFassade": "Colosseum, facade", "KolosseumArena": "Colosseum, seating", "KolosseumSand": "Colosseum, in the arena", "Pantheon": "Pantheon",
     "PantheonInnen": "Pantheon, interior", "Trajansforum": "Trajan's Forum",
     "BasilicaInnen": "Basilica Ulpia, interior", "Palatin": "Palatine", "Titusbogen": "Arch of Titus",
     "Trajansthermen": "Baths of Trajan", "PalatinInnen": "Palatine, Aula Regia (interior)",
@@ -118,12 +121,12 @@ EN_LIST = {
 }
 
 INFO_DE = [
-    "<b>Rekonstruktion nach Maßangaben aus der Projektdatei</b>, kein Bauplan. Acht Wahrzeichen sind als Volumen mit Details modelliert; Innenräume gibt es für Pantheon, Kolosseum-Arena, Basilica Ulpia, Aula Regia und die Thermen-Innenhalle. Wohnhäuser fehlen.",
+    "<b>Rekonstruktion nach Maßangaben aus der Projektdatei</b>, kein Bauplan. Acht Wahrzeichen sind als Volumen mit Details modelliert; Innenräume gibt es für Pantheon, Kolosseum-Arena, Basilica Ulpia, Aula Regia und die Thermen-Innenhalle. Das Kolosseum ist eine eigene Detailfassung (Maße: Platner &amp; Ashby 1929; Kapitelle, Ränge, Sonnensegel und Zuschauer teils Annahmen). Wohnhäuser fehlen.",
     "Das Gelände beruht auf einem Stützpunkt-Modell (Copernicus GLO-30 ist ein Oberflächenmodell mit Gebäuden und dient nur als Vergleich). Innenräume, Dächer von Basilica Ulpia und Aula Regia sowie unbelegte Maße sind Richtwerte und im Objektnamen mit _RW markiert; die Dächer lassen sich abschalten. Texturen von ambientCG (CC0), Farben nach Fotoproben angepasst.",
     "Quellen: Recherche-Paket v5 im Projekt (Maße mit Quellen, Unsicherheiten markiert). Details: <a href='../#sources'>Quellenübersicht</a>.",
 ]
 INFO_EN = [
-    "<b>Reconstruction from measurements in the project file</b>, not a building plan. Eight landmarks are modelled as volumes with details; interiors exist for the Pantheon, the Colosseum arena, the Basilica Ulpia, the Aula Regia and the baths' interior hall. Houses are missing.",
+    "<b>Reconstruction from measurements in the project file</b>, not a building plan. Eight landmarks are modelled as volumes with details; interiors exist for the Pantheon, the Colosseum arena, the Basilica Ulpia, the Aula Regia and the baths' interior hall. Houses are missing. The Colosseum is a separate detail version (sizes: Platner &amp; Ashby 1929; capitals, seating, awning and spectators partly assumed).",
     "The terrain rests on a control-point model (Copernicus GLO-30 is a surface model with buildings and serves only as a comparison). Interiors, the roofs of the Basilica Ulpia and the Aula Regia and unsourced dimensions are estimates, marked _RW in the object names; the roofs can be switched off. Textures from ambientCG (CC0), colours adjusted from photo samples.",
     "Sources: research package v5 in the project (dimensions with sources, uncertainties marked). Details: <a href='../#sources'>source overview</a>.",
 ]
@@ -205,6 +208,22 @@ def build_html():
     t = t.replace("/Gelaende|Umland|Wasser/i", "/Gelaende|Umland|Wasser|WATER/i")
     t = t.replace("/gold|Wasser/i", "/gold|Wasser|WATER/i")
     t = t.replace("Ephesos", "Rom")
+
+    # Licht wie in den Cycles-Standbildern (renderings/): tiefere Sonne, weniger Streulicht, geringere Belichtung
+    t = replace_once(t, "toneMappingExposure = 1.05", "toneMappingExposure = 0.56")
+    t = replace_once(t, "new THREE.HemisphereLight(0xcfe0ee, 0x8c8672, 0.8)", "new THREE.HemisphereLight(0xbcd3ea, 0x8a7a60, 0.42)")
+    t = replace_once(t, "new THREE.DirectionalLight(0xfff1de, 2.3)", "new THREE.DirectionalLight(0xffe2ba, 3.1)")
+    t = replace_once(t, "sun.shadow.normalBias = 0.8", "sun.shadow.normalBias = 0.25")
+    t = replace_once(t, "degToRad(180), el = THREE.MathUtils.degToRad(70);   // Sonne fest: Mittag (12 Uhr), hoch im Süden", "degToRad(205), el = THREE.MathUtils.degToRad(40);   // Sonne fest: früher Nachmittag, 40° hoch (Bildwirkung, kein Datum)")
+
+    # Kolosseum in der Detailfassung: eigener Ladecode, Kollisionskörper, Zuschauer nur in Sichtweite
+    js = open(os.path.join(HERE, "kolosseum_viewer.js"), encoding="utf-8").read()
+    t = replace_once(t, "// ---- Rundgang (Avatar", js + "\n// ---- Rundgang (Avatar")
+    t = replace_once(t, "prepare(gltf.scene); setSun(); setup();", "prepare(gltf.scene); kolGround(); setSun(); setup();")
+    t = replace_once(t, '$("bar").firstElementChild.style.width = "100%"; $("loader").hidden = true;', '$("bar").firstElementChild.style.width = "100%"; $("loader").hidden = true; loadKolosseum();')
+    t = replace_once(t, "terr.includes(o) || !isVis(o)) return;", "terr.includes(o) || !isVis(o) || /^(Kolosseum_Detail|Velarium)$/.test(o.name) || (KOL.root && KOL.root.children.includes(o)) || o.parent === KOL.crowd) return;")
+    t = replace_once(t, "solids.push(o); });\n}", "solids.push(o); });\n  solids.push(...KOL.proxies);\n}")
+    t = replace_once(t, "stepFlight(now); if (walk.on)", "stepFlight(now); kolTick(); if (walk.on)")
     return t
 
 

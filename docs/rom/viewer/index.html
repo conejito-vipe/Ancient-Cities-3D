@@ -164,8 +164,8 @@ body.walk #geo{bottom:46px}
 <canvas id="mini" width="340" height="340"></canvas>
 <div id="scale"><div class="bar" id="scBar"></div><span id="scTxt"></span></div>
 <script>
-const VIEWS = {"Gesamtstadt": {"p": [-1300, 1500, 1300], "t": [200, 0, -200]}, "Circus": {"p": [-200, 162.05, 1210], "t": [33, 17.05, 710]}, "Trajansforum": {"p": [-290, 102.0, -166], "t": [-91, 32.0, -396]}, "Palatin": {"p": [-18, 141.12, 527], "t": [182, 66.12, 377]}, "Titusbogen": {"p": [265, 43.08, 260], "t": [265, 26.07, 200]}, "Trajansthermen": {"p": [610, 209.35, 370], "t": [910, 14.35, 70]}, "KolosseumArena": {"p": [537, 22.38, 255], "t": [602, 34.38, 250]}, "PantheonInnen": {"p": [-696.08, 16.7, -663.1], "t": [-696.08, 40.0, -683.1]}, "PalatinInnen": {"p": [167.31, 53.89, 377.4], "t": [192.31, 61.89, 377.4]}, "ThermenInnen": {"p": [790, 17.06, 70], "t": [850, 23.06, 70]}, "BasilicaInnen": {"p": [-141, 26.89, -460], "t": [-51, 34.89, -458]}, "Forum": {"p": [220.0, 52.0, 80.0], "t": [-40.0, 22.0, -20.0]}, "Kolosseum": {"p": [420.0, 38.0, 390.0], "t": [575.0, 32.0, 255.0]}, "Pantheon": {"p": [-560.0, 32.0, -520.0], "t": [-696.0, 24.0, -677.0]}};
-const LIST = [["Übersicht", [["Gesamtstadt", "Gesamtstadt"], ["Forum", "Forum Romanum"], ["Circus", "Circus Maximus"]]], ["Monumente", [["Kolosseum", "Kolosseum"], ["KolosseumArena", "Kolosseum, Arena"], ["Pantheon", "Pantheon"], ["PantheonInnen", "Pantheon, Innenraum"], ["Trajansforum", "Trajansforum"], ["BasilicaInnen", "Basilica Ulpia, Innenraum"]]], ["Weitere Bauten", [["Palatin", "Palatin"], ["PalatinInnen", "Palatin, Aula Regia (innen)"], ["Titusbogen", "Titusbogen"], ["Trajansthermen", "Trajansthermen"], ["ThermenInnen", "Trajansthermen, Innenhalle"]]]];
+const VIEWS = {"Gesamtstadt": {"p": [-1300, 1500, 1300], "t": [200, 0, -200]}, "Circus": {"p": [-200, 162.05, 1210], "t": [33, 17.05, 710]}, "Trajansforum": {"p": [-290, 102.0, -166], "t": [-91, 32.0, -396]}, "Palatin": {"p": [-18, 141.12, 527], "t": [182, 66.12, 377]}, "Titusbogen": {"p": [265, 43.08, 260], "t": [265, 26.07, 200]}, "Trajansthermen": {"p": [610, 209.35, 370], "t": [910, 14.35, 70]}, "Kolosseum": {"p": [700, 23, 377], "t": [580, 37, 253]}, "KolosseumFassade": {"p": [634, 19.8, 351], "t": [606, 35, 317]}, "KolosseumArena": {"p": [500.5, 51.2, 264], "t": [600, 33, 249]}, "KolosseumSand": {"p": [542, 19.8, 252], "t": [592, 32, 259]}, "PantheonInnen": {"p": [-696.08, 16.7, -663.1], "t": [-696.08, 40.0, -683.1]}, "PalatinInnen": {"p": [167.31, 53.89, 377.4], "t": [192.31, 61.89, 377.4]}, "ThermenInnen": {"p": [790, 17.06, 70], "t": [850, 23.06, 70]}, "BasilicaInnen": {"p": [-141, 26.89, -460], "t": [-51, 34.89, -458]}, "Forum": {"p": [220.0, 52.0, 80.0], "t": [-40.0, 22.0, -20.0]}, "Pantheon": {"p": [-560.0, 32.0, -520.0], "t": [-696.0, 24.0, -677.0]}};
+const LIST = [["Übersicht", [["Gesamtstadt", "Gesamtstadt"], ["Forum", "Forum Romanum"], ["Circus", "Circus Maximus"]]], ["Monumente", [["Kolosseum", "Kolosseum"], ["KolosseumFassade", "Kolosseum, Fassade"], ["KolosseumArena", "Kolosseum, Ränge"], ["KolosseumSand", "Kolosseum, in der Arena"], ["Pantheon", "Pantheon"], ["PantheonInnen", "Pantheon, Innenraum"], ["Trajansforum", "Trajansforum"], ["BasilicaInnen", "Basilica Ulpia, Innenraum"]]], ["Weitere Bauten", [["Palatin", "Palatin"], ["PalatinInnen", "Palatin, Aula Regia (innen)"], ["Titusbogen", "Titusbogen"], ["Trajansthermen", "Trajansthermen"], ["ThermenInnen", "Trajansthermen, Innenhalle"]]]];
 // Blockout-Körper, die nahe Ansichten verdecken würden
 const HIDE = {"BasilicaInnen": ["Basilica_Dach_RW"], "PalatinInnen": ["AulaRegia_Dach_RW"]};
 
@@ -174,7 +174,7 @@ const $ = id => document.getElementById(id);
 // ---- Sprache (de/en); Umschalter kommt aus dem gemeinsamen Seiten-Schalter
 const TX = {
   de: { sub: "Römische Kaiserzeit, ca. 100–150 n. Chr.", infoAria: "Hinweise zum Modell", canvasAria: "3D-Modell der Stadt Rom", viewsAria: "Ansichten", jumpAria: "Springen", jump: "Sprung",
-    info1: "<b>Rekonstruktion nach Maßangaben aus der Projektdatei</b>, kein Bauplan. Acht Wahrzeichen sind als Volumen mit Details modelliert; Innenräume gibt es für Pantheon, Kolosseum-Arena, Basilica Ulpia, Aula Regia und die Thermen-Innenhalle. Wohnhäuser fehlen.",
+    info1: "<b>Rekonstruktion nach Maßangaben aus der Projektdatei</b>, kein Bauplan. Acht Wahrzeichen sind als Volumen mit Details modelliert; Innenräume gibt es für Pantheon, Kolosseum-Arena, Basilica Ulpia, Aula Regia und die Thermen-Innenhalle. Das Kolosseum ist eine eigene Detailfassung (Maße: Platner &amp; Ashby 1929; Kapitelle, Ränge, Sonnensegel und Zuschauer teils Annahmen). Wohnhäuser fehlen.",
     info2: "Das Gelände beruht auf einem Stützpunkt-Modell (Copernicus GLO-30 ist ein Oberflächenmodell mit Gebäuden und dient nur als Vergleich). Innenräume, Dächer von Basilica Ulpia und Aula Regia sowie unbelegte Maße sind Richtwerte und im Objektnamen mit _RW markiert; die Dächer lassen sich abschalten. Texturen von ambientCG (CC0), Farben nach Fotoproben angepasst.",
     info3: "Quellen: Recherche-Paket v5 im Projekt (Maße mit Quellen, Unsicherheiten markiert). Details: <a href='../../#sources'>Quellenübersicht</a>.",
     walkStart: "Rundgang starten", walkEnd: "Rundgang beenden", pers3: "Ansicht: 3. Person", pers1: "Ansicht: 1. Person",
@@ -184,7 +184,7 @@ const TX = {
     places: "Orte", loading: "Modell wird geladen", unpack: "Modell wird entpackt …", build: "Szene wird aufgebaut …", terrain: "Gelände wird vorbereitet …", failed: "Das Modell konnte nicht geladen werden.", broken: "Das Modell ist beschädigt oder nicht lesbar.",
     cam: "Kamera", tgt: "Ziel", look: "Blick", east: "Ost", north: "Nord", height: "Höhe", tilt: "Neigung", copy: "Position kopieren", copied: "Kopiert", pos: "Position:", dirs: ["N", "NO", "O", "SO", "S", "SW", "W", "NW"] },
   en: { sub: "Roman Imperial period, c. AD 100–150", infoAria: "Notes on the model", canvasAria: "3D model of the city of Rome", viewsAria: "Views", jumpAria: "Jump", jump: "Jump",
-    info1: "<b>Reconstruction from measurements in the project file</b>, not a building plan. Eight landmarks are modelled as volumes with details; interiors exist for the Pantheon, the Colosseum arena, the Basilica Ulpia, the Aula Regia and the baths' interior hall. Houses are missing.",
+    info1: "<b>Reconstruction from measurements in the project file</b>, not a building plan. Eight landmarks are modelled as volumes with details; interiors exist for the Pantheon, the Colosseum arena, the Basilica Ulpia, the Aula Regia and the baths' interior hall. Houses are missing. The Colosseum is a separate detail version (sizes: Platner &amp; Ashby 1929; capitals, seating, awning and spectators partly assumed).",
     info2: "The terrain rests on a control-point model (Copernicus GLO-30 is a surface model with buildings and serves only as a comparison). Interiors, the roofs of the Basilica Ulpia and the Aula Regia and unsourced dimensions are estimates, marked _RW in the object names; the roofs can be switched off. Textures from ambientCG (CC0), colours adjusted from photo samples.",
     info3: "Sources: research package v5 in the project (dimensions with sources, uncertainties marked). Details: <a href='../../#sources'>source overview</a>.",
     walkStart: "Start walk-through", walkEnd: "End walk-through", pers3: "View: 3rd person", pers1: "View: 1st person",
@@ -194,7 +194,7 @@ const TX = {
     places: "Places", loading: "Loading model", unpack: "Unpacking model …", build: "Building scene …", terrain: "Preparing terrain …", failed: "The model could not be loaded.", broken: "The model is damaged or unreadable.",
     cam: "Camera", tgt: "Target", look: "Heading", east: "East", north: "North", height: "Height", tilt: "Tilt", copy: "Copy position", copied: "Copied", pos: "Position:", dirs: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] }
 };
-const EN_LIST = {"Übersicht": "Overview", "Monumente": "Monuments", "Weitere Bauten": "More buildings", "Gesamtstadt": "Whole city", "Forum": "Roman Forum", "Circus": "Circus Maximus", "Kolosseum": "Colosseum", "KolosseumArena": "Colosseum, arena", "Pantheon": "Pantheon", "PantheonInnen": "Pantheon, interior", "Trajansforum": "Trajan's Forum", "BasilicaInnen": "Basilica Ulpia, interior", "Palatin": "Palatine", "Titusbogen": "Arch of Titus", "Trajansthermen": "Baths of Trajan", "PalatinInnen": "Palatine, Aula Regia (interior)", "ThermenInnen": "Baths of Trajan, interior hall"};
+const EN_LIST = {"Übersicht": "Overview", "Monumente": "Monuments", "Weitere Bauten": "More buildings", "Gesamtstadt": "Whole city", "Forum": "Roman Forum", "Circus": "Circus Maximus", "Kolosseum": "Colosseum", "KolosseumFassade": "Colosseum, facade", "KolosseumArena": "Colosseum, seating", "KolosseumSand": "Colosseum, in the arena", "Pantheon": "Pantheon", "PantheonInnen": "Pantheon, interior", "Trajansforum": "Trajan's Forum", "BasilicaInnen": "Basilica Ulpia, interior", "Palatin": "Palatine", "Titusbogen": "Arch of Titus", "Trajansthermen": "Baths of Trajan", "PalatinInnen": "Palatine, Aula Regia (interior)", "ThermenInnen": "Baths of Trajan, interior hall"};
 let LANG = document.documentElement.getAttribute("data-lang") === "de" ? "de" : "en";
 const L = k => TX[LANG][k];
 let lmsgFn = () => "", hintKey = "hintOrbit", persThird = true, navLabels = [], navGroups = [];
@@ -212,15 +212,15 @@ window.ac3dLang = l => { LANG = l; if (ready) applyLang(); };
 const canvas = $("stage");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.56;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene(); const SKY = new THREE.Color(0xbcd2e2); scene.background = null; scene.fog = new THREE.FogExp2(0xc9d9e4, 0.00016);
 const camera = new THREE.PerspectiveCamera(45, 1, 0.4, 14000);
 const controls = new THREE.OrbitControls(camera, canvas);
 controls.enableZoom = false; controls.enableDamping = true; controls.dampingFactor = 0.08; controls.minDistance = 0.02; controls.maxDistance = 4200; controls.maxPolarAngle = Math.PI / 2 - 0.02;
-scene.add(new THREE.HemisphereLight(0xcfe0ee, 0x8c8672, 0.8));
-const sun = new THREE.DirectionalLight(0xfff1de, 2.3); scene.add(sun, sun.target); sun.castShadow = true;
-sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.8;
+scene.add(new THREE.HemisphereLight(0xbcd3ea, 0x8a7a60, 0.42));
+const sun = new THREE.DirectionalLight(0xffe2ba, 3.1); scene.add(sun, sun.target); sun.castShadow = true;
+sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.25;
 let sunVec = new THREE.Vector3();
 
 // ---- Himmel (prozeduraler Preetham-Himmel) + daraus abgeleitetes Umgebungslicht
@@ -233,7 +233,7 @@ function buildSky() {
   try { const sc = new THREE.Scene(), sk = skyMesh.clone(); sk.material = skyMesh.material; sc.add(sk); const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(sc, 0, 1, 30000).texture; pm.dispose(); } catch (err) { console.warn("Umgebungslicht nicht verfügbar", err); }
 }
 function setSun() {
-  const az = THREE.MathUtils.degToRad(180), el = THREE.MathUtils.degToRad(70);   // Sonne fest: Mittag (12 Uhr), hoch im Süden
+  const az = THREE.MathUtils.degToRad(205), el = THREE.MathUtils.degToRad(40);   // Sonne fest: früher Nachmittag, 40° hoch (Bildwirkung, kein Datum)
   sunVec.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
   updateShadow(); buildSky();
 }
@@ -391,12 +391,85 @@ async function load() {
   } catch (e) { console.error(e); setMsg(() => L("failed")); return; }
   setMsg(() => L("build")); await new Promise(r => setTimeout(r, 30));
   new THREE.GLTFLoader().parse(buf, "", gltf => {
-    scene.add(gltf.scene); prepare(gltf.scene); setSun(); setup();
+    scene.add(gltf.scene); prepare(gltf.scene); kolGround(); setSun(); setup();
     const start = (location.hash || "").slice(1); goTo(VIEWS[start] ? start : "Gesamtstadt", true);
-    $("bar").firstElementChild.style.width = "100%"; $("loader").hidden = true;
+    $("bar").firstElementChild.style.width = "100%"; $("loader").hidden = true; loadKolosseum();
   }, err => { setMsg(() => L("broken")); console.error(err); });
 }
 
+
+// ---- Kolosseum, detail version (skripte/kolosseum_detail.py --web): each part is one unbent bay, repeated and bent along the ellipse here
+const KOL = { x: 572, z: 255, y: 18, r: [94.5, 78], crowd: null, proxies: [], ready: false };
+function kolGround() {            // level square under the building; the terrain there is a tilted plane without a source for the ancient surface
+  scene.traverse(o => { if (!o.isMesh || !/Gelaende/i.test(o.name + " " + ((o.material && o.material.name) || ""))) return;
+    const p = o.geometry.attributes.position, v = new THREE.Vector3(), inv = o.matrixWorld.clone().invert();
+    for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(o.matrixWorld); const q = Math.hypot((v.x - KOL.x) / KOL.r[0], (v.z - KOL.z) / KOL.r[1]); if (q > 1.75) continue;
+      const k = THREE.MathUtils.smoothstep(q, 1.3, 1.75); v.y = (KOL.y + (q < 0.52 ? 0.08 : -0.12)) * (1 - k) + v.y * k; v.applyMatrix4(inv); p.setXYZ(i, v.x, v.y, v.z); }
+    p.needsUpdate = true; o.geometry.computeVertexNormals(); });
+}
+async function loadKolosseum() {
+  try {
+    const res = await fetch("kolosseum.b64.txt"); if (!res.ok) throw new Error(res.status);
+    const bin = atob((await res.text()).trim()), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    const buf = await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    new THREE.GLTFLoader().parse(buf, "", g => { try { buildKolosseum(g.scene); } catch (e) { console.error(e); } }, e => console.error(e));
+  } catch (e) { console.error(e); }          // the simple version stays visible
+}
+function buildKolosseum(src) {
+  const info = JSON.parse(src.userData.kolosseum), M = 8192, [A, B] = [info.ax, info.bx], cum = new Float64Array(M + 1);
+  for (let i = 1; i <= M; i++) { const a = (i - 1) / M * 2 * Math.PI, b = i / M * 2 * Math.PI; cum[i] = cum[i - 1] + Math.hypot(A * (Math.cos(b) - Math.cos(a)), B * (Math.sin(b) - Math.sin(a))); }
+  const PER = cum[M];
+  const plan = (s, d, o) => {       // arc length s, distance d outwards -> world x, z and outward normal
+    s = ((s % PER) + PER) % PER; let lo = 0, hi = M; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cum[m] <= s) lo = m; else hi = m; }
+    const t = (lo + (s - cum[lo]) / (cum[hi] - cum[lo])) / M * 2 * Math.PI; let nx = Math.cos(t) / A, ny = Math.sin(t) / B; const l = Math.hypot(nx, ny); nx /= l; ny /= l;
+    o.x = KOL.x + A * Math.cos(t) + nx * d; o.z = KOL.z - (B * Math.sin(t) + ny * d); o.nx = nx; o.nz = -ny; return o; };
+  const tl = (f, w, h, srgb) => { const t = texLoader.load("tex/" + f); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / w, 1 / h); t.anisotropy = 8; if (srgb) t.encoding = THREE.sRGBEncoding; return t; };
+  const ash = tl("k_ashlar.jpg", 6.2, 4.96, true), ashN = tl("k_ashlar_n.jpg", 6.2, 4.96), sand = tl("k_sand.jpg", 6, 6, true), D = THREE.DoubleSide;
+  const std = (c, r, x) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: r, metalness: 0, envMapIntensity: ENV_K, side: D }, x)), nsc = new THREE.Vector2(0.55, 0.55);
+  const MT = {
+    trav: std(0xf2cfa3, .85, { map: ash, normalMap: ashN, normalScale: nsc }), trav_dark: std(0xb59a78, .9, { map: ash, normalMap: ashN, normalScale: nsc }), pave: std(0xb39c80, .9, { map: ash, normalMap: ashN, normalScale: nsc }),
+    marble: std(0xb9ab95, .6), granite: std(0x7d7570, .4), brick: std(0x8d6a52, .95), plaster: std(0xcbb79a, .95), tile: std(0xa9593a, .9), wood: std(0x6b4a30, .85), sand: std(0xffffff, 1, { map: sand }),
+    cloth: std(0xe6d9bf, .95, { emissive: 0x3a3226 }), rope: std(0x6e5a3c, 1), bronze: std(0x8a5524, .4, { metalness: .5, envMapIntensity: .5 }), gold: std(0xb98428, .4, { metalness: .5, envMapIntensity: .5 }), red: std(0x7a1512, .85), dark: std(0x0d0b09, 1) };
+  const dim = {}; for (const k in MT) { dim[k] = MT[k].clone(); dim[k].color.multiplyScalar(0.3); dim[k].envMapIntensity = 0.08; }     // passages behind the arches: no ambient occlusion in the browser, so darker by hand
+  const matOf = m => MT[(m.name || "").replace(/^K_/, "").replace(/\.\d+$/, "")] || MT.trav;
+  const root = new THREE.Group(); root.name = "Kolosseum_Detail"; const bag = new Map(), o = {}, figs = {};
+  const bend = (geo, s0s, isBent, out) => {
+    const P = geo.attributes.position, N = geo.attributes.normal, U = geo.attributes.uv, I = geo.index.array;
+    for (const s0 of s0s) { const base = out.p.length / 3;
+      for (let i = 0; i < P.count; i++) { const u = P.getX(i), y = P.getY(i), d = -P.getZ(i), nu = N.getX(i), ny = N.getY(i), nd = -N.getZ(i);
+        if (isBent) { plan(s0 + u, d, o); out.p.push(o.x, KOL.y + y, o.z); const tx = o.nz, tz = -o.nx; out.n.push(tx * nu + o.nx * nd, ny, tz * nu + o.nz * nd); }   // tangent = direction of growing s
+        else { out.p.push(KOL.x + u, KOL.y + y, KOL.z - d); out.n.push(nu, ny, -nd); }
+        if (U) out.u.push(U.getX(i) + s0, 1 - U.getY(i)); else out.u.push(0, 0); }
+      for (let i = 0; i < I.length; i += 3) isBent ? out.i.push(base + I[i], base + I[i + 2], base + I[i + 1]) : out.i.push(base + I[i], base + I[i + 1], base + I[i + 2]); } };
+  const mk = (b, mat) => { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(b.p, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(b.n, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(b.u, 2)); g.setIndex(b.i); return new THREE.Mesh(g, mat); };
+  const nb = () => ({ p: [], n: [], u: [], i: [] }), nodes = []; src.traverse(n => { if (n.userData && n.userData.s0) nodes.push(n); });
+  const QUAD = 4;                  // split into four sectors so that only the visible part is drawn
+  for (const n of nodes) { const ms = []; n.traverse(c => { if (c.isMesh) ms.push(c); }); const nm = n.name, s0 = Array.from(n.userData.s0);
+    if (/^KF_/.test(nm)) { figs[nm] = ms; continue; }
+    if (/^KP_/.test(nm)) { for (const s of s0) { const b = nb(); for (const m of ms) bend(m.geometry, [s], true, b); const p = mk(b, MT.dark); p.geometry.computeBoundingSphere(); p.updateMatrixWorld(true); KOL.proxies.push(p); } continue; }
+    const part = /^Velarium/.test(nm) ? "V" : /^Cavea|^Treppen|^Arena/.test(nm) ? "C" : "F";
+    for (let q = 0; q < QUAD; q++) { const sel = s0.filter(s => Math.min(QUAD - 1, Math.floor(s / PER * QUAD)) === q); if (!sel.length) continue;
+      for (const m of ms) { const mat = /^Umgang/.test(nm) ? dim[Object.keys(MT).find(k => MT[k] === matOf(m.material))] : matOf(m.material), key = part + q + mat.uuid; if (!bag.has(key)) bag.set(key, { b: nb(), mat, part }); bend(m.geometry, sel, !!n.userData.bend, bag.get(key).b); } } }
+  for (const { b, mat, part } of bag.values()) { const m = mk(b, mat); m.name = part === "V" ? "Velarium" : "Kolosseum_Detail"; m.castShadow = part !== "C" && mat !== MT.pave; m.receiveShadow = true; root.add(m); }
+  // statues and spectators as instances
+  const Y = new THREE.Vector3(0, 1, 0), q = new THREE.Quaternion(), mt = new THREE.Matrix4(), sc = new THREE.Vector3(), ps = new THREE.Vector3(), W = PER / 80;
+  const inst = (geo, mat, list, colors, sh) => { const im = new THREE.InstancedMesh(geo, mat, list.length); list.forEach((e, i) => { q.setFromAxisAngle(Y, e[3]); mt.compose(ps.set(e[0], e[1], e[2]), q, sc.setScalar(e[4])); im.setMatrixAt(i, mt); if (colors) im.setColorAt(i, colors[i]); }); im.frustumCulled = false; im.castShadow = im.receiveShadow = !!sh; return im; };
+  const st = []; for (const h of info.statues) for (let i = 0; i < 80; i++) { plan(i * W, -1.15, o); st.push([o.x, KOL.y + h, o.z, Math.atan2(-o.nx, -o.nz), 1.95]); }     // figures face -z in glTF space
+  for (const m of figs.KF_Statue) root.add(inst(m.geometry, MT.marble, st, null, true));
+  const phone = mobile() || matchMedia("(pointer:coarse)").matches, want = phone ? 5000 : 12000, CL = [0xd2c8b4, 0xbfae92, 0xddd5c6, 0x8f7a55, 0x6f5237, 0xcabda3, 0x7a251d, 0xa58a58, 0x4c5a6b, 0xc6c1b6, 0x8a3f28].map(c => new THREE.Color(c)), SK = [0x9a6a4a, 0xb07d5c, 0x7d5238].map(c => new THREE.Color(c)), HA = [0x1c1410, 0x2c1d14, 0x5a5048].map(c => new THREE.Color(c));
+  const seats = []; for (const [x, z, c] of info.seats) { plan(0, info.in + x, o); let len = 0; const a = {}, gap = [.95, .56, .54, .56, .60][c]; for (let s = 0; s < PER;) { plan(s, info.in + x, o); plan(s + .5, info.in + x, a); const k = Math.hypot(a.x - o.x, a.z - o.z) / .5;
+      if (!((c === 1 || c === 2) && info.stairs.some(v => Math.abs(((s - v + PER * 1.5) % PER) - PER / 2) < .8)) && !(c === 0 && [PER / 4, 3 * PER / 4].some(v => Math.abs(s - v) < 9))) seats.push([o.x, KOL.y + z, o.z, Math.atan2(o.nx, o.nz) + (Math.random() - .5) * .35, .94 + Math.random() * .14]); s += gap / k; } }
+  for (let i = seats.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [seats[i], seats[j]] = [seats[j], seats[i]]; }
+  seats.length = Math.min(seats.length, want); const half = seats.length >> 1, crowd = new THREE.Group(); crowd.name = "Zuschauer"; const pick = a => a[Math.floor(Math.random() * a.length)], cm = std(0xc4b8a8, .95);
+  [["KF_Zuschauer_0", seats.slice(0, half)], ["KF_Zuschauer_1", seats.slice(half)]].forEach(([k, l]) => (figs[k] || []).forEach(m => { const nm = m.material.name; crowd.add(inst(m.geometry, cm, l, l.map(() => pick(/skin/.test(nm) ? SK : /hair/.test(nm) ? HA : CL)))); }));
+  root.add(crowd); KOL.crowd = crowd; scene.add(root); root.updateMatrixWorld(true);
+  scene.traverse(n => { if (/^Kolosseum_(Rang|Pilaster|Arena)/.test(n.name)) n.visible = false; });
+  KOL.root = root; KOL.ready = true; refreshSolids();
+}
+function kolTick() {               // spectators only where they can be seen
+  if (!KOL.crowd) return; const dx = camera.position.x - KOL.x, dz = camera.position.z - KOL.z, dy = camera.position.y - KOL.y;
+  KOL.crowd.visible = Math.hypot(dx / KOL.r[0], dz / KOL.r[1]) < 1 || (dy > 50 && Math.hypot(dx, dy, dz) < 420);
+}
 
 // ---- Rundgang (Avatar, 1./3. Person)
 const walk = { on: false, third: true, pos: new THREE.Vector3(), vy: 0, yaw: 0, pitch: -0.15, dist: 4.5, face: 0, speed: 0, phase: 0, grounded: true };
@@ -449,8 +522,9 @@ function terrainH(x, z) {
   return (a * (1 - u) + b * u) * (1 - v) + (c * (1 - u) + e * u) * v;
 }
 function refreshSolids() {
-  solids = []; scene.traverse(o => { if (!o.isMesh || o === avatar || terr.includes(o) || !isVis(o)) return; const n = (o.material && o.material.name) || "";
+  solids = []; scene.traverse(o => { if (!o.isMesh || o === avatar || terr.includes(o) || !isVis(o) || /^(Kolosseum_Detail|Velarium)$/.test(o.name) || (KOL.root && KOL.root.children.includes(o)) || o.parent === KOL.crowd) return; const n = (o.material && o.material.name) || "";
     if (/Gelaende|Umland|Wasser|WATER/i.test(n) || catOf(o.name) === "baum" || o.parent === avatar || (o.parent && o.parent.parent === avatar)) return; solids.push(o); });
+  solids.push(...KOL.proxies);
 }
 function groundAt(x, z, y) {
   const g = terrainH(x, z); if (g !== g) return NaN;
@@ -635,7 +709,7 @@ controls.addEventListener("change", () => { if (!flight) updateShadow(); });
 addEventListener("hashchange", () => { const k = location.hash.slice(1); if (VIEWS[k] && k !== current) goTo(k); });
 $("loader").hidden = false; setSun();
 let lastT = 0;
-(function loop(now) { requestAnimationFrame(loop); now = now || 0; const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; stepFlight(now); if (walk.on) stepWalk(dt); else if (controls.enabled) { controls.update(); keepAbove(); const dd = camera.position.distanceTo(controls.target), nn = dd < 1.5 ? 0.01 : dd < 15 ? 0.05 : dd < 120 ? 0.4 : 1.2; if (camera.near !== nn) { camera.near = nn; camera.updateProjectionMatrix(); } } if (!walk.on) updateScale(); updateGeo(); skyMesh.position.copy(camera.position); renderer.render(scene, camera); })();
+(function loop(now) { requestAnimationFrame(loop); now = now || 0; const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; stepFlight(now); kolTick(); if (walk.on) stepWalk(dt); else if (controls.enabled) { controls.update(); keepAbove(); const dd = camera.position.distanceTo(controls.target), nn = dd < 1.5 ? 0.01 : dd < 15 ? 0.05 : dd < 120 ? 0.4 : 1.2; if (camera.near !== nn) { camera.near = nn; camera.updateProjectionMatrix(); } } if (!walk.on) updateScale(); updateGeo(); skyMesh.position.copy(camera.position); renderer.render(scene, camera); })();
 ready = true; applyLang();
 load();
 </script>
