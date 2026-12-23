@@ -29,3 +29,13 @@ E27,"Copernicus DEM GLO-30, im Repo als pompeji_dem_cop30.asc",../pompeji_dem_co
 E28,"ISAW Papers 7.21: E. Poehler, Pompeii Bibliography and Mapping Resource",https://dlib.nyu.edu/awdl/isaw/isaw-papers/7/poehler/,Fachliteratur,"CC BY (gilt fuer den Artikel, nicht fuer die GIS-Daten)",B,2026-12-23
 E29,"Eigene Berechnung: Sonnenstand (Standard-Naeherungsformel, julianische Daten 79 n. Chr.)",,Berechnung,-,D,2026-12-23
 E30,"PBMP NavMap2 Street Features: 567 Bordsteine, 360 Prellsteine, 51 Rampen, 318 Trittsteine",https://services.arcgis.com/2gdL2gxYNFY2TOUb/ArcGIS/rest/services/PBMP_NavMap2_STRF/FeatureServer/0,GIS-Dienst,keine Lizenz angegeben; nur Anzahl uebernommen,B,2026-12-23
+E31,Wikipedia (en): House of the Faun,https://en.wikipedia.org/wiki/House_of_the_Faun,Lexikon,CC BY-SA 4.0,C,2026-12-23
+E32,Wikipedia (en): House of the Vettii,https://en.wikipedia.org/wiki/House_of_the_Vettii,Lexikon,CC BY-SA 4.0,C,2026-12-23
+E33,Wikipedia (en): House of Menander,https://en.wikipedia.org/wiki/House_of_Menander,Lexikon,CC BY-SA 4.0,C,2026-12-23
+E34,Wikipedia (en): Stabian Baths,https://en.wikipedia.org/wiki/Stabian_Baths,Lexikon,CC BY-SA 4.0,C,2026-12-23
+E35,Wikipedia (en): Villa of the Mysteries,https://en.wikipedia.org/wiki/Villa_of_the_Mysteries,Lexikon,CC BY-SA 4.0,C,2026-12-23
+E36,Wikipedia (en): House of Loreius Tiburtinus,https://en.wikipedia.org/wiki/House_of_Loreius_Tiburtinus,Lexikon,CC BY-SA 4.0,C,2026-12-23
+E37,Wikipedia (en): Temple of Isis,https://en.wikipedia.org/wiki/Temple_of_Isis_(Pompeii),Lexikon,CC BY-SA 4.0,C,2026-12-23
+E38,Wikipedia (en): Macellum of Pompeii,https://en.wikipedia.org/wiki/Macellum_of_Pompeii,Lexikon,CC BY-SA 4.0,C,2026-12-23
+E39,Wikipedia (en): Suburban Baths,https://en.wikipedia.org/wiki/Suburban_Baths_(Pompeii),Lexikon,CC BY-SA 4.0,C,2026-12-23
+E40,Wikipedia (en): Temple of Jupiter,https://en.wikipedia.org/wiki/Temple_of_Jupiter_(Pompeii),Lexikon,CC BY-SA 4.0,C,2026-12-23

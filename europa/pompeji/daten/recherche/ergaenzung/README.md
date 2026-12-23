@@ -14,7 +14,8 @@ Diese Dateien stammen aus einem zweiten Recherchelauf, der ohne Absprache parall
 | `raeume_26_bauten.csv` | 617 Raummaße aus 26 Bauten, ohne Funktion | 16 weitere Bauten |
 | `brunnen_wassertuerme_masse.csv` | 42 Brunnen und 14 Türme mit Höhe und Straßenniveau | Höhen neu; acht Brunnen ohne Koordinate |
 | `bauwerke_zusatz.csv` | 15 Bauten, die im Hauptpaket fehlen | neu |
-| `quellen.csv` | Quellen E01 bis E30 | |
+| `quellen.csv` | Quellen E01 bis E40 | |
+| `wikipedia_nachtrag.md` | Angaben aus zehn Wikipedia-Artikeln, bewertet für 60 n. Chr. | neu |
 
 `stadtplan_osm.geojson` steht unter ODbL 1.0, © OpenStreetMap contributors (https://www.openstreetmap.org/copyright). Teils zeigen die Umrisse nur den sichtbaren Bestand.
 
@@ -55,7 +56,7 @@ Das füllt die Lücke „Höhe des Theaters“ zum Teil. Bei der Bühnenhöhe li
 
 | Thema | Angaben | Vorschlag |
 |---|---|---|
-| Forum 79 | Mau (E07): Kolonnade überwiegend zerstört, Jupitertempel Ruine. Dobbins und Ball (E10, B): Reparaturen weit fortgeschritten, Marmorverkleidung an allen Fassaden. | zwei schaltbare Varianten |
+| Forum 79 | Mau (E07): Kolonnade überwiegend zerstört, Jupitertempel Ruine. Dobbins und Ball (E10, B): Reparaturen weit fortgeschritten, Marmorverkleidung an allen Fassaden. | für das Modell ohne Belang: Entscheidung des Nutzers vom 23.12.2026, Forum unbeschädigt um 60 n. Chr. |
 | Zahl der Brunnen | rund 40 (Führer), 42 (E06, E20), 35 Umrisse (GIS) | 42; das GIS zeigt 34 davon, Nr. 2 doppelt |
 | Lageversatz PBMP zu OSM | Hauptpaket +0,8 m Ost, +4,4 m Nord (14 Bauten); hier +0,3 m Ost, +4,4 m Nord (74 Bauten) | Unterschied 0,5 m, unerheblich |
 | Haus der geometrischen Mosaike | Führer 3.000 m², OSM-Umriss rund 1.860 m² | Führer |
