@@ -130,7 +130,19 @@ body.walk #geo{bottom:46px}
 .ctl i{width:1px;height:18px;background:var(--line);margin:0 3px}
 
 .ctl{--ctl-bg:var(--panel);top:max(12px,env(safe-area-inset-top,0px));left:50%;right:auto;transform:translateX(-50%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-@media (max-width:760px){.ctl{top:calc(max(8px,env(safe-area-inset-top,0px)) + 46px);left:auto;right:max(8px,env(safe-area-inset-right,0px));transform:none}}
+@media (max-width:760px){
+ .ctl{top:max(8px,env(safe-area-inset-top,0px))!important;left:auto!important;right:max(8px,env(safe-area-inset-right,0px))!important;transform:none!important;padding:2px}
+ .ctl button{width:28px;height:28px}
+ #ui{grid-template-rows:auto auto auto 1fr auto!important}
+ #title{grid-row:1!important;max-width:calc(100% - 146px)!important;z-index:3}
+ #title h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #title .trow>div{min-width:0}
+ #side{grid-row:2!important;justify-self:start!important;max-width:100%!important;align-items:flex-start}
+ #side>.panel:first-child{padding:4px!important}
+ #side details>div{left:0;right:auto!important}
+ #views{grid-row:5!important}
+ #geo,body.walk #geo{top:116px!important}
+}
 </style>
 
 <div class="ctl" role="group" aria-label="Language and theme / Sprache und Darstellung"><button type="button" data-l="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 15 10" width="20" height="14" aria-hidden="true"><rect width="15" height="3.4" fill="#111"/><rect y="3.3" width="15" height="3.4" fill="#d00"/><rect y="6.6" width="15" height="3.4" fill="#fc0"/></svg></button><button type="button" data-l="en" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 19 10" width="20" height="14" aria-hidden="true"><rect width="19" height="10" fill="#fff"/><rect y="0.00" width="19" height="0.77" fill="#b22234"/><rect y="1.54" width="19" height="0.77" fill="#b22234"/><rect y="3.08" width="19" height="0.77" fill="#b22234"/><rect y="4.62" width="19" height="0.77" fill="#b22234"/><rect y="6.16" width="19" height="0.77" fill="#b22234"/><rect y="7.70" width="19" height="0.77" fill="#b22234"/><rect y="9.24" width="19" height="0.77" fill="#b22234"/><rect width="8" height="5.4" fill="#3c3b6e"/><circle cx="1.2" cy="1.0" r=".3" fill="#fff"/><circle cx="3.1" cy="1.0" r=".3" fill="#fff"/><circle cx="5.0" cy="1.0" r=".3" fill="#fff"/><circle cx="6.9" cy="1.0" r=".3" fill="#fff"/><circle cx="1.2" cy="2.5" r=".3" fill="#fff"/><circle cx="3.1" cy="2.5" r=".3" fill="#fff"/><circle cx="5.0" cy="2.5" r=".3" fill="#fff"/><circle cx="6.9" cy="2.5" r=".3" fill="#fff"/><circle cx="1.2" cy="4.0" r=".3" fill="#fff"/><circle cx="3.1" cy="4.0" r=".3" fill="#fff"/><circle cx="5.0" cy="4.0" r=".3" fill="#fff"/><circle cx="6.9" cy="4.0" r=".3" fill="#fff"/></svg></button><i></i><button type="button" data-t="light" title="Hell / Light" aria-label="Hell / Light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg></button><button type="button" data-t="dark" title="Dunkel / Dark" aria-label="Dunkel / Dark"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z" fill="currentColor"/></svg></button></div>

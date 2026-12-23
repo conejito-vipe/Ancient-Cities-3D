@@ -14,7 +14,7 @@ import base64, gzip, os, shutil, sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
 CITY = os.path.abspath(os.path.join(HERE, ".."))
-ROOT = os.path.abspath(os.path.join(CITY, ".."))
+ROOT = os.path.abspath(os.path.join(CITY, "..", ".."))   # Repo-Wurzel (Stadt liegt unter asien/)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import build_site as bs  # gemeinsame Seitenteile, nur gelesen
 

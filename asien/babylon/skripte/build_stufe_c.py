@@ -286,20 +286,23 @@ def build_water():
 def build_structures():
     # BAB_01 Etemenanki: 7 Stufen, Glasur-Band je Stufe, Rampe an der Südseite
     e = S["BAB_01"]; cx, cy = e["local_x_m"], e["local_y_m"]; z0 = hz(cx, cy)
-    # Esagila-Tafel: sieben Stufen, Höhe und Basis je ca. 91 m; Hochtempel 30 Ellen = 15 m (George 2005/2006).
-    # Aufteilung der Terrassenhöhen und Größe des Tempels: ANNAHME (Stufenmaße bei Schmid 1995, nicht eingesehen).
-    stages = 6; tempel_h = 15.0; h = (e["height_m"] - tempel_h) / stages; s_base = e["length_m"]; s_top = 40.0
-    tz = z0 + stages * h
-    box("BAB_01_hochtempel", cx, cy, tz, 24.0, 24.0, tempel_h - 1.0, 0, MATS[e["material_accent"]])
-    box("BAB_01_hochtempel_dach", cx, cy, tz + tempel_h - 1.0, 25.0, 25.0, 1.0, 0, MATS["RELIEF_GOLD"])
-    for i in range(stages):
-        sz = s_base - i * (s_base - s_top) / (stages - 1)
-        zb = z0 + i * h
-        box(f"BAB_01_stufe{i}", cx, cy, zb, sz, sz, h - 1.0, 0, MATS[e["material_primary"]])
-        box(f"BAB_01_glasur{i}", cx, cy, zb + h - 1.0, sz + 0.1, sz + 0.1, 1.0, 0, MATS[e["material_accent"]])
+    # Maße nach Pedersén (2024), aus der Turmbau-Stele maßstäblich abgeleitet (Basis 91,5 m wie Wetzel 1938 / Schmid 1995):
+    # Terrassenbreiten 91,5 / 80,5 / 71,0 / 61,5 / 51,2 / 40,3 m; Höhen 27,1–29,3 (Mittel 28,2) / 9,5 / 8,8 / 8,8 / 8,8 / 8,1 m;
+    # Hochtempel 28,5 m breit, 20,4 m hoch. Pedersén nennt die Werte Projektionen, keine Baumaße.
+    breiten = [91.5, 80.5, 71.0, 61.5, 51.2, 40.3]
+    hoehen = [28.2, 9.5, 8.8, 8.8, 8.8, 8.1]
+    zb = z0
+    for i, (sz, hh) in enumerate(zip(breiten, hoehen)):
+        box(f"BAB_01_stufe{i}", cx, cy, zb, sz, sz, hh - 1.0, 0, MATS[e["material_primary"]])
+        box(f"BAB_01_glasur{i}", cx, cy, zb + hh - 1.0, sz + 0.1, sz + 0.1, 1.0, 0, MATS[e["material_accent"]])
+        zb += hh
+    tempel_b, tempel_h = 28.5, 20.4
+    box("BAB_01_hochtempel", cx, cy, zb, tempel_b, tempel_b, tempel_h - 1.0, 0, MATS[e["material_accent"]])
+    box("BAB_01_hochtempel_dach", cx, cy, zb + tempel_h - 1.0, tempel_b + 1.0, tempel_b + 1.0, 1.0, 0, MATS["RELIEF_GOLD"])
     bm = bmesh.new()
-    s0 = s_base / 2
-    ramp_profile = [(cy - s0 - 26.0, z0), (cy - s0, z0 + h - 1.0), (cy - s0, z0), ]
+    s0 = breiten[0] / 2
+    # Haupttreppe an der Südseite bis zur ersten Terrasse; Länge 58 m ist ANNAHME (Neigung wie zuvor, keine Quelle)
+    ramp_profile = [(cy - s0 - 58.0, z0), (cy - s0, z0 + hoehen[0] - 1.0), (cy - s0, z0), ]
     add_profile_prism(bm, ramp_profile, cx - 6.0, cx + 6.0)
     mesh_obj("BAB_01_rampe", bm, MATS[e["material_primary"]])
 

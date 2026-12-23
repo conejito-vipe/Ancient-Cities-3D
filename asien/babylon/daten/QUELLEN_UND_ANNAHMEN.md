@@ -96,3 +96,11 @@ Quellen: Koldewey, *The Excavations at Babylon* (1914), Kap. V (https://gutenber
 ## Mauer am Ischtar-Tor geschlossen (18.12.2026)
 
 - Fehler behoben: An der Torseite fielen ganze 40-m-Mauerstücke weg, sodass das Tor bis zu 40 m frei stand. Jetzt werden die Stücke an der Toröffnung abgeschnitten; Haupt- und Vormauer schließen direkt an die Tortürme an (Torbreite 45 m, 0,5 m Überlappung). Gilt für Stufe B und C.
+
+## Etemenanki-Stufen und Größe der Innenstadt (23.12.2026)
+
+Quellen: O. Pedersén, „The Tower of Babylon Stele found in Babylon“, *Iraq* (2024), https://www.diva-portal.org/smash/get/diva2:1844445/FULLTEXT01.pdf; O. Pedersén, *Babylon: The Great City* (Zaphon 2021), https://www.zaphon.de/WebRoot/Store28/Shops/83179382/MediaGallery/Pedersen-Babylon-Zaphon-2021-100dpi.pdf (S. 12, 19, 41).
+
+- Etemenanki (Pedersén 2024, aus der Stele maßstäblich abgeleitet): Terrassenbreiten 91,5 / 80,5 / 71,0 / 61,5 / 51,2 / 40,3 m; Höhen 27,1–29,3 (umgesetzt 28,2) / 9,5 / 8,8 / 8,8 / 8,8 / 8,1 m; Hochtempel 28,5 m breit, 20,4 m hoch. Basis 91,5 m wie Wetzel 1938 und Schmid 1995. Pedersén: Projektionen, keine Baumaße. Umgesetzt in Stufe C. Annahme: Südtreppe 58 m lang, 12 m breit.
+- Innenstadt (Pedersén 2021, S. 41): Imgur-Enlil nach Esarhaddon 30 ašlu (ca. 1.800 m), nach Nabonidus 20 UŠ (ca. 7.200 m) Umfang. Pedersén: Die Zahlen passen eher zu Ost-Babylon mit 1.700 × 1.500 m als zur ganzen Stadt mit 1.700 × 2.700 m. Die Stadt ist durch den Euphrat (Araḫtu) etwa in der Mitte geteilt (S. 19).
+- Noch nicht umgesetzt: Das Modell hat 1.600 × 1.400 m. Eine Umsetzung auf 1.700 × 2.700 m (beide Ufer) braucht ein größeres Gelände (heute 2 × 2 km) und eine Entscheidung zur Lage des Euphrat.

@@ -9,9 +9,8 @@ Etwa 99 % des geplanten Umfangs.
 
 - Südburg innerhalb der Stadtmauer südwestlich des Tors, Euphrat 60 m nach Westen (Entscheidung des Nutzers), Wasserfläche Nord-Süd korrigiert.
 - Stufen A, B und C nutzen dieselben Lagen (`skripte/lage.py`).
-- Löwenstraße nördlich des Tors nach Koldewey (Kap. V) mit Kalkstein- und Brekziepflaster; Etemenanki mit Hochtempel (George 2005/2006).
+- Löwenstraße nördlich des Tors nach Koldewey (Kap. V) mit Kalkstein- und Brekziepflaster; Etemenanki mit Stufenmaßen nach Pedersén (2024).
 
 ## Offen
-- Ost-West-Länge und Westteil der Stadtmauer ohne Quelle (Recherche ohne Ergebnis).
-- Stufenmaße der Etemenanki nach Schmid (1995) nicht eingesehen.
+- Stadtmauer auf 1.700 × 2.700 m (Pedersén 2021) noch nicht umgesetzt; braucht größeres Gelände.
 - Test auf einem echten Telefon (nur durch den Nutzer möglich).
