@@ -6,7 +6,7 @@ The page loads three.js r128 and GLTFLoader from cdn.jsdelivr.net (same version 
 Camera anchors are in local metres (Z = elevation - 2020 m). glTF is Y-up, so a Blender point (x, y, z)
 becomes (x, z, -y) in the viewer. Anchors come from the data file and from CAM_MP_01 / CAM_MP_02 of stage D.
 """
-import base64, json, math, os
+import base64, gzip, json, math, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MP = os.path.abspath(os.path.join(HERE, ".."))
@@ -14,7 +14,7 @@ GLB = os.path.join(MP, "modell", "machu_picchu_stufe_d.glb")
 VIEWER = os.path.join(MP, "viewer")
 os.makedirs(VIEWER, exist_ok=True)
 
-b64 = base64.b64encode(open(GLB, "rb").read()).decode("ascii")
+b64 = base64.b64encode(gzip.compress(open(GLB, "rb").read(), 9, mtime=0)).decode("ascii")
 with open(os.path.join(VIEWER, "model.b64.txt"), "w", encoding="ascii") as f:
     f.write(b64)
 
@@ -27,8 +27,10 @@ VIEWS = [
     # key, label DE, label EN, camera position, target
     ("gesamt", "Gesamt", "Overview", (-1100.0, 900.0, 1500.0), (0.0, 0.0, 420.0)),
     ("hauptplatz", "Hauptplatz", "Main plaza", (25.0, -35.0, 425.0), (-32.0, 33.0, 426.0)),
-    ("intihuatana", "Intihuatana", "Intihuatana", (-60.0, -10.0, 440.0), (-32.5, 33.3, 420.0)),
-    ("sonnentempel", "Sonnentempel", "Sun Temple", sonnen_cam(), (-86.7, -33.3, 423.0)),
+    ("intihuatana", "Intihuatana", "Intihuatana", (-52.0, 0.0, 437.0), (-32.5, 33.3, 423.0)),
+    ("sonnentempel", "Sonnentempel", "Sun Temple", (-108.0, -45.0, 429.0), (-86.7, -33.3, 424.5)),
+    ("hoehle", "Höhle unter dem Sonnentempel", "Cave below the Sun Temple", (-103.0, -27.0, 421.0), (-90.0, -32.3, 419.6)),
+    ("kondor", "Kondortempel", "Temple of the Condor", (76.0, -62.0, 401.0), (58.0, -69.5, 391.5)),
     ("wohnviertel", "Wohnviertel", "Residential quarter", (175.0, -95.0, 425.0), (45.0, -55.0, 396.0)),
     ("morgen", "Blick Huayna Picchu", "View to Huayna Picchu", (-35.0, -140.0, 458.0), (-25.0, 180.0, 433.0)),
 ]

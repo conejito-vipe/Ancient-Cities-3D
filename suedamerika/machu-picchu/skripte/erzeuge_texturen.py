@@ -107,5 +107,65 @@ def recolour(src, dst, base, contrast, high_pass=True):
 
 recolour("Grass005", "Gras", hexrgb("#4E6B38") * 0.92, 0.22)
 recolour("Rock035", "Fels", hexrgb("#696A64") * 1.0, 0.16)
+recolour("Granite002A", "Granit", hexrgb("#8B8A84") * 1.05, 0.09)
 recolour("Grass005", "Boden", np.array([205., 205., 205.]), 0.13)    # neutral: tinted by the terrain's vertex colours
+
+# painted clay plaster: light ochre, or red over a darker base, with the horizontal bands of MP_WALL_01 (data file).
+# v = height above the floor, one tile = 3 m (image bottom = floor)
+h = (N - 1 - yy) / N * 3.0
+grain = (1 + noise(1.0, 0.035) + noise(18, 0.06) + noise(60, 0.05))[..., None]
+edge_ = noise(10, 0.012)
+for nm, wall_, base_ in (("Putz_Ocker", "#C9A566", "#8B3A2B"), ("Putz_Rot", "#9A4A36", "#C28E36")):
+    img = np.where((h + edge_ < 0.62)[..., None], hexrgb(base_), hexrgb(wall_))
+    img = np.where(((h + edge_ > 0.62) & (h + edge_ < 0.72))[..., None], hexrgb("#E6E0D2"), img)
+    img = np.where(((h + edge_ > 0.72) & (h + edge_ < 0.76))[..., None], hexrgb("#252422"), img)
+    img = np.where(((h + edge_ > 2.35) & (h + edge_ < 2.45))[..., None], hexrgb("#E6E0D2"), img)
+    save(nm + "_Color", img * 0.85 * grain * (1 - 0.18 * np.exp(-h / 0.25))[..., None])
+normal_map("Putz_Normal", noise(1.5, 0.25) + noise(8, 0.6), 0.5)
+
+# plants: one RGBA atlas, quarters = leaves, fern frond, grass tuft, small leaves
+from PIL import ImageDraw
+A2 = 1024
+atlas = Image.new("RGBA", (A2, A2), (52, 74, 34, 0))
+dr = ImageDraw.Draw(atlas)
+H2 = A2 // 2
+
+
+def leaf(x, y, ang, ln, wd, col):
+    t = np.linspace(0, 1, 9)
+    w = wd * np.sin(np.pi * t ** 0.8)
+    ca, sa = np.cos(ang), np.sin(ang)
+    up = [(x + ca * ln * a - sa * b, y + sa * ln * a + ca * b) for a, b in zip(t, w)]
+    lo = [(x + ca * ln * a + sa * b, y + sa * ln * a - ca * b) for a, b in zip(t, w)]
+    dr.polygon(up + lo[::-1], fill=col)
+
+
+def green(lo=0.6, hi=1.15, base=(70, 98, 42)):
+    k = rng.uniform(lo, hi)
+    return tuple(int(min(255, c * k * rng.uniform(0.93, 1.07))) for c in base) + (255,)
+
+
+for ox, oy, n, ln in ((0, 0, 420, 46), (H2, H2, 520, 30)):            # leaf clusters
+    order = np.sort(rng.uniform(0, 1, n))[::-1]
+    for q, rr in enumerate(order):
+        a = rng.uniform(0, 2 * np.pi)
+        x, y = ox + H2 / 2 + np.cos(a) * rr * H2 * 0.40, oy + H2 / 2 + np.sin(a) * rr * H2 * 0.40
+        leaf(x, y, a + rng.normal(0, 0.8), ln * rng.uniform(0.7, 1.1), ln * 0.2, green(0.5 + 0.35 * q / n, 0.75 + 0.5 * q / n))
+for k in range(58):                                                    # fern frond, stem at the bottom centre
+    t = k / 57
+    y = H2 - 6 - t * (H2 - 16)
+    for sg in (-1, 1):
+        leaf(H2 + H2 / 2, y, np.pi / 2 + sg * (-np.pi / 2 + 0.0) + (-sg * 0.45), H2 * 0.40 * np.sin(np.pi * (0.12 + 0.86 * t)) + 4, 5.5,
+             green(0.8, 1.2, (78, 112, 44)))
+dr.line([(H2 * 1.5, H2 - 2), (H2 * 1.5, 12)], fill=(92, 84, 44, 255), width=5)
+for k in range(150):                                                   # grass tuft (ichu), roots at the bottom
+    x0, lean_ = H2 / 2 + rng.normal(0, 26), rng.normal(0, 0.42)
+    ln = H2 * rng.uniform(0.55, 0.95)
+    pts = [(x0 + lean_ * ln * t * t * 0.95, A2 - 2 - ln * t * (1 - 0.18 * abs(lean_) * t)) for t in np.linspace(0, 1, 8)]
+    pts = [(min(max(p, 3), H2 - 4), q) for p, q in pts]
+    c = green(0.75, 1.2, (138, 132, 66))
+    for a, b, w in zip(pts, pts[1:], (6, 6, 5, 5, 4, 3, 2)):
+        dr.line([a, b], fill=c, width=w)
+atlas.resize((512, 512), Image.LANCZOS).save(os.path.join(OUT, "Laub_Color.png"), optimize=True)
+save("Rinde_Color", hexrgb("#5E5242")[None, None, :] * (1 + 0.2 * st + noise(10, 0.1))[..., None])
 print("fertig:", sorted(os.listdir(OUT)))
