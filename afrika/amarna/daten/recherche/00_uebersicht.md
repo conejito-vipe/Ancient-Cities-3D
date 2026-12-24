@@ -19,7 +19,7 @@ Stand: 24.12.2026, ergänzt um die drei Grabungsbände „The City of Akhenaten�
 |---|---|
 | [`bauwerke.csv`](bauwerke.csv) | 74 Einträge mit Lage, Achse, Maßen, Säulen, Dach, Zustand |
 | [`raeume_masse.csv`](raeume_masse.csv) | Raummaße |
-| [`haeuser_nordvorstadt.csv`](haeuser_nordvorstadt.csv) | 59 Häuser der Nordvorstadt mit Koordinaten |
+| [`haeuser_nordvorstadt.csv`](haeuser_nordvorstadt.csv) | 58 Häuser der Nordvorstadt mit Koordinaten |
 | [`raster_200m.csv`](raster_200m.csv) | Borchardts 200-m-Raster in WGS84, zum Verorten von Hausnummern |
 | [`strassen.csv`](strassen.csv) | Straßen und Wüstenwege mit Breiten |
 | [`stadtplan_gelaende.md`](stadtplan_gelaende.md) | Ausdehnung, Viertel, Pläne, Einpassung, Nil, Höhen, Prüfung von `standort.json` |
