@@ -634,7 +634,12 @@ def westviertel(szene, boden, zellen, ausst, seed=11, sperr=()):
                 if ok: w.netz(ausst["treppe"], ok[0], ok[1], z, ok[2]); LOG["moebel"].append((E.belegt[-1], z, "treppe")); break
             if not ok: D[j] = (*q[:4], 3.6, q[5])
         sc = [s for s in schm if x0 < s[0] < x1 and y0 < s[1] < y1]
-        zone = lambda q: next((("schmuck", int(s[0] * 7) % 3) for s in sc if abs(q[0] - s[0]) < s[2] / 2 + .3 and abs(q[1] - s[1]) < s[2] / 2 + .3), None)
+        raumteile = _teile(C.difference(W).difference(unary_union([_boxen(d, .02) for d in T]) if T else Polygon()))
+        schema = []                                                            # one painting scheme per room: that of its largest measured part
+        for p in raumteile:
+            k = [s_ for s_ in sc if p.contains(Point(s_[0], s_[1]))]
+            schema.append(int(max(k, key=lambda s_: s_[3])[0] * 7) % 3 if k else None)
+        zone = lambda q: next((("schmuck", c_) for p, c_ in zip(raumteile, schema) if c_ is not None and p.contains(Point(q))), None)
         eigen = [t for t in T if x0 <= (t[0] + t[1]) / 2 < x1 and y0 <= (t[2] + t[3]) / 2 < y1]
         baue(w, d, W, D, C, eigen, stil, rng, zone, z, 2.7, sl, [(max(h[0], x0), max(h[2], y0), min(h[1], x1), min(h[3], y1)) for h in hh], .5, log=LOG)
         sl[:] = [c_ for c_ in sl if not any(m_[0].buffer(.25).contains(Point(c_[:2])) for m_ in LOG["moebel"])]
