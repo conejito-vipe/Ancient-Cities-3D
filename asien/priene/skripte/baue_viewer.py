@@ -32,7 +32,7 @@ VIEWS = {  # key: camera, target, German, English
     "TempelInnen": ((-118.6, -46.2, 101.2), (-131.6, -47, 100.6), "Athenatempel, Kultbild", "Temple of Athena, cult statue"),
     "HalleInnen": ((-52, -86.0, 84.9), (0, -82.6, 84.6), "Heilige Halle, innen", "Sacred Stoa, interior"),
     "BuleuterionInnen": ((23.5, -70.8, 88.0), (31.5, -60, 85), "Buleuterion, innen", "Bouleuterion, interior"),
-    "HausInnen": ((-209.2, -114.8, 67.9), (-213.6, -109.6, 66.4), "Haus XXIV, Hauptraum", "House XXIV, main room"),
+    "HausInnen": ((-214.9, -108.7, 68.0), (-209.8, -114.2, 66.3), "Haus XXIV, Hauptraum", "House XXIV, main room"),
 }
 json.dump({k: dict(p=p, t=t, de=de, en=en) for k, (p, t, de, en) in VIEWS.items()}, open(os.path.join(V, "views.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 Q = '<a href="https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/asien/priene/daten">asien/priene/daten/</a>'

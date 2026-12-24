@@ -23,10 +23,19 @@ Set by the project owner on 23 December 2026: the detailed Colosseum (`europa/ro
 4. **Orient faces outwards**, otherwise the browser draws false shadows.
 5. **Look at it.** Check at least one overview, one street-level view and one close-up per area as an image, in desktop and phone format.
 6. Textures and photos only with a checked licence (CC0 preferred), listed with source.
+7. **Plausibility check before every publication.** The build script tests the finished scene and prints a list; every hit is fixed or named in the city's `daten/` file. Working example: `asien/priene/skripte/pruefung.py`. Checked at least:
+   - **Doors:** free space of 0.9 m on both sides (no furniture, column, fountain or cart), no wall behind them, no drop at the threshold without steps. Every room can be reached from the street.
+   - **Furniture:** not in walls, columns or other furniture; beds, chests and looms under a roof, never in an open court.
+   - **Windows:** not underground, not against a neighbour's wall. Painted interior walls do not face the street.
+   - **Upper floors** have a stair. **Buildings** do not overlap each other or a street.
+   - **People, animals, statues, plants:** not inside walls or each other, feet on the ground; tree crowns not inside houses.
+   - After the numbers, look at interiors with the roofs switched off: numbers alone miss errors.
 
 ## Deutsch (Kurzfassung)
 
 Vorgabe des Projektinhabers vom 23.12.2026: Der Detailgrad des neuen Kolosseums gilt für **alle** Städte und für alles darin: Gebäude, Straßen, Gelände, Bäume, Berge, Gras, Sand. Einfache Quader, Kegel und einfarbiger Boden sind nur Zwischenstände. Nichts schwebt, nichts versinkt, auch Wege, Treppen und Bäume nicht; Maße nur nach Quellen, Annahmen werden aufgeführt; es muss auf dem Handy laufen; jedes Ergebnis wird als Bild geprüft.
+
+**Plausibilitätsprüfung (Vorgabe vom 24.12.2026):** Vor jeder Veröffentlichung prüft das Bauskript die fertige Szene: Türen frei und begehbar, jeder Raum erreichbar, Möbel nicht in Wänden, vor Türen oder im Freien, Fenster nicht vor Mauern, Obergeschosse mit Treppe, keine Überlappungen, Menschen, Statuen und Pflanzen nicht in Mauern. Danach Innenräume ohne Dach ansehen. Jeder Treffer wird behoben oder in `daten/` genannt.
 
 ## People, statues, animals and the avatar (all cities)
 

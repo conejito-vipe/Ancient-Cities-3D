@@ -78,27 +78,51 @@ def umgebung(S, B, nat, rng, saeulen, raeume, gaerten, TH, ST, H, A, mauer):
     M_ = dict(kline=A.kline(), kline2=A.kline("blau"), tisch=A.tisch(), truhe=A.truhe(), webstuhl=A.webstuhl(), leuchter=A.leuchter(), kohlenbecken=A.kohlenbecken(), ladentisch=A.ladentisch(), regal=A.regal(), muehle=A.muehle(), pithos=A.pithos(), amphoren=A.amphoren(), altar=A.altar(), bank=A.bank(), korb=A.korbnetz(), brunnen=A.brunnen(), karren=A.karren(), laube=A.weinlaube())
     for k_, m in M_.items(): S.vorlage("Moebel_" + k_, m)
     mb = lambda k_, x, y, z, r=0, s=1.: S.setze("Moebel_" + k_, "Moebel_" + k_, x, y, z, r, s)
+    from shapely.ops import unary_union
     from shapely.prepared import prep
-    W = prep(H.MAUERN.buffer(.12)); teppich = Netz()
-    def frei(x, y, r): return not W.intersects(Point(x, y).buffer(r))
+    L = H.LOG; Wg = unary_union([w for w, z in L["wand"]]); W = prep(Wg.buffer(.1)); teppich = Netz()
+    E = H.Einrichter(Wg, L["tuer"], [(c[0], c[1]) for c in L["saeule"]])
+    for g, z_, *_ in L["moebel"]: E.belegt.append(g); E.mitte.append(g.bounds[:2])          # stairs already placed
+    fehlt = 0
     for i, (x, y, lx, ly, art) in enumerate(raeume):
-        z = B.hoehe(x, y) + .01; a, b = lx / 2, ly / 2; fl = lx * ly
-        def an(k_, dx, dy, r, rad=.35):
-            if frei(x + dx, y + dy, rad): mb(k_, x + dx, y + dy, z, r)
-        if art == "Laden": an("ladentisch", 0, -b + .9, 0, .4); an("regal", 0, b - .35, 180, .2); an("amphoren", -a + .8, .1, 0); continue
-        if art.startswith("Hof"): an("altar", 0, 0, 0); an("bank", a - .5, .3, 90); an("pithos", -a + .6, b - .7, 0); an("pithos", -a + .6, b - 1.6, 0); continue
-        if art.startswith(("Oecus", "Prostas")) or fl > 17:
-            if art.startswith("Prostas"): an("kohlenbecken", 0, .2, 0); an("bank", -a + 1.2, b - .4, 0); an("altar", a - .6, -b + .6, 0); continue
-            an("kline", -a + 1.3, b - .6, 0); an("kline2", a - .6, 0, 90 + 180 * 0); an("tisch", 0, .1, 0); an("leuchter", a - .4, b - .4, 0, .15)
-            if fl > 24: an("kline", -a + .6, -.6, -90)
-            an("kohlenbecken", .9, -b + .9, 0)
-            if frei(x, y, min(a, b) - .5): teppich.quader(x - a * .45, x + a * .45, y - b * .4, y + b * .4, z, z + .025, "Kiesel", (.9, .88, .84))
-        elif fl > 9: an(("webstuhl", "kline", "truhe", "tisch")[i % 4], 0, b - .6, 0); an("truhe", -a + .7, -b + .5, 180) if i % 3 else an("amphoren", a - .7, -b + .6, 0)
-        elif fl > 3: an(("amphoren", "pithos", "muehle", "truhe")[i % 4], 0, b - .6, 0); an("pithos", -a + .55, -b + .6, 0) if i % 2 else None
+        z = B.hoehe(x, y); r = (x - lx / 2, x + lx / 2, y - ly / 2, y + ly / 2); fl = lx * ly
+        def an(k_, wo="wand", bei=None):
+            nonlocal fehlt
+            p = E.stelle(M_[k_], r, wo, rng, bei)
+            if p is None: fehlt += 1; return None
+            q = [B.hoehe(*c) for c in E.belegt[-1].exterior.coords]                  # never across a change of level
+            if max(q) - min(q) > .05 or abs(q[0] - z) > .05: E.belegt.pop(); E.mitte.pop(); return None
+            mb(k_, p[0], p[1], z + .01, p[2]); return p
+        if art == "Laden": an("ladentisch", "mitte"); an("regal", "n"); an("amphoren", "ecke"); continue
+        if art.startswith("Hof"): an("altar", "mitte"); an("bank"); an("pithos", "ecke"); an("pithos", "ecke"); continue
+        if art.startswith("Prostas"): an("kohlenbecken", "mitte"); an("bank"); an("altar", "ecke"); continue
+        if art.startswith("Oecus") or fl > 17:
+            k = an("kline", "n")
+            if k: a_ = math.radians(k[2]); an("tisch", "mitte", None) if fl < 14 else None
+            an("kline2")
+            if fl > 24: an("kline")
+            an("tisch", "mitte"); an("leuchter", "ecke"); an("kohlenbecken", "ecke")
+            if abs(lx) > 3 and abs(ly) > 3 and not W.intersects(sbox(x - lx * .3, y - ly * .3, x + lx * .3, y + ly * .3)): teppich.quader(x - lx * .3, x + lx * .3, y - ly * .3, y + ly * .3, z - .05, z + .012, "Kiesel", (.9, .88, .84))
+        elif fl > 9: an(("webstuhl", "kline", "truhe", "tisch")[i % 4], "n"); an("truhe" if i % 3 else "amphoren", "ecke")
+        elif fl > 3: an(("amphoren", "pithos", "muehle", "truhe")[i % 4], "ecke"); an("pithos", "ecke") if i % 2 else None
+    print("Möbel ohne passenden Platz weggelassen:", fehlt)
+    from shapely.strtree import STRtree
+    mt = STRtree(E.belegt)
+    def frei(x, y, r): p = Point(x, y).buffer(r); return not W.intersects(p) and not any(E.belegt[j].intersects(p) for j in mt.query(p))
     S.teil("Moebel_Mosaike", teppich)
-    for x, y, r in ((-124.2, -99.7, 180), (-187.4, -154.6, 180), (-223.8, 4.0, 180), (-100, -108.6, 0), (57.4, -96.6, 180), (32.5, 6.5, 0), (-60.5, -46.5, 0), (100.6, -99.8, 180), (180.8, -46, 90)): mb("brunnen", x, y, B.hoehe(x, y), r)
-    for x, y, r in ((-200, -103, 80), (-90, -105.5, 95), (120, -102.4, 85), (-160, -157.3, 95), (-66, -160.5, 10), (229.5, 17, 40)): mb("karren", x, y, B.hoehe(x, y) + .02, r)
-    for x, y in ((-212.6, 4.3), (-206.9, 4.3)): mb("altar", x, y - .1, B.hoehe(x, y - .4))
+    TF = [H.tuerfeld(d, .92) for d in L["tuer"]]
+    from shapely.strtree import STRtree as _ST
+    TT = _ST(TF)
+    def stelle_frei(k_, x, y, r):                                               # nearest place that blocks no door
+        f_ = H.fuss(M_[k_])
+        for t in sorted(np.arange(-14, 14.1, .5), key=abs):
+            for q in (0, .3, -.3, .7, -.7):
+                p = (x + t, y + q); g = H.lage(f_, *p, r, 1)
+                if not W.intersects(g) and not any(TF[j].intersects(g) for j in TT.query(g)) and B.belegt(*p): return mb(k_, *p, B.hoehe(*p) + (.02 if k_ == "karren" else 0), r)
+        print("kein Platz:", k_, x, y)
+    for x, y, r in ((-124.2, -99.7, 180), (-187.4, -154.6, 180), (-223.8, 4.0, 180), (-100, -108.6, 0), (57.4, -96.6, 180), (32.5, 6.5, 0), (-60.5, -46.5, 0), (100.6, -99.8, 180), (180.8, -46, 90)): stelle_frei("brunnen", x, y, r)
+    for x, y, r in ((-200, -103, 80), (-90, -105.5, 95), (120, -102.4, 85), (-160, -157.3, 95), (-66, -160.5, 10), (229.5, 17, 40)): stelle_frei("karren", x, y, r)
+    for x, y in ((-212.6, 3.35), (-206.9, 3.35)): mb("altar", x, y, B.hoehe(x, y), 0, .85)
     for x0, y0, x1, y1, z in gaerten: mb("laube", (x0 + x1) / 2 + rng.uniform(-4, 4), y0 + 5, z, 90 * int(rng.integers(0, 2)))
 
     # ---- people
@@ -106,15 +130,16 @@ def umgebung(S, B, nat, rng, saeulen, raeume, gaerten, TH, ST, H, A, mauer):
     for i, p in enumerate(P): S.vorlage(f"Person_{i}", p)
     sitz = [A.person("weiss", "rot", sitzend=True), A.person("hellblau", None, True, sitzend=True), A.person("creme", None, sitzend=True)]
     for i, p in enumerate(sitz): S.vorlage(f"Person_sitzend_{i}", p)
+    da = [n_[2][:2] for n_ in S.nodes if n_[0] == "Statue" and n_[2]]
     def leute(x, y, k, r, z=None, arten=None):
         for _ in range(k):
             for _ in range(8):
                 px, py = x + rng.normal(0, r), y + rng.normal(0, r)
-                if B.belegt(px, py) and frei(px, py, .3): break
+                if B.belegt(px, py) and frei(px, py, .3) and all(math.dist((px, py), q) > .65 for q in da): da.append((px, py)); break
             else: continue
-            i = int(rng.choice(arten if arten else 10)); S.setze("Person", f"Person_{i}", px, py, (B.hoehe(px, py) if z is None else z) + .02, rng.uniform(0, 360))
+            i = int(rng.choice(arten if arten else 10)); S.setze("Person", f"Person_{i}", px, py, (B.hoehe(px, py) if z is None else z(py) if callable(z) else z) + .02, rng.uniform(0, 360))
     for x, y, k_, r in ((-23, -104, 12, 13), (-40, -138, 8, 7), (-8, -140, 7, 6), (-91, -115, 8, 7), (-250, -104, 6, 10), (-205, -104, 6, 9), (-160, -104, 5, 8), (-285, -104, 4, 8), (118, -104, 4, 8), (190, -104, 3, 8), (-23, -46, 4, 5), (-200, .6, 5, 14), (-320, 1, 3, 8), (90, .6, 4, 10), (-150, -158, 4, 10), (20, -160, 5, 14), (100, -52, 3, 8), (-78, -44, 4, 3.5), (-85, -30, 3, 5), (231, 24, 4, 2), (-25, -210, 3, 9)): leute(x, y, k_, r)
-    for x, y, k_ in ((-30, -94, 6), (20, -93, 5), (-50, -85, 3), (0, -85.5, 4), (30, -86, 3)): leute(x, y, k_, 2.2, 81.47 if y < -90 else 82.43)
+    for x, y, k_ in ((-30, -94, 6), (20, -93, 5), (-50, -85, 3), (0, -85.5, 4), (30, -86, 3)): leute(x, y, k_, 2.2, lambda q: 82.43 if q > -89.95 else 81.49 if q > -95.6 else 80.06 + .235 * max(0, math.ceil((q + 98.4) / .465)))
     for x in (-64, 17): leute(x, -128, 4, 1.6, 79.99)
     leute(2, 8, 3, 2.5, 91.41); leute(38, -118.6 + 23, 2, 1, None); leute(-32, -300, 9, 7, 36.38, [2, 5, 9]); leute(120, -26, 3, 5, 87.02)
     ox, oy, zt, w0, w1, reihen, ra = TH
@@ -133,7 +158,12 @@ def umgebung(S, B, nat, rng, saeulen, raeume, gaerten, TH, ST, H, A, mauer):
     for a, k_ in arten.items():
         for i in range(k_): S.vorlage(f"Baum_{a}_{i}", A.baum(a, i * 7 + 3))
     for i in range(3): S.vorlage(f"Busch_{i}", A.busch(i + 20)); S.vorlage(f"Busch_Gras_{i}", A.halme(i + 30, (0, 1), .6)); S.vorlage(f"Busch_Schilf_{i}", A.halme(i + 40, (1, 1), 2.6, 5, 1.2)); S.vorlage(f"Busch_Blume_{i}", A.halme(i + 50, (3, 1), .7))
-    def pfl(a, x, y, s=1., tief=.05): S.setze(a, a, x, y, float(B.gel(np.array([x]), np.array([y]))[0]) - tief if not B.belegt(x, y) else B.hoehe(x, y) - tief, rng.uniform(0, 360), s)
+    krone = dict(platane=4.6, olive=2.3, feige=2.3, pappel=1.6, mandel=2.1, zypresse=1.0, weide=3.0); WT = STRtree([w for w, z in L["wand"]])
+    def pfl(a, x, y, s=1., tief=.05):
+        r_ = krone[a.split("_")[1]] * s * .75 if a.startswith("Baum_") else .3
+        p_ = Point(x, y).buffer(r_)
+        if any(WT.geometries[j].intersects(p_) for j in WT.query(p_)): return          # crown or trunk would stand in a house
+        S.setze(a, a, x, y, float(B.gel(np.array([x]), np.array([y]))[0]) - tief if not B.belegt(x, y) else B.hoehe(x, y) - tief, rng.uniform(0, 360), s)
     bm = lambda a: f"Baum_{a}_{int(rng.integers(0, arten[a]))}"
     stadt = Polygon(list(mauer.coords)); nah = mauer.buffer(5)
     for x0, y0, x1, y1, z in gaerten:

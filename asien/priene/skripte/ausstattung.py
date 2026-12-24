@@ -298,6 +298,16 @@ def webstuhl():
     return n
 
 
+def treppe(h=3.15):
+    """wooden inner stair to the upper floor (assumption; stone stairs are attested only in houses I and IV)"""
+    n = Netz(); w = (.8, .66, .52); k = 15; L = 3.5
+    for i in range(k): n.quader(-L / 2 + i * L / k, -L / 2 + (i + 1) * L / k + .03, -.4, .4, (i + 1) * h / k - .05, (i + 1) * h / k, "Holz", w, unten=True)
+    for y in (-.41, .37):
+        n.flaeche([(-L / 2, y, 0), (-L / 2 + .3, y, 0), (L / 2, y, h - .3), (L / 2, y, h)], "Holz", w); n.flaeche([(-L / 2, y + .04, 0), (L / 2, y + .04, h), (L / 2, y + .04, h - .3), (-L / 2 + .3, y + .04, 0)], "Holz", w)
+        n.quader(L / 2 - .1, L / 2, y, y + .06, 0, h, "Holz", w)
+    return n
+
+
 def leuchter():
     n = Netz(); c = farbe("bronze", 1.6)
     n.drehkoerper([(.16, 0), (.05, .06), (.015, .12), (.012, 1.2), (.03, 1.24), (.09, 1.3), (.09, 1.32), (0, 1.31)], "Bronze", c, 8); n.drehkoerper([(.05, 1.32), (.055, 1.36), (.02, 1.37)], "Farbe", farbe("ton"), 7); return n

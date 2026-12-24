@@ -324,7 +324,7 @@ def agora(S):
     halle(S, "Strassenhalle", 55.9, -107.4, z, 180, 29.8, 4.9, 12, 4.24, .68, .56, 1.5, 2.434, "Saeule_Agora", 2, tk=5.2, kammern=[4.9, 9.8, 14.7, 19.6, 24.5], oeffn=tueren(29.6, 6))
     # Sacred stoa
     L = 116.7; ka = [4.95 * i + .3 for i in range(1, 16)]
-    halle(S, "HeiligeHalle", -61.2, -88.9, 82.41, 0, L, 12.6, 49, 5.20, .70, .59, 2.55, 2.325, "Saeule_HeiligeHalle", 4, innen=(24, 5.515, 5.3, 4.615, 6.1, "Saeule_HH_innen"), oeffn=[(a - .75, a + .75, 2.7) for a in [2.6 + 4.95 * i for i in range(15)] + [86, 106]], neig=.2)
+    halle(S, "HeiligeHalle", -61.2, -88.9, 82.41, 0, L, 12.6, 49, 5.20, .70, .59, 2.55, 2.325, "Saeule_HeiligeHalle", 4, innen=(24, 5.515, 5.3, 4.615, 6.1, "Saeule_HH_innen"), oeffn=[(a - .75, a + .75, 2.7) for a in [2.6 + 4.95 * i for i in range(15)] + [84.3, 96.1, 109.3]], neig=.2)
     n, d = Netz(), Netz(); n.frame(-61.2, -76.3, 82.41); d.frame(-61.2, -76.3, 82.41); w = 15 * 4.95 + .3
     wand(n, (w, 4.2), (0, 4.2), .6, 0, 5.4, "Quader", innen="Putz")
     for i in range(16): wand(n, (i * 4.95 + .15, 0), (i * 4.95 + .15, 4), .5, 0, 5.4, "Quader", innen="Putz")
@@ -423,6 +423,9 @@ def athenahalle(S):
     halle(S, "Athenahalle", -143.8, -67.6, 95.6, 0, 77.6, 6.8, 32, 4.24, .63, .52, 2.9, 2.315, "Saeule_Athenahalle", 1, dachart="pult", neig=.08, wandmat="Quader")
     n = Netz()                                                        # parapet of the terrace edge and stairs beside it
     n.quader(-143.8, -66.2, -72.9, -72.6, 95.2, 96.1, "Quader", matoben=M); S.teil("Athenaterrasse_Bruestung", n)
+    p = Netz()                                                        # steps in front of the later propylon (six steps to the east, Q01)
+    for i in range(6): p.quader(-66.7, -66.6 + (6 - i) * .33, -55.0 + i * .33, -46.2 - i * .33, 92.5, 95.7 - (5 - i) * .3, M)
+    S.teil("Athena_Aufgang", p)
     t = Netz(); t.frame(-94.9, -8.7, 96.45)                          # small temple in antis north of the altar
     antentempel(S, "Antentempel_Nord", -94.9, -8.7, 95.72, 0, 7.7, 11.4, 4.6)
 
@@ -646,13 +649,13 @@ def prytaneion(S):
 
 
 def gymnasion_oben(S):
-    hofhaus(S, "Gymnasion_oben", 18.8, 56.0, -49.0, -2.2, 88.2, (26.5, 48.5, -41, -11), 5.0, [("s", .3), ("w", .7)])
+    hofhaus(S, "Gymnasion_oben", 18.8, 56.0, -49.0, -2.2, 88.2, (26.5, 48.5, -41, -11), 5.0, [("s", .3)])
 
 
 def aegyptisch(S):
     x0, x1, y0, y1, z = 103.9, 134.9, -49.0, -2.0, 87.0; n, d = Netz(), Netz(); n.frame(0, 0, z); d.frame(0, 0, z)
     n.polygon(sbox(x0, y0, x1, y1), .01, "Platten")
-    wand(n, (x0, y0 + .3), (x1, y0 + .3), .6, -.5, 1.1, "Quader"); wand(n, (x1 - .3, y0), (x1 - .3, y1), .6, -.5, 3.6, "Quader", [(20, 22.2, 0, 2.8)]); wand(n, (x1, y1 - .3), (x0, y1 - .3), .6, -.5, 3.6, "Quader", [(6, 8.4, 0, 2.8)]); wand(n, (x0 + .3, y1), (x0 + .3, y0), .6, -.5, 4.6, "Quader", innen="Putz")
+    wand(n, (x0, y0 + .3), (x1, y0 + .3), .6, -.5, 1.1, "Quader"); wand(n, (x1 - .3, y0), (x1 - .3, y1), .6, -.5, 3.6, "Quader"); wand(n, (x1, y1 - .3), (x0, y1 - .3), .6, -.5, 3.6, "Quader", [(6, 8.4, 0, 2.8)]); wand(n, (x0 + .3, y1), (x0 + .3, y0), .6, -.5, 4.6, "Quader", innen="Putz")
     S.vorlage("Saeule_Aegypt", dorisch(3.9, .55, .46))
     halle(S, "Aegypt_Halle", x0 + 5.6, -44, z, 90, 40, 5.0, 16, 3.9, .55, .46, 1.9, 2.42, "Saeule_Aegypt", 1, dachart="pult", neig=.12, wandmat="Quader")
     with Lokal(n, 121.8, -25.6, 0): basis(n, 7.31, 14.6, 1.73); freitreppe(n, -2.5, 2.5, -7.4 - 8 * .3, .3, 1.73 / 8, 8, 0); n.quader(-1.1, 1.1, 1.5, 3.5, 1.73, 2.9, M); n.netz(altar(1.0, .4), 0, -3, 1.73)

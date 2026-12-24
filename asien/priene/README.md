@@ -20,11 +20,11 @@ Coordinates: local metres, x = east, y = north, z = height above sea level. Orig
 ```
 pip install numpy scipy shapely mapbox_earcut opencv-python-headless pillow bpy
 cd skripte
-python3 build_stufe_e.py        # about 20 s, plus the .blend; --ohne-blend skips Blender
+python3 build_stufe_e.py        # about 3 min, plus the .blend; --ohne-blend skips Blender, --fehler lists all hits of the check
 python3 baue_viewer.py          # viewer data
 cd ../../.. && python3 tools/build_site.py
 ```
 
-`kern.py` mesh builder and glTF writer (16-bit positions, `KHR_mesh_quantization`; needs Blender 4 or later to import) · `gelaende.py` terrain, terraces, streets · `haeuser.py` houses · `bauten.py` public buildings and walls · `ausstattung.py` columns, furniture, people, plants · `umgebung.py` landscape and placement · `erzeuge_texturen.py` textures · `lade_umland_copernicus.py` wide terrain.
+`kern.py` mesh builder and glTF writer (16-bit positions, `KHR_mesh_quantization`; needs Blender 4 or later to import) · `gelaende.py` terrain, terraces, streets · `haeuser.py` houses · `bauten.py` public buildings and walls · `ausstattung.py` columns, furniture, people, plants · `pruefung.py` plausibility check · `umgebung.py` landscape and placement · `erzeuge_texturen.py` textures · `lade_umland_copernicus.py` wide terrain.
 
 Terrain: Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.

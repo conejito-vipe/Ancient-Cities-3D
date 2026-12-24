@@ -24,7 +24,7 @@ Zc, X0, Y0, DC = lade("priene_dem_cop30.asc")
 X0 = Y0 = -1500.
 Zu, _, _, DU = lade("priene_umland_200m.asc")
 P = [(float(r["x_m"]), float(r["y_m"]), float(r["hoehe_1904_m"])) for r in csv.DictReader(open(os.path.join(REC, "hoehenpunkte.csv"), encoding="utf-8"))]
-P += [(-145.5, 112.2, 129.0), (-120., -95., 78.8), (-95., -100, 79.3), (-280, 32, 82), (-85., -78., 81.5), (-125., -78., 82.0)]   # Demeter terrace; Westtorstrasse below the temple is cut into the rock
+P += [(-145.5, 112.2, 129.0), (-120., -95., 78.8), (-95., -100, 79.3), (-280, 32, 82), (-85., -78., 81.5), (-125., -78., 82.0), (-12., 1., 91.7), (4., 1., 91.45), (22., 1., 91.45), (36., 1., 91.7)]   # Demeter terrace; Westtorstrasse below the temple is cut into the rock
 P = np.array(P)
 
 
@@ -128,7 +128,7 @@ class Boden:
         i, j = int((y - self.Y0) / self.D), int((x - self.X0) / self.D)
         if 0 <= i < self.ny and 0 <= j < self.nx and not np.isnan(self.F[i, j]):
             return float(self.F[i, j])
-        return float(self.gel(np.array([x]), np.array([y]))[0])
+        return float((self.gel if hasattr(self, "T") else natur)(np.array([x]), np.array([y]))[0])
 
     def belegt(self, x, y):
         i, j = int((y - self.Y0) / self.D), int((x - self.X0) / self.D)

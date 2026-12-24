@@ -23,7 +23,7 @@ The western quarter was probably largely abandoned after about 140/130 BC (Q11, 
 | Topic | Value in the model |
 |---|---|
 | City wall | walkway 6.8 m, acropolis 5.5 m, plus 1.5 m merlons. The research suggested 9 m; lower here so that the wall fits the visible remains and towers of 10.5 to 12.5 m. Loopholes, tower roofs and gate heights are free |
-| Houses in unexcavated blocks | 137 houses in six types after the measured houses, some plots as gardens. Not excavated, additions |
+| Houses in unexcavated blocks | 131 houses in six types after the measured houses, some plots as gardens. Not excavated, additions |
 | Roofs, wall heights, windows, upper floors | main rooms 4.6 to 5 m, others 3.3 to 3.75 m, about one roof in six two-storeyed; roof slope 15°; window size 0.79 × 0.52 m (Q01) |
 | Gaps in the excavated plans | outer walls closed along the plot edge, courts added where none was drawn |
 | Floor levels | one level per plot, taken from the street or slope beside it |
@@ -40,16 +40,21 @@ The western quarter was probably largely abandoned after about 140/130 BC (Q11, 
 
 ## Still open
 
-- People and statues are simple own figures. The detail standard asks for the shared figures from `tools/figures/`; that folder does not exist yet (23 December 2026). They are placed under the names `Person_*` and `Statue_*` and can be swapped.
+- People and statues are simple own figures. The detail standard asks for the shared figures from `tools/figures/`; they exist since 24 December 2026 in Roman dress, Greek dress for Priene is still missing. They are placed under the names `Person_*` and `Statue_*` and can be swapped.
 - Koenigs 2016 for the temple (roof, final measurements); licences of individual Commons photos.
 
 ## Terrain and licences
 
 Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Grids: 15 m (±1.5 km) and 200 m (±13 km, `priene_umland_200m.asc`). Textures: [`texturen/README.md`](texturen/README.md).
 
-## Checks (23 December 2026)
+## Checks (24 December 2026)
 
-- Ground above floors: 173 of 579,994 cells (0.03 %), at most 0.9 m, at terrace edges.
-- Houses, beds and trees stand on their ground (0.00 to 0.05 m).
-- Triangles: 1.75 million in the whole scene, 0.59 million unique; about 1.2 to 1.7 million drawn per view, shadow pass included.
-- Viewer tested without a real graphics card (headless Chromium) in desktop and phone format. A real phone has not been tested.
+`skripte/pruefung.py` runs with every build (list of places: `build_stufe_e.py --fehler`). Result for 1,649 pieces of furniture, 1,679 doors, 1,217 windows and 1,631 rooms:
+
+- Zero hits: furniture in front of doors, in walls, in columns, in each other or outdoors; doors against walls; columns in front of doors; windows underground or against a neighbour; painted walls facing the street; people, statues, plants, fountains and carts in walls or in the way.
+- One threshold is 1.1 m high (x -246, y -65).
+- Seven rooms of the excavated quarter have no way in, or the measured room centre lies in a wall: x/y -155/-60, -252/-92, -254/-98, -251/-98, -105/-134, -139/-135, -320/10. The plates show no door there.
+- Added for access: about 100 doors that the plates do not show. 47 door gaps of the plates were closed because the floor levels of the model differ too much there or a wall stands behind them. Upper floors only where an inner wooden stair fits.
+- Ground above floors: 120 of 579,314 cells (0.02 %), at most 0.7 m, at terrace edges.
+- Triangles: 1.74 million in the whole scene, 0.59 million unique; about 1.2 to 1.7 million drawn per view, shadow pass included.
+- Viewer tested without a real graphics card (headless Chromium). A real phone has not been tested.
