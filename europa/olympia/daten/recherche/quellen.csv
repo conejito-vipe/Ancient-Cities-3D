@@ -1,0 +1,29 @@
+id,titel,link,art,lizenz,konfidenz,abrufdatum,stand
+Q01,"OpenStreetMap, Kartenausschnitt Olympia",https://www.openstreetmap.org/way/39984003,Karte,"ODbL 1.0, © OpenStreetMap-Mitwirkende",B,2026-12-24,ausgemessen mit osm_auslesen.py
+Q02,"Bibi Saint-Pol: Plan Olympia sanctuary-en.svg (nach Kaltsas, Olympia, Athen 2004, Abb. 14)",https://commons.wikimedia.org/wiki/File:Plan_Olympia_sanctuary-en.svg,Lageplan mit Maßstab und Innenmauern,gemeinfrei (Angabe des Urhebers),C,2026-12-24,ausgemessen mit plan_auslesen.py
+Q03,"Curtius, E. / Adler, F. (Hrsg.): Olympia, Textband II, Die Baudenkmäler (Berlin 1892), mit Dörpfeld, Borrmann, Graeber, Graef",https://archive.org/details/bub_gb_YpZZAAAAYAAJ,Grabungspublikation,gemeinfrei,A,2026-12-24,"S. 1 bis 192 mit Texterkennung nach Maßen ausgezogen; S. 11, 19, 53, 63, 69, 75, 80, 81, 86, 114, 117, 121, 127, 128, 134, 154, 170, 184 am Seitenbild geprüft"
+Q04,"Gardiner, E. N.: Olympia, Its History and Remains (Oxford 1925)",https://archive.org/details/olympiaitshistor0000enor,Fachbuch,Autor 1930 gestorben; in der EU und den USA nach eigener Einschätzung gemeinfrei,B,2026-12-24,"S. 131 bis 137, 172 bis 192, 193 bis 199, 204 bis 244, 266 bis 299 gelesen"
+Q05,Wikipedia (de): Zeustempel (Olympia),https://de.wikipedia.org/wiki/Zeustempel_(Olympia),Lexikon,CC BY-SA 4.0,C,2026-12-24,gelesen
+Q06,Wikipedia (de): Philippeion (stützt sich auf van de Löcht 2008),https://de.wikipedia.org/wiki/Philippeion,Lexikon,CC BY-SA 4.0,"C, Maße aus der Dissertation B",2026-12-24,gelesen
+Q07,Wikipedia (de): Metroon (Olympia),https://de.wikipedia.org/wiki/Metroon_(Olympia),Lexikon,CC BY-SA 4.0,C,2026-12-24,gelesen
+Q08,Wikipedia (de): Olympia (Griechenland),https://de.wikipedia.org/wiki/Olympia_(Griechenland),Lexikon,CC BY-SA 4.0,C,2026-12-24,gelesen
+Q09,"Wikipedia (en): Olympia, Greece","https://en.wikipedia.org/wiki/Olympia,_Greece",Lexikon,CC BY-SA 4.0,C,2026-12-24,gelesen
+Q10,Wikipedia (en): Leonidaion,https://en.wikipedia.org/wiki/Leonidaion,Lexikon,CC BY-SA 4.0,C,2026-12-24,gelesen
+Q11,Wikipedia (en): Echo Stoa,https://en.wikipedia.org/wiki/Echo_Stoa,Lexikon,CC BY-SA 4.0,C,2026-12-24,gelesen
+Q12,Wikipedia (en): Hippodrome of Olympia,https://en.wikipedia.org/wiki/Hippodrome_of_Olympia,Lexikon,CC BY-SA 4.0,C,2026-12-24,gelesen
+Q13,Wikipedia (en): Palaestra at Olympia,https://en.wikipedia.org/wiki/Palaestra_at_Olympia,Lexikon,CC BY-SA 4.0,C,2026-12-24,"gelesen, enthält zweifelhafte Schlüsse"
+Q14,Wikipedia (en): Nymphaeum (Olympia),https://en.wikipedia.org/wiki/Nymphaeum_(Olympia),Lexikon,CC BY-SA 4.0,C,2026-12-24,"gelesen, enthält zweifelhafte Schlüsse"
+Q15,Wikipedia (de): Zeus-Statue des Phidias,https://de.wikipedia.org/wiki/Zeus-Statue_des_Phidias,Lexikon,CC BY-SA 4.0,C,2026-12-24,gelesen
+Q16,Wikipedia (de): Schatzhaus der Sikyonier (Olympia),https://de.wikipedia.org/wiki/Schatzhaus_der_Sikyonier_(Olympia),Lexikon,CC BY-SA 4.0,C,2026-12-24,gelesen
+Q17,Wikipedia (en): Nike of Paionios,https://en.wikipedia.org/wiki/Nike_of_Paionios,Lexikon,CC BY-SA 4.0,C,2026-12-24,Maßangaben gelesen
+Q18,"Slabon, L. u. a.: A Previously Unknown Building Structure in Ancient Olympia … Possible Harbor. Heritage 8 (2), 38, 2025",https://doi.org/10.3390/heritage8020038,Fachartikel,CC BY 4.0,A,2026-12-24,"Ergebnisse zu Lage, Höhen und Datierung gelesen, Abbildungen nicht ausgemessen"
+Q19,"TU Darmstadt, Klassische Archäologie: New Article, The Lake of Olympia (Slabon u. a., Quaternary Environments and Humans 3, 100060, 2025)",https://www.archaeologie.architektur.tu-darmstadt.de/klarch/news_klarch/news_klarch_details_179520.en.jsp,Hochschulmeldung,keine Lizenz genannt,B,2026-12-24,"Meldung gelesen, der Aufsatz selbst nicht"
+Q20,"GreekReporter: Researchers Discover Hidden Structures Beneath Ancient Olympia (7.5.2026, über Bäumler u. a., Archaeological Prospection)",https://greekreporter.com/2026/05/07/hidden-structures-ancient-olympia/,Nachrichten,© Betreiber,C,2026-12-24,gelesen
+Q21,"Vött, A. u. a. 2011: Tsunami-Hypothese zu Olympia",https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/GreecePeloponnesus/OlympiaTsunamiHypothese-V%c3%b6tt2011.pdf,Tagungsbeitrag,keine Lizenz genannt,B,2026-12-24,nach Maßen durchsucht
+Q22,Universität Mainz: Horse racecourse in ancient Olympia discovered after 1600 years (2008),https://press.uni-mainz.de/horse-racecourse-in-ancient-olympia-discovered-after-1600-years/,Pressemitteilung,© Universität,B,2026-12-24,gelesen
+Q23,ancientolympiamuseum.com: The Nymphaion,https://ancientolympiamuseum.com/index.php/2025/11/23/the-nymphaion/,"Kulturseite, Betreiber nicht geprüft",© Betreiber,C,2026-12-24,gelesen
+Q24,ancientolympiamuseum.com: The Hippodrome,https://ancientolympiamuseum.com/?p=5406,"Kulturseite, Betreiber nicht geprüft",© Betreiber,C,2026-12-24,gelesen
+Q25,"Microsoft: Ancient Olympia, Common Grounds (10.11.2021)",https://news.microsoft.com/2021/11/10/hellenic-ministry-of-culture-and-sport-and-microsoft-partner-to-digitally-preserve-ancient-site-of-olympia/,Pressemitteilung,"© Microsoft, keine offene Lizenz genannt",B,2026-12-24,gelesen
+Q26,"Copernicus DEM GLO-30, im Repo als olympia_dem_cop30.asc",https://registry.opendata.aws/copernicus-dem/,Geländemodell,"Copernicus-Lizenz, siehe README der Stadt",A,2026-12-24,ausgemessen
+Q27,"Poly Haven, Texturen",https://polyhaven.com/textures,Texturen,CC0,A,2026-12-24,"Namen über die Schnittstelle geprüft, Bilder nicht angesehen"
+Q28,"ambientCG, Texturen",https://ambientcg.com/,Texturen,CC0,A,2026-12-24,Abfrage brachte keine Treffer; Kennungen aus der Recherche zu Pergamon übernommen

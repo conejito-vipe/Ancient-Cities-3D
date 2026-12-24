@@ -1,0 +1,34 @@
+bau_id,bau,raum,laenge_m,breite_m,hoehe_m,quelle,konfidenz,bemerkung
+O01,Zeustempel,Naos außen,"46,84","16,39",,Q03 S. 9,A,"Wand 1,33 bis 1,35 dick"
+O01,Zeustempel,Cella innen,"28,74","13,06 (S. 19) oder 13,26 (S. 11)","rund 12,5 über der Statuenbasis","Q03 S. 11, 15, 19",A,"Boden rund 0,60 über der Ringhalle (Q05)"
+O01,Zeustempel,Mittelschiff,"28,74","6,50 bis 6,53",,"Q03 S. 11, 19",A,"Seitenschiffe 1,47 licht (Q05), darüber Emporen rund 2 hoch (Q03 S. 11)"
+O01,Zeustempel,"Pronaos und Opisthodom, Tiefe","4,90",,"10,44 (Anten)",Q03 S. 19; Q05,A,drei bronzene Flügeltüren am Pronaos (Q04 S. 238)
+O01,Zeustempel,Tür der Cella,,rund 5,rund 10 (nach dem Parthenon geschätzt),"Q03 S. 10, 17",B,
+O01,Zeustempel,Umgang der Ringhalle,,"6,22 Front; 3,24 Langseite",,Q03 S. 9,A,
+O01,Zeustempel,Vorraum bis zur ersten Schranke,"7,50","6,53",,Q03 S. 11,A,
+O01,Zeustempel,Abschnitt vor der Statue,"9,50","6,53",,"Q03 S. 11, 12",A,"schwarze Bodenfläche 6,50 × 6,50 aus eleusinischem Kalkstein mit Marmorrand"
+O01,Zeustempel,Basis der Zeusstatue,"9,93","6,65","1,09",Q03 S. 14; Q04 S. 240,A,
+O01,Zeustempel,Gang hinter der Statue,"1,74",,,Q03 S. 15,A,
+O02,Heraion,"Cellawand, Dicke",,"1,18",,Q03 S. 31; Q04 S. 211,A,Innenmaße der Cella: Lücke
+O03,Metroon,Cella,"6,30","5,15",,Q07,C,"dreischiffig, Zahl der Innensäulen umstritten"
+O04,Philippeion,"Innenraum, Durchmesser","rund 6,96",,,Q06,B,"Tür 1,85 breit und rund 4,73 hoch; Statuenbasis mindestens 1,56 hoch (Q06) oder 1,82 (Q03 S. 132)"
+O19,"Schatzhaus XII, Gela",Cella,"13,17","11,19",,Q04 S. 222,B,
+O20,Prytaneion,Raum der Hestia,"6,80","6,80",,Q03 S. 58,A,
+O20,Prytaneion,"Westhalle, Tiefe",,"4,96",,Q03 S. 59,A,"Speiseraum mit Liegen, Mosaik; daneben Küche (Q04 S. 268)"
+O21,Buleuterion,Nord- und Südflügel je,"30,65","13,78",,Q04 S. 271,B,Apsis durch Wand in zwei Räume geteilt; sieben Mittelstützen
+O21,Buleuterion,Mittelbau,14,14,,Q04 S. 272,B,"Standplatz für Zeus Horkios, wohl ohne Dach"
+O25,Haus des Nero,Saal mit größtem Mosaik,"11,20",9,,Q03 S. 182,A,"Bildfeld 7,30 × 7,12"
+O34,Palästra,Hof,41,41,,Q03 S. 114,A,"Boden Erde oder Sand; Ziegelstreifen 24,20 × 5,44 im Norden"
+O34,Palästra,"Hallen um den Hof, Tiefe",,"4,70","3,41 Säulen","Q03 S. 114, 118",A,
+O34,Palästra,"Räume Ost und West, Tiefe",,"6,75",,Q03 S. 114,A,"zum Hof offen mit 3, 5 oder mehr ionischen Säulen, Steinbänke in Raum VI, VIII, IX, XII, XV, XVIII"
+O34,Palästra,"Räume Nord, Tiefe",,"8,35",,Q03 S. 114,A,Raum XII vielleicht Ephebeum
+O34,Palästra,"Südhalle, Tiefe",,"4,37","3,93 Säulen","Q03 S. 114, 119",A,"15 ionische Säulen, Umkleideraum (Deutung)"
+O34,Palästra,Waschbecken in Raum X,4,4,"1,38 tief",Q04 S. 289,B,römisch
+O38,Theokoleon,Säulenstellung römischer Hof,"18,50","17,60",,Q03 S. 112,A,"Nordräume 10,35, Südräume 10,45, Westräume 10,09, Ostsaal 9,86 tief"
+O39,Heroon,"Rundraum, Durchmesser","8,04",,,Q03 S. 105,A,
+O40,Werkstatt des Phidias,Vorraum,"10,30","12,26","13 bis 13,50 (geschätzt)",Q03 S. 100,B,
+O40,Werkstatt des Phidias,Hauptraum,"18,47","12,26","13 bis 13,50 (geschätzt)",Q03 S. 100,B,"Zungenmauern 2,20 vor, 1,15 dick"
+O42,Leonidaion,Säulenhof,"29,67","29,67","5,00 Säulen","Q03 S. 84, 86, 87",A,"seit dem 2. Jh. Ringteich mit runder Insel, zweiter geschwungener Teich"
+O42,Leonidaion,"Großer Westsaal, Mittelraum","rund 20,50",16,,Q03 S. 84,B,mit leichten Innensäulen; Aufteilung vermutet
+O43,Griechisches Bad,Schwimmbecken,24,16,"1,60 tief",Q14,C,
+O43,Kladeos-Thermen,Räume a bis f,Lücke,Lücke,,Q03 S. 139,A,"Hauptsaal mit Mosaik, Auskleideraum, Kaltbad, Laubad, Warmbad mit drei Becken und zwei Apsiden; Grundriss in Tafel LXXXVI"
