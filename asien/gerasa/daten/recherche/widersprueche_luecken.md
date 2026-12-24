@@ -20,7 +20,7 @@
 | Nymphäum, Datum | 191 bzw. Commodus (Q17); 198 (Q13) | 191 |
 | Nymphäum, Breite | 23,5 m (Q17); im Plan mit Anbauten 34,6 m | 23,5 m |
 | Artemishof | 161 × 121 m (Q07, Q16-artemis); „vier Seiten von je 180 m“ (Q13) | 161 × 121 m, im Plan bestätigt |
-| Artemishof, Höhe über dem Cardo | 25 m (Q16-artemis); Geländemodell rund 16 m | 25 m, prüfen |
+| Artemishof, Höhe über dem Cardo | 25 m (Q16-artemis); 20 m (Q31), Zeichnung rund 21 m; Geländemodell rund 16 m | 20 m |
 | Cardo, Fahrbahn | 6,20–7,60 m (Q16-cardo); Plan 10,3–10,5 m im Süden und 6,4 m im Norden | Plan je Abschnitt |
 | Winkel Zeusheiligtum zum Cardo | rund 10° (Q21); eigene Messung rund 30° | 30° |
 | Ostthermen, Fläche | 25.000, über 23.000, 9.000 m² (alle Q07); über 15.000 (Q11); 22.000 (Q20) | 204 × 116 m für die ganze Anlage; 9.000 m² sind die sichtbaren Ruinen |
@@ -31,12 +31,16 @@
 | Fläche nördlich des Norddecumanus | unbebaut bis auf den korinthischen Bau (Q18, 1986); Basilika 100 × 28 m und Platz (Q16-norden); rekonstruierter Hof (Q02) | offen; Hof nach Q02 als Rekonstruktion kennzeichnen |
 | Löcher und Köpfe an den Tetrapylonsockeln | Fackelhalter (Q16-norden); Löwenköpfe als Brunnen (Q18) | Brunnen |
 | Ausbau des Nordtheaters | „230“ und an einer Stelle „320“ (beide Q18) | 230er Jahre; „320“ wohl Druckfehler |
+| Artemistempel, Dach | flache Dachterrasse, nie vollendet (Q15); Kapitelle trugen wohl nie ein Dach, vermutlich nur 12 Säulen errichtet (Q16-artemis, Zusammenfassung); Dach stürzte im 6. Jh. ein (Q31); Zeichnung mit voller Säulenstellung und Gebälk, 25 m hoch (Q31, Abb. 3 und 14) | Vorschlag (D): volle Säulenstellung nach Q31, im Viewer als unsicher kennzeichnen |
+| Westpropyläen, Säulenhöhe | 16 m (Q16-artemis); bis 10 m (Q31 nach Parapetti 1986); Zeichnung rund 14 m (Q31, Abb. 14) | 14 m (D), passt zum Durchmesser 1,40 m |
+| Tor der Ostpropyläen, Datum | um 200 (Q31); 1. Hälfte 3. Jh. (Q30) | um 300 steht es in beiden Fällen |
+| Macellum, Säulen der Frontmitte | 10 m (Q16-macellum); rund 12 m (Q32, Abb. 2, Maßstab unsicher) | 10 m, vor dem Bau prüfen |
 
 ## Lücken
 
 - **Säulen:** Zahl, Höhe und Durchmesser am Ovalplatz und an den Straßen; Durchmesser am Zeus- und Artemistempel.
 - **Höhen:** Südtor, Nordtor, Südtetrakionion, Hippodrom, Westthermen, Mauer und Türme.
-- **Dächer:** Säulenhallen, Zeustempel, Macellum, Nordtheater.
+- **Dächer:** Säulenhallen der Straßen, Zeustempel, Macellum (Gang und Exedren), Nordtheater.
 - **Nordbrücke:** Oberbau im Osten und genaue Länge (90 bis 110 m).
 - **Qairawan-Brücke:** Existenz nur wahrscheinlich; Bögen und Datum unbekannt.
 - **Römische Häuser:** Grundrisse, Geschosse, Einwohnerzahl.

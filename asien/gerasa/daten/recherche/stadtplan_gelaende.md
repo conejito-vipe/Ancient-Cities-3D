@@ -87,7 +87,7 @@ Koordinaten in allen Tabellen: echte Meter um 32,2806 / 35,8972, x = Ost, y = No
 
 - Am Norddecumanus passen Grabung und Geländemodell gut zusammen: Gehweg 580,9–581,4 m (Q18, Abb. 15), Modell 582–583 m. Einige Zahlen in Q18 beginnen mit 380 statt 580, das ist ein Druckfehler.
 - Das sind Oberflächenhöhen im 30-m-Raster, keine Grabungshöhen. Bauten, Bäume und moderne Häuser heben sie an. Gerade um das Theater und am Wadi ist der Fehler groß.
-- Belegt ist ein Unterschied: Der Artemishof liegt 25 m über dem Cardo (Q16-artemis, C). Das Geländemodell zeigt dort nur rund 16 m zum Punkt an den Propyläen. **Für das Modell hat die belegte Differenz Vorrang; der Punkt bleibt zu prüfen.**
+- Belegt ist ein Unterschied: Der Artemishof liegt 20 m über dem Cardo (Q31, A), die untere Terrasse rund 14 m (Q31, Abb. 14). Das Geländemodell zeigt nur rund 16 m zwischen Hof und Propyläen. **Für das Modell hat die belegte Differenz Vorrang; der Punkt bleibt zu prüfen.**
 - Q20-oval und Q13 setzen das heutige Pflaster des Ovalplatzes ins 4. Jh. oder später. Das ältere Platzniveau ist nicht als Zahl gefunden.
 - Über den eingestürzten Gewölben am Nordeingang der Zeusterrasse lagen mehr als 1,20 m Erde (Q05). Das zeigt, dass das heutige Gelände örtlich höher liegt als das antike.
 - Die Grabung maß dort lokale Höhen (Gelände +10,65 m, Oberkante der eingestürzten Gewölbe +9,20 m, Q05). Ihr Nullpunkt ist nicht genannt.

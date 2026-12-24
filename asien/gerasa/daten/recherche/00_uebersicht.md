@@ -16,6 +16,7 @@ Stand: 24.12.2026. Nur Recherche, noch kein Modell. Konfidenz: A Grabungsbericht
 
 - Der Grund: Um 300 sind fast alle gut vermessenen römischen Bauten gleichzeitig zu sehen, und der Streit um die Mauer stört kaum.
 - Q30 zeigt den Straßenplan genau für „300 CE“ (Abb. 19), mit Toren, Brücken und Landstraßen.
+- Der Artemiskult endete erst im späten 4. Jh.; um 300 ist das Heiligtum in Betrieb und noch mit Marmor verkleidet (Q31).
 - Nicht geprüft ist, ob Hippodrom und Nordforum um 300 noch voll genutzt wurden.
 - Eine zweite Alternative ist das 8. Jh. vor dem Erdbeben von 749. Dafür gibt es die meisten ergrabenen Häuser, Kirchen und die Moschee, aber viele römische Bauten waren umgebaut oder beraubt.
 
@@ -66,4 +67,4 @@ Stand: 24.12.2026. Nur Recherche, noch kein Modell. Konfidenz: A Grabungsbericht
 - **Stufe B:** Zeusheiligtum, Ovalplatz, Cardo, Artemisheiligtum, Theater und Hadriansbogen im Detail.
 - **Stufe C:** Macellum, Ostthermen, Hippodromkammern innen; Wohnviertel als gekennzeichnete Annahme.
 
-Fortschritt Gerasa: Alle zehn Punkte des Rechercheauftrags sind bearbeitet, Lücken sind benannt. Rechercheauftrag 87 %, Gesamtprojekt rund 13 % (beides eigene Schätzung). Es fehlt vor allem Kraeling 1938.
+Fortschritt Gerasa: Alle zehn Punkte des Rechercheauftrags sind bearbeitet, Lücken sind benannt. Rechercheauftrag 90 %, Gesamtprojekt rund 13 % (beides eigene Schätzung). Es fehlt vor allem Kraeling 1938.

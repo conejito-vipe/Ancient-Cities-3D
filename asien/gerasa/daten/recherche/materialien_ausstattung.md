@@ -17,7 +17,7 @@
 | Säulen am Südtetrakionion | rosa Granit aus Assuan | Q16-cardo | C |
 | Nymphäum | unten Cipollino, oben bemalter Putz; Säulen gelber Kalkstein; Halbkuppel aus Schlacke, vielleicht bemalt oder vergoldet; Schale aus rotem Granit | Q17 | B |
 | Nymphäum, Malerei | rot und grün | Q19 | C |
-| Macellum | Marmorplatten oder weiß und rot bemalter Stuck; Boden Kalksteinplatten | Q16-macellum | C |
+| Macellum | Kalkstein; Hof mit Platten von 0,20–0,30 m Dicke; Wände im Hof und in den Exedren mit Marmorplatten an Klammern; Läden verputzt, vielleicht bemalt (Q32); weißer und roter Stuck (Q16-macellum) | Q32, Q16-macellum | A |
 | Artemistempel innen | bunter Marmor, Reste von Verde antico im Boden | Q15 | C |
 | Ostthermen | weicher Kalkstein; Platten und Opus sectile aus farbigem Marmor; Mosaik mit 0,70 m breitem weißem Rand; Dachziegelreste | Q07, Q09 | A |
 | Zeusnaos im Hof | hellenistisch: plastischer, bemalter Stuck | Q16-zeus | C |
@@ -48,10 +48,11 @@ Vorschläge nach Name und Zweck. Sie stammen aus den Texturlisten für Timgad un
 | Mehrere Statuen, darunter eine der Gerechtigkeit | Südtheater | Q06 | A |
 | Lehnensitze | 15. Reihe des Südtheaters | Q06 | A |
 | Hauptaltar 12 × 12 m, 18 m vor der Tempeltreppe | Artemishof | Q15 | C |
-| Wasserbecken mit profiliertem Rand | südlich neben dem Artemistempel | Q06 | A |
+| Wasserbecken mit profiliertem Rand, rund 60 × 3 m | südlich neben dem Artemistempel | Q06; Maß Q31, Abb. 3 | A |
+| Zweiter Altar | untere Terrasse des Artemisheiligtums, vor der Treppe | Q31 | A |
 | Altar rund 6 × 6 m | untere Terrasse des Zeusheiligtums | Q16-zeus | C |
 | Sieben Löwenköpfe als Ausläufe, sieben Nischen mit Wasserzulauf | Nymphäum | Q17 | B |
-| Brunnen; Tischstützen mit Löwe, Hirsch, Wildschwein; Inschrift für Julia Domna | Macellum | Q16-macellum | C |
+| Zwei Beckenbrunnen an den Enden der Front (einer mit Weihung an Julia Domna); kreuzförmiger Brunnen in der Hofmitte mit 0,25 m hohem Rand und beschriftetem Statuensockel, wohl mit bronzenem Tierkopf als Speier; vier Tische mit Tierköpfen, je einer in jeder Exedra; Kapitelle mit Siegesgöttinnen in der Frontmitte | Macellum | Q32 | A |
 | Vier gleiche Steinaltäre, 209–212 n. Chr. | über den Startboxen des Hippodroms | Q20 | C |
 | Marmorstatuen, unter anderem Asklepios | Nordhalle der Ostthermen | Q07, Q09 | A |
 | Werkstatt für Bronzeguss, 2. Jh. | am Nordeingang der Zeusterrasse | Q05 | A |
