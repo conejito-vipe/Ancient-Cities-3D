@@ -1,0 +1,32 @@
+bauwerk_id,raum,laenge_m,breite_m,hoehe_m,ausstattung,quelle,konfidenz
+A03,Säulenhalle,"14,7","7,7",,4 x 3 Säulen,Q08,A
+A03,Nebenraum Süd/Mitte,"12,7","3,6",,,Q08,A
+A03,Nordhalle,10,"3,8",,4 Säulen in einer Reihe,Q08,A
+A04,Hinterer Tempelteil (Innerer Tempel),64,32,,ab hinterer Kolonnade,Q12,A
+A04,"Vordere drei Höfe, Mittelweg",rund 130,32,,"Rand frei: 6,25 m",Q12,A
+A04,Vierter Hof,,32,,"140 Opfertische, 11 x 14 Reihen",Q13,A
+A04,Kammer an der Rückwand,"2,17","1,92",,"Opfertisch in jeder Kammer; Vorderwand 0,90 m",Q12,A
+A04,Außenwand Nord,185,"1,14-1,18 (Dicke)",,,Q12,A
+C04,Querraum mit bemaltem Boden,"15,62 (O-W)","6,50 (N-S)",,12 Säulenbasen (C),Q15,A
+C04,Kammer am Gang,"2,4","1,8",,"Trennwand 0,20 m dick, 0,33 m hinter der Tür; Schlafbank 1,83 x 0,61 m, Seitenbänke 1,52 x 0,38 m, Höhe 0,84 m",Q15,A
+C04,Größerer Raum Süd,"3,66","3,05",,1 Säule,Q15,A
+C04,Brunnen im Hof,,,,"4,6 m tief",Q15,A
+C07,Mittelhalle,"129,03","71,50",,"542 bis 544 Pfeiler, 1,32 m Seite, 2,72 m Abstand",Q15,A
+C07,Nebenhalle (je),,,,"40 Pfeiler, Abstand 2,49-2,64 m",Q15,A
+D02,Säulenhalle,rund 22,rund 13,,"rund 42 Säulen, Trennwand",Q02-3 gemessen,C
+E01,Erster Hof,rund 71 (Tiefe),111,,106 Opfertische,Q02-4 gemessen,C
+E01,Zweiter Hof,rund 42 (Tiefe),111,,,Q02-4 gemessen,C
+E01,Dritter Hof,rund 78 (Tiefe),111,,,Q02-4 gemessen,C
+H03,Vorderer Hof,rund 49,rund 48,,,Q06-1 gemessen,B
+H03,Haupthof innen,rund 62,rund 47,,,Q06-1 gemessen,B
+H03,Senke im Haupthof (Brunnen),rund 47,rund 35,,Bohrung 8 m tief ohne Grund,Q06-1 gemessen; Q06,B
+H03,Große Säulenhalle,rund 19,"rund 14,5",,"rund 26 Säulen, äußere enger gestellt",Q06-1 gemessen,B
+H03,Querhalle,rund 19,rund 6,,12 Säulen (6 x 2),Q06-1 gemessen,B
+H03,Thronraum,"rund 8,7","rund 5,9",,2 Säulen,Q06-1 gemessen,B
+H03,Gartenhof Nordost,"rund 25,5",rund 16,,"Säulen auf drei Seiten; Beet rund 9,5 x 4,5 m",Q06-1 gemessen,B
+H03,Pfeilerhalle Südost,"rund 30,5",rund 19,,45 Pfeiler (9 x 5),Q06-1 gemessen,B
+H03,Tierhöfe Nord (je),rund 19,rund 26,,je 8 Pfeiler im überdachten Teil,Q06-1 gemessen,B
+H02,Wohnhaus,rund 19,rund 17,,"Nord- und Westloggia, Mittelhalle, Schlafraum, Bad",Q05-1 gemessen,B
+G07,Tiefe Halle,7,7,,"4 Säulenpaare in 2 Reihen; Malerei bis 1,30 m Höhe erhalten; Türen mannshoch",Q17,A
+I03,Hausparzelle,10,5,,"drei Teile hintereinander, Treppe hinten",Q28; Q35,C
+J02,"Grab 16, Halle","16,2","8,8","4,3",12 Säulen,Q31,A

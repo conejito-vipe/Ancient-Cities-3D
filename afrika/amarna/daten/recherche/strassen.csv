@@ -1,0 +1,13 @@
+strasse,richtung,breite_m,quelle,konfidenz,bemerkung
+"Königsstraße (Royal Road), am Kleinen Aton-Tempel","N-S, Azimut rund 13",rund 37,gemessen in Q02-5,B,
+"Königsstraße, am Königshaus",N-S,rund 38,gemessen in Q02-5,B,von der Brücke überspannt
+"Königsstraße, am Speicherbezirk",N-S,rund 45,gemessen in Q02-5,B,
+East Road South (Oberpriesterstraße),N-S,rund 30-36,gemessen in Q02-5,C,stark wechselnde Hausfluchten
+West Road South,N-S,rund 18-28,gemessen in Q02-5,C,"im Plan gestrichelt, also ergänzt"
+Main Road,N-S,rund 30 bei O44,gemessen in Q02-5,C,etwa Linie der modernen Straße
+Quergassen in der Hauptstadt,O-W,"1,50 bis 10",Q17,A,teils mit rechtem Winkel
+Gassen im Arbeiterdorf,,"rund 2,2",gemessen in Q27-1,C,fünf Gassen zwischen sechs Zeilen
+Wüstenwege,,"1,5 bis 11",Q18,B,freigeräumte Streifen mit Steinrändern
+Weg zu Grab 6,Azimut 102,"4,3",Q31,A,14 Fuß
+Weg zu Gräbern 1 und 2,,"3,7",Q31,A,12 Fuß
+Weg zum Wadi (D),Azimut 23,"4,9",Q31,A,16 Fuß

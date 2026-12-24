@@ -1,0 +1,58 @@
+id,titel,link,art,lizenz,konfidenz,abrufdatum,stand
+Q01,"Amarna Project: Great Aten Temple, Übersicht",https://www.amarnaproject.com/our-work/excavation-and-survey/great-aten-temple-background/,Grabungsprojekt,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,gelesen (Agent)
+Q02,Amarna Project: Central City,https://www.amarnaproject.com/amarna-the-place/central-city/,Grabungsprojekt,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,ganz gelesen
+Q02-1,Amarna Project: Karte der Zentralstadt (Shepperson nach Pendlebury 1951),https://www.amarnaproject.com/wp-content/uploads/CC_800.jpg,Plan,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,"vermessen, Maßstab 400 m = 284 px"
+Q02-2,Amarna Project: Plan und Modellfoto Großer Palast,https://www.amarnaproject.com/wp-content/uploads/Great-Palace_800-comb.jpg,Plan,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,"vermessen, Maßstab über Petries Hallenbreite"
+Q02-3,Amarna Project: Plan Königshaus,https://www.amarnaproject.com/wp-content/uploads/Kings-House_combined.jpg,Plan,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,vermessen
+Q02-4,Amarna Project: Plan Kleiner Aton-Tempel und P43.1,https://www.amarnaproject.com/wp-content/uploads/SAT_800_combined.jpg,Plan,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,vermessen
+Q02-5,Amarna Project: Karte der Speicherbauten,https://www.amarnaproject.com/wp-content/uploads/storerooms.jpg,Plan,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,vermessen
+Q02-6,Amarna Project: Plan Archivviertel,https://www.amarnaproject.com/wp-content/uploads/RO-combined.jpg,Plan,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,angesehen
+Q03,Amarna Project: Übersichtskarte mit Steinbrüchen,https://www.amarnaproject.com/wp-content/uploads/map_800.jpg,Plan,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,"vermessen, rund 11 m/px"
+Q04,Amarna Project: Main City,https://www.amarnaproject.com/amarna-the-place/main-city/,Grabungsprojekt,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,ganz gelesen
+Q05,Amarna Project: North Suburb,https://www.amarnaproject.com/amarna-the-place/north-suburb/,Grabungsprojekt,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,ganz gelesen
+Q05-1,Plan Haus des Hatiay,https://www.amarnaproject.com/wp-content/uploads/Hatiay.jpg,Plan,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,vermessen
+Q06,Amarna Project: North Palace,https://www.amarnaproject.com/amarna-the-place/north-palace/,Grabungsprojekt,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,ganz gelesen
+Q06-1,Plan Nordpalast (Clark 1924),https://www.amarnaproject.com/wp-content/uploads/image-and-map.jpg,Plan,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,vermessen
+Q07,Amarna Project: North City,https://www.amarnaproject.com/amarna-the-place/north-city/,Grabungsprojekt,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,ganz gelesen
+Q08,"Great Aten Temple, Bericht Frühjahr 2012",https://www.amarnaproject.com/wp-content/uploads/GAT-report-2012-1-Spring-HI.pdf,Grabungsbericht,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,"Maße durchsucht, Kernstellen gelesen"
+Q09,"Great Aten Temple, Bericht Frühjahr 2014",https://www.amarnaproject.com/wp-content/uploads/Great-Aten-Temple-Spring-2014-1.pdf,Grabungsbericht,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,Maße durchsucht
+Q10,"Great Aten Temple, Bericht 2015",https://www.amarnaproject.com/wp-content/uploads/GAT-report-2015.pdf,Grabungsbericht,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,Maße durchsucht
+Q11,"Great Aten Temple, Bericht Herbst 2017/2018",https://www.amarnaproject.com/wp-content/uploads/GAT-report-Autumn-2017-2018-v2.pdf,Grabungsbericht,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,Kernstellen gelesen
+Q12,"Great Aten Temple, Bericht Frühjahr 2021",https://www.amarnaproject.com/wp-content/uploads/Great-Aten-Temple-Spring-2021-HI.pdf,Grabungsbericht,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,Kernstellen gelesen
+Q13,"Great Aten Temple, Bericht Herbst 2022",https://www.amarnaproject.com/wp-content/uploads/Great-Aten-Temple-Autumn-2022-1.pdf,Grabungsbericht,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,Kernstellen gelesen
+Q14,"Solar observation and offering platform (Kemp, Docherty)",https://www.amarnaproject.com/wp-content/uploads/Solar-Observation-and-Offering-Platform.pdf,Grabungsbericht,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,gelesen
+Q15,"Petrie, W. M. F.: Tell el Amarna (London 1894)",https://archive.org/details/tellelamarna00petr,Grabungspublikation,gemeinfrei,A,2026-12-24,"Volltext durchsucht, Kapitel Palast und Häuser gelesen; OCR-Zahlen geprüft, wo möglich"
+Q16,"Docherty, P.: Visual Storytelling with Amarna3D (York 2020)",https://etheses.whiterose.ac.uk/id/eprint/28524/,Abschlussarbeit,CC BY-NC-ND 4.0,B,2026-12-24,Kapitel 2 gelesen
+Q17,"Borchardt, L.: Excavations at Tell el-Amarna 1913-1914 (Smithsonian 1916)",https://archive.org/details/excavationsattel00borc,Grabungsbericht,gemeinfrei,A,2026-12-24,großteils gelesen
+Q18,"Stevens, A.: Tell el-Amarna (UCLA Encyclopedia of Egyptology 2016)",https://escholarship.org/uc/item/1k66566f,Fachartikel,Alle Rechte vorbehalten,B,2026-12-24,gelesen (Agent)
+Q19,"Wikidata: Koordinaten (Q1115948, Q7570553, Q668973 u. a.)",https://www.wikidata.org/wiki/Q1115948,Datenbank,CC0,C,2026-12-24,abgefragt
+Q20,OpenStreetMap: Umrisse der Ruinen,https://www.openstreetmap.org/way/126613246,Geodaten,ODbL,C,2026-12-24,"abgefragt; Wege 126613336, 126614278-282, 556425031, 941948174"
+Q21,Wikipedia: Great Temple of the Aten,https://en.wikipedia.org/wiki/Great_Temple_of_the_Aten,Lexikon,CC BY-SA,C,2026-12-24,gelesen (Agent)
+Q22,Wikipedia: North Riverside Palace,https://en.wikipedia.org/wiki/North_Riverside_Palace,Lexikon,CC BY-SA,C,2026-12-24,gelesen (Agent)
+Q23,Wikipedia: Maru-Aten,https://en.wikipedia.org/wiki/Maru-Aten,Lexikon,CC BY-SA,C,2026-12-24,gelesen
+Q24,Amarna Project: Desert Altars,https://www.amarnaproject.com/amarna-the-place/desert-altars/,Grabungsprojekt,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,ganz gelesen
+Q24-1,Plan Wüstenaltäre,https://www.amarnaproject.com/wp-content/uploads/DA_combined.jpg,Plan,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,vermessen
+Q25,Amarna Project: Kom el-Nana,https://www.amarnaproject.com/amarna-the-place/kom-el-nana/,Grabungsprojekt,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,ganz gelesen
+Q25-1,Plan Kom el-Nana,https://www.amarnaproject.com/wp-content/uploads/KN_800-1.jpg,Plan,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,"angesehen, Maßstab vorhanden"
+Q26,Amarna Project: Maru-Aten,https://www.amarnaproject.com/amarna-the-place/maru-aten/,Grabungsprojekt,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,ganz gelesen
+Q27,Amarna Project: Workmen’s Village,https://www.amarnaproject.com/amarna-the-place/workmens-village/,Grabungsprojekt,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,gelesen (Agent)
+Q27-1,Plan Arbeiterdorf mit Höhenlinien,https://www.amarnaproject.com/wp-content/uploads/WV-plan.jpg,Plan,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,vermessen
+Q28,"Wikipedia: Workmen’s Village, Amarna","https://en.wikipedia.org/wiki/Workmen%27s_Village,_Amarna",Lexikon,CC BY-SA,C,2026-12-24,gelesen (Agent)
+Q29,Amarna Project: Stone Village,https://www.amarnaproject.com/amarna-the-place/stone-village/,Grabungsprojekt,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,gelesen
+Q30,Amarna Project: North Tombs,https://www.amarnaproject.com/amarna-the-place/north-tombs/,Grabungsprojekt,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,gelesen
+Q31,"Davies, N. de G.: The Rock Tombs of El Amarna II und V (1905, 1908)",https://archive.org/details/cu31924020525386,Grabungspublikation,gemeinfrei,A,2026-12-24,Teil V (und II: https://archive.org/details/cu31924020525352) nach Maßen durchsucht
+Q32,Amarna Project: South Tombs,https://www.amarnaproject.com/amarna-the-place/south-tombs/,Grabungsprojekt,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,gelesen
+Q33,Amarna Project: Royal Tomb,https://www.amarnaproject.com/amarna-the-place/royal-tomb/,Grabungsprojekt,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,gelesen
+Q34,Amarna Project: Boundary Stelae,https://www.amarnaproject.com/amarna-the-place/boundary-stelae/,Grabungsprojekt,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,gelesen
+Q35,Socks Studio: The Eastern Workers’ Village,https://socks-studio.com/2018/05/22/the-eastern-workers-village-at-amarna-c-1349-1332-bce/,Webseite,unklar,C,2026-12-24,gelesen (Agent)
+Q36,"Stevens, A.: Death and the City (Cambridge Archaeological Journal 2018)",https://www.cambridge.org/core/journals/cambridge-archaeological-journal/article/death-and-the-city-the-cemeteries-of-amarna-in-their-urban-context/DBD79DE7272127369D22A805525D3D08,Fachartikel,© Cambridge University Press,B,2026-12-24,Abschnitte zu Bevölkerung und Häusern gelesen
+Q37,"Encyclopedia.com: Housing and Lighting, Amarna House and Villa",https://encyclopedia.com/history/news-wires-white-papers-and-books/housing-and-lighting-amarna-house-and-villa,Lexikon,geschützt,C,2026-12-24,gelesen
+Q38,Amarna Project: Plant remains,https://www.amarnaproject.com/our-work/biological-remains/archaeobotany/,Grabungsprojekt,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,gelesen
+Q39,Amarna Project: Ancient Quarries,https://www.amarnaproject.com/amarna-the-place/ancient-quarries/,Grabungsprojekt,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,gelesen
+Q40,ADS: The Virtual Amarna Project (3D-Scans von Funden),https://archaeologydataservice.ac.uk/archives/view/amarna_leap_2011/overview.cfm,3D-Daten,"ADS Terms of Use; © EES, Amarna Trust",A,2026-12-24,Übersicht gelesen (Agent)
+Q41,Sketchfab: Fragmente aus Amarna (The Egypt Centre),https://sketchfab.com/3d-models/none-96aa3a5aa7494f21be569dc5384e114a,3D-Daten,CC BY,B,2026-12-24,Lizenz über die Schnittstelle geprüft
+Q42,Wikimedia Commons: Category:Amarna,https://commons.wikimedia.org/wiki/Category:Amarna,Bildersammlung,je Datei verschieden,C,2026-12-24,Liste und einzelne Lizenzen geprüft
+Q43,ambientCG,https://ambientcg.com/,Texturen,CC0,A,2026-12-24,Materialliste abgefragt
+Q44,Poly Haven,https://polyhaven.com/textures,Texturen,CC0,A,2026-12-24,Materialliste abgefragt
+Q46,"Great Aten Temple, East Gateway, Bericht Herbst 2022 (Balestra)",https://www.amarnaproject.com/wp-content/uploads/Great-Aten-Temple-East-Gateway-Autumn-2022-Report.pdf,Grabungsbericht,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,Maße durchsucht
+Q45,Copernicus DEM GLO-30 (im Repo: daten/amarna_dem_cop30.asc),https://dataspace.copernicus.eu/,Geländedaten,Copernicus-Lizenz,A,2026-12-24,ausgewertet
