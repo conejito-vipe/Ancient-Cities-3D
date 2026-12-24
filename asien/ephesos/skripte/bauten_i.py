@@ -99,7 +99,7 @@ def agora():
         L = 2 * a - 10; n = 32; cut = {0: (L / 2 - gx - 7.5, L / 2 - gx + 7.5), 2: (L / 2 - 4, L / 2 + 4), 3: (L / 2 - 4, L / 2 + 4)}.get(k); d = np.array((q[0] - p[0], q[1] - p[1])) / L; nr = np.array((d[1], -d[0])); U = lambda u, o, z: (*(np.array(p) + d * u + nr * o), z)
         for u0, u1 in (((0, cut[0]), (cut[1], L)) if cut else ((0, L),)):
             if u1 - u0 < 3: continue
-            m = max(1, round((u1 - u0) / 4.05)); wall(b.m, U(u0, 0, 0)[:2], U(u1, 0, 0)[:2], 0, 8.6, .5, bays(u1 - u0, m, 2.5, .02, 3.0, "r") + bays(u1 - u0, m, 1.3, 4.9, 6.6, "b"), "E_plaster_1", frame=M0)
+            m = max(1, round((u1 - u0) / 4.05)); wall(b.m, U(u0, 0, 0)[:2], U(u1, 0, 0)[:2], 0, 8.6, .5, bays(u1 - u0, m, 2.5, .02, 3.0, "r") + bays(u1 - u0, m, 1.3, 4.9, 6.6, "b"), "E_plaster_1", frame=M0); wall(b.m, U(u0, 0, 0)[:2], U(u1, 0, 0)[:2], 8.6, 12.27, .5, [], "E_plaster_1")
             for i in range(m + 1): u = u0 + (u1 - u0) * i / m; b.m.beam(U(u, -.5, 4.1), U(u, -4.9, 4.1), .35, 4.6, "E_plaster_1")
             b.m.quad(U(u0, -.5, .03), U(u1, -.5, .03), U(u1, -5, .03), U(u0, -5, .03), "E_slab_1"); b.m.quad(U(u0, -5, 4.1), U(u1, -5, 4.1), U(u1, -.4, 4.1), U(u0, -.4, 4.1), "E_wood_0")
             for i in range(m):
@@ -107,8 +107,11 @@ def agora():
                 if (i * 7 + k) % 3: P, Q = U(u - 1.2, -1.9, .95), U(u + .5, -1.9, .95); b.m.beam(P, Q, .55, .95, "E_plaster_w" if i % 2 else "E_wood_1"); [b.m.lathe(U(u - 1.0 + j * .4, -1.9, .95), [(.07, 0), (.13, .1), (.1, .22), (.05, .3)], "E_brick_1", 6) for j in range(4)]
                 if (i + k) % 2: [b.m.lathe(U(u - 1.3 + j * .5, -4.4, 0), [(.12, 0), (.26, .35), (.24, .8), (.1, 1.0), (.12, 1.1)], "E_brick_1", 7) for j in range(5)]
                 b.m.beam(U(u - 1.5, -4.6, 1.9), U(u + 1.5, -4.6, 1.9), .4, .05, "E_wood_1")
-            wall(b.m, U(u1, -5, 0)[:2], U(u0, -5, 0)[:2], -2.5, 8.0, .45, bays(u1 - u0, max(1, m // 2), .9, 5.2, 6.4, "b"), A0, back=False)
-            b.r.quad(U(u0, .3, 9.4), U(u1, .3, 9.4), U(u1, -5.6, 8.0), U(u0, -5.6, 8.0), "E_tile_1" if k in (0, 2) else "E_tilez_1")
+            wall(b.m, U(u1, -5, 0)[:2], U(u0, -5, 0)[:2], -2.5, 10.0, .45, bays(u1 - u0, max(1, m // 2), .9, 5.2, 6.4, "b"), A0)
+        for u0, u1, z0 in ((-5, 0, -2.5), (L, L + 5, -2.5)) + (((cut[0], cut[1], 8.5),) if cut else ()): wall(b.m, U(u1, -5, 0)[:2], U(u0, -5, 0)[:2], z0, 10.0, .45, [], A0)
+    q, o, hi, zo = a - 5, a + .6, 8.806 + 11.4 * .33, 9.75        # outer half of the roof: ridge over the shop fronts, hipped corners, one ring with the roof of the court
+    for (x0, y0_), (x1, y1_), kk in (((-1, -1), (1, -1), "tile"), ((1, -1), (1, 1), "tilez"), ((1, 1), (-1, 1), "tile"), ((-1, 1), (-1, -1), "tilez")): b.r.quad((x0 * o, y0_ * o, zo), (x1 * o, y1_ * o, zo), (x1 * q, y1_ * q, hi), (x0 * q, y0_ * q, hi), "E_%s_0" % kk); b.r.beam((x0 * q, y0_ * q, hi + .12), (x1 * q, y1_ * q, hi + .12), .4, .25, "E_%s_0" % kk)
+    mould(b.r, rect(-o, o, -o, o), [(-.6, zo - .16), (0, zo - .16), (0, zo + .02)], "E_tile_0")
     for x, y in [(sx * (18 + 13 * i), sy * 40) for i in range(3) for sx in (-1, 1) for sy in (-1, 1)] + [(sx * 40, y) for sx in (-1, 1) for y in (-26, -9, 9, 26)]: marmor(b, x, y, .03, 0 if y < 0 else pi, 1.08, None, 1.5)
     b.m.box(-1.6, 1.6, -3.4, 3.4, 0, .4, M0); b.m.box(-1.2, 1.2, -2.9, 2.9, .4, 2.5, M0); b.m.box(-1.45, 1.45, -3.2, 3.2, 2.5, 2.75, M0); b.i.append(("Reiter", 0, 0, 2.75, 0, 1.25, 1.25, 1.25))      # Claudius on horseback, centre of the court
     for sg, y in ((1, a), (-1, None)):                                                                                                                                                                    # north and west gate
@@ -119,9 +122,9 @@ def nerohalle():
     """hall of Nero: raised two-aisled hall between agora and Marble Street, 145 m"""
     b = Bld("Nerohalle"); L, D, H = 142.0, 8.0, 6.0; b.m.box(-L / 2, L / 2, 0, D, -8, 0, A0); b.m.quad((-L / 2, 0, .02), (L / 2, 0, .02), (L / 2, D, .02), (-L / 2, D, .02), "E_mosaic_0"); mould(b.m, [(-L / 2, 0), (L / 2, 0)], [(.35, -4), (.35, -.35), (.18, -.35), (.18, 0), (-.2, 0)], M0, False)
     n = 45; b.row("tt", (-L / 2 + .5, .45), (L / 2 - .5, .45), n, 0, H, .36); b.row("im", (-L / 2 + 4, 4.2), (L / 2 - 4, 4.2), 23, 0, H + .4, .33); mould(b.m, rect(-L / 2, L / 2, .1, .85), entab_profile(H, 1.15, .45), M0); b.m.quad((-L / 2, .85, H), (L / 2, .85, H), (L / 2, .1, H), (-L / 2, .1, H), M0)
-    wall(b.m, (L / 2, D), (-L / 2, D), 0, H + 2.4, .6, bays(L, 28, 1.2, 3.0, 4.8, "b"), A0); [b.m.quad((x0, D - .62, .05), (x1, D - .62, .05), (x1, D - .62, 2.4), (x0, D - .62, 2.4), "E_plaster_r") for x0, x1 in ((-L / 2, L / 2),)]
+    wall(b.m, (L / 2, D), (-L / 2, D), 0, H + 3.05, .6, bays(L, 28, 1.2, 3.0, 4.8, "b"), A0); [b.m.quad((x0, D - .62, .05), (x1, D - .62, .05), (x1, D - .62, 2.4), (x0, D - .62, 2.4), "E_plaster_r") for x0, x1 in ((-L / 2, L / 2),)]
     shed(b.r, -L / 2 - .4, L / 2 + .4, -.6, D + .3, H + 1.1, H + 3.2, "y0", "0")
-    for x in (-L / 2, L / 2): wall(b.m, *(((-L / 2, D), (-L / 2, 0)) if x < 0 else ((L / 2, 0), (L / 2, D))), 0, H + 1.1, .6, [(2.6, 5.4, .02, 4.0, "a")], A0)
+    for x in (-L / 2, L / 2): wall(b.m, *(((-L / 2, D), (-L / 2, 0)) if x < 0 else ((L / 2, 0), (L / 2, D))), 0, H + 1.1, .6, [(2.6, 5.4, .02, 4.0, "a")], A0); b.m.quad((x, -.2, H + 1.05), (x, D, H + 1.05), (x, D, H + 3.12), (x, -.2, H + 1.2), A0)
     for i in range(12): marmor(b, -L / 2 + 6 + i * 11.8, D - 1.3, .02, 0, .98, None, 1.2)
     for x in (-52, 0, 52): treppe(b, x - 1.6, x + 1.6, -.1, 0, -1.75, .30)
     b.put(61.6, 93.8, 11.4, G + g90)
@@ -160,6 +163,7 @@ def theater():
     b.row("tt", (0, 0), (0, 0), 1, 0, .01, .01) if False else None
     for t in np.linspace(a0 + .02, a1 - .02, 90): b.col("tt", (r + .5) * math.cos(t), (r + .5) * math.sin(t), h, 4.4, .26)
     for q0, q1 in zip(A[:-1], A[1:]): b.m.grid([[((r + u) * math.cos(t), (r + u) * math.sin(t), z) for u, z in ((.1, h + 4.4), (.1, h + 5.0), (.9, h + 5.0), (.9, h + 4.4), (.1, h + 4.4))] for t in (q1, q0)], M0); b.r.grid([[((r + u) * math.cos(t), (r + u) * math.sin(t), z) for u, z in ((-.4, h + 5.0), (2.9, h + 6.0))] for t in (q1, q0)], "E_tile_1")
+    for t in (A[0], A[-1]): b.m.quad(*[((r + u) * math.cos(t), (r + u) * math.sin(t), z) for u, z in ((.1, h), (2.7, h), (2.7, h + 5.95), (.1, h + 5.15))], A0)
     for sg, t in ((-1, a0), (1, a1)):                                                             # end walls (analemmata)
         c, s = math.cos(t), math.sin(t); n = 14; q = np.linspace(13.2, R, n); hh = np.interp(q, [13.2, 14.4, r, R], [1.2, 1.4, h + 1.0, h + 1.0]); g = [[(x * c, x * s, -4), (x * c, x * s, z)] for x, z in zip(q, hh)]; b.m.grid(g if sg < 0 else g[::-1], A0)
         o = [(x * c - e * sg * s * 0 + (-s) * e * sg, x * s + c * e * sg) for x, z, e in ((13.2, 0, 1.2), (R, 0, 1.2))]; g2 = [[((x * c - s * 1.2 * sg), (x * s + c * 1.2 * sg), z0) for z0 in (-4, z)] for x, z in zip(q, hh)]; b.m.grid(g2 if sg > 0 else g2[::-1], A0); b.m.grid([[(x * c, x * s, z), (x * c - s * 1.2 * sg, x * s + c * 1.2 * sg, z)] for x, z in zip(q, hh)], ST1)
@@ -320,6 +324,8 @@ def staatsagora():
         b.row("tt" if lo == "y1" else "im", p, q, n, 0, 5.4, .33)
         if lo == "y1": wall(b.m, (-x, y0), (x, y0), -5, 8.4, .7, bays(2 * x, 27, 1.2, 4.6, 6.2, "b") + [(x - 2.5, x + 2.5, .05, 5.0, "a")], A0); mould(b.m, rect(-x + 6.6, x - 6.6, y0 + 8.1, y0 + 8.9), entab_profile(5.4, 1.0, .4), M0); shed(b.r, -x - .4, x + .4, y0 - .4, y0 + 9.6, 6.5, 8.6, "y1", "0"); b.row("im", (-x + 6, y0 + 4.4), (x - 6, y0 + 4.4), 24, 0, 5.9, .32)
         else: wall(b.m, (x, y0), (x, y1), -5, 8.4, .7, [(38, 43, .05, 5.2, "a")], A0); mould(b.m, rect(x - 7.9, x - 7.1, y0 + 9, y1 - 1), entab_profile(5.4, 1.0, .4), M0); shed(b.r, x - 8.8, x + .4, y0 + 9.7, y1, 6.5, 8.6, "x0", "0")
+    for sx in (-1, 1): b.m.quad((sx * x, y0, 6.3), (sx * x, y0 + 9.2, 6.3), (sx * x, y0 + 9.2, 6.6), (sx * x, y0, 8.5), M0)      # gables of the halls
+    for yy in (y0 + 9.75, y1 - .05): b.m.quad((x - 8.4, yy, 6.3), (x, yy, 6.3), (x, yy, 8.5), (x - 8.4, yy, 6.6), M0)
     wall(b.m, (-x, y1), (-x, y0), -7, 2.4, .7, [(y1 - 4, y1 + 0 + 2, .05, 2.3, "r")] if False else [(28, 34, .02, 2.39, "r")], A0)
     t = Bld("x"); temple(t, 14.6, 20.0, 1.6, 6, 10, 5.6, .36, "cm"); b.m.place(t.m, -20, -6, 0, g90); b.r.place(t.r, -20, -6, 0, g90); b.c += [(k, -20 - q, -6 + p, z, H, r) for k, p, q, z, H, r in t.c]                     # temple in the square
     for i in range(16): marmor(b, -66 + i * 8.6, 27.5, .02, 0, 1.05, None, 1.5)
@@ -329,6 +335,8 @@ def staatsagora():
     wall(b.m, (L / 2, D / 2), (-L / 2, D / 2), -3, H + 1.6, .8, [(L / 2 - u - 1.6, L / 2 - u + 1.6, .62, 4.4, "r") for u in (-26, 6, 24, 54, 64)], A0, frame=M0); mould(b.m, rect(-L / 2, L / 2, -D / 2 + .1, -D / 2 + .9), entab_profile(H + .6, 1.0, .45), M0)
     for sx in (-1, 1): wall(b.m, *(((L / 2, -D / 2), (L / 2, D / 2)) if sx > 0 else ((-L / 2, D / 2), (-L / 2, -D / 2))), -2, H + 1.6, .8, [(D / 2 - 1.6, D / 2 + 1.6, .62, 4.6, "a")], M0, frame=M0)
     shed(b.r, -L / 2 - .5, L / 2 + .5, -D / 2 - .5, -3.2, H + 1.6, H + 3.2, "y0", "0"); shed(b.r, -L / 2 - .5, L / 2 + .5, 3.2, D / 2 + .5, H + 1.6, H + 3.2, "y1", "0"); gable(b.r, -L / 2, L / 2, -3.25, 3.25, H + 1.7 + H2, 1.7, "x", .5, "E_tile_0", M0); dach_innen(b, -L / 2, L / 2, -2.6, 2.6, H + 1.6 + H2); marmor(b, L / 2 - 4, 0, .62, -g90, 1.7, "st_toga", 1.6); marmor(b, L / 2 - 4, 2.0, .62, -g90, 1.6, "st_goettin", 1.6)
+    for sx in (-1, 1):
+        for sy in (-1, 1): b.m.quad((sx * L / 2, sy * (D / 2 + .1), H + 1.55), (sx * L / 2, sy * 3.2, H + 1.55), (sx * L / 2, sy * 3.2, H + 3.2), (sx * L / 2, sy * (D / 2 + .1), H + 1.75), M0)
     b.put(*W(8.5, 41.2, C_("Staatsagora")), LV["Staatsagora"], G)
 def rathaus():
     """prytaneion with hearth hall, temenos with two small temples, banqueting house"""

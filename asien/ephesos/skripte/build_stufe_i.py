@@ -64,24 +64,42 @@ TERR = road_check()
 def strassenabstand(x, y, ohne=()): return min([float(np.min(np.hypot(p[:, 0] - x, p[:, 1] - y))) - w / 2 for k, (p, *_, w) in AX.items() if k not in ohne])
 
 # ================================================================= colonnades along the streets, bay by bay
-KOLL, BAYS = [], 0
-def kolonnade(name, kind, sides=(-1, 1), u0=0, u1=1e9, grp=3):
+KOLL, BAYS, HM, JOCHE = [], 0, Mesh(), []
+def kolonnade(name, kind, sides=(-1, 1), u0=2.0, u1=1e9):
+    """rows of bays that share their edges: floors, beams and roofs follow the street without steps or gaps"""
     global BAYS
-    pts, t, n, h, w = AX[name]; d = np.r_[0, np.cumsum(np.hypot(*np.diff(pts, axis=0).T))]; at = lambda u, a: np.array([np.interp(u, d, a[:, k]) for k in range(a.shape[1])])
+    pts, t, n, h, w = AX[name]; d = np.r_[0, np.cumsum(np.hypot(*np.diff(pts, axis=0).T))]; at = lambda u, a: np.array([np.interp(u, d, a[:, k]) for k in range(a.shape[1])]); N = int((min(u1, d[-1] - 2) - u0) / JW); hs = np.interp(u0 + JW * np.arange(N + 1), d, h); top = hs.copy()
+    for _ in range(6): hs[1:-1] = np.maximum((hs[:-2] + 2 * hs[1:-1] + hs[2:]) / 4, top[1:-1])
     for sg in sides:
-        u = max(u0, 2.0); m = 0; lv = None
-        while u + JW * grp < min(u1, d[-1] - 2.0):
-            um = u + JW * grp / 2; p0, p1 = at(u, pts), at(u + JW * grp, pts); dv = (p1 - p0) / np.linalg.norm(p1 - p0); nr = np.array((dv[1], -dv[0])) * sg; rot = math.atan2(dv[1], dv[0]) + (0 if sg < 0 else pi); lv = float(np.max(np.interp(np.linspace(u, u + JW * grp, 5), d, h))) + .28
-            for k in range(grp):
-                f = p0 + dv * JW * (k + .5) + nr * (w / 2 + .5); s = int(rng.integers(0, 6)); ok = None
-                for typ, dep in (("s", JD + SD), ("p", JD + .4)):
-                    q = f + nr * dep / 2; r_ = (q[0], q[1], JW / 2 - .02, dep / 2, rot)
-                    if any(schnitt(r_, b) for b in FP.values()) or any(schnitt(r_, b, -.25) for b in KOLL): continue
-                    if min(strassenabstand(*c, ohne=(name,)) for c in ecken(r_)) < .4 or (typ == "s" and max(hz(*c) for c in ecken(r_)) > lv + 3.5): continue
-                    ok = typ; break
-                if ok: KOLL.append(r_); INST.setdefault("Joch_%s%s%d" % (kind, ok, s if ok == "s" else s % 2), []).append([f[0], f[1], lv, rot, 1, 1, 1]); BAYS += 1; (ok == "p" and k == 1 and rng.random() < .25) and INST.setdefault("Fig_" + rng.choice(["st_toga", "st_goettin"]), []).append([*(f + nr * 3.7), lv + .02, rot, .98, .98, .98])
-            u += JW * grp
-kolonnade("Arkadiane", "a", u0=26, u1=590, grp=6); kolonnade("Kuretenstrasse", "k", u0=14); kolonnade("Marmorstrasse", "k", u0=20, u1=262, grp=5)
+        F = []                                                    # frames at the bay edges: point on the front line, outward direction, floor level
+        for k in range(N + 1): u = u0 + JW * k; nr = at(u, n) * sg; nr /= np.linalg.norm(nr); F.append((at(u, pts) + nr * (w / 2 + .5), nr, hs[k] + .28))
+        typ, rects, lage = [], [], []
+        for k in range(N):
+            (p0, n0, z0), (p1, n1, z1) = F[k], F[k + 1]; f = (p0 + p1) / 2; nr = (n0 + n1) / np.linalg.norm(n0 + n1); dv = np.array((-nr[1], nr[0])) * -1; rot = math.atan2(dv[1], dv[0]) + pi; ok = None
+            rot = math.atan2(nr[1], nr[0]) - g90
+            for ty, dep in (("s", JD + SD + .4), ("p", JD + .7)):
+                q = f + nr * dep / 2; r_ = (q[0], q[1], JW / 2 - .02, dep / 2, rot)
+                if any(schnitt(r_, b) for b in FP.values()) or any(schnitt(r_, b, -.25) for b in KOLL): continue
+                if min(strassenabstand(*c, ohne=(name,)) for c in ecken(r_)) < .4 or (ty == "s" and max(hz(*c) for c in ecken(r_)) > (z0 + z1) / 2 + 3.5): continue
+                ok = ty; break
+            typ.append(ok); rects.append((f, nr, rot)); lage.append((z0 + z1) / 2)
+        for k in range(N):                                        # a single shop between plain bays becomes a plain bay
+            if typ[k] == "s" and (k == 0 or typ[k - 1] != "s") and (k == N - 1 or typ[k + 1] != "s"): typ[k] = "p"
+        for k in range(N):
+            if not typ[k]: continue
+            lf, rt = (typ[k - 1] if k else None), (typ[k + 1] if k < N - 1 else None); f, nr, rot = rects[k]; s = int(rng.integers(0, 6)); en = lambda v: "e" if not v else "w" if v != typ[k] else ""
+            A, B, el, er = (F[k], F[k + 1], en(lf), en(rt)) if sg > 0 else (F[k + 1], F[k], en(rt), en(lf))
+            if (B[0] - A[0]) @ np.array((math.cos(rot), math.sin(rot))) < 0: A, B, el, er = B, A, er, el
+            j = joch(kind + typ[k], s, el, er); dep = JD + (SD + .4 if typ[k] == "s" else .7); q = f + nr * dep / 2; KOLL.append((q[0], q[1], JW / 2 - .02, dep / 2, rot)); BAYS += 1
+            for v, qd, mt, sm in zip(j.v, j.q, j.m, j.sm):       # bend the bay between its two frames
+                a = (v[:, 0] / JW + .5)[:, None]; nn = A[1] * (1 - a) + B[1] * a; nn = nn / np.linalg.norm(nn, axis=1)[:, None]; P = A[0] * (1 - a) + B[0] * a + nn * v[:, 1:2]; Z = A[2] * (1 - a) + B[2] * a + v[:, 2:3]
+                HM.v.append(np.hstack([P, Z])); HM.q.append(qd - qd.min() + HM.n); HM.m.append(mt); HM.sm.append(sm); HM.h.append(None); HM.n += len(v)
+            cor, H, r, *_ = halle_masse(kind); c = f + nr * .5; z = lage[k]; JOCHE.append((*(f + nr * 2.4), z, *(f + nr * 4.4)))
+            INST.setdefault("S_" + (("cm", "cg")[k % 2] if cor else "im"), []).append([c[0], c[1], z - .01, rot, r / .5, r / .5, H / 10 + .001])
+            if typ[k] == "s" and s % 4 != 3: INST.setdefault("Joch_ware%d" % (s % 3), []).append([f[0], f[1], z, rot, 1, 1, 1])
+            if typ[k] == "p" and k % 3 == 1 and rng.random() < .25: INST.setdefault("Fig_" + rng.choice(["st_toga", "st_goettin"]), []).append([*(f + nr * 3.7), z + .02, rot, .98, .98, .98])
+kolonnade("Arkadiane", "a", u0=26, u1=590); kolonnade("Kuretenstrasse", "k", u0=14); kolonnade("Marmorstrasse", "k", u0=20, u1=262)
+to_blender("Kolonnaden", HM, mat, COLL, False)
 print("Kolonnadenjoche", BAYS)
 # statue bases along Curetes Street, in front of the columns
 pts, t, n, h, w = AX["Kuretenstrasse"]
@@ -183,7 +201,7 @@ def proto(name, *ms):
 for k, (o_, c_, s_) in CK.items():
     if "S_" + k in INST: proto("S_" + k, column(o_, c_, s_), column(o_, c_, s_, 1))
 for i in range(6): proto("Haus_%d" % i, domus(i), domus(i, 1), domus(i, 2))
-for k in sorted(k for k in INST if k.startswith("Joch_")): proto(k, *(joch(k[5:7], int(k[7:]), l) for l in range(3)))
+for k in sorted(k for k in INST if k.startswith("Joch_")): proto(k, ware(int(k[-1])))
 for i, e in enumerate(STUFEN): ("Stufen_%d" % i in INST) and proto("Stufen_%d" % i, stufen(e))
 so = Mesh(); so.box(-.45, .45, -.45, .45, 0, .25, M0); so.box(-.36, .36, -.36, .36, .25, 1.3, M0); so.box(-.45, .45, -.45, .45, 1.3, 1.5, M0); [so.box(-.26, .26, s * .37 - .01, s * .37 + .01, z, z + .08, "E_bronze_0") for s in (-1, 1) for z in (.6, .78, .96)]; proto("Sockel", so)
 for k in (0, 1): proto("Schiff_%d" % k, schiff(k))

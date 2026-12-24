@@ -343,7 +343,7 @@ async function load() {
   let buf;
   try {
     const res = await fetch("model.b64.txt"); if (!res.ok) throw new Error(res.status);
-    const total = +res.headers.get("Content-Length") || 7799864;
+    const total = +res.headers.get("Content-Length") || 9079340;
     const rd = res.body.getReader(), dec = new TextDecoder(), parts = []; let got = 0;
     for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(dec.decode(value, { stream: true })); got += value.length;
       $("bar").firstElementChild.style.width = Math.min(90, got / total * 90) + "%"; setMsg(() => L("loading") + ": " + (got / 1048576).toFixed(1) + " MB"); }

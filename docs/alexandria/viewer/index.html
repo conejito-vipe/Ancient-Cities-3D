@@ -449,17 +449,72 @@ function refreshSolids() {
   solids = []; scene.traverse(o => { if (!o.isMesh || o === avatar || terr.includes(o) || !isVis(o)) return; const n = (o.material && o.material.name) || "";
     if (/Gelaende|Umland|Wasser/i.test(n) || catOf(o.name) === "baum" || o.parent === avatar || (o.parent && o.parent.parent === avatar)) return; solids.push(o); });
 }
-function groundAt(x, z, y) {
-  const g = terrainH(x, z); if (g !== g) return NaN;
-  const far = STEP + Math.max(0.5, y - g + 0.5);
-  rc.set(_o.set(x, y + STEP, z), DOWN); rc.far = Math.min(far, 80); const hit = rc.intersectObjects(solids, false)[0];
-  return hit ? Math.max(g, hit.point.y) : g;
+// ---- walk core (tools/walk_core.js): collision of the walker, the same in every city. Put into every viewer by tools/walk_core.py
+// The body is two spheres that are pushed out of nearby triangles, so it slides along walls and cannot get caught between them.
+const NEAR = { x: 1e9, z: 1e9, t: 0, src: null, n: 0, T: new Float32Array(9000), B: new Float32Array(6000) }, NGRID = new WeakMap(), NCELL = 8, NR = 7, BODY = 0.28, BODY_H = [0.92, 1.45];
+function nearAdd(e, p, a, b, c, x, z) {
+  const N = NEAR; if ((N.n + 1) * 9 > N.T.length) { const T = new Float32Array(N.T.length * 2), B = new Float32Array(N.B.length * 2); T.set(N.T); B.set(N.B); N.T = T; N.B = B; }
+  const o = N.n * 9, T = N.T, id = [a, b, c]; for (let k = 0; k < 3; k++) { const X = p.getX(id[k]), Y = p.getY(id[k]), Z = p.getZ(id[k]); T[o + k * 3] = e[0] * X + e[4] * Y + e[8] * Z + e[12]; T[o + k * 3 + 1] = e[1] * X + e[5] * Y + e[9] * Z + e[13]; T[o + k * 3 + 2] = e[2] * X + e[6] * Y + e[10] * Z + e[14]; }
+  const q = N.n * 6, B = N.B; for (let k = 0; k < 3; k++) { B[q + k] = Math.min(T[o + k], T[o + 3 + k], T[o + 6 + k]); B[q + 3 + k] = Math.max(T[o + k], T[o + 3 + k], T[o + 6 + k]); }
+  if (B[q] < x + NR && B[q + 3] > x - NR && B[q + 2] < z + NR && B[q + 5] > z - NR) N.n++;
 }
-function blocked(dx, dz, len) {
-  _d.set(dx, 0, dz).normalize();
-  for (const h of [0.45, 1.35]) { rc.set(_o.set(walk.pos.x, walk.pos.y + h, walk.pos.z), _d); rc.far = 0.38 + len; if (rc.intersectObjects(solids, false).length) return true; }
-  return false;
+function nearGrid(m) {                                  // triangles of a mesh by 8 m cells, built once
+  let g = NGRID.get(m); if (g && g.geo === m.geometry) return g; m.updateMatrixWorld(); g = { geo: m.geometry, c: new Map(), big: [] };
+  const p = m.geometry.attributes.position, ix = m.geometry.index, n = ix ? ix.count : p.count, e = m.matrixWorld.elements, X = new Float32Array(p.count), Z = new Float32Array(p.count);
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); X[i] = e[0] * x + e[4] * y + e[8] * z + e[12]; Z[i] = e[2] * x + e[6] * y + e[10] * z + e[14]; }
+  for (let i = 0; i < n; i += 3) { const a = ix ? ix.getX(i) : i, b = ix ? ix.getX(i + 1) : i + 1, c = ix ? ix.getX(i + 2) : i + 2, F = v => Math.floor(v / NCELL), x0 = F(Math.min(X[a], X[b], X[c])), x1 = F(Math.max(X[a], X[b], X[c])), z0 = F(Math.min(Z[a], Z[b], Z[c])), z1 = F(Math.max(Z[a], Z[b], Z[c]));
+    if ((x1 - x0 + 1) * (z1 - z0 + 1) > 200) { g.big.push(i); continue; } for (let u = x0; u <= x1; u++) for (let v = z0; v <= z1; v++) { const k = u * 100003 + v; let l = g.c.get(k); if (!l) g.c.set(k, l = []); l.push(i); } }
+  NGRID.set(m, g); return g;
 }
+const _nm = new THREE.Matrix4();
+function nearFind(x, z) {
+  const N = NEAR, now = performance.now(); if (N.src === solids && N.len === solids.length && Math.abs(x - N.x) < 2.2 && Math.abs(z - N.z) < 2.2 && now - N.t < 600) return; Object.assign(N, { x, z, t: now, src: solids, len: solids.length, n: 0 });
+  for (const m of solids) {
+    const geo = m.geometry, p = geo.attributes.position, ix = geo.index; if (!p) continue; const tri = (e, i) => ix ? nearAdd(e, p, ix.getX(i), ix.getX(i + 1), ix.getX(i + 2), x, z) : nearAdd(e, p, i, i + 1, i + 2, x, z);
+    if (m.isInstancedMesh) { if (!geo.boundingSphere) geo.computeBoundingSphere(); const c = geo.boundingSphere.center, A = m.instanceMatrix.array;
+      for (let k = 0; k < m.count; k++) { _nm.fromArray(A, k * 16).premultiply(m.matrixWorld); const e = _nm.elements, r = geo.boundingSphere.radius * _nm.getMaxScaleOnAxis() + NR; if (Math.hypot(e[0] * c.x + e[4] * c.y + e[8] * c.z + e[12] - x, e[2] * c.x + e[6] * c.y + e[10] * c.z + e[14] - z) > r) continue; for (let i = 0, n = ix ? ix.count : p.count; i < n; i += 3) tri(e, i); }
+      continue; }
+    const g = nearGrid(m), e = m.matrixWorld.elements, seen = new Set(), F = v => Math.floor(v / NCELL); for (let u = F(x - NR); u <= F(x + NR); u++) for (let v = F(z - NR); v <= F(z + NR); v++) { const l = g.c.get(u * 100003 + v); if (l) for (const i of l) if (!seen.has(i)) { seen.add(i); tri(e, i); } } for (const i of g.big) tri(e, i);
+  }
+}
+function groundAt(x, z, y) {                            // highest floor not above step height
+  const g = terrainH(x, z); if (g !== g) return NaN; nearFind(x, z); const { T, B, n } = NEAR, top = y + STEP; let h = g;
+  for (let i = 0; i < n; i++) { const q = i * 6; if (x < B[q] || x > B[q + 3] || z < B[q + 2] || z > B[q + 5] || B[q + 4] <= h || B[q + 1] > top) continue; const o = i * 9, ax = T[o], az = T[o + 2], ux = T[o + 3] - ax, uz = T[o + 5] - az, vx = T[o + 6] - ax, vz = T[o + 8] - az, d = ux * vz - uz * vx; if (Math.abs(d) < 1e-7) continue;
+    const s = ((x - ax) * vz - (z - az) * vx) / d, t = (ux * (z - az) - uz * (x - ax)) / d; if (s < -1e-4 || t < -1e-4 || s + t > 1.0002) continue; const k = T[o + 1] + s * (T[o + 4] - T[o + 1]) + t * (T[o + 7] - T[o + 1]); if (k > h && k <= top) h = k; }
+  return h;
+}
+const _cp = [0, 0, 0];
+function nearPoint(T, o, x, y, z) {                     // closest point on a triangle
+  const ax = T[o], ay = T[o + 1], az = T[o + 2], bx = T[o + 3] - ax, by = T[o + 4] - ay, bz = T[o + 5] - az, cx = T[o + 6] - ax, cy = T[o + 7] - ay, cz = T[o + 8] - az, px = x - ax, py = y - ay, pz = z - az, set = (s, t) => { _cp[0] = ax + s * bx + t * cx; _cp[1] = ay + s * by + t * cy; _cp[2] = az + s * bz + t * cz; };
+  const d1 = bx * px + by * py + bz * pz, d2 = cx * px + cy * py + cz * pz; if (d1 <= 0 && d2 <= 0) return set(0, 0); const bb = bx * bx + by * by + bz * bz, bc = bx * cx + by * cy + bz * cz, cc = cx * cx + cy * cy + cz * cz, d3 = d1 - bb, d4 = d2 - bc; if (d3 >= 0 && d4 <= d3) return set(1, 0);
+  const vc = d1 * d4 - d3 * d2; if (vc <= 0 && d1 >= 0 && d3 <= 0) return set(d1 / ((d1 - d3) || 1), 0); const d5 = d1 - bc, d6 = d2 - cc; if (d6 >= 0 && d5 <= d6) return set(0, 1); const vb = d5 * d2 - d1 * d6; if (vb <= 0 && d2 >= 0 && d6 <= 0) return set(0, d2 / ((d2 - d6) || 1));
+  const va = d3 * d6 - d5 * d4; if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) { const w = (d4 - d3) / ((d4 - d3 + d5 - d6) || 1); return set(1 - w, w); } const k = 1 / ((va + vb + vc) || 1); set(vb * k, vc * k);
+}
+let nearC = []; function nearClose(x, y, z) { const { B, n } = NEAR, R = 0.75; nearC = []; for (let i = 0; i < n; i++) { const q = i * 6; if (B[q] < x + R && B[q + 3] > x - R && B[q + 2] < z + R && B[q + 5] > z - R && B[q + 1] < y + 1.75 && B[q + 4] > y + 0.6) nearC.push(i * 9); } }
+function bodyPen(x, y, z, out) {                        // deepest overlap of the body with walls; out = moved free position
+  let deep = 0; if (out) { out.x = x; out.z = z; }
+  for (let it = 0; it < (out ? 5 : 1); it++) { deep = 0; for (const o of nearC) for (const h of BODY_H) { const X = out ? out.x : x, Z = out ? out.z : z; nearPoint(NEAR.T, o, X, y + h, Z); const dx = X - _cp[0], dy = y + h - _cp[1], dz = Z - _cp[2]; if (Math.abs(dy) >= BODY) continue; const r = Math.sqrt(BODY * BODY - dy * dy), d = Math.hypot(dx, dz); if (d >= r) continue; if (d < 1e-5) { if (Math.abs(dy) < 0.02) deep = Math.max(deep, r); continue; } deep = Math.max(deep, r - d); if (out) { out.x += dx / d * (r - d + 0.001); out.z += dz / d * (r - d + 0.001); } } if (deep < 0.004) break; }
+  return deep;
+}
+const _q = { x: 0, z: 0 }; let stuckT = 0, freeAt = [];
+function walkTry(p, dx, dz) {                           // one short step; true if the walker moved
+  const old = bodyPen(p.x, p.y, p.z), nx = p.x + dx, nz = p.z + dz; bodyPen(nx, p.y, nz, _q); const x = _q.x, z = _q.z, L = Math.hypot(dx, dz), m = Math.hypot(x - p.x, z - p.z); if (m > L + 0.3 || m < 1e-4) return false;
+  const pen = bodyPen(x, p.y, z); if (pen > 0.03 && pen > old - 0.002) return false; const th = terrainH(x, z), t0 = terrainH(p.x, p.z); if (th !== th || th < WATER && th < t0) return false; if ((th - t0) / Math.max(m, 0.02) > 1.3 && th > p.y + 0.3) return false;
+  const g = groundAt(x, z, p.y); if (g !== g || g > p.y + STEP + 0.05) return false; p.x = x; p.z = z; return true;
+}
+function walkMove(p, tx, tz, dt) {
+  nearFind(p.x, p.z); const L = Math.hypot(tx, tz), n = Math.max(1, Math.ceil(L / 0.12)), x0 = p.x, z0 = p.z; for (let i = 0; i < n; i++) { nearClose(p.x, p.y, p.z); walkTry(p, tx / n, tz / n) || walkTry(p, tx / n, 0) || walkTry(p, 0, tz / n); }
+  if (Math.hypot(p.x - x0, p.z - z0) > 0.15 * L) { stuckT = 0; const l = freeAt[freeAt.length - 1]; if ((!l || Math.hypot(l[0] - p.x, l[2] - p.z) > 0.6) && bodyPen(p.x, p.y, p.z) < 0.01) { freeAt.push([p.x, p.y, p.z]); if (freeAt.length > 40) freeAt.shift(); } return; }
+  if ((stuckT += dt) < 0.5) return; stuckT = 0; nearClose(p.x, p.y, p.z); for (let k = 0; k < 12; k++) { const t = { x: p.x, y: p.y, z: p.z }; if (walkTry(t, Math.cos(k * 0.5236) * 0.12, Math.sin(k * 0.5236) * 0.12) && bodyPen(t.x, t.y, t.z) < 0.03) return; }   // only facing a wall
+  for (let r = 0.3; r < 3; r += 0.3) for (let k = 0; k < 16; k++) { const x = p.x + r * Math.cos(k * 0.3927), z = p.z + r * Math.sin(k * 0.3927), g = groundAt(x, z, p.y); if (g !== g || Math.abs(g - p.y) > STEP || g < WATER) continue; nearClose(x, g, z); if (bodyPen(x, g, z) < 0.01) { p.x = x; p.z = z; p.y = g; return; } }
+  const l = freeAt.pop(); if (l) { p.x = l[0]; p.y = l[1]; p.z = l[2]; }
+}
+function nearRay(o, d, far) {                           // distance to the first nearby wall, for the camera behind the walker
+  nearFind(walk.pos.x, walk.pos.z); const { T, n } = NEAR; let best = far; for (let i = 0; i < n; i++) { const k = i * 9, ax = T[k], ay = T[k + 1], az = T[k + 2], ux = T[k + 3] - ax, uy = T[k + 4] - ay, uz = T[k + 5] - az, vx = T[k + 6] - ax, vy = T[k + 7] - ay, vz = T[k + 8] - az, hx = d.y * vz - d.z * vy, hy = d.z * vx - d.x * vz, hz = d.x * vy - d.y * vx, a = ux * hx + uy * hy + uz * hz; if (a > -1e-9 && a < 1e-9) continue;
+    const f = 1 / a, sx = o.x - ax, sy = o.y - ay, sz = o.z - az, u = f * (sx * hx + sy * hy + sz * hz); if (u < 0 || u > 1) continue; const qx = sy * uz - sz * uy, qy = sz * ux - sx * uz, qz = sx * uy - sy * ux, v = f * (d.x * qx + d.y * qy + d.z * qz); if (v < 0 || u + v > 1) continue; const t = f * (vx * qx + vy * qy + vz * qz); if (t > 0.02 && t < best) best = t; }
+  return best;
+}
+// ---- end of walk core
 function spawnFrom(v) {
   const p = new THREE.Vector3(...v.p), t = new THREE.Vector3(...v.t);
   let s = p.distanceTo(t) < 150 ? p : t;
@@ -494,10 +549,7 @@ function stepWalk(dt) {
   const p = walk.pos, old = p.y;
   if (sp > 0.01) {
     const len = sp * dt, ox = p.x, oz = p.z, tx = mx * dt * spd, tz = mz * dt * spd;
-    const tryMove = (dx, dz) => { if (!dx && !dz) return; const nx = p.x + dx, nz = p.z + dz; if (blocked(dx, dz, Math.hypot(dx, dz))) return;
-      const th = terrainH(nx, nz), th0 = terrainH(p.x, p.z); if (th !== th || th < WATER && th < th0) return; if ((th - th0) / Math.hypot(dx, dz) > 1.3 && th > p.y + 0.3) return;
-      const g = groundAt(nx, nz, p.y); if (g !== g || g > p.y + STEP + 0.05) return; p.x = nx; p.z = nz; };
-    tryMove(tx, tz); if (p.x === ox && p.z === oz) { tryMove(tx, 0); tryMove(0, tz); }
+    walkMove(p, tx, tz, dt);
     walk.speed = Math.hypot(p.x - ox, p.z - oz) / dt;
     if (walk.third && walk.speed > 0.3) { const a = Math.atan2(-mx, -mz); let d = a - walk.face; d = Math.atan2(Math.sin(d), Math.cos(d)); walk.face += d * Math.min(1, dt * 12); }
   } else walk.speed = 0;
@@ -516,8 +568,7 @@ function stepWalk(dt) {
   if (walk.third) {
     const hx = p.x, hy = p.y + 1.5, hz = p.z; let cx = hx - dx * walk.dist, cyy = hy - dy * walk.dist, cz = hz - dz * walk.dist; const th = terrainH(cx, cz); if (th === th) cyy = Math.max(cyy, th + 0.5);
     const from = new THREE.Vector3(hx, hy, hz), to = new THREE.Vector3(cx, cyy, cz), dir = to.clone().sub(from), dist = dir.length(); dir.normalize();
-    rc.set(from, dir); rc.far = dist; const hit = rc.intersectObjects(solids, false)[0];
-    if (hit && hit.distance < dist) to.copy(from).addScaledVector(dir, Math.max(0.5, hit.distance - 0.3));
+    const hd = nearRay(from, dir, dist + 0.3), cd = Math.max(0.35, Math.min(dist, hd - 0.3)); to.copy(from).addScaledVector(dir, cd); avatar.visible = cd > 0.8;
     camera.position.copy(to); camera.lookAt(hx, hy, hz);
   } else { camera.position.set(p.x, p.y + EYE, p.z); camera.rotation.set(walk.pitch, walk.yaw, 0, "YXZ"); }
   controls.target.set(p.x, p.y + 1, p.z); updateShadow();
@@ -648,7 +699,8 @@ mark();if(window.ac3dLang)window.ac3dLang(d.getAttribute('data-lang'))})();</scr
 <!-- figures --><script src="../../assets/figures/figures.js?v=bdcc9dcb"></script>
 
 <!-- mbar --><style>
-#mb,#ms,#mtoast,#mgeo{display:none}
+#mb,#ms,#mtoast,#mgeo,#mback{display:none}
+body.mbar #mback{display:grid;place-items:center;position:fixed;left:max(8px,env(safe-area-inset-left,0px));top:max(8px,env(safe-area-inset-top,0px));z-index:27;width:44px;height:44px;border-radius:50%;background:rgba(18,28,33,.52);border:1px solid rgba(255,255,255,.35);color:#fff;-webkit-tap-highlight-color:transparent}#mback svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#mback:focus-visible{outline:2px solid #ffd34d;outline-offset:1px}
 body.mbar #ui,body.mbar>.ctl,body.mbar #scale,body.mbar #hint,body.mbar #geo{display:none!important}
 body.mbar #mb{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;display:flex;gap:2px;padding:4px;border-radius:28px;background:rgba(18,28,33,.52);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
 #mb button{display:grid;justify-items:center;gap:1px;min-width:64px;min-height:46px;padding:5px 8px;border:0;border-radius:23px;background:none;color:inherit;font:500 11px/1.2 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -673,6 +725,7 @@ body.mbar #mtoast{display:block;position:fixed;left:50%;bottom:calc(210px + env(
 @media (prefers-reduced-motion:reduce){body.mbar #ms,body.mbar #mtoast{transition:none}}
 </style>
 <div id="ms" role="dialog"><section data-s="places"></section><section data-s="map"></section><section data-s="show"></section></div>
+<a id="mback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
 <div id="mtoast" role="status"></div><button id="mgeo" type="button"></button>
 <nav id="mb"><button type="button" data-b="places" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.500 7-11.500a7 7 0 0 0-14 0C5 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></svg><span></span></button>
 <button type="button" data-b="map" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span></span></button>
@@ -680,7 +733,7 @@ body.mbar #mtoast{display:block;position:fixed;left:50%;bottom:calc(210px + env(
 <button type="button" data-b="walk"><svg viewBox="0 0 24 24" aria-hidden="true"><path></path></svg><span></span></button></nav>
 <script>(function(){
 var $=function(i){return document.getElementById(i)},d=document.documentElement,B=document.body,ms=$("ms"),mb=$("mb"),open=null,moved=[],tt;
-var T={de:{places:"Orte",map:"Karte",show:"Anzeige",walk:"Rundgang",end:"Ende",geo:"Koordinaten kopieren",copied:"Koordinaten kopiert",k:["O","N","H"],toast:"Kreis links: gehen \u00b7 Ziehen: umsehen"},en:{places:"Places",map:"Map",show:"Display",walk:"Walk",end:"Exit",geo:"Copy coordinates",copied:"Coordinates copied",k:["E","N","H"],toast:"Circle on the left: walk \u00b7 Drag: look around"}};
+var T={de:{places:"Orte",map:"Karte",show:"Anzeige",walk:"Rundgang",end:"Ende",back:"Alle St\u00e4dte",geo:"Koordinaten kopieren",copied:"Koordinaten kopiert",k:["O","N","H"],toast:"Kreis links: gehen \u00b7 Ziehen: umsehen"},en:{places:"Places",map:"Map",show:"Display",walk:"Walk",end:"Exit",back:"All cities",geo:"Copy coordinates",copied:"Coordinates copied",k:["E","N","H"],toast:"Circle on the left: walk \u00b7 Drag: look around"}};
 function L(){return T[d.getAttribute("data-lang")==="de"?"de":"en"]}
 var sec=function(k){return ms.querySelector('[data-s="'+k+'"]')};
 /* coordinates: always visible at the top right edge; a tap copies them */
@@ -688,7 +741,8 @@ var gt=$("geoTxt"),mg=$("mgeo");function geo(){if(!gt||!B.classList.contains("mb
 if(gt)new MutationObserver(geo).observe(gt,{childList:true,subtree:true,characterData:true});
 function toast(x){var t=$("mtoast");t.textContent=x;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},4000)}
 mg.addEventListener("click",function(){var b=$("geoCopy");if(b){b.click();toast(L().copied)}});
-function label(){var t=L(),w=B.classList.contains("walk");mb.querySelectorAll("button").forEach(function(b){var k=b.dataset.b;b.lastElementChild.textContent=k==="walk"&&w?t.end:t[k]});mb.querySelector('[data-b="walk"] path').setAttribute("d",w?"M6 6l12 12M18 6L6 18":"M12 7.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 8v6l-3 6M12 14l3 6M8 11l4-2 4 2");mg.title=mg.ariaLabel=t.geo;geo();ms.setAttribute("aria-label",open?t[open]:"");var p=$("bPers");if(p)p.hidden=!w&&B.classList.contains("mbar")}
+var bk=$("mback"),bo=$("bBack");bk.href=bo?bo.getAttribute("href"):"../../";
+function label(){var t=L(),w=B.classList.contains("walk");mb.querySelectorAll("button").forEach(function(b){var k=b.dataset.b;b.lastElementChild.textContent=k==="walk"&&w?t.end:t[k]});mb.querySelector('[data-b="walk"] path').setAttribute("d",w?"M6 6l12 12M18 6L6 18":"M12 7.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 8v6l-3 6M12 14l3 6M8 11l4-2 4 2");mg.title=mg.ariaLabel=t.geo;bk.title=t.back;bk.setAttribute("aria-label",t.back);geo();ms.setAttribute("aria-label",open?t[open]:"");var p=$("bPers");if(p)p.hidden=!w&&B.classList.contains("mbar")}
 function show(k){open=k;B.classList.toggle("sheet",!!k);ms.classList.toggle("on",!!k);if(k){ms.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.dataset.s===k)});ms.scrollTop=0}mb.querySelectorAll("[aria-expanded]").forEach(function(b){b.setAttribute("aria-expanded",String(b.dataset.b===k))});label()}
 function mv(el,to){if(!el)return;var m=document.createComment("mb");el.parentNode.insertBefore(m,el);moved.push([m,el]);to.appendChild(el)}
 function on(){if(B.classList.contains("mbar"))return;var s=sec("show");mv($("views"),sec("places"));mv($("mini"),sec("map"));mv($("title"),s);mv($("bPers"),s);mv(document.querySelector("body>.ctl"),s);

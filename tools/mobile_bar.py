@@ -2,7 +2,8 @@
 everything else in a sheet. Injected by tools/build_site.py; the viewers' own controls are moved, not duplicated."""
 
 BLOCK = r"""<!-- mbar --><style>
-#mb,#ms,#mtoast,#mgeo{display:none}
+#mb,#ms,#mtoast,#mgeo,#mback{display:none}
+body.mbar #mback{display:grid;place-items:center;position:fixed;left:max(8px,env(safe-area-inset-left,0px));top:max(8px,env(safe-area-inset-top,0px));z-index:27;width:44px;height:44px;border-radius:50%;background:rgba(18,28,33,.52);border:1px solid rgba(255,255,255,.35);color:#fff;-webkit-tap-highlight-color:transparent}#mback svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#mback:focus-visible{outline:2px solid #ffd34d;outline-offset:1px}
 body.mbar #ui,body.mbar>.ctl,body.mbar #scale,body.mbar #hint,body.mbar #geo{display:none!important}
 body.mbar #mb{position:fixed;left:50%;bottom:max(10px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;display:flex;gap:2px;padding:4px;border-radius:28px;background:rgba(18,28,33,.52);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff}
 #mb button{display:grid;justify-items:center;gap:1px;min-width:64px;min-height:46px;padding:5px 8px;border:0;border-radius:23px;background:none;color:inherit;font:500 11px/1.2 Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -27,6 +28,7 @@ body.mbar #mtoast{display:block;position:fixed;left:50%;bottom:calc(210px + env(
 @media (prefers-reduced-motion:reduce){body.mbar #ms,body.mbar #mtoast{transition:none}}
 </style>
 <div id="ms" role="dialog"><section data-s="places"></section><section data-s="map"></section><section data-s="show"></section></div>
+<a id="mback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
 <div id="mtoast" role="status"></div><button id="mgeo" type="button"></button>
 <nav id="mb"><button type="button" data-b="places" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.500 7-11.500a7 7 0 0 0-14 0C5 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></svg><span></span></button>
 <button type="button" data-b="map" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span></span></button>
@@ -34,7 +36,7 @@ body.mbar #mtoast{display:block;position:fixed;left:50%;bottom:calc(210px + env(
 <button type="button" data-b="walk"><svg viewBox="0 0 24 24" aria-hidden="true"><path></path></svg><span></span></button></nav>
 <script>(function(){
 var $=function(i){return document.getElementById(i)},d=document.documentElement,B=document.body,ms=$("ms"),mb=$("mb"),open=null,moved=[],tt;
-var T={de:{places:"Orte",map:"Karte",show:"Anzeige",walk:"Rundgang",end:"Ende",geo:"Koordinaten kopieren",copied:"Koordinaten kopiert",k:["O","N","H"],toast:"Kreis links: gehen \u00b7 Ziehen: umsehen"},en:{places:"Places",map:"Map",show:"Display",walk:"Walk",end:"Exit",geo:"Copy coordinates",copied:"Coordinates copied",k:["E","N","H"],toast:"Circle on the left: walk \u00b7 Drag: look around"}};
+var T={de:{places:"Orte",map:"Karte",show:"Anzeige",walk:"Rundgang",end:"Ende",back:"Alle St\u00e4dte",geo:"Koordinaten kopieren",copied:"Koordinaten kopiert",k:["O","N","H"],toast:"Kreis links: gehen \u00b7 Ziehen: umsehen"},en:{places:"Places",map:"Map",show:"Display",walk:"Walk",end:"Exit",back:"All cities",geo:"Copy coordinates",copied:"Coordinates copied",k:["E","N","H"],toast:"Circle on the left: walk \u00b7 Drag: look around"}};
 function L(){return T[d.getAttribute("data-lang")==="de"?"de":"en"]}
 var sec=function(k){return ms.querySelector('[data-s="'+k+'"]')};
 /* coordinates: always visible at the top right edge; a tap copies them */
@@ -42,7 +44,8 @@ var gt=$("geoTxt"),mg=$("mgeo");function geo(){if(!gt||!B.classList.contains("mb
 if(gt)new MutationObserver(geo).observe(gt,{childList:true,subtree:true,characterData:true});
 function toast(x){var t=$("mtoast");t.textContent=x;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},4000)}
 mg.addEventListener("click",function(){var b=$("geoCopy");if(b){b.click();toast(L().copied)}});
-function label(){var t=L(),w=B.classList.contains("walk");mb.querySelectorAll("button").forEach(function(b){var k=b.dataset.b;b.lastElementChild.textContent=k==="walk"&&w?t.end:t[k]});mb.querySelector('[data-b="walk"] path').setAttribute("d",w?"M6 6l12 12M18 6L6 18":"M12 7.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 8v6l-3 6M12 14l3 6M8 11l4-2 4 2");mg.title=mg.ariaLabel=t.geo;geo();ms.setAttribute("aria-label",open?t[open]:"");var p=$("bPers");if(p)p.hidden=!w&&B.classList.contains("mbar")}
+var bk=$("mback"),bo=$("bBack");bk.href=bo?bo.getAttribute("href"):"../../";
+function label(){var t=L(),w=B.classList.contains("walk");mb.querySelectorAll("button").forEach(function(b){var k=b.dataset.b;b.lastElementChild.textContent=k==="walk"&&w?t.end:t[k]});mb.querySelector('[data-b="walk"] path').setAttribute("d",w?"M6 6l12 12M18 6L6 18":"M12 7.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 8v6l-3 6M12 14l3 6M8 11l4-2 4 2");mg.title=mg.ariaLabel=t.geo;bk.title=t.back;bk.setAttribute("aria-label",t.back);geo();ms.setAttribute("aria-label",open?t[open]:"");var p=$("bPers");if(p)p.hidden=!w&&B.classList.contains("mbar")}
 function show(k){open=k;B.classList.toggle("sheet",!!k);ms.classList.toggle("on",!!k);if(k){ms.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.dataset.s===k)});ms.scrollTop=0}mb.querySelectorAll("[aria-expanded]").forEach(function(b){b.setAttribute("aria-expanded",String(b.dataset.b===k))});label()}
 function mv(el,to){if(!el)return;var m=document.createComment("mb");el.parentNode.insertBefore(m,el);moved.push([m,el]);to.appendChild(el)}
 function on(){if(B.classList.contains("mbar"))return;var s=sec("show");mv($("views"),sec("places"));mv($("mini"),sec("map"));mv($("title"),s);mv($("bPers"),s);mv(document.querySelector("body>.ctl"),s);

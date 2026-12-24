@@ -24,6 +24,7 @@ Set by the project owner on 23 December 2026: the detailed Colosseum (`europa/ro
 5. **Look at it.** Check at least one overview, one street-level view and one close-up per area as an image, in desktop and phone format.
 6. Textures and photos only with a checked licence (CC0 preferred), listed with source.
 7. **Plausibility check before every publication.** The build script tests the finished scene and prints a list; every hit is fixed or named in the city's `daten/` file. Working example: `asien/priene/skripte/pruefung.py`. Checked at least:
+8. **Roofs are closed and joined.** Every outer wall and gable reaches the underside of the roof; no inner wall sticks out through the tiles. Halls, shops and wings that belong together share one ridge or join in hipped corners, and rows along a sloping street follow the slope without gaps. The check `dachkanten()` in `asien/ephesos/skripte/pruefung_i.py` finds open edges; use it in every city.
    - **Doors:** free space of 0.9 m on both sides (no furniture, column, fountain or cart), no wall behind them, no drop at the threshold without steps. Every room can be reached from the street.
    - **Furniture:** not in walls, columns or other furniture; beds, chests and looms under a roof, never in an open court.
    - **Windows:** not underground, not against a neighbour's wall. Painted interior walls do not face the street.
@@ -36,6 +37,7 @@ Set by the project owner on 23 December 2026: the detailed Colosseum (`europa/ro
 Vorgabe des Projektinhabers vom 23.12.2026: Der Detailgrad des neuen Kolosseums gilt für **alle** Städte und für alles darin: Gebäude, Straßen, Gelände, Bäume, Berge, Gras, Sand. Einfache Quader, Kegel und einfarbiger Boden sind nur Zwischenstände. Nichts schwebt, nichts versinkt, auch Wege, Treppen und Bäume nicht; Maße nur nach Quellen, Annahmen werden aufgeführt; es muss auf dem Handy laufen; jedes Ergebnis wird als Bild geprüft.
 
 **Plausibilitätsprüfung (Vorgabe vom 24.12.2026):** Vor jeder Veröffentlichung prüft das Bauskript die fertige Szene: Türen frei und begehbar, jeder Raum erreichbar, Möbel nicht in Wänden, vor Türen oder im Freien, Fenster nicht vor Mauern, Obergeschosse mit Treppe, keine Überlappungen, Menschen, Statuen und Pflanzen nicht in Mauern. Danach Innenräume ohne Dach ansehen. Jeder Treffer wird behoben oder in `daten/` genannt.
+Dächer: Wände und Giebel reichen bis unter das Dach, Innenwände stoßen nicht durch die Ziegel, zusammengehörige Dächer liegen in einer Flucht und sind verbunden. Zurück-Knopf oben links und gemeinsame Kollision (`tools/walk_core.js`) in jeder Stadt.
 
 ## People, statues, animals and the avatar (all cities)
 
@@ -54,6 +56,8 @@ The detail level applies to every element, without exception.
 The 3D view has priority. On phones every viewer shows the same interface, defined once in `tools/mobile_bar.py` and added by `tools/build_site.py`; no city builds its own.
 
 - One slim, translucent bar at the bottom: Places, Map, Display, Walk (Exit during a walk). The camera coordinates (east, north, height) are always visible in a small box at the top right edge; a tap copies them. Nothing else stays on the screen permanently.
+- A round back button at the top left edge always leads out of the city to the overview.
+- Walking uses the shared collision in `tools/walk_core.js` (put into every viewer by `build_site.py`): the walker slides along walls and frees himself if he is caught.
 - Places, map, layers, language, light/dark, notes, sources and the way back to the overview are in a sheet that opens from the bar and closes on a tap into the scene.
 - During a walk only a translucent stick (left) and a small jump button (right) are added. Hints appear for a few seconds, without keyboard or mouse shortcuts.
 - At least 80 % of the scene stays free, in portrait and landscape.

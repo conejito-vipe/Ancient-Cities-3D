@@ -97,6 +97,7 @@ nav.crumb{padding-top:22px;font-size:14px}
 """
 
 import mobile_bar
+import walk_core
 from site_ui import HEAD_JS, FOOT_JS, CTL_HTML, CTL_CSS
 
 FONTS = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">'
@@ -492,7 +493,7 @@ def integrate_viewer(html, slug):
                 sys.exit("no OrbitControls line for the HUD in " + slug)
         i = body_end(html)
         html = html[:i] + "\n" + hud.BLOCK + "\n" + html[i:]
-    return mobile_bar.inject(figures_tag(html, 2))                   # phone interface: bar at the bottom, the same in every city
+    return mobile_bar.inject(walk_core.inject(figures_tag(html, 2)))                   # phone interface: bar at the bottom, the same in every city
 
 
 def next_steps(c):
@@ -687,7 +688,7 @@ def viewer():
     out = out.rstrip() + "\n" + FOOT_JS + "\n"
     dst = os.path.join(DOCS, "ephesos")
     os.makedirs(dst, exist_ok=True)
-    open(os.path.join(dst, "index.html"), "w", encoding="utf-8").write('<meta charset="utf-8">\n' + mobile_bar.inject(figures_tag(out, 1)))
+    open(os.path.join(dst, "index.html"), "w", encoding="utf-8").write('<meta charset="utf-8">\n' + mobile_bar.inject(walk_core.inject(figures_tag(out, 1))))
     shutil.copyfile(os.path.join(src, "model.b64.txt"), os.path.join(dst, "model.b64.txt"))
     shutil.rmtree(os.path.join(dst, "tex"), ignore_errors=True)
     shutil.copytree(os.path.join(src, "tex"), os.path.join(dst, "tex"))        # also used by the viewers of other cities

@@ -27,9 +27,10 @@ def pruefe(S):
         q = max(hz(*T.W(a * 12, b * 9.5, (x, y))) for a in (-1, -.5, 0, .5, 1) for b in (-1, -.5, 0, .5, 1))
         if q > lv + .02: F.append("Gelaende im Haus %.0f/%.0f" % (x, y))
         if min(hz(*T.W(a * 12, b * 9.5, (x, y))) for a in (-1, 1) for b in (-1, 1)) < lv - 9: F.append("Haus schwebt %.0f/%.0f" % (x, y))
-    for k, l in INST.items():                                      # colonnades and paved bays against the ground
-        if k.startswith("Joch"):
+    for l in (S["JOCHE"],):                                        # colonnades and paved bays against the ground
+        if 1:
             for v in l:
+                if hz(v[3], v[4]) > v[2] - .01: F.append("Gelaende in Kolonnade hinten %.0f/%.0f" % (v[3], v[4]))
                 if hz(v[0], v[1]) > v[2] - .01: F.append("Gelaende in Kolonnade %.0f/%.0f" % (v[0], v[1]))
                 if hz(v[0], v[1]) < v[2] - 4.1: F.append("Kolonnade schwebt %.0f/%.0f" % (v[0], v[1]))
     for name, r in FP.items():                                     # terrain through floors
@@ -39,6 +40,45 @@ def pruefe(S):
             for a in np.linspace(a0, a1, 40):
                 x, y = T.W(r_ * math.cos(a), r_ * math.sin(a), (cx, cy), cr)
                 if hz(x, y) > cz + h_ - .1: F.append("Gelaende im Sitzrang %.0f/%.0f um %.1f m" % (x, y, hz(x, y) - cz - h_))
+    F += dachkanten(S)
     print("Pruefung:", len(F), "Treffer"); c = Counter(f.split(" ")[0] + " " + f.split(" ")[1] for f in F)
     for f in F[:60]: print("  -", f)
     print("Gelaende unter Bauten:", S["BODEN"]); return F
+
+
+def dachkanten(S):
+    """walls that end below the roof: just under every ridge side and every sloping edge of a tiled roof there must be a wall (or another roof)"""
+    import bpy
+    from mathutils import Vector as V; from mathutils.bvhtree import BVHTree
+    def netz(obs):
+        vs, fs, ti = [], [], []
+        for o in obs:
+            n = len(vs); vs += [o.matrix_world @ v.co for v in o.data.vertices]; nm = [m.name for m in o.data.materials]
+            for p in o.data.polygons:
+                fs.append([n + i for i in p.vertices])
+                if nm[p.material_index].startswith("E_tile") and abs(p.normal.z) > .5: ti.append((o.name, [vs[n + i] for i in p.vertices]))
+        return BVHTree.FromPolygons(vs, fs), ti
+    H, D = {}, {}; st = [o for o in bpy.data.objects if o.type == "MESH" and not o.get("proto") and o.name not in ("Gelaende", "Umland", "Wasser")]
+    for grp in [st] + [[o] for o in bpy.data.objects if o.type == "MESH" and str(o.get("proto")).startswith("Haus_")]:
+        if grp is not st:                                          # inner walls that stick out of the roof
+            T_, ti = netz(grp); o = grp[0]; nm = [m.name for m in o.data.materials]; tile = BVHTree.FromPolygons([p for _, P in ti for p in P], [list(range(sum(len(ti[j][1]) for j in range(i)), sum(len(ti[j][1]) for j in range(i + 1)))) for i in range(len(ti))])
+            for p in o.data.polygons:
+                if nm[p.material_index].startswith("E_tile") or "wood" in nm[p.material_index]: continue
+                for i in p.vertices:
+                    v = o.matrix_world @ o.data.vertices[i].co; u = tile.ray_cast(v, V((0, 0, -1)), .9); w = tile.ray_cast(v + V((0, 0, .01)), V((0, 0, 1)), 9)
+                    if u[0] is not None and u[3] > .02 and w[0] is None and p.normal.z < .5 and v.z < 4.9: D.setdefault(o.name, set()).add((round(v.x, 1), round(v.y, 1), round(v.z, 1)))
+        T_, ti = netz(grp); key = lambda a, b: tuple(sorted((tuple(round(c, 1) for c in a), tuple(round(c, 1) for c in b)))); cnt = Counter(key(P[i], P[i - 1]) for _, P in ti for i in range(len(P)))
+        for nm, P in ti:
+            c = sum(P, V((0, 0, 0))) / len(P); zs = [p.z for p in P]
+            if max(zs) - min(zs) < .15: continue
+            for i in range(len(P)):
+                a, b = P[i - 1], P[i]; L = (b - a).length
+                if L < .8 or cnt[key(a, b)] > 1 or (abs(a.z - b.z) < .05 and a.z < c.z): continue
+                d = (b - a).normalized(); o = (a + b) / 2 - c; o -= d * o.dot(d); o.z = 0
+                if o.length < 1e-3: continue
+                o.normalize(); bad = 0
+                for t in (.3, .6, .85):
+                    m = a.lerp(b, t) if a.z < b.z else b.lerp(a, t); q = m + o * .5 + V((0, 0, -.42)); hit = T_.ray_cast(q, -o, 2.1)
+                    bad += hit[0] is None and T_.ray_cast(m + o * .05 + V((0, 0, -.6)), V((0, 0, 1)), .55)[0] is None
+                if bad >= 2: H.setdefault(nm, []).append((round(a.x), round(a.y), round(a.z, 1), round(L, 1)))
+    return ["Wand ragt durchs Dach: %s %s" % (k, sorted(v)[:5]) for k, v in D.items()] + ["Wand unter dem Dach offen: %s (%d Kanten) %s" % (k, len(v), v[:4]) for k, v in H.items()]
