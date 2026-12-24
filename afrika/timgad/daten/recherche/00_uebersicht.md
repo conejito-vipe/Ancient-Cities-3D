@@ -57,3 +57,7 @@ Nicht empfohlen: um 100 bis 120 (nur Raster, Mauer und Forum, Holz- und Lehmbaut
 - Stufe C: Große Nord- und Südthermen, Häuser des Sertius, der Blumenkübel und des Hermaphroditen mit Innenräumen.
 
 Fortschritt Timgad: Rechercheauftrag 100 % bearbeitet, Lücken benannt; Gesamtprojekt rund 15 % (eigene Schätzung).
+
+## Entscheidung zum Zeitschnitt (24. Dezember 2026)
+
+Das Modell zeigt Timgad um 215 n. Chr. Festung, Kirchen, Westkloster, Spätmauer, Liberalis-Brunnen und Bibliothek kommen in den Schalter „Spätere Bauten“, der beim Start aus ist. Bauten mit unsicherer Bauzeit haben einen eigenen Schalter. Näheres in [`../modell_annahmen.md`](../modell_annahmen.md).

@@ -42,7 +42,7 @@ Overview and viewers: https://conejito-vipe.github.io/Ancient-Cities-3D/
 | Africa | [`afrika/leptis-magna/`](afrika/leptis-magna/) | Leptis Magna | planning, terrain viewer |
 | Africa | [`afrika/meroe/`](afrika/meroe/) | Meroë | planning, terrain viewer |
 | Africa | [`afrika/theben/`](afrika/theben/) | Thebes | planning, terrain viewer |
-| Africa | [`afrika/timgad/`](afrika/timgad/) | Timgad | planning, terrain viewer |
+| Africa | [`afrika/timgad/`](afrika/timgad/) | Timgad | in progress, stage A |
 | North America | [`nordamerika/chichen-itza/`](nordamerika/chichen-itza/) | Chichén Itzá | planning, terrain viewer |
 | North America | [`nordamerika/tenochtitlan/`](nordamerika/tenochtitlan/) | Tenochtitlan | planning, terrain viewer |
 | North America | [`nordamerika/teotihuacan/`](nordamerika/teotihuacan/) | Teotihuacan | planning, terrain viewer |

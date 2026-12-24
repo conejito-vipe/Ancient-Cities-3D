@@ -1,86 +1,352 @@
 {
  "Gesamt": {
   "p": [
-   -1125.0,
-   -1350.0,
-   2187.6
-  ],
-  "t": [
-   0,
-   0,
-   1062.6
-  ],
-  "de": "Gesamtes Gebiet",
-  "en": "Whole area"
- },
- "Zentrum": {
-  "p": [
-   -150,
    -330,
-   1232.6
+   -560,
+   1410.6
   ],
   "t": [
-   0,
-   0,
-   1062.6
+   10,
+   60,
+   1060.0
   ],
-  "de": "Zentrum der Fundstätte",
-  "en": "Centre of the site"
+  "de": "Gesamte Stadt",
+  "en": "Whole city"
  },
  "Norden": {
   "p": [
-   0,
-   825.0,
-   1512.6
+   150,
+   560,
+   1154.2
   ],
   "t": [
-   0,
-   0,
-   1062.6
+   10,
+   150,
+   1054.5
   ],
-  "de": "Blick von Norden",
+  "de": "Von Norden",
   "en": "From the north"
  },
  "Osten": {
   "p": [
-   825.0,
-   0,
-   1512.6
+   460,
+   60,
+   1154.0
   ],
   "t": [
-   0,
-   0,
-   1062.6
+   120,
+   80,
+   1058.2
   ],
-  "de": "Blick von Osten",
+  "de": "Von Osten",
   "en": "From the east"
  },
- "Sueden": {
+ "Raster": {
   "p": [
-   0,
-   -825.0,
-   1512.6
+   20,
+   100,
+   1478.5
   ],
   "t": [
-   0,
-   0,
-   1062.6
+   20.5,
+   101,
+   1058.3
   ],
-  "de": "Blick von Süden",
-  "en": "From the south"
+  "de": "Raster von oben",
+  "en": "Grid from above"
+ },
+ "Bogen": {
+  "p": [
+   -168,
+   101,
+   1067.2
+  ],
+  "t": [
+   -122,
+   94,
+   1064.5
+  ],
+  "de": "Trajansbogen",
+  "en": "Arch of Trajan"
+ },
+ "BogenAuge": {
+  "p": [
+   -88,
+   98,
+   1061.2
+  ],
+  "t": [
+   -100,
+   97,
+   1061.2
+  ],
+  "de": "Decumanus und Bogen",
+  "en": "Decumanus and arch"
+ },
+ "Decumanus": {
+  "p": [
+   -58,
+   101.2,
+   1060.6
+  ],
+  "t": [
+   -46,
+   102.2,
+   1060.2
+  ],
+  "de": "Decumanus nach Osten",
+  "en": "Decumanus, looking east"
+ },
+ "Cardo": {
+  "p": [
+   7.6,
+   240,
+   1050.5
+  ],
+  "t": [
+   8.6,
+   228,
+   1050.0
+  ],
+  "de": "Cardo Nord zum Forum",
+  "en": "Northern cardo towards the forum"
+ },
+ "Forum": {
+  "p": [
+   62,
+   20,
+   1097.2
+  ],
+  "t": [
+   12,
+   72,
+   1060.0
+  ],
+  "de": "Forum",
+  "en": "Forum"
+ },
+ "ForumAuge": {
+  "p": [
+   20,
+   62,
+   1062.0
+  ],
+  "t": [
+   10,
+   70,
+   1062.1
+  ],
+  "de": "Forum auf Augenhöhe",
+  "en": "Forum at eye level"
+ },
+ "Theater": {
+  "p": [
+   112,
+   40,
+   1096.5
+  ],
+  "t": [
+   30,
+   0,
+   1062.0
+  ],
+  "de": "Theater",
+  "en": "Theatre"
+ },
+ "Buehne": {
+  "p": [
+   54,
+   -4,
+   1071.9
+  ],
+  "t": [
+   26,
+   1.4,
+   1064.0
+  ],
+  "de": "Blick zur Bühne",
+  "en": "View to the stage"
+ },
+ "Markt": {
+  "p": [
+   -140,
+   12,
+   1090.7
+  ],
+  "t": [
+   -162,
+   52,
+   1059.0
+  ],
+  "de": "Markt des Sertius",
+  "en": "Market of Sertius"
+ },
+ "Genius": {
+  "p": [
+   -150,
+   84,
+   1078.6
+  ],
+  "t": [
+   -163,
+   124,
+   1061.0
+  ],
+  "de": "Tempel des Genius der Kolonie",
+  "en": "Temple of the Genius of the colony"
+ },
+ "Kapitol": {
+  "p": [
+   -108,
+   -20,
+   1100.4
+  ],
+  "t": [
+   -204,
+   -78,
+   1070.4
+  ],
+  "de": "Kapitol",
+  "en": "Capitol"
+ },
+ "KapitolAuge": {
+  "p": [
+   -166,
+   -62,
+   1067.8
+  ],
+  "t": [
+   -176,
+   -66,
+   1067.7
+  ],
+  "de": "Kapitolstempel vom Hof",
+  "en": "Capitoline temple from the court"
+ },
+ "Nordthermen": {
+  "p": [
+   10,
+   420,
+   1090.1
+  ],
+  "t": [
+   -70,
+   352,
+   1050.0
+  ],
+  "de": "Große Nordthermen",
+  "en": "Great North Baths"
+ },
+ "Suedthermen": {
+  "p": [
+   60,
+   -190,
+   1106.5
+  ],
+  "t": [
+   -12,
+   -122,
+   1067.9
+  ],
+  "de": "Große Südthermen",
+  "en": "Great South Baths"
+ },
+ "Sertius": {
+  "p": [
+   -60,
+   -150,
+   1107.9
+  ],
+  "t": [
+   -80,
+   -84,
+   1065.5
+  ],
+  "de": "Haus des Sertius",
+  "en": "House of Sertius"
+ },
+ "Haeuser": {
+  "p": [
+   -20,
+   262,
+   1082.4
+  ],
+  "t": [
+   -62,
+   190,
+   1053.4
+  ],
+  "de": "Wohninsulae im Nordwesten",
+  "en": "House blocks in the north-west"
+ },
+ "Quell": {
+  "p": [
+   10,
+   -400,
+   1129.8
+  ],
+  "t": [
+   -82,
+   -478,
+   1070.0
+  ],
+  "de": "Quellheiligtum Aqua Septimiana Felix",
+  "en": "Water sanctuary Aqua Septimiana Felix"
+ },
+ "QuellAuge": {
+  "p": [
+   -85,
+   -470,
+   1072.0
+  ],
+  "t": [
+   -84,
+   -482,
+   1071.9
+  ],
+  "de": "Heiliges Becken und Tempel",
+  "en": "Sacred pool and temples"
+ },
+ "Lambaesis": {
+  "p": [
+   -447,
+   279,
+   1050.1
+  ],
+  "t": [
+   -440,
+   270,
+   1050.2
+  ],
+  "de": "Tor nach Lambaesis",
+  "en": "Lambaesis gate"
  },
  "Westen": {
   "p": [
-   -825.0,
-   0,
-   1512.6
+   -470,
+   -20,
+   1156.0
   ],
   "t": [
-   0,
-   0,
-   1062.6
+   -250,
+   60,
+   1055.7
   ],
-  "de": "Blick von Westen",
-  "en": "From the west"
+  "de": "Westviertel",
+  "en": "Western quarter"
+ },
+ "Festung": {
+  "p": [
+   60,
+   -640,
+   1149.0
+  ],
+  "t": [
+   -50,
+   -520,
+   1070.0
+  ],
+  "de": "Byzantinische Festung, 539 (Schalter „Spätere Bauten“)",
+  "en": "Byzantine fort, 539 (switch “Later buildings”)"
  }
 }

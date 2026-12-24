@@ -6,27 +6,35 @@
     "Timgad"
   ],
   "period": [
-    "Roman colony, from c. AD 100",
-    "Römische Kolonie, ab ca. 100 n. Chr."
+    "Roman, about AD 215",
+    "Römisch, um 215 n. Chr."
   ],
   "summary": [
-    "The Roman city of Thamugadi in the Aurès Mountains of Algeria, about 35 km east of Batna. One of the best surviving examples of the grid plan in Roman town planning. UNESCO World Heritage Site since 1982.",
-    "Die römische Stadt Thamugadi im Aurès-Gebirge in Algerien, etwa 35 km östlich von Batna. Eines der besten erhaltenen Beispiele für den Rasterplan im römischen Städtebau. Seit 1982 UNESCO-Welterbe."
+    "The Roman colony of Thamugadi in the Aurès foothills of Algeria, founded by Trajan in AD 100 on a strict grid. The model shows it about AD 215, after the water sanctuary of 213 was finished: forum, theatre, Arch of Trajan, Capitol, markets, baths and 132 blocks on their surveyed positions. A switch adds the later buildings, among them the Byzantine fort of 539. UNESCO World Heritage Site since 1982.",
+    "Die römische Kolonie Thamugadi am Fuß des Aurès in Algerien, im Jahr 100 von Trajan auf einem strengen Raster gegründet. Das Modell zeigt sie um 215 n. Chr., nach der Fertigstellung des Quellheiligtums von 213: Forum, Theater, Trajansbogen, Kapitol, Märkte, Thermen und 132 Rasterfelder an ihren vermessenen Plätzen. Ein Schalter blendet die späteren Bauten ein, darunter die byzantinische Festung von 539. Seit 1982 UNESCO-Welterbe."
   ],
   "structures": [],
   "notes": [
     [
-      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
-      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+      "Sizes and columns: excavation reports by Boeswillwald, Cagnat and Ballu (1897–1910, archive.org). Positions: own measurements on the boundary plan DZ-194 (OGEBC/UNESCO; the plan itself is not included), fitted to OpenStreetMap (© OpenStreetMap contributors, ODbL). Dating: Lamare 2022 (Libyan Studies 53). All values with source and confidence are in the research folder on GitHub.",
+      "Maße und Säulen: Grabungsberichte von Bœswillwald, Cagnat und Ballu (1897–1910, archive.org). Lage: eigene Messung am Plan DZ-194 (OGEBC/UNESCO; der Plan selbst ist nicht enthalten), eingepasst auf OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL). Datierung: Lamare 2022 (Libyan Studies 53). Alle Werte mit Quelle und Konfidenz stehen im Recherche-Ordner auf GitHub."
     ],
     [
-      "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
-      "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
+      "Assumptions: heights of most buildings, division, storeys, doors and windows of the houses, roofs, wall colours, vaults of the baths, fields, orchards and trees, position of several statue bases. The Arch of Trajan carries a four-horse chariot, which is a conjecture of the excavators.",
+      "Annahmen: Höhen der meisten Bauten, Aufteilung, Geschosse, Türen und Fenster der Wohnhäuser, Dächer, Wandfarben, Gewölbe der Thermen, Felder, Haine und Bäume, Lage mehrerer Statuenbasen. Der Trajansbogen trägt ein Vierergespann; das ist eine Vermutung der Ausgräber."
     ],
     [
-      "The period shown is a working assumption until the research fixes it.",
-      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+      "Buildings of uncertain date (several baths, the clothes market, houses in the suburbs) can be switched off. Later buildings are off at the start; the water sanctuary disappears when they are shown, because the fort stands on it.",
+      "Bauten mit unsicherer Bauzeit (mehrere Thermen, der Kleidermarkt, Häuser in den Vorstädten) lassen sich ausblenden. Spätere Bauten sind beim Start ausgeblendet; werden sie gezeigt, verschwindet das Quellheiligtum, weil die Festung darauf steht."
+    ],
+    [
+      "Terrain: present-day surface (Copernicus DEM GLO-30, © DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA), smoothed and levelled under large buildings. Textures: Poly Haven and ambientCG (CC0), paving own work.",
+      "Gelände: heutige Oberfläche (Copernicus DEM GLO-30, © DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt im Rahmen von COPERNICUS durch die Europäische Union und die ESA), geglättet und unter Großbauten eingeebnet. Texturen: Poly Haven und ambientCG (CC0), Pflaster eigene Arbeit."
     ]
   ],
-  "viewer": true
+  "viewer": true,
+  "banner": [
+    "Stage A of the 3D model is built: whole city with streets, public buildings and houses, no interiors yet. Open the viewer below.",
+    "Stufe A des 3D-Modells ist gebaut: ganze Stadt mit Straßen, öffentlichen Bauten und Häusern, noch ohne Innenräume. Der Viewer ist unten verlinkt."
+  ]
 }
