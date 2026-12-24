@@ -12,7 +12,7 @@ function detMat(kind) {
   else if (kind === "metal") m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.38, metalness: 0.45, envMapIntensity: 0.6, side: D });
   else if (kind === "foliage") {
     const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"); let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-    for (let i = 0; i < 46; i++) { const g = 150 + r() * 105 | 0; x.fillStyle = `rgb(${g},${g},${g})`; x.save(); x.translate(6 + r() * 52, 6 + r() * 52); x.rotate(r() * 6.3); x.beginPath(); x.ellipse(0, 0, 6.5, 1.9, 0, 0, 7); x.fill(); x.restore(); }
+    for (let i = 0; i < 58; i++) { const g = 150 + r() * 105 | 0; x.fillStyle = `rgb(${g},${g},${g})`; x.save(); x.translate(6 + r() * 52, 6 + r() * 52); x.rotate(r() * 6.3); x.beginPath(); x.ellipse(0, 0, 6.5, 1.9, 0, 0, 7); x.fill(); x.restore(); }
     const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; m = new THREE.MeshStandardMaterial({ vertexColors: true, map: t, alphaTest: 0.35, roughness: 1, envMapIntensity: 0.25, side: D });
     m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace("#include <normal_fragment_begin>", "vec3 normal = normalize(vNormal); vec3 geometryNormal = normal;"); }; m.customProgramCacheKey = () => "leaf";
   } else { m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, envMapIntensity: ENV_K, side: D }); if (DET_TEX[kind]) { TEX[kind] = [DET_TEX[kind], DET_STR[kind] || 1]; m.color.setScalar(1.05); applyTex(m, kind); } }
@@ -54,6 +54,7 @@ function buildDetail(root) {
     const ms = []; o.traverse(c => { if (c.isMesh) ms.push(c); }); const pr = o.name.match(/^P_(.+)__(\d)$/) || (o.userData.proto && [0, o.userData.proto, o.userData.lod]);
     if (pr) { (P[pr[1]] = P[pr[1]] || [])[+pr[2]] = ms; continue; }
     if (/^(Gelaende|Umland)/.test(o.name)) { DET.ground = DET.ground || detGround(info.ground, info.dry || 0); const m = ms[0]; m.material = DET.ground; if (/^Umland/.test(o.name)) { m.name = "Umland"; m.userData.detail = true; } else { m.name = "Gelaende"; } m.receiveShadow = true; m.matrixAutoUpdate = false; keep.push(m); continue; }
+    if (/^Boeschung/.test(o.name)) { DET.ground = DET.ground || detGround(info.ground, info.dry || 0); const m = ms[0]; m.material = DET.ground; m.name = "Boeschung"; m.receiveShadow = true; m.matrixAutoUpdate = false; keep.push(m); continue; }      // fine slopes: ground look, walkable like a building
     for (const [k, g] of detMerge(ms, true)) { const m = new THREE.Mesh(g, detMat(k)); m.name = o.name; m.castShadow = k !== "water"; m.receiveShadow = true; keep.push(m); if (/_Dach$/.test(o.name)) cat.dach.push(m); }
   }
   scene.remove(root); keep.forEach(m => scene.add(m));      // the raw export must not be drawn as well

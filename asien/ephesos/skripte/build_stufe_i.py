@@ -4,10 +4,14 @@ import base64, gzip, json, math, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.normpath(os.path.join(HERE, "..")); sys.path[:0] = [HERE, os.path.normpath(os.path.join(ROOT, "..", "..", "tools"))]
 import detail_city as DC
 from haeuser_i import *
+from hanghaeuser_i import *
 from mathutils import Vector as Vec
 from mathutils.bvhtree import BVHTree
 sc = DC.start(21); COLL = sc.collection; DEM = T.terrain(); X0, X1, Y0, Y1, ST, NX, NY = T.X0, T.X1, T.Y0, T.Y1, T.ST, T.NX, T.NY; GX, GY = T.GX, T.GY
 def hz(x, y):
+    if -150 < x < 200 and -210 < y < 30:                        # around the Terrace Houses the finer slope counts
+        u_, v_ = T.L(x, y, HP.O)
+        if -27 < u_ < 133 and -28 < v_ < 104 and not T.in_schnitt(u_, v_): return T.nat(x, y)
     fj = min(max((x - X0) / ST, 0), NX - 1.001); fi = min(max((Y1 - y) / ST, 0), NY - 1.001); j, i = int(fj), int(fi); a, b = fj - j, fi - i
     p, q = DEM[i, j], DEM[i + 1, j + 1]                          # the two triangles of the cell, as drawn
     return float(p + b * (DEM[i + 1, j] - p) + a * (q - DEM[i + 1, j]) if a <= b else p + a * (DEM[i, j + 1] - p) + b * (q - DEM[i, j + 1]))
@@ -30,7 +34,7 @@ def schnitt(a, b, m=0.0):
             u = (math.cos(t), math.sin(t)); p = [q[0] * u[0] + q[1] * u[1] for q in A]; s = [q[0] * u[0] + q[1] * u[1] for q in B]
             if max(p) <= min(s) or max(s) <= min(p): return False
     return True
-for f in (celsus, mazeus, platz, agora, nerohalle, theater, odeon, stadion, thermen, varius, hadrian, brunnen_trajan, kleinmonumente, memmius, pollio, nymphaeum, staatsagora, rathaus, domitian, heiligtuemer, artemision, tore, hafen): f()
+for f in (celsus, mazeus, platz, agora, nerohalle, theater, odeon, stadion, thermen, varius, hadrian, brunnen_trajan, kleinmonumente, memmius, pollio, nymphaeum, staatsagora, rathaus, domitian, heiligtuemer, artemision, tore, hafen, hanghaeuser): f()
 stadtmauer(hz)
 
 # ================================================================= streets: marble paving that follows the ground
@@ -129,11 +133,6 @@ def haus(cx, cy, seed=None, zwang=False, lim=5.2):
     HAUS.append(r); k = int(rng.integers(0, 6)) if seed is None else seed; INST.setdefault("Haus_%d" % k, []).append([cx, cy, z, rot, 1, 1, 1]); TUER.append((*T.W(0, s * HD, (cx, cy)), z, drop, vor_tuer(cx, cy, s)))
     if drop > .22: i = next(i for i, e in enumerate(STUFEN) if e >= drop - .12); INST.setdefault("Stufen_%d" % i, []).append([*T.W(0, s * (HD - .12), (cx, cy)), z + .02, rot, 1, 1, 1])
     return True
-th = 0
-for c0, nx, ny, dx in (((43.1, -85.1), 2, 4, 28.6), ((90.0, -112.8), 2, 3, 25.4)):   # Terrace House 2 and 1 on their real plots
-    for i in range(nx):
-        for j in range(ny): th += haus(*T.W((i - (nx - 1) / 2) * dx, (j - (ny - 1) / 2) * 23.2, c0), (i * 3 + j) % 6 if True else None, True, 9.0)
-print("Hanghaus-Einheiten", th)
 px_, py_ = 28.6, 23.6
 for j in range(-45, 46):
     for i in range(-32, 36):
@@ -178,7 +177,7 @@ Image.merge("RGB", [c.filter(ImageFilter.GaussianBlur(1.4 if i == 0 else 3)) for
 
 # ================================================================= terrain, sea and mountains (Copernicus DEM up to 15 km)
 def plain(name, v, f, m): me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.materials.append(m); me.polygons.foreach_set("use_smooth", [True] * len(f)); me.update(); o = bpy.data.objects.new(name, me); COLL.objects.link(o)
-COLOR["GELAENDE_GROUND"] = (.4, .4, .3); plain("Gelaende", [(X0 + ST * j, Y1 - ST * i, float(DEM[i, j])) for i in range(NY) for j in range(NX)], [(i * NX + j, (i + 1) * NX + j, (i + 1) * NX + j + 1, i * NX + j + 1) for i in range(NY - 1) for j in range(NX - 1)], mat("GELAENDE_GROUND"))
+COLOR["GELAENDE_GROUND"] = (.4, .4, .3); to_blender("Boeschung", hang_boden(), mat, COLL, False); plain("Gelaende", [(X0 + ST * j, Y1 - ST * i, float(DEM[i, j])) for i in range(NY) for j in range(NX)], [(i * NX + j, (i + 1) * NX + j, (i + 1) * NX + j + 1, i * NX + j + 1) for i in range(NY - 1) for j in range(NX - 1)], mat("GELAENDE_GROUND"))
 UM = np.loadtxt(os.path.join(T.DATA, "ephesos_umland_200m.asc"), skiprows=6)
 def uz(x, y): fj, fi = min(max((x + 15000) / 200, 0), 149.99), min(max((15000 - y) / 200, 0), 149.99); j, i = int(fj), int(fi); a, b = fj - j, fi - i; return (UM[i, j] * (1 - a) + UM[i, j + 1] * a) * (1 - b) + (UM[i + 1, j] * (1 - a) + UM[i + 1, j + 1] * a) * b
 ed = [(X0 + ST * j, Y0) for j in range(0, NX - 1, 5)] + [(X1, Y0 + ST * i) for i in range(0, NY - 1, 5)] + [(X1 - ST * j, Y1) for j in range(0, NX - 1, 5)] + [(X0, Y1 - ST * i) for i in range(0, NY - 1, 5)]
@@ -201,7 +200,7 @@ def proto(name, *ms):
 for k, (o_, c_, s_) in CK.items():
     if "S_" + k in INST: proto("S_" + k, column(o_, c_, s_), column(o_, c_, s_, 1))
 for i in range(6): proto("Haus_%d" % i, domus(i), domus(i, 1), domus(i, 2))
-for k in sorted(k for k in INST if k.startswith("Joch_")): proto(k, ware(int(k[-1])))
+for k in sorted(k for k in INST if k.startswith("Joch_")): proto(k, tisch() if k == "Joch_tisch" else bett(int(k[-1])) if "bett" in k else ware(int(k[-1])))
 for i, e in enumerate(STUFEN): ("Stufen_%d" % i in INST) and proto("Stufen_%d" % i, stufen(e))
 so = Mesh(); so.box(-.45, .45, -.45, .45, 0, .25, M0); so.box(-.36, .36, -.36, .36, .25, 1.3, M0); so.box(-.45, .45, -.45, .45, 1.3, 1.5, M0); [so.box(-.26, .26, s * .37 - .01, s * .37 + .01, z, z + .08, "E_bronze_0") for s in (-1, 1) for z in (.6, .78, .96)]; proto("Sockel", so)
 for k in (0, 1): proto("Schiff_%d" % k, schiff(k))
@@ -242,6 +241,8 @@ def platzvolk(name, x0, x1, y0, y1, dz, n, toga=.2, rot=G):
     c = T.PADS[name][0]
     for _ in range(n): gruppe(*T.W(rng.uniform(x0, x1), rng.uniform(y0, y1), c, rot), T.LEVEL[name] + dz, int(rng.choice([1, 2, 2, 3, 3, 4])), toga)
 platzvolk("Celsusplatz", -7, 9, -11, 10, 0, 12); platzvolk("Tetragonos", -52, 52, -52, 52, 0, 70, .15); platzvolk("Staatsagora", -74, 74, -40, 26, 0, 46, .4); platzvolk("Hafengymnasium", -36, 36, -56, 56, 0, 16, .05, G); platzvolk("Xystoi", -75, 75, -95, 95, 0, 22, .1); platzvolk("Olympieion", -74, 74, -115, 110, 0, 22, .3); platzvolk("Macellum", -19, 19, -18, 18, 0, 12, .1); platzvolk("Serapeion", -18, 18, -5, 34, 0, 8, .3); platzvolk("Artemision", -80, 80, -55, 55, 0, 30, .2, math.radians(-12)); platzvolk("Domitianplatz", -14, 14, -16, 16, 0, 10, .3); platzvolk("Horrea", -18, 18, -30, 26, 0, 10, .02); platzvolk("Celsus", -2, 6, -6, 6, 1.8, 6, .4); platzvolk("Prytaneion", -11, 11, -16, -4, 0, 4, .5); platzvolk("Stadion", -120, 90, -12, 12, 0, 12, 0)
+for p in HP.PLAENE:                                              # residents in the courts and larger rooms of the Terrace Houses
+    for n_, r in list(p["peri"].items()) * 2 + [(k, q) for k, q in p["rooms"].items() if (q[1] - q[0]) * (q[3] - q[2]) > 32]: gruppe(*T.W(rng.uniform(r[0] + .9, r[1] - .9), rng.uniform(r[2] + .9, r[3] - .9), HP.O), p["z"] + .02, int(rng.choice([1, 2, 2])), .25)
 for x, y in ((-556, 380), (-550, 430), (-535, 470), (-512, 505)): [gruppe(x + 14 + rng.uniform(-6, 6), y + rng.uniform(-14, 14), 2.95, 3, .02) for _ in range(4)]
 for run in WALKS:
     L_ = np.r_[0, np.cumsum([math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(run[:-1], run[1:])])]; dicht = 26 if run is WALKS[0] or run is WALKS[1] or run is WALKS[2] else 60

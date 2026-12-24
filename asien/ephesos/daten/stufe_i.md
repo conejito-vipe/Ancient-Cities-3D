@@ -6,7 +6,7 @@ Built with `skripte/build_stufe_i.py` (Blender as a Python module), page with `s
 
 - Positions come from OpenStreetMap footprints. The coordinates in the older project data set v5 were wrong in several places (the stadium by about 300 m; the Terrace Houses and the Baths of Scholastikia lay across Curetes Street).
 - Terrain is measured (Copernicus DEM GLO-30), not synthetic. Large buildings stand on levelled terraces; streets are cut and filled along their course.
-- About 740 houses, of which the courtyard houses have furnished rooms, colonnades along the main streets, about 2,700 trees, about 1,480 standing or sitting people and 204 passers-by.
+- About 700 houses, of which the courtyard houses have furnished rooms, colonnades along the main streets, about 2,700 trees, about 1,480 standing or sitting people and 204 passers-by.
 
 ## Sources
 
@@ -25,7 +25,7 @@ The model shows the city around AD 150. Left out because they are later: the Chu
 ## Assumptions
 
 - Elevations, roofs and upper storeys of nearly all buildings; interiors of the library, Odeon, baths and houses; colours and wall paintings; mosaic patterns.
-- All houses outside the Terrace Houses, the side streets and the shops behind the colonnades. Eight house units stand for the Terrace Houses; their real plans are not reproduced.
+- All houses outside the Terrace Houses, the side streets and the shops behind the colonnades. 
 - Course of the city wall on Panayırdağ and all tower positions; the shoreline and quays west of the harbour baths.
 - Vegetation: number, places and species.
 - People: number, places and routes. They wear the generic Roman dress of the shared figures. Which statue stood where is not documented here; statue types are generic.
@@ -34,8 +34,20 @@ The model shows the city around AD 150. Left out because they are later: the Chu
 - The hillside under the theatre and the Odeon is hollowed out to fit the seating.
 - Street embankments reach up to 3.7 m where the 30 m terrain model does not follow the ancient ground.
 
+## Terrace Houses
+
+Plan data: `skripte/hanghaus_plan.py`, built by `skripte/hanghaeuser_i.py`.
+
+- **Terrace House 2**, seven dwelling units on their published levels: unit 6 at 19.28 m, unit 4 at 25.67 m, units 3 and 5 at 29.55 m, units 1 and 2 at 33.3 to 33.6 m above sea level. Units 1, 2, 6 and 7 use the published room numbers, room sizes and door connections (rounded to about 1 m so that the rooms close into one plan), unit 4 its published outline (21 x 14 m), court and room order. Marble hall 31: 15.1 x 11.6 m.
+- Assumed: the exact position of rooms where the texts give only their neighbours; inner layout of units 3 and 5; floor level of unit 7 (set equal to unit 6, with which it was connected by a door); upper floors (same plan as the ground floor); storey heights where not given; wall colours, mosaics, furniture, windows, roofs. The rooms on Curetes Street in the north-west corner are generic.
+- The time slice shows apsidal hall 8 (building phase III, middle of the 2nd century) and the peristyle of unit 6 still with one storey.
+- **Terrace House 1**: outline from OpenStreetMap; a large two-storey peristyle house (the "domus") and smaller units above and below it. Their inner layout is assumed.
+- Stair alleys 1 and 3: width and slope follow the house plots and the entrance levels; the number of steps is calculated.
+
+Sources (Austrian Archaeological Institute, open access): F. Krinzinger (ed.), Hanghaus 2 in Ephesos. Die Wohneinheiten 1 und 2, FiE VIII/8 (https://austriaca.at/0xc1aa5576%200x003b548d.pdf, https://austriaca.at/0xc1aa5572%200x003b548f.pdf); H. Thür (ed.), Die Wohneinheit 4, FiE VIII/6 (https://austriaca.at/0xc1aa5572%200x003b547f.pdf); H. Thür, E. Rathmayr (eds.), Die Wohneinheit 6, FiE VIII/9 (https://austriaca.at/0xc1aa5572%200x0030be78.pdf); E. Rathmayr (ed.), Die Wohneinheit 7, FiE VIII/10 (https://digi.ub.uni-heidelberg.de/diglitData/pdfOrig/fie_bd8_10text1.pdf). Only facts and measurements were used, no drawings.
+
 ## Checks
 
-The build runs `skripte/pruefung_i.py`: overlaps of buildings, buildings and houses in streets, door height above the ground, terrain inside houses, colonnades and seating, floating houses and trees. It also checks that the space in front of every house door is free. Last run: 0 hits. In the browser, 82 houses (every ninth of each type) were entered with the avatar through the front door; all 82 worked. Street surfaces lie 0.10 to 3.69 m above the terrain, their lower edges at least 2.31 m below it.
+The build runs `skripte/pruefung_i.py`: overlaps of buildings, buildings and houses in streets, door height above the ground, terrain inside houses, colonnades and seating, floating houses and trees. It also checks that the space in front of every house door is free. It looks for walls that end below their roof and for inner walls that stick out of it. Last run: 0 hits. A flood fill with the walking collision of the viewer reached every room and every upper floor of the Terrace Houses from the stair alleys. In the browser, 82 houses (every ninth of each type) were entered with the avatar through the front door; all 82 worked (before the houses got closed roofs; the doors did not change). Street surfaces lie 0.10 to 3.69 m above the terrain, their lower edges at least 2.31 m below it.
 
 Not checked: agreement of single buildings with excavation reports.

@@ -2,6 +2,7 @@
 Grid of the city: turned by G = -15 degrees (measured on the OSM footprints). Pads lie 0.4 m below the floor level."""
 import json, math, os
 import numpy as np
+import hanghaus_plan as HP
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "daten"); G = math.radians(-15.0); X0, X1, Y0, Y1, ST = -1250.0, 2250.0, -1300.0, 1400.0, 10.0
 DEM0 = np.loadtxt(os.path.join(DATA, "ephesos_dem_cop30_10m.asc"), skiprows=6); NY, NX = DEM0.shape; GX, GY = np.meshgrid(X0 + ST * np.arange(NX), Y1 - ST * np.arange(NY))
 WATER = .8; CG, SG = math.cos(G), math.sin(G)
@@ -63,6 +64,18 @@ def pdist(X, Y, pts, closed=False):
 def ss(t): t = np.clip(t, 0, 1); return t * t * (3 - 2 * t)
 
 
+NAT = [None, None]                                                # terrain before and after the cut for the Terrace Houses
+def _z(Z, x, y):
+    fj, fi = (x - X0) / ST, (Y1 - y) / ST; j, i = int(fj), int(fi); a, b = fj - j, fi - i; p, q = Z[i, j], Z[i + 1, j + 1]
+    return float(p + b * (Z[i + 1, j] - p) + a * (q - Z[i + 1, j]) if a <= b else p + a * (Z[i, j + 1] - p) + b * (q - Z[i, j + 1]))
+def nat(x, y): return _z(NAT[0], x, y)
+def jetzt(x, y): return _z(NAT[1], x, y)
+def zonen():
+    """cut rectangles of the Terrace Houses in their own grid with their lowest level"""
+    l = [(*p[0], q["z"]) for q in HP.PLAENE for p in q["parts"]] + [(u0, u1, v0, 104 - .6 * u0, z) for u0, u1, v0, z in HP.TERRASSEN]
+    for u0, u1, pr in HP.GASSEN.values(): l += [(u0, u1, b[0], a[0], a[1] or 11.0) for a, b in zip(pr[:-1], pr[1:])]
+    return l
+def in_schnitt(u, v): return .45 < u < 106.05 and -.85 < v and (u < 97.25 or v < 16.75) and v < 117 - .6 * u
 def terrain():
     Z = DEM0.copy()
     d = pdist(GX, GY, HARBOUR, True); ins = inside(GX, GY, HARBOUR); sd = np.where(ins, -d, d)
@@ -79,4 +92,7 @@ def terrain():
         P, w = STREET[name]; D2 = (GX[..., None] - P[:, 0]) ** 2 + (GY[..., None] - P[:, 1]) ** 2; k = D2.argmin(-1); Z = np.where(np.sqrt(D2.min(-1)) < w / 2 + 19, np.minimum(Z, P[k, 2] - .1), Z)
     for (cx, cy), rot, lv, r0, r1, hh, R in BOWLS:              # hollow out the hillside under curved seating
         a, b = L(GX, GY, (cx, cy), rot); r = np.hypot(a, b); s = lv - 2.2 + np.clip((np.minimum(r, r1) - 16 - r0) / (r1 - r0), 0, 1) * hh; Z = np.where((r < R) & (b > -r * .35 - 4), np.minimum(Z, s), Z)
-    return Z
+    NAT[0] = Z.copy(); u, v = L(GX, GY, HP.O); low = np.full_like(Z, 1e9)                          # cut for the Terrace Houses, rebuilt as a finer slope around them by hang_boden()
+    for a, b, c, d, z in zonen(): m = (np.maximum(0, np.maximum(a - u, u - b)) ** 2 + np.maximum(0, np.maximum(c - v, v - d)) ** 2) < 14.6 ** 2; low = np.where(m, np.minimum(low, z - 1.0), low)
+    P, w = STREET["Kuretenstrasse"]; D2 = (GX[..., None] - P[:, 0]) ** 2 + (GY[..., None] - P[:, 1]) ** 2; low = np.where(np.sqrt(D2.min(-1)) < w / 2 + 14, 1e9, low)
+    Z = np.minimum(Z, low); NAT[1] = Z; return Z

@@ -58,7 +58,7 @@ def dachkanten(S):
                 fs.append([n + i for i in p.vertices])
                 if nm[p.material_index].startswith("E_tile") and abs(p.normal.z) > .5: ti.append((o.name, [vs[n + i] for i in p.vertices]))
         return BVHTree.FromPolygons(vs, fs), ti
-    H, D = {}, {}; st = [o for o in bpy.data.objects if o.type == "MESH" and not o.get("proto") and o.name not in ("Gelaende", "Umland", "Wasser")]
+    H, D = {}, {}; st = [o for o in bpy.data.objects if o.type == "MESH" and not o.get("proto") and o.name not in ("Gelaende", "Umland", "Wasser", "Boeschung")]
     for grp in [st] + [[o] for o in bpy.data.objects if o.type == "MESH" and str(o.get("proto")).startswith("Haus_")]:
         if grp is not st:                                          # inner walls that stick out of the roof
             T_, ti = netz(grp); o = grp[0]; nm = [m.name for m in o.data.materials]; tile = BVHTree.FromPolygons([p for _, P in ti for p in P], [list(range(sum(len(ti[j][1]) for j in range(i)), sum(len(ti[j][1]) for j in range(i + 1)))) for i in range(len(ti))])

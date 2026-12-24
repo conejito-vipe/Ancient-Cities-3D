@@ -213,7 +213,7 @@ def tree(kind, lod=0, seed=0):
         for i in range(12 if not lod else 4):
             a, q = 2.4 * i, 4.4 * math.sqrt((i + .3) / (12 if not lod else 4)); c = (.3 + q * math.cos(a), .1 + q * math.sin(a), 12.4 - .07 * q * q)
             if lod: blob(c, 3.0, .45, "E_leaf_pine", 5, 3)
-            else: limb((.3, .1, 8.6), c, .13, .05, 3); blob(c, 1.25, .40, "E_leaf_pine", 6, 3); tuft(c, 2.1, .5, 40, .85, "E_foliage_pine")
+            else: limb((.3, .1, 8.6), c, .13, .05, 3); tuft(c, 1.3, .35, 14, 1.0, "E_foliage_pine"); tuft(c, 2.1, .5, 46, .85, "E_foliage_pine")
     elif kind == "zypresse":
         limb((0, 0, -1), (0, 0, 2), .22, .18, 4); mb.lathe((0, 0, 0), [(.3, .9), (1.05, 2.6), (1.15, 5), (.85, 8.5), (.4, 11.5), (.02, 13)], "E_leaf_cypress", 7 if not lod else 5)
         if not lod:
@@ -223,7 +223,7 @@ def tree(kind, lod=0, seed=0):
         limb((0, 0, -1), (.1, 0, H * .4), .34 if big else .22, .2 if big else .14, 5)
         for i in range(8 if not lod else 3):
             a, q = 2.4 * i, H * .30 * math.sqrt(i / 3); c = (q * math.cos(a), q * math.sin(a), H * (.72 + .1 * math.sin(i * 2.1)))
-            if not lod: limb((.1, 0, H * .38), c, .09, .03, 3); blob(c, H * .12, .75, cm, 6, 3); tuft(c, H * .215, .85, 42, .62 if big else .42, fm)
+            if not lod: limb((.1, 0, H * .38), c, .09, .03, 3); tuft(c, H * .11, .8, 12, .8 if big else .55, fm); tuft(c, H * .215, .85, 52, .66 if big else .45, fm)
             else: blob(c, H * .30, .75, cm, 5, 3)
     return mb
 
