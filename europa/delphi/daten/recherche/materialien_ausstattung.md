@@ -61,7 +61,7 @@ Poly-Haven-Namen aus der Recherche zu Olympia übernommen (dort am 24.12.2026 ü
 
 ## Ausstattung
 
-- 27 Denkmäler stehen in `ausstattung_orte.csv`. Rund die Hälfte hat einen gemessenen Standort, der Rest folgt der Reihenfolge bei Pausanias.
+- 28 Denkmäler stehen in `ausstattung_orte.csv`. Rund die Hälfte hat einen gemessenen Standort, der Rest folgt der Reihenfolge bei Pausanias.
 - **Höchste Blickpunkte auf dem Vorplatz:** Apollon Sitalkas (35 Ellen, rund 15 m), Akanthossäule (rund 13 m), Naxiersphinx (12,10 m), Pfeiler des Prusias (9,70 m), Zwei-Säulen-Denkmal (Säulen rund 10 m).
 - **Aufstellung:** Reiterstatuen auf schmalen, hohen Pfeilern sind typisch; die Form ist aus Q04 S. 275 bis 306 gut nachbaubar.
 - **Inschriften:** Beispiele sind bekannt (Altar, Polygonalmauer, Halle der Athener), Texte wurden nicht erfasst.

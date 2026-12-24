@@ -2,37 +2,36 @@
 
 Stand: 24.12.2026. Nur Recherche, noch kein Modell. Konfidenz: A Grabungspublikation oder Behörde, B Fachliteratur oder Museum, C Wikipedia oder Reiseseite, D Annahme. Quellen-IDs (Q01 …) stehen in [`quellen.csv`](quellen.csv). Koordinaten in Metern um 38,4823 N, 22,5013 E (x = Ost, y = Nord).
 
-## Zeitschnitt (Vorschlag, Entscheidung beim Nutzer)
+## Zeitschnitt
 
-**Empfehlung: um 170 n. Chr.** Gründe:
+**Entscheidung des Nutzers (24.12.2026): um 170 n. Chr.** Gründe für diesen Zeitschnitt:
 
 - Pausanias beschreibt in dieser Zeit den Weg durch das Heiligtum mit den Weihgeschenken der Reihe nach (Q18). Damit lassen sich viele Statuen einem Platz zuordnen.
 - Fast alle Bauten sind gleichzeitig zu sehen: Tempel, Schatzhäuser, Hallen, Theater nach dem Umbau, Stadion mit Steinsitzen und Bogentor, Felsbrunnen der Kastalia, Pfeiler der Könige und der Römer.
-- Der Zeitschnitt passt zum Vorschlag für Olympia (174 n. Chr.).
+- Er passt zum Vorschlag für Olympia (174 n. Chr.).
 
-**Was dabei wegfällt:** die Tholos und der Tuffsteintempel in heilem Zustand. Pausanias sah in der Pronaia einen Bau „in Ruinen“ (Q18, 10,8,6; Q07 bezieht das auf die Tholos). Auch der goldene Dreifuß von Plataiai fehlt.
+**Was dadurch wegfällt oder verfallen ist:** Pausanias sah in der Pronaia einen Bau „in Ruinen“ (Q18, 10,8,6; Q07 bezieht das auf die Tholos ohne Dach). Der Tuffsteintempel war seit dem 4. Jh. v. Chr. aufgegeben. Der goldene Dreifuß von Plataiai fehlt.
 
-**Alternative: um 150 v. Chr.** Theater gerade erneuert, Stoa Attalos I., Pfeiler des Aemilius Paullus und des Prusias stehen. Es fehlen dann: Steinsitze und Bogentor im Stadion, römische Agora, Thermen, Felsbrunnen; der Zustand des Tholosdachs ist unklar. Für eine heile Tholos wäre die Zeit um 330 v. Chr. nötig, dann ohne Hallen der Könige, Pfeiler und römische Bauten.
-
-In [`bauwerke.csv`](bauwerke.csv) steht je Bau, ob er um 170 n. Chr. (`um_170`) und um 150 v. Chr. (`um_150_v`) zu sehen ist.
+In [`bauwerke.csv`](bauwerke.csv) steht in `um_170`, was zu sehen ist. Die Spalte `um_150_v` bleibt als verworfene Alternative stehen.
 
 ## Dateien
 
 | Datei | Inhalt |
 |---|---|
-| [`bauwerke.csv`](bauwerke.csv) | 46 Bauten mit Lage, Maßen, Säulen, Dach, Datierung, Quelle, Konfidenz |
+| [`bauwerke.csv`](bauwerke.csv) | 47 Bauten mit Lage, Maßen, Säulen, Dach, Datierung, Quelle, Konfidenz |
 | [`raeume_masse.csv`](raeume_masse.csv) | Innenräume mit Maßen |
-| [`ausstattung_orte.csv`](ausstattung_orte.csv) | 27 Denkmäler, Statuen und Pfeiler |
+| [`ausstattung_orte.csv`](ausstattung_orte.csv) | 28 Denkmäler, Statuen und Pfeiler |
 | [`hoehenpunkte.csv`](hoehenpunkte.csv) | antike Bodenhöhen und Vergleich mit dem Geländemodell |
 | [`bauwerke_plan.csv`](bauwerke_plan.csv) | 121 Umrisse und Punkte aus OpenStreetMap (ODbL) |
 | [`lage_plan.csv`](lage_plan.csv) | 26 Umrisse und Mauerzüge aus dem Gesamtplan (CC BY-SA 4.0) |
 | [`lage_restitution.csv`](lage_restitution.csv) | 44 Umrisse aus dem restituierten Plan der Ausgräber (CC BY-SA 3.0) |
+| [`lage_bezirksplaene.csv`](lage_bezirksplaene.csv) | 55 Umrisse, Mauerzüge und Wege aus den hochauflösenden Bezirksplänen des Nutzers (CC BY-SA 4.0); für Pronaia und Hallen die beste Grundlage |
 | [`stadtplan_gelaende.md`](stadtplan_gelaende.md) | Anlage, Pläne, Wege, Mauern, Wasser, Höhen |
 | [`innenraeume_wohnen.md`](innenraeume_wohnen.md) | Innenräume, Häuser |
 | [`materialien_ausstattung.md`](materialien_ausstattung.md) | Stein, Farben, Texturen, Pflanzen, Licht, Rekonstruktionen |
 | [`widersprueche_luecken.md`](widersprueche_luecken.md) | Widersprüche, Lücken, Annahmen |
 | [`offene_downloads.md`](offene_downloads.md) | Dateien, die der Nutzer selbst laden müsste |
-| [`osm_auslesen.py`](osm_auslesen.py), [`plan_umrechnen.py`](plan_umrechnen.py) | erzeugen die drei Lagetabellen |
+| [`osm_auslesen.py`](osm_auslesen.py), [`plan_umrechnen.py`](plan_umrechnen.py), [`plaene_hochaufloesend.py`](plaene_hochaufloesend.py) | erzeugen die vier Lagetabellen |
 
 ## Wichtigste Funde
 
@@ -55,7 +54,7 @@ In [`bauwerke.csv`](bauwerke.csv) steht je Bau, ob er um 170 n. Chr. (`um_170`) 
 
 ## Größte Lücken
 
-1. **Stoa Attalos I., Westhalle und Nische des Krateros:** nur Grundrisse, keine Höhen und Säulen.
+1. **Stoa Attalos I., Westhalle und Nische des Krateros:** Grundrisse und Säulenzahlen aus Plänen, keine Höhen, Ordnungen und Säulenmaße.
 2. **Gesamthöhen:** nur beim Schatzhaus der Athener, Siphnos und Massalia belegt.
 3. **Stadt:** Häuser vor der Spätantike fast unbekannt; keine Grundrisse, keine Straßen.
 4. **Adyton:** Lage und Form umstritten, der Boden fehlt.

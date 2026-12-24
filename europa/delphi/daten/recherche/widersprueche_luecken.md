@@ -26,8 +26,11 @@ Quellen-IDs siehe [`quellen.csv`](quellen.csv).
 | Schatzhaus der Athener | 9,84 × 6,78 (Q05) · 9,65 × 6,57 (Q27) · 9,69 × 6,62 (Wikipedia de) | verschiedene Messstufen; unterste Marmorstufe und Wandfuß |
 | Schatzhaus der Athener, Datum | nach 490 v. Chr. (Q27) · 510 bis 490 (Q35) | nach 490, Behörde |
 | Schatzhaus Sikyon, Datum | um 525 (Q28) · Ende 5. Jh. v. Chr. (Q35) | Behörde |
-| Schatzhaus von Kyrene, Lage | Nr. 132 in Q03, Zweisäulenfront passt · 12 m südlicher (OSM) | Nr. 132 (eigener Schluss, D) |
-| Stoa Attalos I., Westhalle | 32,9 und 74 m (Pläne) · 29,7 und 66 m (OSM) | Pläne; OSM zeigt vermutlich nur die sichtbaren Reste |
+| Schatzhaus von Kyrene, Lage | Fundament XIII südlich von XIV (Q09) = Nr. 21 in Q52 (Legende Q54) = OSM · erste Fassung dieser Recherche: Nr. 132 in Q03 | geklärt: Nr. 21. Die erste Zuordnung war ein eigener Fehlschluss und ist berichtigt |
+| Schatzhaus von Kyrene, Front | zwei Säulen zwischen den Anten (Q09, Q26) · vier Säulen (Zeichnung Q52) | zwei, Behörde und Ausgräber |
+| Schatzhaus von Knidos | Nr. 17 oder 19 in Q52 (Q54) · OSM: Nr. 19 | offen |
+| Westhalle, Datum | klassisch (Farbe in Q52) · hellenistisch (Annahme) | offen, um 170 n. Chr. ohne Folge |
+| Stoa Attalos I., Westhalle | 33,2 und 72,6 m (Q52) · 29,7 und 66 m (OSM) | Pläne; OSM zeigt vermutlich nur die sichtbaren Reste |
 | Xystos, Säulenzahl | 83 in beiden Phasen (Q36) · gemessener Abstand römisch rund 3,00 m ergibt rund 62 (Q08) | dorisch 83, ionisch rund 62 |
 | Sitalkas, Höhe | 15,24 m (Q04) · rund 17 m (Q17) | 35 Ellen; je nach Elle |
 | Altar der Chier | 8,50 × 2,20 m (Q17) · 8,56 × 5,09 m (Q04) | Tisch allein und Tisch mit Stufen |
@@ -47,7 +50,7 @@ Quellen-IDs siehe [`quellen.csv`](quellen.csv).
 
 ## Annahmen (D)
 
-1. Zeitschnitt um 170 n. Chr.
+1. Säulenzahlen der Hallen stammen aus Zeichnungen (Q52), nicht aus einer Grabungspublikation.
 2. Der Tempelvorplatz lag auf Höhe der Euthynterie.
 3. Die Terrasse der Polygonalmauer war waagrecht (Annahme von Q04).
 4. Bauten ohne Datierung stehen im Modell hinter einem Schalter „Bauzeit unsicher“, wie bei Timgad.

@@ -23,12 +23,14 @@ Das Apollonheiligtum misst rund 190 m (Ost) mal 125 bis 135 m (Süd) und steigt 
 |---|---|---|---|
 | Restituierter Plan Apollonheiligtum (Q03) | Leiste 100 m, 0,19 m je Bildpunkt | CC BY-SA 3.0, GFDL | beste Grundlage für Bauten innerhalb der Mauer |
 | Plan Delphi full.svg (Q02) | keine Leiste; Bezirke ungleich skaliert | CC BY-SA 4.0 | Gymnasion, Pronaia, Mauerzüge |
+| Bezirksplan Apollon (Q52) | Leiste 50 m, 0,07 m je Bildpunkt | CC BY-SA 4.0 | Mauerdicken, Säulen, Treppen, Terrassenmauern |
+| Bezirksplan Pronaia (Q53) | Leiste 50 m, 0,05 m je Bildpunkt | CC BY-SA 4.0 | beste Grundlage für die Pronaia |
 | OpenStreetMap (Q01) | Koordinaten | ODbL 1.0 | Lage und Richtung |
 | Atlas Hansen/Algreen-Ussing 1975 (nach Q06) | groß | nicht frei | Referenzwerk, siehe `offene_downloads.md` |
 
-**Genauigkeit:** Q03 passt mit 1,4 m mittlerem Abstand (höchstens 2,9 m) auf zehn OSM-Bauten. Der eingepasste Maßstab (0,1916 m je Bildpunkt) stimmt mit der Leiste überein. Q02: Apollonbezirk 1,6 m, Pronaia 0,6 m. Achtung: In Q02 haben die Bezirke verschiedene Maßstäbe (0,55, 0,62 und 0,64 m je Bildpunkt); er darf nicht als Ganzes übernommen werden. Das Gymnasion ist über die Länge des Xystos und das Rundbecken eingepasst (C).
+**Genauigkeit:** Q03 passt mit 1,4 m mittlerem Abstand (höchstens 2,9 m) auf zehn OSM-Bauten. Der eingepasste Maßstab (0,1916 m je Bildpunkt) stimmt mit der Leiste überein. Q52: Mittel 1,2 m, höchstens 2,4 m, Maßstab stimmt auf 0,3 % mit der Leiste. Q53: Mittel 0,6 m, höchstens 0,8 m; die Einpassung ist 3 % größer als die Leiste, Maße deshalb aus Q07b nehmen. Q02: Apollonbezirk 1,6 m, Pronaia 0,6 m. Achtung: In Q02 haben die Bezirke verschiedene Maßstäbe (0,55, 0,62 und 0,64 m je Bildpunkt); er darf nicht als Ganzes übernommen werden. Das Gymnasion ist über die Länge des Xystos und das Rundbecken eingepasst (C).
 
-**Lizenzfolge:** Wer Umrisse aus Q02 oder Q03 nachzeichnet und veröffentlicht, muss die Urheber nennen; CC BY-SA kann für die abgeleitete Zeichnung gelten. Vor der Veröffentlichung prüfen.
+**Lizenzfolge:** Wer Umrisse aus Q02, Q03, Q52 oder Q53 nachzeichnet und veröffentlicht, muss die Urheber nennen; CC BY-SA kann für die abgeleitete Zeichnung gelten. Vor der Veröffentlichung prüfen.
 
 **Richtung des Tempels:** 49,1 Grad in OSM, 48 bis 49 Grad in den Plänen; Courby nennt 55 Grad gegen Nord (Q04 S. 4). Empfehlung: OSM.
 
@@ -47,7 +49,7 @@ Das Apollonheiligtum misst rund 190 m (Ost) mal 125 bis 135 m (Süd) und steigt 
 
 - **Heilige Straße:** vom Südosttor nach Westen, am Schatzhaus der Thebaner Kehre nach Nordosten, unter der Polygonalmauer entlang, dann nach Norden zum Altar (Q17 S. 53, B). Der Verlauf ist in OSM als Linie gezeichnet (`way/145690072`, `1408214993`, `1408214744`, `874445300`).
 - **Pflaster:** bunte Mischung aus Brekzie, Kalkstein und Marmor, wiederverwendete Blöcke. Q17 S. 53 datiert es in die Kaiserzeit (Domitian bis Antonine), Q13 S. 685 setzt ein neues Pflaster in frühchristliche Zeit. Um 150 v. Chr. unbekannt.
-- **Breite der Straße:** nicht belegt gefunden; im Plan Q03 rund 4 bis 5 m (Ablesung, C).
+- **Breite der Straße:** nicht belegt gefunden; in den Plänen Q03 und Q52 rund 4 bis 6 m (Ablesung, C). Grobe Mittellinie in `lage_bezirksplaene.csv`.
 - **Querwege** führen von Tor zu Tor durch das Heiligtum (Q17 S. 51, B).
 - **Zufahrt von Westen:** Steintransportweg vom Steinbruch St. Elias mit Radspuren, letzter Teil auf 565 bis 573 m (Q06, A).
 
