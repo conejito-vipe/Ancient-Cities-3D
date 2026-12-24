@@ -1,0 +1,37 @@
+id,titel,link,art,lizenz,konfidenz,abrufdatum,stand
+Q01,"Ludwig, B. / Stappmanns, V. / Pirson, F.: Pergamon Digital Map 2 (2025), DAI",https://doi.org/10.34780/fkop9jry,"Vektorkarte, Behörde",CC BY 4.0 (Widerspruch siehe Q36),A,2026-12-24,"ZIP geladen, Vektordaten ausgewertet"
+Q02,"Stiller, H. / Raschdorff, O.: Das Traianeum, Altertümer von Pergamon V 2 (Berlin 1895)",https://archive.org/details/dastraianeum00stilgoog,Grabungspublikation,gemeinfrei,A,2026-12-24,"Volltext nach Maßen durchsucht, Kernstellen gelesen; Scan mit Lesefehlern"
+Q03,"Bohn, R.: Der Tempel der Athena Polias zu Pergamon (Berlin 1881)",https://archive.org/details/dertempelderath00bohngoog,Grabungspublikation,gemeinfrei,A,2026-12-24,Kernstellen gelesen
+Q04,"Dörpfeld, W.: Das südliche Stadtthor von Pergamon (Berlin 1901)",https://archive.org/details/bub_gb_wjNAAQAAMAAJ,Grabungspublikation,gemeinfrei,A,2026-12-24,"durchsucht, Kernstellen gelesen"
+Q05,"Pirson, F.: Pergamon, Kampagne 2012, AA 2013/2",https://publications.dainst.org/journals/index.php/aa/article/view/1835/4827,Grabungsbericht DAI,nicht geprüft; nur Messwerte,A,2026-12-24,"durchsucht, Kernstellen gelesen"
+Q06,"Pirson, F.: Pergamon, Kampagne 2013, AA 2014/2",https://publications.dainst.org/journals/aa/article/view/1871/4838,Grabungsbericht DAI,nicht geprüft; nur Messwerte,A,2026-12-24,wie Q05
+Q07,"Pirson, F.: Pergamon, Kampagne 2014, AA 2015/2",https://publications.dainst.org/journals/aa/article/view/1920/5941,Grabungsbericht DAI,nicht geprüft; nur Messwerte,A,2026-12-24,wie Q05
+Q08,"Pirson, F.: Pergamon, Kampagne 2017, AA 2018/2",https://publications.dainst.org/journals/aa/article/view/2829/7122,Grabungsbericht DAI,nicht geprüft; nur Messwerte,A,2026-12-24,wie Q05
+Q09,"Pirson, F.: Pergamon, Kampagne 2018, AA 2019/2",https://publications.dainst.org/journals/index.php/aa/article/view/2357/6965,Grabungsbericht DAI,nicht geprüft; nur Messwerte,A,2026-12-24,wie Q05
+Q10,"Pirson, F.: Pergamon, neues Forschungsprogramm und Kampagne 2019, AA 2020/2",https://publications.dainst.org/journals/aa/article/view/2819/7161,Grabungsbericht DAI,nicht geprüft; nur Messwerte,A,2026-12-24,wie Q05
+Q11,"Pirson, F.: Pergamon, Kampagne 2021, AA 2022/2",https://publications.dainst.org/journals/aa/article/view/3973/7851,Grabungsbericht DAI,nicht geprüft; nur Messwerte,A,2026-12-24,wie Q05
+Q12,"DAI Pergamongrabung, e-Forschungsberichte 2024, Faszikel 1",https://publications.dainst.org/journals/efb/article/view/4636/8467,Grabungsbericht DAI,nicht geprüft; nur Messwerte,A,2026-12-24,Abschnitte zu Thermen und Dionysostempel gelesen
+Q13,"Helm-Rommel, I.: Das Theater am Burgberg von Pergamon (Dissertation)",https://edocs.tib.eu/files/e01dd09/610672703l.pdf,Dissertation,nicht frei; nur Messwerte,B,2026-12-24,nur Einleitung in dieser Datei enthalten
+Q14,Wikipedia: Pergamon (de),https://de.wikipedia.org/wiki/Pergamon,Lexikon,CC BY-SA 4.0,C,2026-12-24,"nach Maßen durchsucht, Abschnitte gelesen; beruft sich meist auf Radt"
+Q15,Wikipedia: Pergamon (en),https://en.wikipedia.org/wiki/Pergamon,Lexikon,CC BY-SA 4.0,C,2026-12-24,wie Q14
+Q16,Wikipedia: Rote Halle (de),https://de.wikipedia.org/wiki/Rote_Halle,Lexikon,CC BY-SA 4.0,C,2026-12-24,"ausgewertet, letzter Teil nur zusammengefasst"
+Q17,Wikipedia: Red Basilica (en),https://en.wikipedia.org/wiki/Red_Basilica,Lexikon,CC BY-SA 4.0,C,2026-12-24,ausgewertet
+Q18,Wikipedia: Pergamonaltar (de),https://de.wikipedia.org/wiki/Pergamonaltar,Lexikon,CC BY-SA 4.0,C,2026-12-24,nach Maßen durchsucht
+Q19,Wikipedia: Pergamon Altar (en),https://en.wikipedia.org/wiki/Pergamon_Altar,Lexikon,CC BY-SA 4.0,C,2026-12-24,"ausgewertet, letzter Teil nur zusammengefasst"
+Q20,"Perseus: Asklepieion, Pergamon (Site)",https://www.perseus.tufts.edu/hopper/artifact?name=Asklepieion%2C+Pergamon&object=Site,Fachdatenbank,nicht geprüft,B,2026-12-24,gelesen
+Q21,Madain Project: Asclepieion at Pergamon,https://madainproject.com/asclepieion_at_pergamon,Reise- und Bildseite,nicht geprüft,C,2026-12-24,gelesen
+Q22,"Ludwig, B. / Mania, U.: Ancient quarries in the vicinity of Pergamon, DAI-Blog",https://www.dainst.blog/transpergmikro/ancient-quarries-in-the-vicinity-of-pergamon/,Forschungsblog DAI,nicht geprüft,A,2026-12-24,gelesen
+Q23,DAI-Blog: Asklepieion and Amphitheater: Where did the stones come from?,https://dainst.blog/?p=2169,Forschungsblog DAI,nicht geprüft,A,2026-12-24,gelesen
+Q24,"Busch u. a.: Agroclimatic landscapes of Pergamon, PLOS ONE 20 (2025)",https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12221027/,Fachaufsatz,nicht geprüft (PLOS üblich CC BY),B,2026-12-24,"teils gelesen, teils zusammengefasst"
+Q25,"DFG GEPRIS, Projekt 243185369, Ergebnisse (Pollen Elaia)",https://gepris.dfg.de/gepris/projekt/243185369/ergebnisse,Projektbericht,nicht geprüft,B,2026-12-24,gelesen
+Q26,"DAI-Pressemitteilung zur Roten Halle, idw, 06.10.2020",https://idw-online.de/de/news755340,Behörde,nicht geprüft,A,2026-12-24,gelesen
+Q27,"Mania, U. / Pirson, F.: Unexplored Pergamon, DAI-Blog",https://www.dainst.blog/transpergmikro/unexplored-pergamon,Forschungsblog DAI,nicht geprüft,A,2026-12-24,"gelesen, ohne Einzelwerte verwendet"
+Q28,Staatliche Museen zu Berlin: 3D Model of the Pergamon Altar,https://www.smb.museum/en/museums-institutions/antikensammlung/collection-research/3d-model-of-the-pergamon-altar/,Museum,keine Angabe gefunden,B,2026-12-24,gelesen
+Q29,"Pergamon As It Once Was, ISPRS Archives XLVIII-M-9-2025, 391",https://isprs-archives.copernicus.org/articles/XLVIII-M-9-2025/391/2025/isprs-archives-XLVIII-M-9-2025-391-2025.pdf,Fachaufsatz,CC BY 4.0,B,2026-12-24,durchsucht
+Q30,"Radt, W.: Pergamon. Vorbericht über die Kampagne 1979",https://dergipark.org.tr/en/download/article-file/2158732,Grabungsbericht,nicht geprüft; nur Messwerte,A,2026-12-24,Abschnitt Peristylhaus gelesen
+Q31,"Copernicus DEM GLO-30, Ausschnitt im Repo",../pergamon_dem_cop30.asc,Geländemodell,"Copernicus-Lizenz, siehe README der Stadt",B,2026-12-24,ausgewertet
+Q32,HeritageDaily: New detailed map of Pergamon (2021),https://www.heritagedaily.com/2021/02/new-detailed-map-reveals-extent-of-ancient-city-of-pergamon/137017,Nachricht,nicht geprüft,C,2026-12-24,gelesen; bestätigt 220 acres (rund 89 ha)
+Q33,Vision Past & Present: Theatre of Pergamon,https://www.visionpubl.com/en/cities/pergamon/theatre-of-pergamon/,Reiseseite,nicht geprüft,C,2026-12-24,gelesen
+Q34,ambientCG und Poly Haven (Texturen),https://ambientcg.com ; https://polyhaven.com,Texturen,CC0,B,2026-12-24,Namen aus den Recherchen Priene und Timgad übernommen
+Q35,Perseus: Pergamon (Site),https://www.perseus.tufts.edu/hopper/artifact?name=Pergamon&object=Site,Fachdatenbank,nicht geprüft,B,2026-12-24,gelesen
+Q36,"DAI-Blog: Pergamon Digital Map v2, Nutzungshinweis",https://www.dainst.blog/transpergmikro/?p=722,Forschungsblog DAI,Genehmigungsvorbehalt,A,2026-12-24,gelesen

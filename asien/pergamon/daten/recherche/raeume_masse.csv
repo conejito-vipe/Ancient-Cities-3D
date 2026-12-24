@@ -1,0 +1,36 @@
+bauwerk_id,raum,masse_m,quelle,konfidenz,bemerkung
+P01,Cella mit Vorhalle (außen),"9,2 × 17,4",Q01,A,Planmaß
+P01,Untergewölbe Mitte,"2,43 breit, Mauern 1,07",Q02 S. 34,A,fünf Gewölbe unter dem Tempel
+P02b,Hauptsaal der Bibliothek (außen),"15,0 × 12,9",Q01,A,Planmaß
+P06,Hof Palast I,"34,3 × 25,0",Q01,A,Planmaß; rekonstruiert
+P07,Hof Palast II,"16,8 × 17,5",Q01,A,Planmaß; rekonstruiert
+P08,Hof Palast III,"14,7 × 15,4",Q01,A,Planmaß; rekonstruiert
+P09,Hof Palast IV,"12,3 × 12,4",Q01,A,Planmaß
+P10,Hof Palast V,"22,7 × 28,8",Q01,A,Planmaß
+P25a,Palästrahof,"75,7 × 37,3",Q01,A,Q14 nennt 74 × 36 (C)
+P25b,Odeion,"Halbrund 35,70; Treppen 9,00 lang; Südwand 1,34 stark",Q05 S. 148,A,
+P28,Peristylhof,"rund 19 × 19",Q01,A,eine Ecke nur aus dem Kartenbild
+P29,Peristylhof,"20,8 × 14,9",Q01,A,Säulenrand
+P29,Saal Nordwest (außen),"9,6 × 9,4",Q01,A,Planmaß
+P30,Hof,"65,7 × 34,5",Q01,A,Säulenrand
+P32,Hauptraum mit Mauern,"57,9 × 26,5",Q01,A,Q16 und Q17: 60 × 26 (C)
+P32,Seitennischen,"6,00 hoch; 2,55 breit (Q17) oder 3,12 breit und 2,55 tief (Q16)",Q16; Q17,C,Widerspruch
+P32,Tür,"mind. 7 × 14",Q16; Q17,C,
+P32,Becken,"5,20 lang, 0,22 tief",Q16; Q17,C,
+P32,Podium und Basis,"Podium 1,50 hoch, 8,82 breit; Basis 4,60 im Quadrat",Q16,C,Kultbild 10 bis 20 hoch geschätzt
+P32,Fenster,"2,65 breit; Rechteckteil 2,75 hoch, darüber Rundbogen; Sohlbank 2,60 × 0,80",Q06 S. 162 f.,A,
+P32,Unterirdische Räume,"9 × 15 und 13 × 15, 4 hoch",Q16,C,Pfeiler 3 × 3 und 4 × 4
+P32a,Rundraum,"Durchmesser 12, Höhe 18, Tür 11,5 hoch, Auge 3,70",Q16; Q17,C,
+P32c,Hof,"31,1 × 30,5",Q01,A,Mauerkante
+P32d,Hof,"30,0 × 29,3",Q01,A,Mauerkante
+P34,Arenanische,"2,10 × 2,10, Scheitel 2,60",Q10 § 60,A,
+P40,Räume R1 bis R3,"6,55 lang",Q11 § 25,A,
+P40,Halle R8,"rund 16,58 lang",Q11 § 25,A,rekonstruiert
+P40,Peristylumgang,"2,00 bis 2,50 breit",Q11 § 25,A,Mosaikstreifen
+P43,Hauptraum,"5,20 × 5,20, talseitig offen gegliedert",Q07 S. 108,A,
+P43,Nebenraum,"4,50 × 3,20",Q10 § 34,A,
+A02,Rundraum,"Durchmesser 23,85",Q20,B,Plan mit Nischen 25,9
+A03,Innenraum,"Durchmesser 26,50",Q20,B,Plan 27,5
+A04,Gang,"77,2 lang",Q01,A,Q14 rund 80 und Q21 70 (C)
+A06,Nordostsaal,"19,6 × 18,1",Q01,A,Außenkanten
+A07,Propylonhof,"32,6 × 29,3",Q01,A,

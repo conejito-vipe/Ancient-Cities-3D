@@ -1,0 +1,177 @@
+nr,name_de,name_en,lat,lon,x_m,y_m,arachne,gazetteer,quelle
+0,Trajaneum,Trajaneum,39.132807,27.183181,-88,34,https://arachne.dainst.org/entity/5687,https://gazetteer.dainst.org/place/2105356,Q01
+1,Athena-Heiligtum,Athena Sanctuary,39.131903,27.184119,-7,-66,https://arachne.dainst.org/entity/6167,https://gazetteer.dainst.org/place/2105360,Q01
+2,Dionysos-Tempel,Dionysos Temple,39.132138,27.182579,-140,-40,https://arachne.dainst.org/entity/6166,https://gazetteer.dainst.org/place/2105236,Q01
+3,Hellenistisches Theater,Hellenistic Theatre,39.131795,27.183274,-80,-78,https://arachne.dainst.org/entity/6165,,Q01
+4,Theaterterrasse,Theatre Terrace,39.131026,27.183007,-103,-163,https://arachne.dainst.org/entity/1894,,Q01
+5,Marktgebäude,Market Building,39.131351,27.184293,8,-127,https://arachne.dainst.org/entity/8215,,Q01
+6,Großer Altar,Great Altar,39.130809,27.183945,-22,-187,https://arachne.dainst.org/entity/5922,https://gazetteer.dainst.org/place/2111515,Q01
+7,Arsenale,Arsenal Buildings,39.134254,27.182845,-117,194,https://arachne.dainst.org/entity/2031,https://gazetteer.dainst.org/place/2767492,Q01
+8,Temenos für den Herrscherkult,Temenos for the Cult of Rulers,39.131324,27.185381,102,-130,https://arachne.dainst.org/entity/7907,,Q01
+9,Palast I,Palace I,39.133468,27.183366,-72,107,https://arachne.dainst.org/entity/7924,https://gazetteer.dainst.org/place/2767491,Q01
+10,Palast II,Palace II,39.133332,27.183783,-36,92,https://arachne.dainst.org/entity/1241944,,Q01
+11,Palast III,Palace III,39.133025,27.184119,-7,58,https://arachne.dainst.org/entity/7925,,Q01
+12,Palast IV,Palace IV,39.132663,27.184443,21,18,https://arachne.dainst.org/entity/7926,,Q01
+13,Palast V,Palace V,39.13231,27.184756,48,-21,https://arachne.dainst.org/entity/7291,,Q01
+14,Palast VI,Palace VI,39.132048,27.185231,89,-50,https://arachne.dainst.org/entity/7927,,Q01
+15,Bau Z,Building Z,39.1273,27.185069,75,-575,https://arachne.dainst.org/entity/12551,,Q01
+16,Demeter-Heiligtum,Demeter Sanctuary,39.127191,27.184131,-6,-587,https://arachne.dainst.org/entity/813,https://gazetteer.dainst.org/place/2103782,Q01
+17,Untere Agora,Lower Agora,39.124912,27.185462,109,-839,https://arachne.dainst.org/entity/2020,https://gazetteer.dainst.org/place/2105172,Q01
+18,Eumenisches Tor (Südtor),Eumenid Gate (South Gate),39.12371,27.186354,186,-972,https://arachne.dainst.org/entity/10189,,Q01
+19,Tumulus,Tumulus,39.123818,27.185879,145,-960,https://arachne.dainst.org/entity/6870836,,Q01
+20,Oktogon,Octagon,39.123628,27.18325,-82,-981,https://arachne.dainst.org/entity/6886119,,Q01
+21,Amphitheater,Amphitheatre,39.125708,27.17431,-854,-751,https://arachne.dainst.org/entity/7229,https://gazetteer.dainst.org/place/2767495,Q01
+22,Kolumbarium,Columbarium,39.130492,27.176522,-663,-222,https://arachne.dainst.org/entity/10526,,Q01
+23,Grabbau,Tomb Building,39.130239,27.176557,-660,-250,https://arachne.dainst.org/entity/6881341,,Q01
+24,Bau Y,Building Y,39.130718,27.179139,-437,-197,https://arachne.dainst.org/entity/6869991,,Q01
+25,Großes Felsheiligtum West (4),Great Rock Sanctuary West (4),39.130718,27.182023,-188,-197,https://arachne.dainst.org/entity/6881369,,Q01
+26,Felsheiligtum 3,Rock Sanctuary 3,39.130565,27.182162,-176,-214,https://arachne.dainst.org/entity/6881359,,Q01
+27,Nischenbau,Niche Building,39.131351,27.183239,-83,-127,https://arachne.dainst.org/entity/8027,,Q01
+28,Zwölfkammerbau,Twelve Chamber Building,39.131315,27.184756,48,-131,https://arachne.dainst.org/entity/10413,,Q01
+29,Geschützstellung,Artillery Position,39.132183,27.178108,-526,-35,,,Q01
+30,Zeus-Tempel,Zeus Temple,39.130257,27.183575,-54,-248,https://arachne.dainst.org/entity/8034,,Q01
+31,Obere Agora,Upper Agora,39.130067,27.184096,-9,-269,https://arachne.dainst.org/entity/838,,Q01
+32,Bad an der Oberen Agora,Bath at the Upper Agora,39.129262,27.183262,-81,-358,https://arachne.dainst.org/entity/10437,,Q01
+33,Podiensaal,Podium Hall,39.12796,27.184362,14,-502,https://arachne.dainst.org/entity/9534,,Q01
+34,Heroon,Heroon,39.128032,27.184096,-9,-494,https://arachne.dainst.org/entity/7919,,Q01
+35,Badeanlage,Bath,39.128105,27.183876,-28,-486,https://arachne.dainst.org/entity/7918,,Q01
+36,Hera-Heiligtum,Hera Sanctuary,39.127336,27.185636,124,-571,https://arachne.dainst.org/entity/7947,https://gazetteer.dainst.org/place/2103325,Q01
+37,Megalesion,Megalesion,39.127797,27.186539,202,-520,https://arachne.dainst.org/entity/10425,,Q01
+38,Wohnstadt,Living Quarter,39.127824,27.18486,57,-517,https://arachne.dainst.org/entity/5485248,https://gazetteer.dainst.org/place/2383415,Q01
+39,Wohnstadt,Living Quarter,39.127707,27.185821,140,-530,https://arachne.dainst.org/entity/5485248,https://gazetteer.dainst.org/place/2383415,Q01
+40,Westthermen,West Baths,39.12654,27.185126,80,-659,https://arachne.dainst.org/entity/8032,,Q01
+41,Ostthermen,East Baths,39.127309,27.186748,220,-574,https://arachne.dainst.org/entity/8033,,Q01
+42,Obere Gymnasionterrasse,Upper Gymnasium Terrace,39.126938,27.185879,145,-615,https://arachne.dainst.org/entity/1363,https://gazetteer.dainst.org/place/2103321,Q01
+43,Mittlere Gymnasionterrrasse,Middle Gymnasium Terrace,39.126531,27.186215,174,-660,https://arachne.dainst.org/entity/1896,https://gazetteer.dainst.org/place/2087351,Q01
+44,Untere Gymnasionterrasse,Lower Gymnasium Terrace,39.12616,27.186354,186,-701,https://arachne.dainst.org/entity/1895,https://gazetteer.dainst.org/place/2111089,Q01
+45,Festtor,Festival Gate,39.127653,27.187477,283,-536,https://arachne.dainst.org/entity/7946,,Q01
+46,Attalos-Haus,Attalos House,39.125618,27.185439,107,-761,https://arachne.dainst.org/entity/10306,https://gazetteer.dainst.org/place/2111434,Q01
+47,Peristylhäuser,Peristyle Houses,39.125292,27.184432,20,-797,https://arachne.dainst.org/entity/2054,,Q01
+48,Südostnekropole,Southeast Necropolis,39.125672,27.189145,427,-755,https://arachne.dainst.org/entity/1902,https://gazetteer.dainst.org/place/2767502,Q01
+49,Exedra,Exedra,39.133025,27.183088,-96,58,https://arachne.dainst.org/entity/8231,,Q01
+50,Substruktionen ('Gurnellia'),Substructures ('Gurnellia'),39.125753,27.179904,-371,-746,https://arachne.dainst.org/entity/3939,https://gazetteer.dainst.org/place/2767498,Q01
+51,Stadion,Stadium,39.125193,27.177553,-574,-808,https://arachne.dainst.org/entity/10524,https://gazetteer.dainst.org/place/2767500,Q01
+52,Grottenheiligtum,Grotto Sanctuary,39.130239,27.188358,359,-250,https://arachne.dainst.org/entity/6870508,,Q01
+53,Banketthaus,Banqueting House,39.130094,27.18874,392,-266,https://arachne.dainst.org/entity/6870519,,Q01
+54,Werkstatt,Workshop,39.129832,27.188566,377,-295,https://arachne.dainst.org/entity/10402,,Q01
+55,Großes Felsheiligtum Ost,Great Rock Sanctuary East,39.129362,27.188624,382,-347,https://arachne.dainst.org/entity/6870518,,Q01
+56,Felskammergrab,Rock-Chamber Tomb,39.135493,27.187292,267,331,https://arachne.dainst.org/entity/6881356,,Q01
+57,Nordnekropole,North Necropolis,39.134869,27.187952,324,262,https://arachne.dainst.org/entity/6869990,https://gazetteer.dainst.org/place/2767493,Q01
+58,Töpferviertel,Potters' Quarter,39.137574,27.1916,639,561,https://arachne.dainst.org/entity/6886137,https://gazetteer.dainst.org/place/2767490,Q01
+59,Grabtempel,Temple Tomb,39.141887,27.198514,1236,1038,https://arachne.dainst.org/entity/6869994,,Q01
+60,Felskammergrab,Rock-Chamber Tomb,39.142728,27.198282,1216,1131,https://arachne.dainst.org/entity/6881340,,Q01
+61,Aquädukt,Aqueduct,39.139608,27.182556,-142,786,https://arachne.dainst.org/entity/8222,,Q01
+62,Aquädukt,Aqueduct,39.15264,27.175584,-744,2227,https://arachne.dainst.org/entity/8222,,Q01
+63,Aquädukt,Aqueduct,39.158275,27.177182,-606,2850,https://arachne.dainst.org/entity/8222,,Q01
+64,Wasserleitung,Water Line,39.156574,27.177066,-616,2662,https://arachne.dainst.org/entity/6881351,,Q01
+65,Wasserleitung,Water Line,39.145188,27.178977,-451,1403,https://arachne.dainst.org/entity/6881351,,Q01
+66,Steinbruch,Quarry,39.135891,27.182417,-154,375,https://arachne.dainst.org/entity/6881352,,Q01
+67,Steinbruch,Quarry,39.135068,27.181421,-240,284,https://arachne.dainst.org/entity/6881353,,Q01
+68,Steinbruch,Quarry,39.13439,27.186597,207,209,https://arachne.dainst.org/entity/6881354,,Q01
+69,Felsheiligtum 1,Rock Sanctuary 1,39.133205,27.180587,-312,78,https://arachne.dainst.org/entity/6881355,,Q01
+70,Grabbau,Tomb Building,39.1237,27.174518,-836,-973,https://arachne.dainst.org/entity/6881372,,Q01
+71,Wohnhäuser,Residential Buildings,39.124279,27.174762,-815,-909,https://arachne.dainst.org/entity/6889566,https://gazetteer.dainst.org/place/2767496,Q01
+72,Römisches Theater,Roman Theatre,39.12285,27.174692,-821,-1067,https://arachne.dainst.org/entity/7230,https://gazetteer.dainst.org/place/2767497,Q01
+73,Thermen,Bath,39.121232,27.17651,-664,-1246,https://arachne.dainst.org/entity/10691,,Q01
+74,Rundbau,Rotunda,39.121195,27.178537,-489,-1250,https://arachne.dainst.org/entity/1126688,,Q01
+75,Odeion (?),Odeum (?),39.121078,27.180448,-324,-1263,https://arachne.dainst.org/entity/10307,,Q01
+76,Exedra,Exedra,39.123248,27.179093,-441,-1023,,,Q01
+77,Rote Halle,Red Hall,39.122226,27.182324,-162,-1136,https://arachne.dainst.org/entity/5688,https://gazetteer.dainst.org/place/2087355,Q01
+78,Brücke,Bridge,39.126423,27.178363,-504,-672,https://arachne.dainst.org/entity/10415,,Q01
+79,Brücke,Bridge,39.123312,27.181305,-250,-1016,https://arachne.dainst.org/entity/7228,,Q01
+80,Brücke,Bridge,39.120336,27.184223,2,-1345,https://arachne.dainst.org/entity/8249,,Q01
+81,Thermen,Bath,39.121195,27.186342,185,-1250,https://arachne.dainst.org/entity/10525,,Q01
+82,Residenzbau,Residential Building,39.121195,27.181548,-229,-1250,,,Q01
+83,Bau X,Building X,39.129226,27.179996,-363,-362,https://arachne.dainst.org/entity/6869992,,Q01
+84,Thermen (?),Bath (?),39.129018,27.177367,-590,-385,,,Q01
+85,Felsgräber ('Merak Taşı'),Rock-Cut Tombs ('Merak Taşı'),39.127571,27.176672,-650,-545,https://arachne.dainst.org/entity/3753,https://gazetteer.dainst.org/place/2767605,Q01
+86,Geschützstellung,Artillery Position,39.132853,27.176557,-660,39,,,Q01
+87,Felsheiligtum 2,Rock Sanctuary 2,39.129362,27.181455,-237,-347,https://arachne.dainst.org/entity/6881358,,Q01
+88,Felsheiligtum (?),Rock Sanctuary (?),39.128593,27.188358,359,-432,https://arachne.dainst.org/entity/6870520,,Q01
+89,Brunnenhaus,Fountain House,39.132672,27.189782,482,19,https://arachne.dainst.org/entity/8174,,Q01
+90,Heiligtum,Sanctuary,39.132428,27.194692,906,-8,,,Q01
+91,Steinbruch,Quarry,39.132211,27.194889,923,-32,https://arachne.dainst.org/entity/6881360,,Q01
+92,Tumulus,Tumulus,39.1307,27.198734,1255,-199,https://arachne.dainst.org/entity/12565,,Q01
+93,Tumulus,Tumulus,39.120526,27.203459,1663,-1324,https://arachne.dainst.org/entity/6881336,,Q01
+94,Tumulus ('Tavşan Tepe'),Tumulus ('Tavşan Tepe'),39.115018,27.19475,911,-1933,https://arachne.dainst.org/entity/12564,,Q01
+95,Tumulus ('A-Tepe'),Tumulus ('A-Tepe'),39.116692,27.192897,751,-1748,https://arachne.dainst.org/entity/6881373,,Q01
+96,Tumulus ('Yığma Tepe'),Tumulus ('Yığma Tepe'),39.104311,27.180934,-282,-3117,https://arachne.dainst.org/entity/10324,,Q01
+97,Tumulus ('Maltepe'),Tumulus ('Maltepe'),39.109059,27.172654,-997,-2592,https://arachne.dainst.org/entity/10325,,Q01
+98,Tumulus 2,Tumulus 2,39.105532,27.173106,-958,-2982,https://arachne.dainst.org/entity/10343,,Q01
+99,Tumulus 3,Tumulus 3,39.10545,27.172306,-1027,-2991,https://arachne.dainst.org/entity/10344,,Q01
+100,Tumulus ('X-Tepe'),Tumulus ('X-Tepe'),39.103289,27.169597,-1261,-3230,https://arachne.dainst.org/entity/6869995,,Q01
+101,Tumulus,Tumulus,39.118238,27.171033,-1137,-1577,https://arachne.dainst.org/entity/6888136,,Q01
+102,Tumulus,Tumulus,39.119287,27.167628,-1431,-1461,https://arachne.dainst.org/entity/7923,,Q01
+103,Thermen,Thermal Bath,39.101733,27.15277,-2714,-3402,,,Q01
+104,Sarkophage,Sarcophagi,39.11264,27.179869,-374,-2196,,,Q01
+105,Südnekropole,South Necropolis,39.114756,27.178305,-509,-1962,https://arachne.dainst.org/entity/1241949,https://gazetteer.dainst.org/place/2767501,Q01
+106,Südnekropole,South Necropolis,39.11633,27.183239,-83,-1788,https://arachne.dainst.org/entity/1241949,https://gazetteer.dainst.org/place/2767501,Q01
+107,Bad,Bath,39.1168,27.181965,-193,-1736,,,Q01
+108,Städtische Bebauung,Urban Structures,39.115697,27.178004,-535,-1858,,,Q01
+109,Asklepieion,Asclepieion,39.118781,27.165439,-1620,-1517,https://arachne.dainst.org/entity/1364,https://gazetteer.dainst.org/place/2103120,Q01
+110,Heilige Straße,Sacred Road,39.12049,27.16955,-1265,-1328,https://arachne.dainst.org/entity/1761,,Q01
+111,Felsheiligtum 5,Rock Sanctuary 5,39.129479,27.178537,-489,-334,https://arachne.dainst.org/entity/6881370,,Q01
+112,Steinbruch,Quarry,39.121666,27.191774,654,-1198,https://arachne.dainst.org/entity/6881350,,Q01
+113,Steinbruch,Quarry,39.121186,27.191867,662,-1251,https://arachne.dainst.org/entity/6881357,,Q01
+114,Steinbruch,Quarry,39.120454,27.192747,738,-1332,https://arachne.dainst.org/entity/6881361,,Q01
+115,Steinbruch,Quarry,39.121213,27.166609,-1519,-1248,https://arachne.dainst.org/entity/6881362,,Q01
+116,Steinbruch,Quarry,39.129199,27.16076,-2024,-365,https://arachne.dainst.org/entity/6881363,,Q01
+117,Bau AA,Building AA,39.127273,27.182613,-137,-578,https://arachne.dainst.org/entity/6886027,,Q01
+118,Römisches Theater ('Viran Kapı'),Roman Theatre ('Viran Kapı'),39.122145,27.174762,-815,-1145,https://arachne.dainst.org/entity/12928,,Q01
+119,Eumenische Mauer,Eumenid Wall,39.133269,27.179568,-400,85,https://arachne.dainst.org/entity/1822,,Q01
+120,Eumenische Mauer,Eumenid Wall,39.127417,27.189018,416,-562,https://arachne.dainst.org/entity/1822,,Q01
+121,Philetairische Mauer,Philetairian Wall,39.12976,27.187165,256,-303,https://arachne.dainst.org/entity/1823,,Q01
+122,Dede Tepe,Dede Tepe,39.152333,27.196661,1076,2193,https://arachne.dainst.org/entity/6869971,https://gazetteer.dainst.org/place/2767466,Q01
+123,Çaputlu Tepe,Çaputlu Tepe,39.149855,27.176649,-652,1919,https://arachne.dainst.org/entity/6869970,https://gazetteer.dainst.org/place/2767469,Q01
+124,Tepetarlar Tepe,Tepetarlar Tepe,39.151935,27.157506,-2305,2149,https://arachne.dainst.org/entity/6869969,https://gazetteer.dainst.org/place/2767473,Q01
+125,Kaleardı Tepe,Kaleardı Tepe,39.141779,27.181884,-200,1026,https://arachne.dainst.org/entity/6869973,https://gazetteer.dainst.org/place/2767470,Q01
+126,Niyazi Tepe,Niyazi Tepe,39.141761,27.198294,1217,1024,https://arachne.dainst.org/entity/6869974,https://gazetteer.dainst.org/place/2767468,Q01
+127,İlyas Tepe,İlyas Tepe,39.131596,27.199116,1288,-100,https://arachne.dainst.org/entity/1213990,https://gazetteer.dainst.org/place/2120205,Q01
+128,Kula Bayrı,Kula Bayrı,39.12058,27.203378,1656,-1318,https://arachne.dainst.org/entity/6869981,https://gazetteer.dainst.org/place/2767471,Q01
+129,Tekke Bayırı,Tekke Bayırı,39.129326,27.170118,-1216,-351,https://arachne.dainst.org/entity/6869978,https://gazetteer.dainst.org/place/2767489,Q01
+130,Boz Tepe,Boz Tepe,39.133169,27.168068,-1393,74,https://arachne.dainst.org/entity/6869976,https://gazetteer.dainst.org/place/2767485,Q01
+131,Dikili Sultan Tepesi,Dikili Sultan Tepesi,39.115308,27.171137,-1128,-1901,https://arachne.dainst.org/entity/6869983,https://gazetteer.dainst.org/place/2121756,Q01
+132,Çiğdem Tepe,Çiğdem Tepe,39.119631,27.156163,-2421,-1423,https://arachne.dainst.org/entity/6869980,https://gazetteer.dainst.org/place/2767480,Q01
+133,Ayıltıgöl Tepe,Ayıltıgöl Tepe,39.125012,27.153152,-2681,-828,https://arachne.dainst.org/entity/6869977,https://gazetteer.dainst.org/place/2767483,Q01
+134,Hacıibrahim Tepe,Hacıibrahim Tepe,39.103922,27.161756,-1938,-3160,https://arachne.dainst.org/entity/6869988,https://gazetteer.dainst.org/place/2767476,Q01
+135,Yumurta Tepe,Yumurta Tepe,39.108028,27.157089,-2341,-2706,https://arachne.dainst.org/entity/6869985,https://gazetteer.dainst.org/place/2767477,Q01
+136,Musalla Mezarlığı,Musalla Mezarlığı,39.124948,27.175109,-785,-835,https://arachne.dainst.org/entity/1795,https://gazetteer.dainst.org/place/2105191,Q01
+137,Bergama Çayı (Selinos),Bergama Çayı (Selinos),39.114621,27.190153,514,-1977,https://arachne.dainst.org/entity/2701,,Q01
+138,Bergama Çayı (Selinos),Bergama Çayı (Selinos),39.145849,27.168427,-1362,1476,https://arachne.dainst.org/entity/2701,,Q01
+139,Kestel Çayı (Ketios),Kestel Çayı (Ketios),39.116429,27.194762,912,-1777,https://arachne.dainst.org/entity/3759,,Q01
+140,Kestel Çayı (Ketios),Kestel Çayı (Ketios),39.140938,27.189678,473,933,https://arachne.dainst.org/entity/3759,,Q01
+141,Steinbruch,Quarry,39.143904,27.184131,-6,1261,,,Q01
+142,Wohnbebauung,Residential Area,39.1413,27.200147,1377,973,,,Q01
+143,Grabbau,Funerary Building,39.123954,27.160621,-2036,-945,,,Q01
+144,Grabbau,Tomb Building,39.124523,27.169701,-1252,-882,,,Q01
+145,Häuser,Houses,39.119649,27.167037,-1482,-1421,,,Q01
+146,Häuser,Houses,39.118609,27.167512,-1441,-1536,,,Q01
+147,Thermen (?),Bath (?),39.119197,27.168601,-1347,-1471,,,Q01
+148,Thermen,Bath,39.120128,27.168253,-1377,-1368,,,Q01
+149,Felsgräber,Rock-Cut Tombs,39.121277,27.168265,-1376,-1241,,,Q01
+150,Grabterrasse,Funerary Terrace,39.119577,27.161177,-1988,-1429,,,Q01
+151,Grabbau,Funerary Building,39.119549,27.163714,-1769,-1432,,,Q01
+152,Persitylgebäude,Peristyle Building,39.120002,27.18625,177,-1382,,,Q01
+153,Handwerksviertel,Artisanal Quarter,39.119369,27.185265,92,-1452,,,Q01
+154,Ziegelöfen,Tile-Kilns,39.105848,27.181965,-193,-2947,,,Q01
+155,Bau AE,Building AE,39.125536,27.187188,258,-770,,,Q01
+156,Bau AD,Building AD,39.128693,27.181096,-268,-421,,,Q01
+157,Gräber,Tombs,39.134725,27.180668,-305,246,,,Q01
+158,Rundbau,Rotunda,39.135493,27.18471,44,331,,,Q01
+159,Grabterrasse,Funerary Terrace,39.134888,27.184953,65,264,,,Q01
+160,Uferbefestigung und städtische Bebauung,River Bank Reinforcement and Urban Structures,39.126802,27.178282,-511,-630,,,Q01
+161,Tor 1 (Nordosttor),Gate 1 (Northeast Gate),39.131975,27.186458,195,-58,,,Q01
+162,Tor 2 (Nekropolentor),Gate 2 (Necropolis Gate),39.130375,27.188844,401,-235,,,Q01
+163,Tor 3 (Ketiostaltor),Gate 3 (Ketios Valley Gate),39.129696,27.190187,517,-310,,,Q01
+164,Tor 5 (Osttor),Gate 5 (East Gate),39.126974,27.189678,473,-611,,,Q01
+165,Tor 7 (Südosttor),Gate 7 (Southeast Gate),39.125102,27.188496,371,-818,,,Q01
+166,Tor 9 (?),Gate 9 (?),39.126685,27.179741,-385,-643,,,Q01
+167,Tor 10 (?) (Selinostaltor),Gate 10 (?) (Selinos Valley Gate),39.130709,27.178271,-512,-198,,,Q01
+168,Tor 11 (Unteres Nordwesttor),Gate 11 (Lower Northwest Gate),39.133676,27.178583,-485,130,,,Q01
+169,Tor 12 (Oberes Nordwesttor),Gate 12 (Upper Northwest Gate),39.134191,27.180552,-315,187,https://arachne.dainst.org/entity/10296,,Q01
+170,Philetairisches Tor,Philetairian Gate,39.128168,27.186725,218,-479,https://arachne.dainst.org/entity/10423,,Q01
+171,Spätrömisches Tor,Late Roman Gate,39.128991,27.186991,241,-388,,,Q01
+172,Philetairische / Spätrömische Mauer,Philetairian / Late Roman Wall,39.128277,27.182613,-137,-467,https://arachne.dainst.org/entity/1823,,Q01
+173,Bau T,Building T,39.127634,27.187929,322,-538,,,Q01
+174,Bau U,Building U,39.129172,27.187582,292,-368,https://arachne.dainst.org/entity/12562,,Q01
+175,Bau V,Building V,39.129299,27.187049,246,-354,https://arachne.dainst.org/entity/6881342,,Q01
