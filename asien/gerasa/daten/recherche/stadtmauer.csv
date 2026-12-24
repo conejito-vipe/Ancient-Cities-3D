@@ -1,0 +1,165 @@
+art,nr,x_m,y_m,lat,lon,copernicus_m,quelle,konfidenz
+Mauer Innenkante,1,-277.8,454.2,32.284696,35.894251,582.2,Q02 nach Kraeling 1938,B
+Mauer Innenkante,2,-257.1,436.5,32.284537,35.894471,580.8,Q02 nach Kraeling 1938,B
+Mauer Innenkante,3,-257.0,431.9,32.284495,35.894472,580.6,Q02 nach Kraeling 1938,B
+Mauer Innenkante,4,-244.0,427.8,32.284457,35.894609,579.5,Q02 nach Kraeling 1938,B
+Mauer Innenkante,5,-238.2,421.4,32.284400,35.894671,578.6,Q02 nach Kraeling 1938,B
+Mauer Innenkante,6,-228.7,421.1,32.284397,35.894772,577.4,Q02 nach Kraeling 1938,B
+Mauer Innenkante,7,-212.5,409.8,32.284295,35.894944,574.0,Q02 nach Kraeling 1938,B
+Mauer Innenkante,8,-197.0,389.3,32.284110,35.895109,572.7,Q02 nach Kraeling 1938,B
+Mauer Innenkante,9,-186.6,363.7,32.283880,35.895220,572.8,Q02 nach Kraeling 1938,B
+Mauer Innenkante,10,-166.8,342.6,32.283689,35.895430,575.2,Q02 nach Kraeling 1938,B
+Mauer Innenkante,11,-141.0,322.9,32.283511,35.895704,582.2,Q02 nach Kraeling 1938,B
+Mauer Innenkante,12,-135.2,305.9,32.283358,35.895765,585.2,Q02 nach Kraeling 1938,B
+Mauer Innenkante,13,-76.9,292.1,32.283234,35.896384,602.9,Q02 nach Kraeling 1938,B
+Mauer Innenkante,14,-17.0,196.5,32.282372,35.897020,611.7,Q02 nach Kraeling 1938,B
+Mauer Innenkante,15,-8.3,176.1,32.282188,35.897112,610.5,Q02 nach Kraeling 1938,B
+Mauer Innenkante,16,42.0,96.6,32.281471,35.897645,599.7,Q02 nach Kraeling 1938,B
+Mauer Innenkante,17,72.9,56.6,32.281111,35.897974,600.3,Q02 nach Kraeling 1938,B
+Mauer Innenkante,18,89.9,22.5,32.280803,35.898155,604.9,Q02 nach Kraeling 1938,B
+Mauer Innenkante,19,104.1,5.5,32.280650,35.898305,607.9,Q02 nach Kraeling 1938,B
+Mauer Innenkante,20,107.9,5.4,32.280649,35.898346,608.7,Q02 nach Kraeling 1938,B
+Mauer Innenkante,21,115.4,-8.4,32.280525,35.898425,611.1,Q02 nach Kraeling 1938,B
+Mauer Innenkante,22,180.2,-83.7,32.279845,35.899113,624.3,Q02 nach Kraeling 1938,B
+Mauer Innenkante,23,172.9,-132.4,32.279406,35.899036,621.1,Q02 nach Kraeling 1938,B
+Mauer Innenkante,24,143.2,-256.0,32.278292,35.898720,609.9,Q02 nach Kraeling 1938,B
+Mauer Innenkante,25,94.0,-429.5,32.276726,35.898198,602.9,Q02 nach Kraeling 1938,B
+Mauer Innenkante,26,-85.6,-473.0,32.276334,35.896291,576.7,Q02 nach Kraeling 1938,B
+Mauer Innenkante,27,-213.4,-497.8,32.276111,35.894935,566.0,Q02 nach Kraeling 1938,B
+Mauer Innenkante,28,-244.8,-493.7,32.276148,35.894602,561.7,Q02 nach Kraeling 1938,B
+Mauer Innenkante,29,-370.9,-459.3,32.276458,35.893262,540.3,Q02 nach Kraeling 1938,B
+Mauer Innenkante,30,-432.9,-461.7,32.276436,35.892605,553.5,Q02 nach Kraeling 1938,B
+Mauer Innenkante,31,-456.9,-474.1,32.276324,35.892350,557.6,Q02 nach Kraeling 1938,B
+Mauer Innenkante,32,-471.3,-474.6,32.276320,35.892197,560.5,Q02 nach Kraeling 1938,B
+Mauer Innenkante,33,-527.5,-444.5,32.276591,35.891600,565.7,Q02 nach Kraeling 1938,B
+Mauer Innenkante,34,-551.7,-453.1,32.276514,35.891344,564.9,Q02 nach Kraeling 1938,B
+Mauer Innenkante,35,-596.3,-458.1,32.276468,35.890870,568.8,Q02 nach Kraeling 1938,B
+Mauer Innenkante,36,-600.4,-447.2,32.276567,35.890827,569.3,Q02 nach Kraeling 1938,B
+Mauer Innenkante,37,-654.3,-483.5,32.276240,35.890255,580.3,Q02 nach Kraeling 1938,B
+Mauer Innenkante,38,-657.7,-527.1,32.275847,35.890219,581.7,Q02 nach Kraeling 1938,B
+Mauer Innenkante,39,-717.7,-527.1,32.275846,35.889582,594.8,Q02 nach Kraeling 1938,B
+Mauer Innenkante,40,-719.3,-484.4,32.276231,35.889565,593.0,Q02 nach Kraeling 1938,B
+Mauer Innenkante,41,-767.4,-476.6,32.276302,35.889054,597.1,Q02 nach Kraeling 1938,B
+Mauer Innenkante,42,-784.8,-457.4,32.276475,35.888870,594.3,Q02 nach Kraeling 1938,B
+Mauer Innenkante,43,-905.6,-293.4,32.277954,35.887588,602.7,Q02 nach Kraeling 1938,B
+Mauer Innenkante,44,-963.5,-207.9,32.278725,35.886972,618.3,Q02 nach Kraeling 1938,B
+Mauer Innenkante,45,-963.3,-197.0,32.278823,35.886975,619.6,Q02 nach Kraeling 1938,B
+Mauer Innenkante,46,-939.1,-126.0,32.279464,35.887232,617.1,Q02 nach Kraeling 1938,B
+Mauer Innenkante,47,-903.3,32.2,32.280890,35.887611,610.9,Q02 nach Kraeling 1938,B
+Mauer Innenkante,48,-900.7,187.8,32.282293,35.887639,607.5,Q02 nach Kraeling 1938,B
+Mauer Innenkante,49,-893.8,212.8,32.282519,35.887712,608.3,Q02 nach Kraeling 1938,B
+Mauer Innenkante,50,-875.0,253.6,32.282887,35.887911,613.1,Q02 nach Kraeling 1938,B
+Mauer Innenkante,51,-845.4,284.0,32.283161,35.888225,620.0,Q02 nach Kraeling 1938,B
+Mauer Innenkante,52,-804.6,317.4,32.283462,35.888659,628.4,Q02 nach Kraeling 1938,B
+Mauer Innenkante,53,-764.9,359.3,32.283840,35.889080,633.1,Q02 nach Kraeling 1938,B
+Mauer Innenkante,54,-717.1,428.6,32.284465,35.889587,626.2,Q02 nach Kraeling 1938,B
+Mauer Innenkante,55,-681.8,470.3,32.284841,35.889962,622.2,Q02 nach Kraeling 1938,B
+Mauer Innenkante,56,-460.2,478.7,32.284917,35.892315,607.4,Q02 nach Kraeling 1938,B
+Mauer Innenkante,57,-412.7,437.7,32.284547,35.892819,597.7,Q02 nach Kraeling 1938,B
+Mauer Innenkante,58,-322.1,414.1,32.284334,35.893781,588.4,Q02 nach Kraeling 1938,B
+Mauer Innenkante,59,-318.3,445.0,32.284613,35.893821,590.3,Q02 nach Kraeling 1938,B
+Mauer Innenkante,60,-314.0,450.3,32.284661,35.893866,589.9,Q02 nach Kraeling 1938,B
+Mauer Innenkante,61,-314.6,478.3,32.284913,35.893860,590.0,Q02 nach Kraeling 1938,B
+Mauer Innenkante,62,-298.3,480.3,32.284931,35.894033,587.3,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,1,-500.9,481.3,32.284940,35.891882,610.6,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,2,-451.6,478.9,32.284919,35.892406,606.8,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,3,-550.4,477.7,32.284908,35.891357,612.6,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,4,-629.3,476.1,32.284893,35.890519,617.9,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,5,-655.6,475.1,32.284885,35.890241,620.1,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,6,-272.7,454.3,32.284697,35.894305,582.0,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,7,-318.3,448.7,32.284646,35.893821,590.6,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,8,-697.9,457.7,32.284727,35.889792,623.6,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,9,-422.4,447.9,32.284639,35.892716,599.7,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,10,-255.8,439.6,32.284564,35.894484,580.8,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,11,-231.0,434.3,32.284517,35.894748,578.6,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,12,-252.5,432.6,32.284501,35.894520,580.4,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,13,-393.3,435.0,32.284522,35.893025,595.1,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,14,-238.3,427.5,32.284455,35.894670,579.0,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,15,-367.2,430.2,32.284480,35.893302,593.8,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,16,-756.8,375.2,32.283983,35.889166,633.3,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,17,-770.8,358.3,32.283831,35.889018,633.2,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,18,-787.2,340.2,32.283668,35.888844,631.7,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,19,-130.4,308.5,32.283382,35.895816,586.7,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,20,-808.9,319.7,32.283483,35.888613,628.6,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,21,-101.0,300.3,32.283308,35.896128,596.1,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,22,-74.0,293.4,32.283245,35.896415,603.7,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,23,-825.4,304.7,32.283347,35.888438,625.1,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,24,-839.7,293.6,32.283247,35.888286,622.0,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,25,-857.8,276.8,32.283096,35.888094,617.9,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,26,-46.4,248.9,32.282845,35.896708,610.0,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,27,-32.5,227.3,32.282650,35.896855,611.2,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,28,-18.5,204.6,32.282445,35.897004,612.2,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,29,-895.6,216.7,32.282553,35.887693,608.6,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,30,-8.2,183.0,32.282250,35.897113,611.4,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,31,-903.2,191.2,32.282323,35.887613,607.8,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,32,7.2,158.6,32.282030,35.897277,608.4,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,33,-905.2,165.8,32.282095,35.887591,606.9,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,34,22.8,133.2,32.281801,35.897442,605.0,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,35,-905.2,140.9,32.281870,35.887591,606.1,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,36,39.0,107.5,32.281569,35.897613,600.9,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,37,-906.7,115.6,32.281642,35.887575,606.4,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,38,56.4,83.3,32.281351,35.897799,598.8,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,39,-907.3,94.1,32.281448,35.887568,608.0,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,40,-907.6,67.0,32.281203,35.887566,610.5,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,41,92.9,25.0,32.280825,35.898186,605.1,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,42,-906.4,40.8,32.280967,35.887578,611.4,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,43,105.0,10.0,32.280690,35.898314,607.7,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,44,-908.0,30.6,32.280875,35.887561,611.7,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,45,124.0,-13.5,32.280478,35.898516,613.0,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,46,-913.7,1.7,32.280615,35.887500,613.3,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,47,142.8,-36.7,32.280269,35.898716,617.4,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,48,-920.1,-24.7,32.280376,35.887433,613.5,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,49,163.2,-59.4,32.280064,35.898932,621.9,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,50,-926.5,-51.8,32.280132,35.887366,613.8,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,51,184.1,-82.6,32.279855,35.899154,624.6,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,52,-932.2,-77.0,32.279905,35.887304,614.9,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,53,180.8,-108.0,32.279626,35.899120,623.9,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,54,-938.2,-103.4,32.279667,35.887241,616.6,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,55,175.9,-135.1,32.279382,35.899067,621.4,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,56,169.9,-159.6,32.279161,35.899004,619.4,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,57,-943.8,-129.9,32.279428,35.887181,618.1,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,58,-952.8,-154.3,32.279208,35.887086,619.8,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,59,163.2,-185.2,32.278930,35.898932,617.1,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,60,-961.9,-179.8,32.278978,35.886989,620.7,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,61,156.3,-212.9,32.278680,35.898859,614.1,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,62,-968.5,-204.0,32.278760,35.886920,619.1,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,63,150.0,-239.4,32.278441,35.898792,611.3,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,64,-954.0,-228.9,32.278535,35.887073,614.7,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,65,143.7,-266.1,32.278200,35.898726,609.9,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,66,-939.8,-248.8,32.278356,35.887224,611.0,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,67,135.8,-294.3,32.277946,35.898642,608.7,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,68,-926.1,-269.5,32.278169,35.887369,607.5,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,69,-912.3,-288.2,32.278001,35.887516,604.2,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,70,128.1,-321.7,32.277699,35.898560,607.6,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,71,-898.3,-308.9,32.277814,35.887665,598.6,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,72,121.4,-346.2,32.277478,35.898489,607.2,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,73,113.8,-371.6,32.277249,35.898408,604.9,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,74,-865.0,-353.4,32.277413,35.888018,590.1,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,75,98.1,-430.5,32.276718,35.898241,603.3,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,76,71.6,-438.9,32.276642,35.897961,600.6,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,77,-816.1,-418.7,32.276824,35.888537,587.6,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,78,45.6,-445.4,32.276583,35.897684,597.7,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,79,23.1,-450.6,32.276536,35.897445,595.8,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,80,0.0,-455.8,32.276489,35.897200,592.4,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,81,-800.4,-439.6,32.276635,35.888704,590.8,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,82,-530.8,-449.1,32.276550,35.891565,565.1,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,83,-386.3,-462.7,32.276427,35.893099,542.6,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,84,-560.8,-459.5,32.276456,35.891247,564.8,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,85,-369.3,-463.2,32.276423,35.893280,539.3,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,86,-415.7,-464.2,32.276413,35.892787,549.3,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,87,-621.0,-464.8,32.276408,35.890609,572.4,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,88,-334.3,-473.7,32.276328,35.893652,541.9,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,89,-115.0,-482.4,32.276250,35.895979,571.6,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,90,-308.7,-480.2,32.276270,35.893924,547.5,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,91,-472.1,-477.8,32.276291,35.892189,560.0,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,92,-142.3,-488.3,32.276196,35.895689,570.1,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,93,-286.4,-485.9,32.276218,35.894160,551.3,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,94,-164.7,-493.3,32.276151,35.895452,570.6,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,95,-265.4,-491.4,32.276169,35.894383,555.7,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,96,-768.0,-479.5,32.276276,35.889048,597.4,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,97,-744.7,-483.0,32.276244,35.889295,597.0,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,98,-189.6,-498.6,32.276103,35.895187,568.9,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,99,-242.4,-497.4,32.276115,35.894626,562.2,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,100,-220.8,-501.2,32.276081,35.894856,565.2,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,101,-656.3,-530.4,32.275817,35.890234,581.0,Q02 nach Kraeling 1938,B
+Turm oder Torpfeiler,102,-1011.5,-1174.9,32.270004,35.886463,552.4,Q02 nach Kraeling 1938,B

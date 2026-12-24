@@ -1,0 +1,26 @@
+id,teil,laenge_m,breite_m,achse_azimut_grad,x_m,y_m,lat,lon,copernicus_m,stand,quelle,konfidenz
+G01,Hadriansbogen,38.8,9.9,89,-561.9,-923.0,32.272277,35.891236,561.9,Befund,Q02,A
+G02,Hippodrom,264.5,78.6,179,-613.8,-773.1,32.273628,35.890685,563.2,Befund,Q02,A
+G03,Südtor,32.3,17.9,2,-590.0,-455.2,32.276495,35.890937,568.0,Befund,Q02,A
+G04,"Zeustempel, Podium",43.7,29.9,55,-684.7,-459.0,32.276461,35.889932,584.2,Befund,Q02,A
+G04,"Zeustempel, Cella",30.9,23.0,54,-686.5,-459.8,32.276454,35.889913,584.3,Befund,Q02,A
+G05,"Zeusheiligtum, untere Terrasse",91.8,53.9,147,-638.6,-413.0,32.276876,35.890421,571.8,Befund,Q02,A
+G06,Südtheater,78.5,60.4,80,-750.6,-438.1,32.276649,35.889232,587.7,Befund,Q02,A
+G08,Macellum mit Ladenfront,58.5,56.1,115,-583.7,-203.6,32.278764,35.891004,577.7,teils rekonstruiert,Q02,B
+G08,"Macellum, innere Hofkante (Achteck)",22.8,20.7,173,-588.5,-202.0,32.278778,35.890953,578.1,Befund,Q02,A
+G10,"Südliches Tetrakionion, vier Sockel",15.6,15.0,115,-518.8,-145.7,32.279286,35.891693,577.7,Befund,Q02,A
+G11,Südbrücke,62.7,16.5,113,-382.4,-207.5,32.278729,35.893141,553.7,teils rekonstruiert,Q02,B
+G12,"Große Ostthermen, Umfassung",203.9,115.9,27,-258.1,-151.0,32.279238,35.894461,566.0,teils rekonstruiert,Q02,B
+G12,"Große Ostthermen, stehender Kern",59.5,50.3,28,-263.1,-171.7,32.279051,35.894407,566.2,Befund,Q02,A
+G13,Nymphäum mit angebauten Mauern,34.6,17.4,15,-473.4,-8.4,32.280524,35.892175,586.4,Befund,Q02,A
+G14,Tempel C,26.5,18.6,132,-661.2,13.3,32.280720,35.890181,595.3,Befund,Q02,A
+G15,"Artemisheiligtum, Temenos",167.8,123.1,116,-577.7,136.3,32.281829,35.891068,603.9,teils rekonstruiert,Q02,B
+G17,"Westpropyläen, Front am Cardo",55.1,20.0,20,-456.1,37.4,32.280937,35.892358,588.2,Befund,Q02,A
+G18,"Ostpropyläen, Vorhof (Trapezplatz)",41.5,28.4,24,-404.4,51.8,32.281067,35.892908,581.2,teils rekonstruiert,Q02,B
+G20,Westthermen mit Hof,87.0,75.3,29,-325.0,158.2,32.282027,35.893750,578.1,teils rekonstruiert,Q02,B
+G21,Nördliches Tetrapylon,17.9,14.9,117,-347.8,216.6,32.282554,35.893508,580.7,Befund,Q02,A
+G22,Nordtheater mit Bühnenhaus und Vorplatz,70.0,58.2,32,-451.9,223.5,32.282616,35.892402,591.6,Befund,Q02,A
+G23,Nordforum mit Basilika,110.5,104.1,114,-377.6,294.6,32.283257,35.893192,583.3,teils rekonstruiert,Q02,B
+G24,Nordtor mit anschließenden Türmen,33.1,19.0,92,-239.7,427.9,32.284459,35.894656,579.1,Befund,Q02,A
+G25,Kleine Ostthermen,31.8,27.7,6,-219.9,-36.3,32.280273,35.894865,567.2,teils rekonstruiert,Q02,B
+G07,"Ovalplatz, größte Breite über die Säulenreihen",,76.5,,-610.9,-344.6,32.277492,35.890716,569.4,Befund,Q02,A

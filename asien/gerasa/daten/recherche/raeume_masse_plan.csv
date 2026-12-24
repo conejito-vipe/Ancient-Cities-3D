@@ -1,0 +1,153 @@
+id,bauwerk,laenge_m,breite_m,flaeche_m2,achse_azimut_grad,x_m,y_m,form,quelle,konfidenz
+G08,Macellum,6.6,2.8,14,113,-580.6,-182.2,rechteckig,Q02,A
+G08,Macellum,3.1,2.1,4,28,-575.0,-184.4,rechteckig,Q02,A
+G08,Macellum,9.0,4.5,28,71,-593.7,-186.0,rechteckig,Q02,A
+G08,Macellum,3.2,2.0,4,20,-584.8,-185.7,rechteckig,Q02,A
+G08,Macellum,12.2,6.2,46,24,-567.6,-192.7,unregelmäßig,Q02,A
+G08,Macellum,3.0,2.4,5,25,-577.5,-188.8,rechteckig,Q02,A
+G08,Macellum,26.1,25.9,177,25,-587.8,-202.4,unregelmäßig,Q02,A
+G08,Macellum,8.1,3.5,18,25,-560.5,-193.5,rechteckig,Q02,A
+G08,Macellum,11.1,2.7,23,23,-603.3,-195.6,rechteckig,Q02,A
+G08,Macellum,48.3,11.7,319,25,-564.4,-213.2,unregelmäßig,Q02,A
+G08,Macellum,9.4,3.9,23,161,-572.2,-196.0,unregelmäßig,Q02,A
+G08,Macellum,17.6,16.3,188,25,-588.5,-202.2,unregelmäßig,Q02,A
+G08,Macellum,3.2,2.2,5,113,-563.4,-200.0,rechteckig,Q02,A
+G08,Macellum,14.1,3.0,23,26,-571.9,-207.3,unregelmäßig,Q02,A
+G08,Macellum,3.4,2.8,7,110,-565.3,-204.1,rechteckig,Q02,A
+G08,Macellum,9.2,3.7,22,159,-604.1,-209.2,unregelmäßig,Q02,A
+G08,Macellum,4.1,2.1,5,28,-598.6,-215.7,rechteckig,Q02,A
+G08,Macellum,7.0,2.0,7,41,-581.2,-217.8,unregelmäßig,Q02,A
+G08,Macellum,10.4,2.7,14,21,-596.5,-220.3,unregelmäßig,Q02,A
+G08,Macellum,3.7,3.1,8,118,-572.0,-218.9,rechteckig,Q02,A
+G08,Macellum,3.9,2.1,5,26,-591.3,-219.1,rechteckig,Q02,A
+G08,Macellum,5.0,2.0,6,28,-578.8,-221.5,rechteckig,Q02,A
+G08,Macellum,4.6,2.7,8,25,-601.9,-221.3,rechteckig,Q02,A
+G08,Macellum,3.3,2.9,7,118,-574.2,-223.4,rechteckig,Q02,A
+G08,Macellum,4.6,2.3,7,23,-593.6,-224.9,rechteckig,Q02,A
+G08,Macellum,3.1,2.5,5,16,-609.4,-223.6,rechteckig,Q02,A
+G08,Macellum,7.1,2.6,11,16,-605.8,-226.9,unregelmäßig,Q02,A
+G08,Macellum,4.4,2.1,6,22,-589.7,-226.6,rechteckig,Q02,A
+G08,Macellum,5.1,1.8,6,26,-586.0,-227.8,rechteckig,Q02,A
+G08,Macellum,3.5,2.8,7,113,-576.1,-227.7,rechteckig,Q02,A
+G08,Macellum,10.8,2.2,11,108,-597.2,-228.1,unregelmäßig,Q02,A
+G08,Macellum,5.1,1.9,5,112,-611.2,-227.5,unregelmäßig,Q02,A
+G08,Macellum,5.4,2.2,7,28,-582.6,-229.7,rechteckig,Q02,A
+G08,Macellum,4.4,2.9,8,104,-602.0,-230.8,rechteckig,Q02,A
+G08,Macellum,3.1,2.6,5,20,-597.5,-232.5,rechteckig,Q02,A
+G02,Hippodrom,4.8,2.9,10,2,-611.6,-646.2,rechteckig,Q02,A
+G02,Hippodrom,5.4,2.9,11,172,-622.6,-646.8,rechteckig,Q02,A
+G02,Hippodrom,5.2,2.7,10,160,-627.6,-648.5,rechteckig,Q02,A
+G02,Hippodrom,8.6,3.1,18,23,-602.2,-651.1,rechteckig,Q02,A
+G02,Hippodrom,4.9,2.8,10,151,-632.6,-650.7,rechteckig,Q02,A
+G02,Hippodrom,8.9,2.3,15,35,-598.0,-653.4,rechteckig,Q02,A
+G02,Hippodrom,5.2,2.8,10,141,-637.2,-653.9,rechteckig,Q02,A
+G02,Hippodrom,8.6,2.4,14,47,-594.2,-656.3,rechteckig,Q02,A
+G02,Hippodrom,8.6,2.6,15,137,-640.0,-659.0,rechteckig,Q02,A
+G02,Hippodrom,9.0,2.6,16,50,-590.6,-660.4,rechteckig,Q02,A
+G02,Hippodrom,8.9,2.7,16,125,-642.9,-663.1,rechteckig,Q02,A
+G02,Hippodrom,3.7,3.2,8,116,-647.8,-666.7,rechteckig,Q02,A
+G02,Hippodrom,9.4,2.8,17,71,-585.9,-668.8,rechteckig,Q02,A
+G02,Hippodrom,8.8,2.9,17,74,-584.3,-673.9,rechteckig,Q02,A
+G02,Hippodrom,9.1,3.3,18,106,-647.0,-672.9,unregelmäßig,Q02,A
+G02,Hippodrom,8.4,3.3,15,86,-584.1,-678.8,unregelmäßig,Q02,A
+G02,Hippodrom,9.2,2.9,20,92,-647.6,-677.7,rechteckig,Q02,A
+G02,Hippodrom,8.2,2.5,16,89,-584.0,-683.9,rechteckig,Q02,A
+G02,Hippodrom,8.6,2.7,17,92,-647.5,-682.7,rechteckig,Q02,A
+G02,Hippodrom,2.4,2.4,4,92,-586.9,-688.6,rechteckig,Q02,A
+G02,Hippodrom,3.5,2.1,5,92,-580.2,-688.6,rechteckig,Q02,A
+G02,Hippodrom,2.9,2.4,4,92,-650.5,-687.4,rechteckig,Q02,A
+G02,Hippodrom,3.5,2.9,8,92,-644.6,-692.2,rechteckig,Q02,A
+G02,Hippodrom,8.4,2.1,14,92,-583.7,-698.0,rechteckig,Q02,A
+G02,Hippodrom,5.7,2.7,12,92,-649.1,-697.1,rechteckig,Q02,A
+G02,Hippodrom,7.4,2.3,13,88,-583.0,-703.1,rechteckig,Q02,A
+G02,Hippodrom,8.6,2.7,18,92,-646.9,-701.8,rechteckig,Q02,A
+G02,Hippodrom,5.9,2.1,10,92,-647.0,-706.4,rechteckig,Q02,A
+G02,Hippodrom,7.6,2.4,13,92,-646.1,-711.1,rechteckig,Q02,A
+G02,Hippodrom,21.3,8.8,91,0,-583.1,-726.7,unregelmäßig,Q02,A
+G02,Hippodrom,3.2,2.4,6,92,-645.7,-715.8,rechteckig,Q02,A
+G02,Hippodrom,6.0,2.8,13,88,-645.5,-720.7,rechteckig,Q02,A
+G02,Hippodrom,5.6,2.3,10,86,-645.1,-725.3,rechteckig,Q02,A
+G02,Hippodrom,2.9,2.4,5,92,-647.0,-730.1,rechteckig,Q02,A
+G02,Hippodrom,5.5,2.5,11,88,-645.4,-734.9,rechteckig,Q02,A
+G02,Hippodrom,8.5,2.6,17,89,-582.9,-740.8,rechteckig,Q02,A
+G02,Hippodrom,5.6,3.2,13,87,-644.5,-739.7,rechteckig,Q02,A
+G02,Hippodrom,8.4,1.8,11,88,-582.8,-746.0,rechteckig,Q02,A
+G02,Hippodrom,7.0,2.1,9,92,-647.0,-745.2,rechteckig,Q02,A
+G02,Hippodrom,8.6,2.7,19,92,-582.8,-750.2,rechteckig,Q02,A
+G02,Hippodrom,5.7,2.4,11,92,-647.3,-749.7,rechteckig,Q02,A
+G02,Hippodrom,7.6,2.7,16,88,-582.1,-755.0,rechteckig,Q02,A
+G02,Hippodrom,5.4,2.4,10,92,-647.5,-754.6,rechteckig,Q02,A
+G02,Hippodrom,8.2,2.9,17,88,-582.5,-759.9,rechteckig,Q02,A
+G02,Hippodrom,7.8,2.7,13,92,-646.2,-759.1,rechteckig,Q02,A
+G02,Hippodrom,8.5,2.9,19,89,-582.5,-764.5,rechteckig,Q02,A
+G02,Hippodrom,5.4,2.8,10,99,-647.4,-764.0,rechteckig,Q02,A
+G02,Hippodrom,10.7,8.7,50,179,-582.4,-773.1,unregelmäßig,Q02,A
+G02,Hippodrom,5.9,2.9,13,92,-646.8,-768.7,rechteckig,Q02,A
+G02,Hippodrom,6.0,2.7,12,87,-646.6,-774.0,rechteckig,Q02,A
+G02,Hippodrom,5.7,2.9,14,92,-646.4,-778.8,rechteckig,Q02,A
+G02,Hippodrom,4.8,1.6,5,92,-580.3,-781.2,rechteckig,Q02,A
+G02,Hippodrom,6.7,2.7,15,92,-646.6,-783.8,rechteckig,Q02,A
+G02,Hippodrom,7.3,2.7,16,92,-646.1,-788.7,rechteckig,Q02,A
+G02,Hippodrom,2.7,2.4,5,2,-579.1,-790.5,rechteckig,Q02,A
+G02,Hippodrom,7.0,2.9,16,92,-646.4,-793.2,rechteckig,Q02,A
+G02,Hippodrom,7.6,2.6,15,89,-581.5,-795.4,rechteckig,Q02,A
+G02,Hippodrom,5.9,2.4,12,92,-646.0,-798.3,rechteckig,Q02,A
+G02,Hippodrom,7.3,2.7,16,92,-581.5,-800.2,rechteckig,Q02,A
+G02,Hippodrom,6.7,3.5,19,92,-645.7,-802.9,rechteckig,Q02,A
+G02,Hippodrom,8.2,2.6,17,89,-581.8,-804.9,rechteckig,Q02,A
+G02,Hippodrom,6.5,2.7,15,92,-645.7,-807.7,rechteckig,Q02,A
+G02,Hippodrom,7.0,2.9,17,92,-645.8,-811.9,rechteckig,Q02,A
+G02,Hippodrom,6.5,2.9,16,92,-645.7,-817.1,rechteckig,Q02,A
+G02,Hippodrom,8.6,2.4,18,92,-581.4,-819.1,rechteckig,Q02,A
+G02,Hippodrom,6.7,3.2,17,88,-645.7,-822.2,rechteckig,Q02,A
+G02,Hippodrom,2.4,2.1,4,2,-578.1,-828.7,rechteckig,Q02,A
+G02,Hippodrom,6.2,1.9,9,92,-645.3,-826.9,rechteckig,Q02,A
+G02,Hippodrom,6.7,2.7,14,92,-645.4,-831.1,rechteckig,Q02,A
+G02,Hippodrom,4.0,2.4,8,92,-578.9,-833.5,rechteckig,Q02,A
+G02,Hippodrom,4.8,3.5,13,92,-646.2,-836.1,rechteckig,Q02,A
+G02,Hippodrom,4.3,2.4,9,92,-578.9,-838.4,rechteckig,Q02,A
+G02,Hippodrom,8.1,2.7,16,92,-644.2,-841.1,rechteckig,Q02,A
+G02,Hippodrom,4.6,2.4,8,92,-578.9,-843.0,rechteckig,Q02,A
+G02,Hippodrom,5.4,2.7,12,92,-645.4,-846.0,rechteckig,Q02,A
+G02,Hippodrom,4.6,2.4,9,92,-578.8,-847.9,rechteckig,Q02,A
+G02,Hippodrom,7.3,2.9,17,92,-644.8,-851.0,rechteckig,Q02,A
+G02,Hippodrom,4.0,2.4,8,92,-578.6,-852.6,rechteckig,Q02,A
+G02,Hippodrom,4.0,2.4,8,92,-578.5,-857.5,rechteckig,Q02,A
+G02,Hippodrom,6.7,2.7,15,92,-644.7,-856.1,rechteckig,Q02,A
+G02,Hippodrom,4.6,2.7,9,92,-578.6,-862.2,rechteckig,Q02,A
+G02,Hippodrom,6.5,2.7,15,92,-644.7,-861.0,rechteckig,Q02,A
+G02,Hippodrom,4.3,2.4,9,92,-578.3,-867.0,rechteckig,Q02,A
+G02,Hippodrom,7.0,3.2,18,92,-644.6,-866.1,rechteckig,Q02,A
+G02,Hippodrom,4.6,2.7,10,92,-578.3,-871.7,rechteckig,Q02,A
+G02,Hippodrom,7.8,2.9,18,92,-644.3,-871.7,rechteckig,Q02,A
+G02,Hippodrom,2.7,2.7,6,92,-577.2,-876.6,rechteckig,Q02,A
+G02,Hippodrom,8.9,3.2,21,92,-645.0,-876.7,rechteckig,Q02,A
+G02,Hippodrom,8.4,2.6,14,89,-644.5,-881.1,rechteckig,Q02,A
+G02,Hippodrom,17.3,9.5,32,2,-579.4,-890.4,unregelmäßig,Q02,A
+G02,Hippodrom,2.9,2.4,5,2,-646.9,-885.8,rechteckig,Q02,A
+G02,Hippodrom,3.8,2.9,7,2,-576.4,-891.6,rechteckig,Q02,A
+G26,Läden an der Südtorstraße,4.8,3.2,12,53,-601.6,-400.6,rechteckig,Q02,A
+G26,Läden an der Südtorstraße,4.7,2.5,8,56,-599.1,-404.3,rechteckig,Q02,A
+G26,Läden an der Südtorstraße,4.7,2.6,9,58,-596.7,-407.9,rechteckig,Q02,A
+G26,Läden an der Südtorstraße,4.9,2.5,9,58,-594.3,-411.1,rechteckig,Q02,A
+G26,Läden an der Südtorstraße,4.8,2.5,8,55,-591.9,-414.9,rechteckig,Q02,A
+G26,Läden an der Südtorstraße,5.1,2.5,9,58,-589.8,-418.4,rechteckig,Q02,A
+G26,Läden an der Südtorstraße,5.2,2.2,8,58,-587.5,-421.8,rechteckig,Q02,A
+G26,Läden an der Südtorstraße,4.6,2.5,9,58,-584.9,-425.0,rechteckig,Q02,A
+G26,Läden an der Südtorstraße,4.5,2.3,7,57,-582.7,-428.8,rechteckig,Q02,A
+G26,Läden an der Südtorstraße,4.2,2.7,8,58,-580.4,-432.6,rechteckig,Q02,A
+G26,Läden an der Südtorstraße,4.6,2.5,8,58,-578.4,-436.8,rechteckig,Q02,A
+G26,Läden an der Südtorstraße,4.7,2.4,8,58,-576.0,-440.1,rechteckig,Q02,A
+G26,Läden an der Südtorstraße,4.9,2.5,9,58,-573.8,-443.7,rechteckig,Q02,A
+G12,Große Ostthermen,13.3,12.0,142,26,-249.7,-106.2,rechteckig,Q02,B
+G12,Große Ostthermen,13.6,10.2,124,25,-239.2,-111.3,rechteckig,Q02,B
+G12,Große Ostthermen,21.8,12.6,208,115,-222.3,-119.7,rechteckig,Q02,B
+G12,Große Ostthermen,55.3,12.3,632,116,-228.3,-132.0,rechteckig,Q02,B
+G12,Große Ostthermen,13.4,10.2,124,26,-205.5,-127.7,rechteckig,Q02,B
+G12,Große Ostthermen,13.2,10.4,123,25,-262.3,-130.4,rechteckig,Q02,B
+G12,Große Ostthermen,13.2,11.6,140,26,-194.8,-132.8,rechteckig,Q02,B
+G12,Große Ostthermen,13.5,9.5,111,26,-252.6,-135.4,rechteckig,Q02,B
+G12,Große Ostthermen,12.1,7.7,83,25,-199.1,-146.1,rechteckig,Q02,B
+G12,Große Ostthermen,13.2,9.2,109,25,-216.3,-153.0,rechteckig,Q02,B
+G12,Große Ostthermen,28.6,11.9,316,26,-228.4,-197.5,rechteckig,Q02,B
+G12,Große Ostthermen,24.7,9.5,168,115,-270.4,-200.5,unregelmäßig,Q02,B
