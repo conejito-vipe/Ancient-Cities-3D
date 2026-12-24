@@ -1,0 +1,97 @@
+id,titel,link,art,lizenz,konfidenz,abrufdatum,stand
+Q01,"Miletgrabung: Map of Miletus, Phasenplan als Vektordaten (2022, Steinmann, Cardona Villamil u. a.)",https://geoserver.dainst.org/catalogue/#/map/5764,"Vektorkarte, Grabung",CC BY-NC-SA 4.0 (Text des Datensatzes; das Lizenzfeld nennt CC BY),A,2026-12-24,"WFS-Schichten Kaiserzeitlich30, v2_07, v2_06, v2_05, v2_09, v2_13 geladen und ausgewertet; Vektordaten nicht im Repo"
+Q02,"Miletgrabung: Map Guide (German) v2, Beschreibung der Bauten",https://geoserver.dainst.org/catalogue/#/dataset/8265,"Vektorkarte mit Texten, Grabung",CC BY-NC-SA 4.0 (Text des Datensatzes; das Lizenzfeld nennt CC BY),A,2026-12-24,"82 Einträge gelesen; Texte meist nach Niewöhner (Hrsg.), Milet/Balat (2016)"
+Q03,Miletgrabung: Miletus Streetgrid,https://geoserver.dainst.org/geoserver/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=geonode:Miletus_Streetgrid&outputFormat=application/json,"Vektorkarte, Grabung",CC BY-NC-SA 4.0 (Text des Datensatzes; das Lizenzfeld nennt CC BY),A,2026-12-24,89 Achsen ausgewertet; Breiten im Datensatz geschätzt (Width_Est)
+Q04,"Miletgrabung: Miletus Coastline, Imperial Period (nach Brückner 2021)",https://geoserver.dainst.org/catalogue/#/dataset/6370,"Vektorkarte, Grabung",CC BY-NC-SA 4.0 (Text des Datensatzes; das Lizenzfeld nennt CC BY),B,2026-12-24,ausgewertet; Näherung aus Karten Brückners
+Q05,"Miletgrabung / F. Neupert (BHT Berlin): Miletus Peninsula Elevation, 2 m Raster, antike Küste eingearbeitet",https://geoserver.dainst.org/catalogue/#/dataset/6339,"Höhenmodell, Grabung",CC BY-NC-SA 4.0 (Text des Datensatzes; das Lizenzfeld nennt CC BY),"A (Gelände), B (Küste)",2026-12-24,GeoTIFF geladen und an Bauten abgelesen; nicht im Repo
+Q06,"Miletgrabung, Universität Hamburg: Milet-Tour (Startseite; Unterseiten unten)",https://www.miletgrabung.uni-hamburg.de/milet-tour.html,"Grabung, Behörde",keine freie Lizenz genannt,A,2026-12-24,alle antiken Stationen gelesen
+Q06-athenatempel,Milet-Tour: athenatempel,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-suedstadt/athenatempel.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-bischofspalast,Milet-Tour: bischofspalast,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/bischofspalast.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-bouleuterion,Milet-Tour: bouleuterion,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/bouleuterion.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-capitothermen,Milet-Tour: capitothermen,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/capitothermen.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-delphinion,Milet-Tour: delphinion,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/delphinion.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-demetertempel,Milet-Tour: demetertempel,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-humeitepe/demetertempel.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-faustinathermen,Milet-Tour: faustinathermen,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/faustinathermen.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-hafenhalle-nordmarkt-und-sebasteion,Milet-Tour: hafenhalle-nordmarkt-und-sebasteion,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/hafenhalle-nordmarkt-und-sebasteion.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-hafenmonumente,Milet-Tour: hafenmonumente,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/hafenmonumente.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-hafentor,Milet-Tour: hafentor,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/hafentor.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-heiliges-tor,Milet-Tour: heiliges-tor,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-suedstadt/heiliges-tor.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-hellenistisches-peristyl,Milet-Tour: hellenistisches-peristyl,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/hellenistisches-peristyl.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-heroon-3,Milet-Tour: heroon-3,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/heroon-3.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-heroon-i,Milet-Tour: heroon-i,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-kaletepe/heroon-i.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-heroon2,Milet-Tour: heroon2,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-suedstadt/heroon2.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-hu-thermen,Milet-Tour: hu-thermen,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-humeitepe/hu-thermen.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-humeitepe,Milet-Tour: humeitepe,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-humeitepe.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-ionische-halle,Milet-Tour: ionische-halle,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/ionische-halle.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-kalabaktepe,Milet-Tour: kalabaktepe,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-kalabaktepe.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-kaletepe,Milet-Tour: kaletepe,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-kaletepe.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-markttor,Milet-Tour: markttor,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/markttor.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-michaelskirche,Milet-Tour: michaelskirche,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/michaelskirche.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-nymphaeum,Milet-Tour: nymphaeum,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/nymphaeum.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-serapistempel,Milet-Tour: serapistempel,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/serapistempel.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-speicherbau-und-latrine,Milet-Tour: speicherbau-und-latrine,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/speicherbau-und-latrine.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-stadion,Milet-Tour: stadion,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-suedstadt/stadion.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-suedmarkt,Milet-Tour: suedmarkt,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/suedmarkt.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-suedstadt,Milet-Tour: suedstadt,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-suedstadt.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-synagoge,Milet-Tour: synagoge,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-stadtzentrum/synagoge.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-theater,Milet-Tour: theater,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-kaletepe/theater.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-thermen-am-westmarkt,Milet-Tour: thermen-am-westmarkt,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-suedstadt/thermen-am-westmarkt.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-thermen-museum,Milet-Tour: thermen-museum,https://www.miletgrabung.uni-hamburg.de/milet-tour/tour-suedstadt/thermen-museum.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-landschaft,Miletgrabung: Die milesische Landschaft,https://www.miletgrabung.uni-hamburg.de/milet/milet-landschaft.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q06-dionysos,Miletgrabung: Das Dionysosheiligtum in der Sakrallandschaft von Milet,https://www.miletgrabung.uni-hamburg.de/projekte/projektliste/dionysosheiligtum.html,Grabung,keine freie Lizenz genannt,A,2026-12-24,gelesen
+Q07,"Knackfuß, H.: Das Rathaus von Milet, Milet I 2 (Berlin 1908)",https://archive.org/details/miletergebnissed12staa,Grabungspublikation,"Tafeln auf Commons als gemeinfrei geführt; Scan ist ein Nachdruck, Status prüfen",A,2026-12-24,"Volltext nach Maßen durchsucht, Baubeschreibung gelesen"
+Q08,"Kawerau, G. / Rehm, A.: Das Delphinion in Milet, Milet I 3 (Berlin 1914)",https://archive.org/details/miletergebnissed13staa,Grabungspublikation,"Scan eines Nachdrucks von 1967 mit Verlagsvermerk, Status prüfen",A,2026-12-24,Baubeschreibung S. 125 bis 150 gelesen
+Q09,"Hülsen, J.: Das Nymphaeum, Milet I 5 (Berlin 1919)",https://archive.org/details/miletergebnissed15staa,Grabungspublikation,Status prüfen,A,2026-12-24,"Kernstellen gelesen, Tafeln nicht im Scan ausgewertet"
+Q10,"Wiegand, T.: Zweiter vorläufiger Bericht, Sitzungsber. Berlin 1901, XXXVIII",https://archive.org/details/dlibra.bibliotekaelblaska.pl.1901-38.452423,Grabungsbericht,"gemeinfrei (1901, Autor gest. 1936)",A,2026-12-24,gelesen
+Q11,"Wiegand, T.: Dritter vorläufiger Bericht, Sitzungsber. Berlin 1904, III",https://archive.org/details/dlibra.bibliotekaelblaska.pl.1904-03.4968328,Grabungsbericht,gemeinfrei,A,2026-12-24,gelesen
+Q12,"Wiegand, T.: Vierter vorläufiger Bericht, Sitzungsber. Berlin 1905, XXV",https://archive.org/details/dlibra.bibliotekaelblaska.pl.1905-25.645622,Grabungsbericht,gemeinfrei,A,2026-12-24,gelesen
+Q13,"Wiegand, T.: Fünfter vorläufiger Bericht, Sitzungsber. Berlin 1906, VIII",https://archive.org/details/dlibra.bibliotekaelblaska.pl.1906-08.2924744,Grabungsbericht,gemeinfrei,A,2026-12-24,gelesen
+Q14,"Müllenhoff, M. / Herda, A. / Brückner, H.: Geoarchaeology in the City of Thales (2009)",https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Turkey/Miletos-Muellenhoff2009.pdf,Fachaufsatz,urheberrechtlich geschützt,B,2026-12-24,gelesen
+Q15,"Brückner, H. u. a.: Holocene coastal evolution of western Anatolia, CIESM 24 (2003)",https://ciesm.org/online/monographs/24/WM_24_51_56.pdf,Fachaufsatz,geschützt,B,2026-12-24,Abschnitt Milet gelesen
+Q16,"Müllenhoff, M. u. a.: The evolution of Lake Bafa, Coastline Reports 1 (2004)",https://eucc-d-inline.databases.eucc-d.de/files/documents/00000342_AMK2004_Artikel_Muellenhoff.pdf,Fachaufsatz,geschützt,B,2026-12-24,Pollenteil gelesen
+Q17,"Toma, N.: Milet. Marmorprovenienz und bauwirtschaftliche Paradoxe, e-Forschungsberichte 2020-1, 117–123",https://publications.dainst.org/journals/efb/article/view/2332/6952,DAI-Bericht,nicht geprüft,A,2026-12-24,gelesen
+Q18,"Toma, N.: Marmor in Milet der Kaiserzeit, e-Forschungsberichte 2023-1, 125–133",https://publications.dainst.org/journals/efb/article/view/4077/7813,DAI-Bericht,nicht geprüft,A,2026-12-24,gelesen
+Q19,"Niewöhner, P.: Der Bischofspalast von Milet, AA 2015/2, 181–273",https://publications.dainst.org/journals/index.php/aa/article/download/1921/5942,DAI-Fachaufsatz,nicht geprüft,A,2026-12-24,"S. 181 bis 196 gelesen, Rest offen"
+Q20,"Niewöhner, P.: Die Südstadtthermen von Milet, AA 2015/1, 173–235",https://publications.dainst.org/journals/aa/article/view/1915/5936,DAI-Fachaufsatz,nicht geprüft,A,2026-12-24,"S. 173 bis 192 gelesen, Rest offen"
+Q21,"Niewöhner, P.: The Byzantine Settlement History of Miletus, AA 2016/2, 225–290",https://publications.dainst.org/journals/aa/article/view/1938/5972,DAI-Fachaufsatz,nicht geprüft,A,2026-12-24,"S. 225 bis 240 gelesen, Rest offen"
+Q22,"Niewöhner, P.: Neue spät- und nachantike Monumente von Milet, AA 2013/2, 165–233",https://d-nb.info/1266074279/34,DAI-Fachaufsatz,geschützt,A,2026-12-24,"Volltext nach Maßen durchsucht, Kernstellen gelesen"
+Q23,"Weber, B. F.: Der Stadtplan von Milet, Website der Miletgrabung Bochum (2002)",https://www.ruhr-uni-bochum.de/milet/in/stadt-plan-m.htm,Grabung,geschützt,A,2026-12-24,gelesen
+Q24,Foundation of the Hellenic World: A walk through Ancient Miletus (Unterseiten unten),https://www.fhw.gr/choros/miletus/en/,"Museum, Bildungsseite",geschützt,B,2026-12-24,alle Bauten gelesen
+Q24-boria_agora,FHW Miletus: boria_agora,https://www.fhw.gr/choros/miletus/en/boria_agora.php?mp=map6a,Museum,geschützt,B,2026-12-24,gelesen
+Q24-delfinio,FHW Miletus: delfinio,https://www.fhw.gr/choros/miletus/en/delfinio.php?mp=map6a,Museum,geschützt,B,2026-12-24,gelesen
+Q24-ditiki_agora,FHW Miletus: ditiki_agora,https://www.fhw.gr/choros/miletus/en/ditiki_agora.php?mp=map3a,Museum,geschützt,B,2026-12-24,gelesen
+Q24-elinistiko_gimnasio,FHW Miletus: elinistiko_gimnasio,https://www.fhw.gr/choros/miletus/en/elinistiko_gimnasio.php?mp=map6a,Museum,geschützt,B,2026-12-24,gelesen
+Q24-elinistiko_iroo,FHW Miletus: elinistiko_iroo,https://www.fhw.gr/choros/miletus/en/elinistiko_iroo.php?mp=map3a,Museum,geschützt,B,2026-12-24,gelesen
+Q24-iera_pili,FHW Miletus: iera_pili,https://www.fhw.gr/choros/miletus/en/iera_pili.php?mp=map2,Museum,geschützt,B,2026-12-24,gelesen
+Q24-ioniki_stoa,FHW Miletus: ioniki_stoa,https://www.fhw.gr/choros/miletus/en/ioniki_stoa.php?mp=map6a,Museum,geschützt,B,2026-12-24,gelesen
+Q24-iroo_timvos,FHW Miletus: iroo_timvos,https://www.fhw.gr/choros/miletus/en/iroo_timvos.php?mp=map5,Museum,geschützt,B,2026-12-24,gelesen
+Q24-limani_leonton,FHW Miletus: limani_leonton,https://www.fhw.gr/choros/miletus/en/limani_leonton.php?mp=map6b,Museum,geschützt,B,2026-12-24,gelesen
+Q24-limani_theatrou,FHW Miletus: limani_theatrou,https://www.fhw.gr/choros/miletus/en/limani_theatrou.php?mp=map3b,Museum,geschützt,B,2026-12-24,gelesen
+Q24-loutra_faustinas,FHW Miletus: loutra_faustinas,https://www.fhw.gr/choros/miletus/en/loutra_faustinas.php?mp=map3b,Museum,geschützt,B,2026-12-24,gelesen
+Q24-megali_apothiki,FHW Miletus: megali_apothiki,https://www.fhw.gr/choros/miletus/en/megali_apothiki.php?mp=map4,Museum,geschützt,B,2026-12-24,gelesen
+Q24-mnimia_limaniou,FHW Miletus: mnimia_limaniou,https://www.fhw.gr/choros/miletus/en/mnimia_limaniou.php?mp=map6b,Museum,geschützt,B,2026-12-24,gelesen
+Q24-nimfeo,FHW Miletus: nimfeo,https://www.fhw.gr/choros/miletus/en/nimfeo.php?mp=map6a,Museum,geschützt,B,2026-12-24,gelesen
+Q24-notia_agora,FHW Miletus: notia_agora,https://www.fhw.gr/choros/miletus/en/notia_agora.php?mp=map4,Museum,geschützt,B,2026-12-24,gelesen
+Q24-pili_notias_agoras,FHW Miletus: pili_notias_agoras,https://www.fhw.gr/choros/miletus/en/pili_notias_agoras.php?mp=map4,Museum,geschützt,B,2026-12-24,gelesen
+Q24-romaiko_iroo,FHW Miletus: romaiko_iroo,https://www.fhw.gr/choros/miletus/en/romaiko_iroo.php?mp=map3b,Museum,geschützt,B,2026-12-24,gelesen
+Q24-serapio,FHW Miletus: serapio,https://www.fhw.gr/choros/miletus/en/serapio.php?mp=map4,Museum,geschützt,B,2026-12-24,gelesen
+Q24-stadio,FHW Miletus: stadio,https://www.fhw.gr/choros/miletus/en/stadio.php?mp=map3b,Museum,geschützt,B,2026-12-24,gelesen
+Q24-thermes_capito,FHW Miletus: thermes_capito,https://www.fhw.gr/choros/miletus/en/thermes_capito.php?mp=map6a,Museum,geschützt,B,2026-12-24,gelesen
+Q24-thermes_humei_tepe,FHW Miletus: thermes_humei_tepe,https://www.fhw.gr/choros/miletus/en/thermes_humei_tepe.php?mp=map6b,Museum,geschützt,B,2026-12-24,gelesen
+Q24-tixi,FHW Miletus: tixi,https://www.fhw.gr/choros/miletus/en/tixi.php?mp=map2,Museum,geschützt,B,2026-12-24,gelesen
+Q25,"The Ancient Theatre Archive: Miletus (nach Sear, Roman Theatres, S. 343)",https://ancienttheatrearchive.com/theatre/miletus,Fachdatenbank,geschützt,B,2026-12-24,gelesen
+Q26,theatrum.de: Milet,https://www.theatrum.de/633.html,Fachdatenbank,geschützt,B,2026-12-24,gelesen (Skulpturenliste nach Bol 2011)
+Q27,"Perseus Building Catalog: Miletus, Theater","https://www.perseus.tufts.edu/hopper/artifact?name=Miletus,+Theater&object=Building",Fachdatenbank,nicht geprüft,B,2026-12-24,"gelesen, hellenistische Bühnenmaße"
+Q28,"Staatliche Museen zu Berlin: Antike Architekturen, Pergamonmuseum",https://www.smb.museum/museen-einrichtungen/pergamonmuseum/ausstellungen/detail/antike-architekturen/,Museum,geschützt,B,2026-12-24,gelesen
+Q29,"Ringle, K. u. a.: 3D Modelling of the Market Gate of Miletus, ISPRS XXXV (2004)",https://www.isprs.org/proceedings/XXXV/congress/comm5/papers/601.pdf,Fachaufsatz,nicht geprüft,B,2026-12-24,Maße gelesen
+Q30-16543,"Universität Hamburg, FDR: Virtual Theatre of Miletus, vollständiges 3D-Modell (Scan)",https://www.fdr.uni-hamburg.de/record/16543,Forschungsdaten,Zugang nur auf Antrag,A,2026-12-24,nur Metadaten gelesen
+Q30-16534,"Universität Hamburg, FDR: Virtual Theatre, Rekonstruktion erste römische Bühne",https://www.fdr.uni-hamburg.de/record/16534,Forschungsdaten,Zugang nur auf Antrag,A,2026-12-24,nur Metadaten gelesen
+Q30-16537,"Universität Hamburg, FDR: Virtual Theatre, Rekonstruktion zweite römische Bühne",https://www.fdr.uni-hamburg.de/record/16537,Forschungsdaten,Zugang nur auf Antrag,A,2026-12-24,nur Metadaten gelesen
+Q30-14177,"Universität Hamburg, FDR: Material analysis of coloured inscriptions in Miletus (Spektren)",https://www.fdr.uni-hamburg.de/record/14177,Forschungsdaten,CC BY 4.0,A,2026-12-24,nur Metadaten gelesen
+Q31,"Miletus: City Map by B. F. Weber, georeferenziertes Raster",https://geoserver.dainst.org/catalogue/#/dataset/6321,"Stadtplan, Grabung",gemischt; Veröffentlichung nur nach Rückfrage bei der Grabung,A,2026-12-24,nur Metadaten gelesen
+Q32,"Sketchfab: Reconstructed Model of Miletus (Museumsmodell, Pergamonmuseum), moshecaine",https://sketchfab.com/3d-models/584e9f3649b04585838305b16e2643e3,3D-Scan eines Modells,CC BY 4.0 laut Seite; Rechte am Museumsmodell selbst ungeklärt,C,2026-12-24,"Metadaten gelesen, rund 1,0 Mio. Flächen"
+Q33,Wikimedia Commons: Kategorie Miletus,https://commons.wikimedia.org/wiki/Category:Miletus,Bilder,je Datei,C,2026-12-24,Lizenzen einzelner Dateien abgefragt
+Q34,ambientCG,https://ambientcg.com/,Texturen,CC0,A (Lizenz),2026-12-24,Vorschaubilder angesehen
+Q35,Poly Haven,https://polyhaven.com/textures,Texturen,CC0,A (Lizenz),2026-12-24,Vorschaubilder angesehen
+Q36,"Copernicus DEM GLO-30, Raster im Repo",../milet_dem_cop30.asc,Höhenmodell,"Copernicus-Lizenz, siehe README des Stadtordners",A,2026-12-24,mit Q05 verglichen
+Q37,Wikipedia: Market Gate of Miletus,https://en.wikipedia.org/wiki/Market_Gate_of_Miletus,Lexikon,CC BY-SA 4.0,C,2026-12-24,gelesen
