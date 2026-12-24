@@ -1,0 +1,24 @@
+bauwerk_id,raum,masse_m,quelle,konfidenz,bemerkung
+N12,gesamte Plattform,52 × 32,Q04 S. 63,A,L-Form
+N13,"Pfeiler im Nordflügel, Achsabstand","3,1","Q01, gemessen, ± 5 %",B,7 Pfeiler in Ost-West-Richtung
+N13,"Pfeiler im Westflügel, Achsabstand","2,9","Q01, gemessen, ± 5 %",B,"6 Pfeiler in Nord-Süd-Richtung, Eckpfeiler mitgezählt"
+N13,"Pfeiler, Kantenlänge","rund 1,1","Q01, gemessen",B,quadratisch
+N13,"Portikus Nordflügel, Tiefe","rund 4,6","Q01, gemessen",B,
+N13,Portikus Westflügel,"rund 9,5 × 20","Q01, gemessen",B,"von der Westwand bis zur Wand des Altarraums, Nordende nicht ergraben"
+N13,Raum hinter dem Westportikus (Altarraum),"rund 4,3 × 16","Q01, gemessen",B,breiter Altar
+N13,Hoftrakt,"rund 7,6 × 17","Q01, gemessen",B,"Hof mit zwei Räumen im Norden und Süden, je ein kleiner Altar und zwei Kohlebecken"
+N13,offenes Hofbecken,"3,8 × 4,1","Q01, gemessen",B,vier Eckpfeiler
+N13,"Westtreppe, Breite","3,9","Q01, gemessen",B,Wangen mit Adlerköpfen
+N13,"Südtreppe des Nordflügels, Breite","4,3","Q01, gemessen",B,
+N13,"verzierte Bänke, Gesamtlänge","89,9",Q04 S. 21,A,"Kriegerprozessionen, bemalt"
+N13,Lehmziegel,"0,28 × 0,15 × 0,10","Q06 S. 149, nur Zusammenfassung",C,vor Gebrauch am Text prüfen
+N12,"Phase 1, Plattform",12 × 13,Q04 S. 26,A,"1400 bis 1450, unter dem Westflügel"
+N03,"Tláloc-Kapelle, außen",rund 7 × 16,"Q01, gemessen, ± 10 %",B,Nordhälfte; Chacmool am Eingang
+N03,"Huitzilopochtli-Kapelle, außen","rund 7,5 × 13","Q01, gemessen, ± 10 %",B,"Südhälfte, vom Abwasserkanal geschnitten; Opferstein am Eingang"
+N03,Türpfosten der Tláloc-Kapelle,"2,01 × 0,68 × 0,27","Q06 S. 152, nur Zusammenfassung",C,vor Gebrauch am Text prüfen
+N19,Gang im Inneren,"8,38 × 0,45 × 1,50 hoch",Q02 S. 76,A,führt zur Mitte
+N10,Bank,Breite 2,Q18 S. 24,A,
+Wohnhaus,Fläche einfacher Häuser,selten über 30 m²,Q04 S. 62,A,kleine Häuser am Stadtrand
+Wohnhaus,Fläche einfacher Häuser,10 bis 40 m²,"Q26 S. 21, nur Zusammenfassung",C,stützt Q04
+Wohnhaus,Hausgrundstück,100 bis 500 m²,"Q26 S. 20, nur Zusammenfassung",C,
+Temazcaltitlan,Schwitzbad,"5 × 2,98","Q18 S. 49, nur Zusammenfassung",C,
