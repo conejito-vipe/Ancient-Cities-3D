@@ -35,7 +35,7 @@
 ## Lücken
 
 - **Säulen:** Zahl, Höhe und Durchmesser am Ovalplatz und an den Straßen; Durchmesser am Zeus- und Artemistempel.
-- **Höhen:** Südtor, Nordtor, Nordtetrapylon, Südtetrakionion, Hippodrom, Westthermen, Mauer und Türme.
+- **Höhen:** Südtor, Nordtor, Südtetrakionion, Hippodrom, Westthermen, Mauer und Türme.
 - **Dächer:** Säulenhallen, Zeustempel, Macellum, Nordtheater.
 - **Nordbrücke:** Oberbau im Osten und genaue Länge (90 bis 110 m).
 - **Qairawan-Brücke:** Existenz nur wahrscheinlich; Bögen und Datum unbekannt.
