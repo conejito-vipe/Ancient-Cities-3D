@@ -1,0 +1,47 @@
+id,titel,link,art,lizenz,konfidenz,abrufdatum,stand
+Q01,"OpenStreetMap, Kartenausschnitt Hattuşaş (Mauerzüge, Felsen, Teiche, Bäche)",https://www.openstreetmap.org/relation/1598209,Karte,"ODbL 1.0, © OpenStreetMap-Mitwirkende",B,2026-12-24,ausgemessen
+Q02,"„Karte Hattusa.svg“, Stadtplan in der deutschen Wikipedia",https://commons.wikimedia.org/wiki/File:Karte_Hattusa.svg,Karte,"Dateiseite nicht abrufbar (429), Urheber und Lizenz offen; nur Messwerte im Repo",B,2026-12-24,ausgemessen
+Q03,"Bittel, K.: Die Ausgrabungen in Boğazköy-Hattusa im Sommer und Herbst 1967. Türk Arkeoloji Dergisi XVI-2",https://dergipark.org.tr/en/download/article-file/2158874,Grabungsbericht,keine Lizenz genannt,A,2026-12-24,"im Original gelesen (Großer Tempel, Südareal bis Gruppe VI, Königstor in Teilen)"
+Q04,"Neve, P.: Die Ausgrabungen der Deutschen Boğazköy-Expedition im Jahre 1971. Türk Arkeoloji Dergisi",https://dergipark.org.tr/en/download/article-file/2162002,Grabungsbericht,keine Lizenz genannt,A,2026-12-24,Maßangaben ausgezogen; Texterkennung fehlerhaft
+Q05,"Neve, P.: Boğazköy (Kampagne 1973). Türk Arkeoloji Dergisi",https://dergipark.org.tr/tr/download/article-file/2158721,Grabungsbericht,keine Lizenz genannt,A,2026-12-24,Maßangaben ausgezogen; Texterkennung fehlerhaft
+Q06,"Neve, P.: Bericht über die Ausgrabungen in Boğazköy 1975","https://taed.ktb.gov.tr/Eklenti/109090,56nevepdf.pdf?0","Grabungsbericht, Behördenserver",keine Lizenz genannt,A,2026-12-24,Maßangaben ausgezogen; Texterkennung fehlerhaft
+Q07,"Neve, P.: Die Grabungen auf Büyükkale, Untersuchungsergebnisse der Boğazköy-Expedition 1964. Türk Arkeoloji Dergisi",https://dergipark.org.tr/en/download/article-file/2161056,Grabungsbericht,keine Lizenz genannt,A,2026-12-24,Maßangaben ausgezogen; Texterkennung fehlerhaft
+Q08,"Becker, J. / Schachner, A.: Neue Ausgrabungen auf Büyükkale in Boğazköy-Ḫattuša 2021. MDOG 154, 2022",https://orient-gesellschaft.de/repositorium/MDOG/MDOG_154_Becker.pdf,Grabungsbericht mit Palastplan (Abb. 2),keine Lizenz genannt,A,2026-12-24,"in Teilen gelesen, Plan angesehen"
+Q09,"Schachner, A. u. a.: Die Ausgrabungen in Boğazköy-Ḫattuša 2023. Archäologischer Anzeiger 2024/1",https://doi.org/10.34780/fa2t-66da,Grabungsbericht,"© Deutsches Archäologisches Institut, nur privater und wissenschaftlicher Gebrauch",A,2026-12-24,Maßangaben ausgezogen; gelesen über https://www.iris.unina.it/retrieve/c110add1-4f2e-4862-9015-0667d4ca0ea2/AA_2024_1_Schachner.pdf
+Q10,"Schachner, A. u. a.: Die Ausgrabungen in Boğazköy-Ḫattuša 2024. Archäologischer Anzeiger 2025/1",https://doi.org/10.34780/q3kajz95,Grabungsbericht,"© Deutsches Archäologisches Institut, nur privater und wissenschaftlicher Gebrauch",A,2026-12-24,"nur Teilbeitrag gelesen (Geologie, Scans, Kızlarkayası)"
+Q11,Wikipedia (de): Ḫattuša (stützt sich auf Seeher und Schachner),https://de.wikipedia.org/wiki/%E1%B8%AAattu%C5%A1a,Lexikon,CC BY-SA 4.0,C,2026-12-24,gelesen
+Q12,Wikipedia (en): Hattusa,https://en.wikipedia.org/wiki/Hattusa,Lexikon,CC BY-SA 4.0,C,2026-12-24,gelesen
+Q13-1,Turkish Archaeological News: The Grand Temple and the Lower City,https://www.turkisharchaeonews.net/object/grand-temple-and-lower-city-hattusa,Reiseseite,© Betreiber,C,2026-12-24,gelesen
+Q13-2,Turkish Archaeological News: House on the Slope,https://www.turkisharchaeonews.net/object/house-slope-hattusa,Reiseseite,© Betreiber,C,2026-12-24,gelesen
+Q13-3,Turkish Archaeological News: District of Temples,https://www.turkisharchaeonews.net/object/district-temples-hattusa,Reiseseite,© Betreiber,C,2026-12-24,gelesen
+Q13-4,Turkish Archaeological News: Lion Gate,https://www.turkisharchaeonews.net/object/lion-gate-hattusa,Reiseseite,© Betreiber,C,2026-12-24,gelesen
+Q13-5,Turkish Archaeological News: Royal Citadel,https://www.turkisharchaeonews.net/object/royal-citadel-hattusa,Reiseseite,© Betreiber,C,2026-12-24,gelesen
+Q13-6,Turkish Archaeological News: Sarıkale,https://www.turkisharchaeonews.net/object/sar%C4%B1kale-hattusa,Reiseseite,© Betreiber,C,2026-12-24,gelesen
+Q13-7,Turkish Archaeological News: Southern Citadel,https://www.turkisharchaeonews.net/object/southern-citadel-hattusa,Reiseseite,© Betreiber,C,2026-12-24,gelesen
+Q13-8,Turkish Archaeological News: Sphinx Gate,https://www.turkisharchaeonews.net/object/sphinx-gate-hattusa,Reiseseite,© Betreiber,C,2026-12-24,gelesen
+Q13-9,Turkish Archaeological News: King's Gate,https://www.turkisharchaeonews.net/object/kings-gate-hattusa,Reiseseite,© Betreiber,C,2026-12-24,gelesen
+Q13-10,Turkish Archaeological News: Reconstructed walls,https://www.turkisharchaeonews.net/object/reconstructed-walls-hattusa,Reiseseite,© Betreiber,C,2026-12-24,gelesen
+Q13-11,Turkish Archaeological News: Yerkapı,https://turkisharchaeonews.net/node/174,Reiseseite,© Betreiber,C,2026-12-24,gelesen
+Q14,Ancient History Sites: Büyükkale,https://www.ancient-history-sites.com/?p=169781,Kulturseite,keine Lizenz genannt,C,2026-12-24,gelesen; Herkunft der Maße nicht genannt
+Q15,Ancient History Sites: Südburg,https://www.ancient-history-sites.com/sites/sudburg-hattusa/,Kulturseite,keine Lizenz genannt,C,2026-12-24,gelesen
+Q16,Ancient History Sites: Yazılıkaya,https://www.ancient-history-sites.com/sites/yaz-l-kaya/,Kulturseite,keine Lizenz genannt,C,2026-12-24,gelesen
+Q17,"Bilgin, T.: Great Temple of Hattusa. Database of Religious History, 2023/2024",https://zenodo.org/records/12573789,Fachdatenbank,CC BY 4.0,B,2026-12-24,gelesen
+Q18,"Schachner, A.: Boğazköy-Ḫattuša, Restaurierungen 2011 bis 2014. e-Forschungsberichte des DAI 2015/3",https://core.ac.uk/download/524648266.pdf,Grabungsbericht,CC BY-NC-ND 4.0,A,2026-12-24,gelesen
+Q19,"Seeher, J.: Experimental archaeology, research strategy with a wow factor. DAI-Blog, 2022",https://www.dainst.blog/daistanbul_blog/2022/06/02/experimental-archaeology-research-strategy-with-a-wow-factor/,Fachblog,keine Lizenz genannt,A,2026-12-24,gelesen
+Q20,"3D-Aufnahme von Yerkapı und der Poterne mit den Hieroglyphen. Heritage 8 (8), 321, 2025",https://www.mdpi.com/2571-9408/8/8/321,Fachartikel,CC BY,A,2026-12-24,"erste Hälfte gelesen, Rest nur als Zusammenfassung; Autoren nicht übernommen"
+Q21,"Aufnahme der Schluchtmauern von Hattuša. Disegnarecon 16 (30), 2023",https://disegnarecon.univaq.it/ojs/index.php/disegnarecon/article/download/1103/581,Fachartikel,keine Lizenz genannt,B,2026-12-24,gelesen
+Q22,"3D-Vermessung von Yazılıkaya. ISPRS Archives XLII-5/W1, 395, 2017",https://isprs-archives.copernicus.org/articles/XLII-5-W1/395/2017/,Fachartikel,nicht geprüft,B,2026-12-24,gelesen
+Q23,Hittite Monuments: Boğazköy,https://hittitemonuments.com/bogazkoy/,Fachnahe Bildseite,© Betreiber,B,2026-12-24,gelesen
+Q24,Current World Archaeology: Boğazköy-Hattusa,https://www.world-archaeology.com/features/bogazkoy-hattusa/,Magazin,© Verlag,C,2026-12-24,gelesen
+Q25,"Environmental reconstruction and wood use at late Chalcolithic Çamlıbel Tarlası. Quaternary International 593–594, 2021",https://www.research.ed.ac.uk/en/publications/environmental-reconstruction-and-wood-use-at-late-chalcolithic-%C3%A7a/,"Fachartikel, Kurzfassung",nicht geprüft,B,2026-12-24,nur Kurzfassung gelesen
+Q26,TransAnatolie: Hattusas City Tour 5,https://transanatolie.com/English/Turkey/Anatolia/Ancient%20Cities/Corum/Hattusas/City%20Tour/5.htm,Reiseseite,keine Lizenz genannt,C,2026-12-24,gelesen
+Q27,"Pekzeren, Y.: No Rose without Thorns. Masterarbeit, Bilkent 2023",https://hdl.handle.net/11693/113811,Hochschulschrift,nicht geprüft,B,2026-12-24,nach Maßen durchsucht
+Q28,"Copernicus DEM GLO-30, im Repo als hattusa_dem_cop30.asc",https://registry.opendata.aws/copernicus-dem/,Geländemodell,"Copernicus-Lizenz, siehe README der Stadt",A,2026-12-24,ausgemessen
+Q29,ambientCG,https://ambientcg.com/,Texturen,CC0,A,2026-12-24,"Kennungen über die Schnittstelle geprüft, Bilder nicht angesehen"
+Q30,Poly Haven,https://polyhaven.com/textures,Texturen,CC0,A,2026-12-24,"Kennungen über die Schnittstelle geprüft, Bilder nicht angesehen"
+Q31,World History Encyclopedia: Treppe am Yerkapı-Wall,https://www.worldhistory.org/image/22368/stone-stairway-on-the-yerkapi-rampart-hattusa/,"Foto, Alena Belova",CC BY-SA 4.0,B,2026-12-24,Lizenz gelesen
+Q32,"Sketchfab: Tuthalija IV, Henzendorf (Felix Wolter)",https://sketchfab.com/models/a85efb63415a4411925c22171690469f/embed,3D-Modell einer modernen Nachbildung,nicht gefunden,C,2026-12-24,Seite gelesen
+Q33,A new look at an ancient city. Anatolian Studies (Cambridge),https://resolve.cambridge.org/core/journals/anatolian-studies/article/new-look-at-an-ancient-city-an-outline-of-the-chronological-and-urban-development-of-the-hittite-capital-hattusa/871EDFEBD924576F4FCA67BA0F0CD265,Fachartikel,© Cambridge University Press,A,2026-12-24,"Volltext nicht zugänglich, nichts übernommen"
+Q36,"Earth Architecture: A Mudbrick City Wall at Hattuša, 2008",https://eartharchitecture.org/?p=457,Fachblog,keine Lizenz genannt,C,2026-12-24,gelesen
+Q34,Wikipedia (en): Yazılıkaya,https://en.wikipedia.org/wiki/Yaz%C4%B1l%C4%B1kaya,Lexikon,CC BY-SA 4.0,C,2026-12-24,gelesen
+Q35,World History Encyclopedia: Poterne unter Yerkapı,https://www.worldhistory.org/image/22290/postern-tunnel-under-yerkapi-hattusa/,Foto,CC BY-SA 4.0,B,2026-12-24,Lizenz gelesen

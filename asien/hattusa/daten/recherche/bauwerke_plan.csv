@@ -1,0 +1,50 @@
+id,teil,laenge_m,breite_m,achse_azimut_grad,x_m,y_m,lat,lon,copernicus_m,raeume_geschlossen,quelle,konfidenz
+H01,"Grosser Tempel, Tempelbau",64.8,43.2,38,17.0,32.8,40.019996,34.615499,1056.3,,Q01,B
+H02,"Grosser Tempel mit Magazinen, Aussenumriss",155.5,129.8,31,-1.2,24.4,40.019919,34.615286,1055.8,11,Q01,B
+H03,Suedareal (Haus der Arbeitsleistung),132.3,83.4,107,-58.6,-37.0,40.019367,34.614614,1059.1,81,Q02,B
+H04,Bau suedlich des Suedareals (OSM),29.8,20.2,93,-20.9,-96.2,40.018833,34.615055,1063.9,9,Q01,B
+H05,Haus am Hang,44.5,39.6,155,118.0,-106.3,40.018743,34.616682,1065.5,7,Q02,B
+H07,Getreidespeicher an der Poternenmauer,123.0,77.2,110,40.8,-368.7,40.016379,34.615778,1116.7,38,Q02,B
+H10,"Buyukkale, Gebaeude A",27.7,26.8,34,394.6,-485.0,40.015332,34.619922,1172.9,5,Q01,B
+H12,"Buyukkale, Gebaeude C und H",47.1,34.8,34,355.8,-429.3,40.015834,34.619468,1168.6,12,Q01,B
+H13,"Buyukkale, Gebaeude D",47.6,39.3,129,393.1,-400.1,40.016097,34.619904,1171.4,13,Q01,B
+H14,"Buyukkale, Gebaeude E",26.5,22.3,40,411.3,-358.3,40.016473,34.620118,1170.3,13,Q01,B
+H15,"Buyukkale, Gebaeude F",33.8,33.0,148,437.9,-331.3,40.016716,34.620430,1166.6,5,Q01,B
+H16,"Buyukkale, Gebaeude G",27.0,17.3,68,360.3,-498.3,40.015212,34.619521,1170.5,14,Q01,B
+H17,"Buyukkale, Gebaeude K (Torbau)",26.1,12.1,64,415.6,-507.7,40.015127,34.620168,1169.2,9,Q01,B
+H18,"Buyukkale, Gebaeude M",39.0,26.9,53,306.3,-465.5,40.015508,34.618888,1165.4,13,Q01,B
+H19,"Buyukkale, Gebaeude N",15.2,13.0,149,327.5,-457.9,40.015576,34.619136,1167.7,9,Q01,B
+H20,Nordbau,52.0,43.3,116,168.0,-628.2,40.014043,34.617268,1163.9,16,Q01,B
+H22,Tempel 31,37.8,31.8,116,337.6,-655.2,40.013799,34.619254,1181.1,12,Q02,B
+H25,Ostteich West,99.1,71.9,127,365.3,-791.8,40.012569,34.619579,1189.9,1,Q01,B
+H27,Tempel 7,39.0,35.4,54,64.8,-801.5,40.012482,34.616059,1183.5,31,Q01,B
+H29,"Yenicekale, Mauerreste",41.4,31.5,26,-240.6,-1025.7,40.010462,34.612482,1197.6,4,Q02,B
+H30,Tempel 30,44.6,28.1,97,-332.4,-1141.3,40.009421,34.611407,1215.3,15,Q01,B
+H33,Tempel 2,46.7,35.9,2,327.6,-1261.5,40.008339,34.619137,1245.6,28,Q01,B
+H34,Tempel 3,48.9,34.1,170,215.5,-1335.1,40.007676,34.617824,1254.2,13,Q01,B
+H35,"Tempel 5, Hauptbau mit Anbauten",63.0,55.6,54,496.3,-1251.4,40.008429,34.621113,1235.3,64,Q01,B
+H40,Loewentor,44.3,15.0,164,-443.9,-1062.6,40.010130,34.610101,1203.7,2,Q01,B
+H41,Koenigstor,84.5,31.7,5,640.4,-1165.4,40.009204,34.622801,1224.4,20,Q01,B
+H43,"Unteres Westtor, zwei Tuerme",18.4,13.9,46,-267.4,-186.1,40.018024,34.612168,1075.6,2,Q01,B
+H32-01,"Tempelviertel, Bau ohne gepruefte Nummer",32.7,24.8,122,94.6,-991.7,40.010769,34.616408,1200.7,15,Q01,B
+H32-02,"Tempelviertel, Bau ohne gepruefte Nummer",32.1,21.6,176,176.0,-993.3,40.010754,34.617362,1201.4,18,Q01,B
+H32-03,"Tempelviertel, Bau ohne gepruefte Nummer",23.6,9.7,105,223.3,-1005.1,40.010648,34.617916,1211.4,6,Q01,B
+H32-04,"Tempelviertel, Bau ohne gepruefte Nummer",24.1,23.6,125,126.3,-1010.7,40.010597,34.616779,1200.6,12,Q01,B
+H32-05,"Tempelviertel, Bau ohne gepruefte Nummer",11.1,11.0,169,188.0,-1024.6,40.010472,34.617502,1205.8,7,Q01,B
+H32-06,"Tempelviertel, Bau ohne gepruefte Nummer",53.6,21.6,140,215.8,-1031.5,40.010410,34.617828,1210.3,16,Q01,B
+H32-07,"Tempelviertel, Bau ohne gepruefte Nummer",26.3,10.0,127,113.4,-1031.2,40.010413,34.616629,1203.2,5,Q01,B
+H32-08,"Tempelviertel, Bau ohne gepruefte Nummer",37.5,26.2,18,73.1,-1039.4,40.010339,34.616156,1206.3,15,Q01,B
+H32-09,"Tempelviertel, Bau ohne gepruefte Nummer",21.9,20.4,70,201.0,-1047.4,40.010267,34.617654,1208.3,15,Q01,B
+H32-10,"Tempelviertel, Bau ohne gepruefte Nummer",26.5,21.2,127,100.9,-1048.6,40.010256,34.616482,1205.5,23,Q01,B
+H32-11,"Tempelviertel, Bau ohne gepruefte Nummer",23.5,20.3,60,163.8,-1053.2,40.010214,34.617219,1205.5,10,Q01,B
+H32-12,"Tempelviertel, Bau ohne gepruefte Nummer",35.0,20.4,175,212.2,-1075.8,40.010011,34.617785,1211.2,27,Q01,B
+H32-13,"Tempelviertel, Bau ohne gepruefte Nummer",28.0,21.8,33,139.1,-1089.6,40.009886,34.616930,1208.7,23,Q01,B
+H32-14,"Tempelviertel, Bau ohne gepruefte Nummer",20.6,17.3,61,265.6,-1130.0,40.009523,34.618410,1222.2,11,Q01,B
+H32-15,"Tempelviertel, Bau ohne gepruefte Nummer",25.8,20.9,80,232.0,-1134.7,40.009480,34.618017,1216.8,26,Q01,B
+H32-16,"Tempelviertel, Bau ohne gepruefte Nummer",25.9,19.4,63,278.2,-1149.2,40.009350,34.618559,1224.9,10,Q01,B
+H32-17,"Tempelviertel, Bau ohne gepruefte Nummer",104.1,45.4,141,74.7,-1165.4,40.009204,34.616175,1218.4,41,Q01,B
+H32-18,"Tempelviertel, Bau ohne gepruefte Nummer",28.1,18.2,142,124.6,-1171.8,40.009146,34.616759,1218.0,9,Q01,B
+H32-19,"Tempelviertel, Bau ohne gepruefte Nummer",27.7,22.4,91,251.3,-1180.0,40.009073,34.618244,1221.9,22,Q01,B
+H32-20,"Tempelviertel, Bau ohne gepruefte Nummer",25.0,21.5,158,171.6,-1212.4,40.008781,34.617310,1221.0,25,Q01,B
+H32-21,"Tempelviertel, Bau ohne gepruefte Nummer",97.2,77.7,4,64.1,-1226.5,40.008653,34.616050,1226.6,8,Q01,B
+H32-22,"Tempelviertel, Bau ohne gepruefte Nummer",55.6,19.8,93,55.1,-1291.4,40.008070,34.615946,1235.0,10,Q01,B

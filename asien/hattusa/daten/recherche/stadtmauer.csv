@@ -1,0 +1,149 @@
+abschnitt,name,stand,abschnitt_laenge_m,punkt,x_m,y_m,lat,lon,copernicus_m,quelle,konfidenz
+1,Oberstadt West,im Gelaende sichtbar,195,1,-262,-180,40.018079,34.612231,1073.5,Q02,B
+1,Oberstadt West,im Gelaende sichtbar,195,2,-303,-203,40.017872,34.611751,1082.8,Q02,B
+1,Oberstadt West,im Gelaende sichtbar,195,3,-312,-305,40.016953,34.611645,1101.6,Q02,B
+1,Oberstadt West,im Gelaende sichtbar,195,4,-346,-335,40.016683,34.611247,1105.7,Q02,B
+2,Oberstadt West,freigelegt oder restauriert,119,1,-346,-335,40.016683,34.611247,1105.7,Q02,B
+2,Oberstadt West,freigelegt oder restauriert,119,2,-403,-440,40.015737,34.610580,1129.3,Q02,B
+3,Oberstadt West,im Gelaende sichtbar,153,1,-403,-440,40.015737,34.610580,1129.3,Q02,B
+3,Oberstadt West,im Gelaende sichtbar,153,2,-411,-510,40.015107,34.610486,1141.7,Q02,B
+3,Oberstadt West,im Gelaende sichtbar,153,3,-392,-590,40.014386,34.610709,1162.5,Q02,B
+4,Taanikkaya Westseite,vermutet oder Bodenradar,286,1,-392,-590,40.014386,34.610709,1162.5,Q02,C
+4,Taanikkaya Westseite,vermutet oder Bodenradar,286,2,-447,-665,40.013711,34.610064,1169.4,Q02,C
+4,Taanikkaya Westseite,vermutet oder Bodenradar,286,3,-478,-750,40.012945,34.609701,1170.1,Q02,C
+4,Taanikkaya Westseite,vermutet oder Bodenradar,286,4,-456,-850,40.012045,34.609959,1178.3,Q02,C
+5,Oberstadt West,freigelegt oder restauriert,112,1,-456,-850,40.012045,34.609959,1178.3,Q02,B
+5,Oberstadt West,freigelegt oder restauriert,112,2,-449,-880,40.011774,34.610041,1185.9,Q02,B
+5,Oberstadt West,freigelegt oder restauriert,112,3,-472,-958,40.011072,34.609772,1197.2,Q02,B
+6,Oberstadt West,im Gelaende sichtbar,97,1,-472,-958,40.011072,34.609772,1197.2,Q02,B
+6,Oberstadt West,im Gelaende sichtbar,97,2,-470,-1000,40.010694,34.609795,1199.5,Q02,B
+6,Oberstadt West,im Gelaende sichtbar,97,3,-447,-1050,40.010243,34.610065,1202.6,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,1,-447,-1050,40.010243,34.610065,1202.6,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,2,-436,-1090,40.009883,34.610194,1206.5,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,3,-398,-1150,40.009343,34.610639,1213.8,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,4,-345,-1200,40.008893,34.611259,1220.9,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,5,-248,-1282,40.008154,34.612395,1229.9,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,6,-150,-1362,40.007434,34.613543,1244.8,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,7,-70,-1430,40.006821,34.614480,1258.5,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,8,0,-1478,40.006389,34.615300,1275.4,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,9,50,-1497,40.006218,34.615886,1285.0,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,10,100,-1500,40.006191,34.616471,1286.9,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,11,150,-1497,40.006218,34.617057,1286.9,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,12,200,-1487,40.006308,34.617642,1282.1,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,13,300,-1443,40.006704,34.618813,1263.4,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,14,400,-1396,40.007127,34.619985,1250.7,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,15,500,-1337,40.007659,34.621156,1239.6,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,16,575,-1283,40.008145,34.622034,1233.5,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,17,612,-1230,40.008622,34.622468,1231.7,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,18,632,-1180,40.009072,34.622702,1227.1,Q02,B
+7,Oberstadt Sued,freigelegt oder restauriert,1410,19,636,-1150,40.009343,34.622749,1223.9,Q02,B
+8,Oberstadt Ost,freigelegt oder restauriert,200,1,636,-1150,40.009343,34.622749,1223.9,Q02,B
+8,Oberstadt Ost,freigelegt oder restauriert,200,2,642,-950,40.011144,34.622819,1197.7,Q02,B
+9,Oberstadt Ost,im Gelaende sichtbar,72,1,642,-950,40.011144,34.622819,1197.7,Q02,B
+9,Oberstadt Ost,im Gelaende sichtbar,72,2,655,-925,40.011369,34.622972,1197.9,Q02,B
+9,Oberstadt Ost,im Gelaende sichtbar,72,3,690,-898,40.011612,34.623382,1194.7,Q02,B
+10,Oberstadt Ost,freigelegt oder restauriert,115,1,690,-898,40.011612,34.623382,1194.7,Q02,B
+10,Oberstadt Ost,freigelegt oder restauriert,115,2,698,-865,40.011909,34.623475,1191.1,Q02,B
+10,Oberstadt Ost,freigelegt oder restauriert,115,3,686,-785,40.012630,34.623335,1188.3,Q02,B
+11,Oberstadt Ost,vermutet oder Bodenradar,214,1,686,-785,40.012630,34.623335,1188.3,Q02,C
+11,Oberstadt Ost,vermutet oder Bodenradar,214,2,706,-745,40.012990,34.623569,1165.1,Q02,C
+11,Oberstadt Ost,vermutet oder Bodenradar,214,3,700,-650,40.013846,34.623499,1109.1,Q02,C
+11,Oberstadt Ost,vermutet oder Bodenradar,214,4,716,-578,40.014494,34.623686,1113.5,Q02,C
+12,Ostplateau,freigelegt oder restauriert,160,1,716,-578,40.014494,34.623686,1113.5,Q02,B
+12,Ostplateau,freigelegt oder restauriert,160,2,712,-548,40.014764,34.623640,1111.8,Q02,B
+12,Ostplateau,freigelegt oder restauriert,160,3,582,-552,40.014728,34.622117,1108.8,Q02,B
+13,Ostplateau bis Buyukkale,im Gelaende sichtbar,90,1,582,-552,40.014728,34.622117,1108.8,Q02,B
+13,Ostplateau bis Buyukkale,im Gelaende sichtbar,90,2,512,-495,40.015242,34.621297,1123.9,Q02,B
+14,Poternenmauer,freigelegt oder restauriert,146,1,-86,-268,40.017286,34.614293,1089.1,Q02,B
+14,Poternenmauer,freigelegt oder restauriert,146,2,-40,-338,40.016656,34.614831,1103.7,Q02,B
+14,Poternenmauer,freigelegt oder restauriert,146,3,8,-378,40.016296,34.615394,1113.9,Q02,B
+15,Poternenmauer,im Gelaende sichtbar,286,1,8,-378,40.016296,34.615394,1113.9,Q02,B
+15,Poternenmauer,im Gelaende sichtbar,286,2,100,-432,40.015809,34.616471,1131.6,Q02,B
+15,Poternenmauer,im Gelaende sichtbar,286,3,200,-480,40.015377,34.617643,1149.5,Q02,B
+15,Poternenmauer,im Gelaende sichtbar,286,4,262,-508,40.015125,34.618369,1159.4,Q02,B
+16,Buyukkale Sued,freigelegt oder restauriert,165,1,262,-508,40.015125,34.618369,1159.4,Q02,B
+16,Buyukkale Sued,freigelegt oder restauriert,165,2,320,-518,40.015035,34.619048,1167.5,Q02,B
+16,Buyukkale Sued,freigelegt oder restauriert,165,3,390,-520,40.015017,34.619868,1168.7,Q02,B
+16,Buyukkale Sued,freigelegt oder restauriert,165,4,420,-500,40.015197,34.620219,1171.0,Q02,B
+17,Buyukkale Ost,freigelegt oder restauriert,282,1,430,-540,40.014837,34.620337,1153.7,Q02,B
+17,Buyukkale Ost,freigelegt oder restauriert,282,2,455,-495,40.015242,34.620629,1163.8,Q02,B
+17,Buyukkale Ost,freigelegt oder restauriert,282,3,478,-470,40.015467,34.620899,1159.5,Q02,B
+17,Buyukkale Ost,freigelegt oder restauriert,282,4,488,-420,40.015917,34.621016,1166.1,Q02,B
+17,Buyukkale Ost,freigelegt oder restauriert,282,5,503,-388,40.016205,34.621192,1159.3,Q02,B
+17,Buyukkale Ost,freigelegt oder restauriert,282,6,484,-352,40.016530,34.620969,1161.8,Q02,B
+17,Buyukkale Ost,freigelegt oder restauriert,282,7,447,-315,40.016863,34.620536,1157.3,Q02,B
+17,Buyukkale Ost,freigelegt oder restauriert,282,8,447,-298,40.017016,34.620536,1146.1,Q02,B
+18,Buyukkale Nordwest,freigelegt oder restauriert,98,1,262,-508,40.015125,34.618369,1159.4,Q02,B
+18,Buyukkale Nordwest,freigelegt oder restauriert,98,2,262,-470,40.015467,34.618369,1155.5,Q02,B
+18,Buyukkale Nordwest,freigelegt oder restauriert,98,3,296,-420,40.015917,34.618767,1160.4,Q02,B
+19,Buyukkale Nordwest,im Gelaende sichtbar,202,1,296,-420,40.015917,34.618767,1160.4,Q02,B
+19,Buyukkale Nordwest,im Gelaende sichtbar,202,2,395,-311,40.016899,34.619927,1153.5,Q02,B
+19,Buyukkale Nordwest,im Gelaende sichtbar,202,3,425,-297,40.017025,34.620278,1150.6,Q02,B
+19,Buyukkale Nordwest,im Gelaende sichtbar,202,4,447,-298,40.017016,34.620536,1146.1,Q02,B
+20,Buyukkale bis Buyukkaya,vermutet oder Bodenradar,619,1,447,-298,40.017016,34.620536,1146.1,Q02,C
+20,Buyukkale bis Buyukkaya,vermutet oder Bodenradar,619,2,446,-225,40.017673,34.620524,1101.5,Q02,C
+20,Buyukkale bis Buyukkaya,vermutet oder Bodenradar,619,3,455,-190,40.017989,34.620630,1088.1,Q02,C
+20,Buyukkale bis Buyukkaya,vermutet oder Bodenradar,619,4,420,-130,40.018529,34.620220,1058.9,Q02,C
+20,Buyukkale bis Buyukkaya,vermutet oder Bodenradar,619,5,405,-100,40.018799,34.620044,1044.9,Q02,C
+20,Buyukkale bis Buyukkaya,vermutet oder Bodenradar,619,6,366,-68,40.019088,34.619587,1048.7,Q02,C
+20,Buyukkale bis Buyukkaya,vermutet oder Bodenradar,619,7,388,-35,40.019385,34.619845,1037.3,Q02,C
+20,Buyukkale bis Buyukkaya,vermutet oder Bodenradar,619,8,392,50,40.020150,34.619892,1047.8,Q02,C
+20,Buyukkale bis Buyukkaya,vermutet oder Bodenradar,619,9,415,130,40.020871,34.620161,1097.1,Q02,C
+20,Buyukkale bis Buyukkaya,vermutet oder Bodenradar,619,10,440,135,40.020916,34.620454,1102.9,Q02,C
+20,Buyukkale bis Buyukkaya,vermutet oder Bodenradar,619,11,445,210,40.021591,34.620513,1127.9,Q02,C
+20,Buyukkale bis Buyukkaya,vermutet oder Bodenradar,619,12,462,255,40.021996,34.620712,1139.1,Q02,C
+21,Buyukkaya Ost,freigelegt oder restauriert,318,1,462,255,40.021996,34.620712,1139.1,Q02,B
+21,Buyukkaya Ost,freigelegt oder restauriert,318,2,500,300,40.022402,34.621157,1136.1,Q02,B
+21,Buyukkaya Ost,freigelegt oder restauriert,318,3,530,352,40.022870,34.621509,1134.2,Q02,B
+21,Buyukkaya Ost,freigelegt oder restauriert,318,4,588,418,40.023464,34.622188,1130.5,Q02,B
+21,Buyukkaya Ost,freigelegt oder restauriert,318,5,607,445,40.023708,34.622411,1125.5,Q02,B
+21,Buyukkaya Ost,freigelegt oder restauriert,318,6,612,480,40.024023,34.622469,1117.8,Q02,B
+21,Buyukkaya Ost,freigelegt oder restauriert,318,7,596,520,40.024383,34.622282,1108.7,Q02,B
+22,Nordmauer,vermutet oder Bodenradar,1473,1,596,520,40.024383,34.622282,1108.7,Q02,C
+22,Nordmauer,vermutet oder Bodenradar,1473,2,550,570,40.024833,34.621743,1098.7,Q02,C
+22,Nordmauer,vermutet oder Bodenradar,1473,3,490,610,40.025194,34.621040,1090.8,Q02,C
+22,Nordmauer,vermutet oder Bodenradar,1473,4,400,638,40.025446,34.619986,1071.3,Q02,C
+22,Nordmauer,vermutet oder Bodenradar,1473,5,300,658,40.025626,34.618814,1053.5,Q02,C
+22,Nordmauer,vermutet oder Bodenradar,1473,6,150,677,40.025797,34.617057,1035.4,Q02,C
+22,Nordmauer,vermutet oder Bodenradar,1473,7,0,655,40.025599,34.615300,1014.3,Q02,C
+22,Nordmauer,vermutet oder Bodenradar,1473,8,-100,603,40.025131,34.614129,1004.7,Q02,C
+22,Nordmauer,vermutet oder Bodenradar,1473,9,-174,520,40.024383,34.613262,1020.6,Q02,C
+22,Nordmauer,vermutet oder Bodenradar,1473,10,-255,400,40.023302,34.612313,1025.0,Q02,C
+22,Nordmauer,vermutet oder Bodenradar,1473,11,-310,290,40.022312,34.611669,1024.5,Q02,C
+22,Nordmauer,vermutet oder Bodenradar,1473,12,-333,215,40.021636,34.611399,1028.7,Q02,C
+22,Nordmauer,vermutet oder Bodenradar,1473,13,-359,150,40.021051,34.611095,1030.4,Q02,C
+22,Nordmauer,vermutet oder Bodenradar,1473,14,-350,85,40.020465,34.611200,1034.5,Q02,C
+22,Nordmauer,vermutet oder Bodenradar,1473,15,-312,30,40.019970,34.611645,1037.5,Q02,C
+22,Nordmauer,vermutet oder Bodenradar,1473,16,-265,-10,40.019610,34.612196,1043.8,Q02,C
+23,Nordmauer bis Kesikkaya,im Gelaende sichtbar,324,1,-265,-10,40.019610,34.612196,1043.8,Q02,B
+23,Nordmauer bis Kesikkaya,im Gelaende sichtbar,324,2,-200,-62,40.019142,34.612957,1060.3,Q02,B
+23,Nordmauer bis Kesikkaya,im Gelaende sichtbar,324,3,-145,-112,40.018691,34.613602,1071.0,Q02,B
+23,Nordmauer bis Kesikkaya,im Gelaende sichtbar,324,4,-115,-200,40.017899,34.613953,1082.8,Q02,B
+23,Nordmauer bis Kesikkaya,im Gelaende sichtbar,324,5,-86,-268,40.017286,34.614293,1089.1,Q02,B
+24,Abschnittsmauer Buyukkaya,freigelegt oder restauriert,159,1,612,484,40.024059,34.622469,1116.8,Q02,B
+24,Abschnittsmauer Buyukkaya,freigelegt oder restauriert,159,2,530,489,40.024104,34.621509,1115.4,Q02,B
+24,Abschnittsmauer Buyukkaya,freigelegt oder restauriert,159,3,456,470,40.023933,34.620642,1104.9,Q02,B
+25,Abschnittsmauer Buyukkaya,im Gelaende sichtbar,239,1,456,470,40.023933,34.620642,1104.9,Q02,B
+25,Abschnittsmauer Buyukkaya,im Gelaende sichtbar,239,2,410,440,40.023663,34.620103,1090.7,Q02,B
+25,Abschnittsmauer Buyukkaya,im Gelaende sichtbar,239,3,380,424,40.023519,34.619751,1081.8,Q02,B
+25,Abschnittsmauer Buyukkaya,im Gelaende sichtbar,239,4,300,366,40.022996,34.618814,1061.4,Q02,B
+25,Abschnittsmauer Buyukkaya,im Gelaende sichtbar,239,5,264,330,40.022672,34.618393,1049.2,Q02,B
+26,Abschnittsmauer Buyukkaya,vermutet oder Bodenradar,156,1,264,330,40.022672,34.618393,1049.2,Q02,C
+26,Abschnittsmauer Buyukkaya,vermutet oder Bodenradar,156,2,120,270,40.022132,34.616706,1020.2,Q02,C
+27,Abschnittsmauer Unterstadt,im Gelaende sichtbar,251,1,-250,-175,40.018124,34.612372,1070.5,Q02,B
+27,Abschnittsmauer Unterstadt,im Gelaende sichtbar,251,2,-205,-50,40.019250,34.612899,1058.0,Q02,B
+27,Abschnittsmauer Unterstadt,im Gelaende sichtbar,251,3,-181,66,40.020294,34.613180,1045.0,Q02,B
+28,Abschnittsmauer Unterstadt,freigelegt oder restauriert,223,1,-181,66,40.020294,34.613180,1045.0,Q02,B
+28,Abschnittsmauer Unterstadt,freigelegt oder restauriert,223,2,-172,86,40.020475,34.613285,1043.6,Q02,B
+28,Abschnittsmauer Unterstadt,freigelegt oder restauriert,223,3,-120,125,40.020826,34.613894,1042.7,Q02,B
+28,Abschnittsmauer Unterstadt,freigelegt oder restauriert,223,4,-75,152,40.021069,34.614421,1040.3,Q02,B
+28,Abschnittsmauer Unterstadt,freigelegt oder restauriert,223,5,-70,178,40.021303,34.614480,1038.5,Q02,B
+28,Abschnittsmauer Unterstadt,freigelegt oder restauriert,223,6,-90,232,40.021789,34.614246,1037.2,Q02,B
+29,Abschnittsmauer Unterstadt,vermutet oder Bodenradar,219,1,-90,232,40.021789,34.614246,1037.2,Q02,C
+29,Abschnittsmauer Unterstadt,vermutet oder Bodenradar,219,2,-96,275,40.022177,34.614175,1032.1,Q02,C
+29,Abschnittsmauer Unterstadt,vermutet oder Bodenradar,219,3,0,300,40.022402,34.615300,1030.5,Q02,C
+29,Abschnittsmauer Unterstadt,vermutet oder Bodenradar,219,4,65,340,40.022762,34.616061,1026.8,Q02,C
+30,Abschnittsmauer Nord,vermutet oder Bodenradar,368,1,-174,520,40.024383,34.613262,1020.6,Q02,C
+30,Abschnittsmauer Nord,vermutet oder Bodenradar,368,2,-50,435,40.023618,34.614714,1021.2,Q02,C
+30,Abschnittsmauer Nord,vermutet oder Bodenradar,368,3,65,340,40.022762,34.616061,1026.8,Q02,C
+30,Abschnittsmauer Nord,vermutet oder Bodenradar,368,4,95,278,40.022204,34.616413,1024.6,Q02,C
