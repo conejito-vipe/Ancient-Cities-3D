@@ -1,0 +1,20 @@
+ort,plan_x_m,plan_y_m,x_m,y_m,lat,lon,hoehe_m,schicht,dem_heute_m,quelle,konfidenz_hoehe,konfidenz_lage
+"Torweg Osttor, außen",190.5,126,58.4,2.5,39.957523,26.239584,29.75,"VI, erster Boden",32.9,Q01 S. 130,A,B
+"Osttor, im Tor",186.8,119,54.1,9.2,39.957583,26.239534,30.5,"VI, erster Boden",32.5,Q01 S. 130,A,B
+"Osttor, Pflaster",188.5,123,56.2,5.3,39.957548,26.239558,30.6,"VI, später",32.7,Q01 S. 130,A,B
+Anfang der Rampe am Osttor,183,119,50.3,8.9,39.957580,26.239490,31.0,VI,32.6,Q01 S. 130,A,B
+Umgang bei den Pithoi am Osttor,179,114,45.9,13.5,39.957622,26.239438,31.6,VI,32.6,Q01 S. 130,A,B
+Umgang bei VI E,175,128,43.1,-0.8,39.957493,26.239405,32.0,"VI, spät",32.8,Q01 S. 168,A,B
+"Osttor, Schwelle",186.8,119,54.1,9.2,39.957583,26.239534,31.75,VIIa,32.5,Q01 S. 130,A,B
+"Haus VI E, Fußboden",166.5,123.5,34.3,3.0,39.957527,26.239302,34.4,VI,33.5,Q01 S. 168,A,B
+"Haus VI C, Fußboden",154,117,21.3,8.4,39.957576,26.239149,35.4,"VI, „etwa 1 m“ über VI E",34.1,Q01 S. 168,A,B
+"Haus VI M, Hof k",52,152,-77.5,-34.9,39.957186,26.237992,34.0,VI,31.4,Q01 S. 159,A,B
+"Haus VI M, Saal t",61,158,-68.0,-40.1,39.957139,26.238103,34.65,VI,31.7,Q01 S. 160,A,B
+Umgang bei VI M,35,157,-94.0,-41.3,39.957128,26.237798,30.0,VI,30.2,Q01 S. 137,A,B
+"Westtor, Torweg",22,151,-107.4,-36.4,39.957172,26.237641,30.0,"VI, spät; älter vielleicht 28",29.0,Q01 S. 136 f.,A,B
+"Westtor, vor der Mauerecke",16,158,-112.8,-43.9,39.957105,26.237578,25.0,"VI, außen",28.1,Q01 S. 136,A,B
+Boden nordöstlich VI Q,172,92,37.1,34.9,39.957814,26.239335,32.0,VI; höchstens 33,32.2,Q01 S. 179 f.,A,B
+"Turm VI g, Oberkante Steinunterbau",190,83,54.3,45.3,39.957908,26.239537,27.9,"VI; 27,75 bis 28,00",29.4,Q01 S. 147,A,B
+"Turm VI g, Boden innen",181,77,44.9,50.5,39.957955,26.239426,28.5,VIIb,29.2,Q01 S. 199,A,B
+Boden über Turm VI g,186,82,50.3,46.0,39.957914,26.239489,32.2,VIII,29.6,Q01 S. 204,A,B
+Hof am Rundbau Ba,169.9,88.1,34.7,38.6,39.957847,26.239307,36.6,VIII/IX,31.7,Q01 S. 180,A,B
