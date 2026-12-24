@@ -88,8 +88,8 @@ def terrain():
     for name, (P, w) in STREET.items():                         # cut and fill along the streets, outside the terraces
         D2 = (GX[..., None] - P[:, 0]) ** 2 + (GY[..., None] - P[:, 1]) ** 2; k = D2.argmin(-1); dist = np.sqrt(D2.min(-1)); t = 1 - ss((dist - w / 2 - 9) / 14); m = t > sb; sb[m] = t[m]; st[m] = P[k, 2][m] - .45
     sb = np.where(inn | (sd < -6), 0, sb); Z = st * sb + Z * (1 - sb)
-    for name in ("Kuretenstrasse", "Marmorstrasse"):             # no slope inside the colonnades
-        P, w = STREET[name]; D2 = (GX[..., None] - P[:, 0]) ** 2 + (GY[..., None] - P[:, 1]) ** 2; k = D2.argmin(-1); Z = np.where(np.sqrt(D2.min(-1)) < w / 2 + 19, np.minimum(Z, P[k, 2] - .1), Z)
+    for name, br, ti in (("Kuretenstrasse", 19, .1), ("Marmorstrasse", 19, .1), ("Suedstrasse", 11.5, .45), ("Prozessionsstrasse", 11.5, .45)):       # no slope inside the colonnades, no terrace edge under the street
+        P, w = STREET[name]; D2 = (GX[..., None] - P[:, 0]) ** 2 + (GY[..., None] - P[:, 1]) ** 2; k = D2.argmin(-1); Z = np.where(np.sqrt(D2.min(-1)) < w / 2 + br, np.minimum(Z, P[k, 2] - ti), Z)
     for (cx, cy), rot, lv, r0, r1, hh, R in BOWLS:              # hollow out the hillside under curved seating
         a, b = L(GX, GY, (cx, cy), rot); r = np.hypot(a, b); s = lv - 2.2 + np.clip((np.minimum(r, r1) - 16 - r0) / (r1 - r0), 0, 1) * hh; Z = np.where((r < R) & (b > -r * .35 - 4), np.minimum(Z, s), Z)
     NAT[0] = Z.copy(); u, v = L(GX, GY, HP.O); low = np.full_like(Z, 1e9)                          # cut for the Terrace Houses, rebuilt as a finer slope around them by hang_boden()

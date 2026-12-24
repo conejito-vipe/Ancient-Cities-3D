@@ -32,7 +32,7 @@ The model shows the city around AD 150. Left out because they are later: the Chu
 - Small shifts to avoid overlaps between mapped footprints: Octagon, Gate of Mazeus and Mithridates, Hydreion, Pollio monument and the fountain at the theatre. The State Agora is 156 m long.
 - The identification of the Serapeion and of the precinct of the Olympieion follows the usual names; both are debated.
 - The hillside under the theatre and the Odeon is hollowed out to fit the seating.
-- Street embankments reach up to 3.7 m where the 30 m terrain model does not follow the ancient ground.
+- Street embankments reach up to 2.0 m where the 30 m terrain model does not follow the ancient ground.
 
 ## Terrace Houses
 
@@ -48,6 +48,6 @@ Sources (Austrian Archaeological Institute, open access): F. Krinzinger (ed.), H
 
 ## Checks
 
-The build runs `skripte/pruefung_i.py`: overlaps of buildings, buildings and houses in streets, door height above the ground, terrain inside houses, colonnades and seating, floating houses and trees. It also checks that the space in front of every house door is free. It looks for walls that end below their roof and for inner walls that stick out of it. Last run: 0 hits. A flood fill with the walking collision of the viewer reached every room and every upper floor of the Terrace Houses from the stair alleys. In the browser, 82 houses (every ninth of each type) were entered with the avatar through the front door; all 82 worked (before the houses got closed roofs; the doors did not change). Street surfaces lie 0.10 to 3.69 m above the terrain, their lower edges at least 2.31 m below it.
+The build runs `skripte/pruefung_i.py`: overlaps of buildings, buildings and houses in streets, door height above the ground, terrain inside houses, colonnades and seating, floating houses and trees. It also checks that the space in front of every house door is free. It looks for walls that end below their roof and for inner walls that stick out of it. Last run: 0 hits. A flood fill with the walking collision of the viewer reached every room and every upper floor of the Terrace Houses from the stair alleys. In the browser, 82 houses (every ninth of each type) were entered with the avatar through the front door; all 82 worked (before the houses got closed roofs; the doors did not change). Street surfaces lie 0.10 to 2.03 m above the terrain, their lower edges at least 3.97 m below it.
 
 Not checked: agreement of single buildings with excavation reports.
