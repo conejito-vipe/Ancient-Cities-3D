@@ -57,7 +57,8 @@ class Kit:
     def add(s, name, mat, V, N, C, T):
         V = np.asarray(V, float).reshape(-1, 3)
         if not len(T): return
-        if name.startswith("Haus_"): name = "Haus_Stadt_RW" if name.endswith("_RW") else "Haus_Stadt"   # few large meshes instead of many small ones
+        if name.startswith("Haus_"):                 # few large meshes; interiors apart, the viewer hides them in the distance
+            rw = "_RW" if name.endswith("_RW") else ""; name = ("Haus_Innen" if name.split("_")[1] in ("innen", "Sturz", "Theke", "Schwelle", "Boden", "Impluvium") else "Haus_Stadt") + rw
         elif name.startswith("Dachgiebel"): name = "Dach" + name[10:]
         c = V.mean(0); key = (name, mat, int(c[0] // CELL), int(c[1] // CELL))
         b = s.g.setdefault(key, [[], [], [], [], 0])
@@ -196,7 +197,7 @@ class Kit:
             T = T[(T[:, 0] != T[:, 1]) & (T[:, 1] != T[:, 2]) & (T[:, 0] != T[:, 2])]
             q_ = quant or (1 / 256 if name.startswith('Gelaende') or np.abs(V[idx]).max() < 126 else 1 / 128); s.q = q_
             P = np.c_[V[idx, 0], V[idx, 2], -V[idx, 1]] / q_
-            if name.startswith("Gelaende"): P = np.round(P / 2).astype(np.float32) * 2 * q_
+            if name.startswith(("Gelaende", "Umland")): P = np.round(P / 2).astype(np.float32) * 2 * q_
             else: P = np.round(P); assert np.abs(P).max() < 32767, (name, np.abs(P).max() * q_); P = P.astype(np.int16)
             Nq = np.c_[N[idx, 0], N[idx, 2], -N[idx, 1], np.zeros(len(idx))]; Nq = np.round(np.clip(Nq, -1, 1) * 127).astype(np.int8)
             Cq = np.c_[C[idx], np.full(len(idx), 255)].astype(np.uint8)
@@ -215,7 +216,7 @@ class Kit:
             return len(meshes) - 1, len(T)
         tris = inst = 0
         for (name, mat, i, j), b in sorted(s.g.items(), key=lambda x: x[0]):
-            org = ((i + .5) * CELL, (j + .5) * CELL, 25.) if not name.startswith("Gelaende") else (0, 0, 0)
+            org = ((i + .5) * CELL, (j + .5) * CELL, 25.) if not name.startswith(("Gelaende", "Umland")) else (0, 0, 0)
             m, t = mesh(f"{name}", mat, np.vstack(b[0]), np.vstack(b[1]), np.vstack(b[2]), np.vstack(b[3]), org); tris += t
             nodes.append(dict(name=name, mesh=m, translation=[org[0], org[2], -org[1]], scale=[s.q] * 3) if org[2] else dict(name=name, mesh=m))
         used = {}

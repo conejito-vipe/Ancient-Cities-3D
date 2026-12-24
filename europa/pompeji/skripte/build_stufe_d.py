@@ -64,7 +64,7 @@ for r in G.rows("brunnen_wassertuerme.csv"):
     elif "urm" in r["art"]: K.prism("Wasserturm", "ziegel", F.rect(-.8, .8, -.75, .75), z - .3, z + 5.7, "#b98568"); K.prism("Wasserturm", "tuff", F.rect(-.92, .92, -.87, .87), z + 5.7, z + 5.9, "#c9c1b0", bottom=True); K.prism("Wasserturm", "metall", F.rect(-.6, .6, -.55, .55), z + 5.9, z + 6.4, "#77787a"); K.prism("Wasserturm", "metall", F.rect(-.05, .05, .75, .85), z, z + 5.8, "#6d6e70")
 # roads outside the gates (first stretch, simplified)
 OUTR = [[(-425, 206), (-470, 214), (-520, 232), (-580, 262), (-640, 285), (-760, 330)], [(-158, 370), (-172, 398), (-200, 440), (-230, 520)], [(404, 418), (450, 446), (540, 500), (640, 560)], [(712, 318), (760, 346), (860, 400), (980, 460)], [(624, -58), (642, -88), (690, -150), (760, -260)], [(572, -138), (642, -88), (700, -62), (770, -20)], [(331, -192), (346, -226), (372, -290), (400, -380)], [(-256, -169), (-300, -186), (-360, -214), (-440, -240)], [(330, -205), (250, -240)]]
-rd = unary_union([LineString(p).buffer(2.6) for p in OUTR]).difference(G.RING.buffer(1)); K.drape("Strasse_Land", "lava", rd, B.gz(.1), "#a7a398", 8)
+rd = unary_union([LineString(p).buffer(2.6) for p in OUTR]).difference(G.RING.buffer(1))
 outside = unary_union([rd.buffer(3)] + [Polygon(t["p"]).buffer(2) for t in G.OSM["grab"] if len(t["p"]) > 3] + [a.buffer(3) for a in G.AUSSEN] + [G.fr("B04").rect(-34, 30, -26, 14)])
 # ---------- trees: inside the free strip along the wall, outside fields and groves (assumption)
 R = random.Random(60); free = G.RING.buffer(-13).difference(core.buffer(2.5)).difference(S.buffer(1)); OK = 0
@@ -100,7 +100,27 @@ def add(X, Y, Z, hole=None):
     inn = shapely.contains_xy(G.RING, X.ravel(), Y.ravel()); C = C.reshape(-1, 3); C[inn] = [150, 135, 100]
     I = np.arange(h * w).reshape(h, w); a, b, c, d = I[:-1, :-1], I[:-1, 1:], I[1:, 1:], I[1:, :-1]; keep = np.ones(a.shape, bool) if hole is None else ~hole(X[:-1, :-1], Y[:-1, :-1]); a, b, c, d = (v[keep] for v in (a, b, c, d))
     K.add("Gelaende", "Gelaende", V, N, np.array([(np.array(C) / 255) ** 2.2 * 255]).reshape(-1, 3), np.vstack([np.c_[a, b, c], np.c_[a, c, d]]))
-add(X, Y, Z); xf = np.arange(-1500, 1500.1, 30); X2, Y2, Z2 = mesh(xf, xf); Z2 -= .04; add(X2, Y2, Z2, lambda x, y: (x >= -660) & (x < 960) & (y >= -420) & (y < 630))
+add(X, Y, Z); xf = np.arange(-1500, 1500.1, 30); X2, Y2, Z2 = mesh(xf, xf); Z2 -= .04
+for k in (0, len(xf) - 1): Z2[k] = np.interp(xf, xf[::5], Z2[k, ::5]); Z2[:, k] = np.interp(xf, xf[::5], Z2[::5, k])
+add(X2, Y2, Z2, lambda x, y: (x >= -660) & (x < 960) & (y >= -420) & (y < 630))
+# horizon: Vesuvius, Monti Lattari and the bay (present-day relief)
+U = np.load(os.path.join(G.D, "umland_cop30.npz")); u1 = np.arange(-6000, 6001, 150); u2 = np.arange(-25000, 25001, 500); A1, A2 = U["fein"].copy(), U["grob"].copy()
+from scipy.interpolate import RegularGridInterpolator as RGI
+i0, i1 = 30, 50; inner = RGI((xf, xf), Z2); A1[i0:i1 + 1, i0:i1 + 1] = inner(np.stack(np.meshgrid(u1[i0:i1 + 1], u1[i0:i1 + 1], indexing="ij"), -1)); q = RGI((u2, u2), A2)
+for k in (0, len(u1) - 1): A1[k] = q(np.c_[np.full(81, u1[k]), u1]); A1[:, k] = q(np.c_[u1, np.full(81, u1[k])])
+def far_mesh(u, Z, r):
+    X, Y = np.meshgrid(u, u); st = u[1] - u[0]; gy, gx = np.gradient(Z, st); N = np.stack([-gx, -gy, np.ones_like(Z)], -1); N /= np.linalg.norm(N, axis=2)[..., None]; sl = 1 - N[..., 2]; w = np.clip((Z - 60) / 250, 0, 1)[..., None]; h = np.clip((Z - 850) / 250, 0, 1)[..., None]; s_ = np.clip(sl * 6, 0, 1)[..., None]
+    nz = (np.sin(X * .0031 + 2 * np.sin(Y * .0023)) * np.sin(Y * .0041 + X * .0011))[..., None] * .5 + .5; C = (np.array([128, 124, 74.]) * nz + np.array([104, 114, 60.]) * (1 - nz)) * (1 - w) + np.array([74, 92, 54.]) * w; C = C * (1 - h) + np.array([112, 100, 88.]) * h; C = C * (1 - .35 * s_) + np.array([96, 88, 74.]) * .35 * s_; C[Z < .6] = [150, 140, 108]
+    I = np.arange(Z.size).reshape(Z.shape); a, b, c, d = I[:-1, :-1], I[:-1, 1:], I[1:, 1:], I[1:, :-1]; keep = ~((np.abs(X[:-1, :-1] + st / 2) < r) & (np.abs(Y[:-1, :-1] + st / 2) < r)); a, b, c, d = (v[keep] for v in (a, b, c, d)); K.add("Umland", "Umland", np.c_[X.ravel(), Y.ravel(), Z.ravel()], N.reshape(-1, 3), (C.reshape(-1, 3) / 255) ** 2.2 * 255, np.vstack([np.c_[a, b, c], np.c_[a, c, d]]))
+far_mesh(u1, A1, 1500); far_mesh(u2, A2, 6000)
+K.add("Umland_Meer", "Meer", [(-25000, -25000, .4), (9000, -25000, .4), (9000, 25000, .4), (-25000, 25000, .4)], (0, 0, 1), "#2b5d72", [(0, 1, 2), (0, 2, 3)])
+# nothing floats: ground of trees and roads against the terrain mesh
+T1 = RGI((ys, xs), Z, bounds_error=False); T2 = RGI((xf, xf), Z2, bounds_error=False); TR = [(i, x, y, z) for i, (k, nm, x, y, z, r_, sc) in enumerate(K.nodes) if nm.startswith("Baum") and not G.RING.contains(Point(x, y))]
+Q = np.array([(y, x) for _, x, y, _ in TR]); h = T1(Q); h = np.where(np.isnan(h), T2(Q), h)
+for (i, x, y, z), v in zip(TR, h): K.nodes[i] = (*K.nodes[i][:4], float(v) - .08, *K.nodes[i][5:])
+def TM(x, y):
+    p = np.c_[np.ravel(y), np.ravel(x)]; h = T1(p); return np.where(np.isnan(h), T2(p), h).reshape(np.shape(x)) + .1
+K.drape("Strasse_Land", "lava", rd, TM, "#a7a398", 3.75)   # country roads lie on the terrain mesh
 log("terrain"); pickle.dump((K.g, K.shared, K.nodes), open("/tmp/pompeji_kit.pkl", "wb")) if "--keep" in sys.argv else None; K.export(OUT); log("glb")
 z = gzip.compress(K.packed, 9, mtime=0); open(os.path.join(HERE, "..", "viewer", "model.b64.txt"), "wb").write(base64.b64encode(z)); log(f"viewer payload {len(z) * 4 / 3 / 1e6:.1f} MB")
 from collections import Counter

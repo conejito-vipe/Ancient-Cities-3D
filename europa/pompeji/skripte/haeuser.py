@@ -262,8 +262,8 @@ def build(K, bl, detail=True):
                     elif ty == "garten": P = [("#7d2a1e", "#c39138", "#e9dfc8"), ("#3b302a", "#9e3a28", "#e6dcc6"), ("#8d2f22", "#e3d8c0", "#e9e0cd"), ("#5c4a38", "#d9cbab", "#e9e0cd"), ("#7b2b20", "#d8c9a6", "#e6dcc6")][rnd(s.id, str(h), "hof").randrange(5 if hh["area"] > 300 else 5)]
                     elif s.open_street[i] and ty == "raum": P = ("#cfc2a8", "#ded4be", "#ded4be")
                     else: P = ROOM[rnd(s.id, i, "farbe").choice([0, 0, 1, 2, 2, 3, 4, 5, 6, 7] if hh["area"] > 200 else [2, 5, 5, 6, 6, 0, 4])]
-                    if s.gen or ty == "raum" and not zn and (s.open_street[i] or rm[i].area < 9): band(N("innen"), "putz", -.35, 1.1, P[0]); band(N("innen"), "putz", 1.1, None, P[1 if not s.gen else 2]); continue
-                    band(N("innen"), "putz", -.35, .8, P[0]); band(N("innen"), "putz", .8, 2.5, P[1]); band(N("innen"), "putz", 2.5, None, P[2]); continue
+                    if s.gen or ty == "raum" and not zn and (s.open_street[i] or rm[i].area < 9): nm = N("Hofwand") if ty in ("garten", "hof") else N("innen"); band(nm, "putz", -.35, 1.1, P[0]); band(nm, "putz", 1.1, None, P[1 if not s.gen else 2]); continue
+                    nm = N("Hofwand") if ty in ("garten", "hof") else N("innen"); band(nm, "putz", -.35, .8, P[0]); band(nm, "putz", .8, 2.5, P[1]); band(nm, "putz", 2.5, None, P[2]); continue
                 k = [int(i) for i in dt.query(q) if s.doors[i].distance(q) < .02] if dt is not None else []
                 if k and g.contains(q): band(N("innen"), "putz", -.35, lint[k[0]], "#e0d6c0"); continue
                 # facade

@@ -103,7 +103,7 @@ def rider(K, F, a, b, z, base=1.6):
 
 def forum(K):
     F = fr("F01"); n = "Forum"; zf = gz(.05)
-    K.drape(n + "_Pflaster", "travertin", F.rect(-80, 77.5, -17.7, 25), zf, "#ddd6c6", 10)
+    K.drape(n + "_Pflaster", "travertin", F.rect(-80, 77.5, -17.7, 25), zf, "#b9b09c", 10)
     # halls: east (older tuff columns, stuccoed), south, west (new travertine); two storeys Doric below, Ionic above
     up = ("ionisch", 2.9, .5); P = lambda a, b: F.xy(a, b); st = dict(depth=4.0, h=3.6, d=.72, step=2.35, floor=.42, upper=up, eh=.65)
     portico(K, n + "_Halle_Ost", P(71, -13.6), P(-37, -13.6), back=False, col="#e4ddcd", mat="putz_s", **st)
@@ -193,7 +193,7 @@ def apollo(K):
 
 def venus(K):
     F = fr("F18"); z = g1(F.x, F.y) + .3; n = "Venustempel"
-    K.drape(n + "_Terrasse", "travertin", F.rect(-35.5, 30, -34.4, 34.4).intersection(G.RING.buffer(-1)), gz(.25), "#d6cebc", 10)
+    K.drape(n + "_Terrasse", "travertin", F.rect(-35.5, 30, -34.4, 34.4).intersection(G.RING.buffer(-1)), gz(.25), "#b9b09c", 10)
     T = Frame(*F.xy(-4, 2), F.az); temple(K, n, T, 24, 13.5, z, 2.4, 6, [8.6, 5.6], "korinthisch", 7.6, .81, (-11.3, 3, 5.9), 4.6, roof="#d9cbb5", col="#f1ece2"); bx(K, n + "_Altar", "marmor", F, 17.5, 19.5, .5, 3.5, z, z + 1.2, MARM)
     # new court, under construction: some columns stand, others only as bases; blocks lie around (arrangement: assumption)
     r = random.Random(5)

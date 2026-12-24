@@ -17,7 +17,7 @@ Status: stage D. Whole city about AD 60, undamaged (before the earthquake of 62)
 ```
 pip install numpy scipy shapely mapbox_earcut pillow
 python3 skripte/osm_mauern.py osm.xml     # only to refresh the OpenStreetMap extract
-python3 skripte/texturen_holen.py         # textures (Poly Haven, ambientCG, all CC0)
+python3 skripte/texturen_holen.py         # textures (Poly Haven, ambientCG, all CC0); tex_gras and tex_trocken are copied from europa/rom/viewer/tex
 python3 skripte/build_stufe_d.py          # model and viewer payload, about 5 minutes
 python3 skripte/ansichten.py              # views and viewer texts
 python3 ../../tools/build_site.py
@@ -33,6 +33,8 @@ python3 ../../tools/build_site.py
 - **Doric temple:** shown intact by decision of the project owner, marked "uncertain" in the viewer and on the city page.
 - **Left out for AD 60:** Central Baths, Forum Granary, tombs of Vestorius Priscus and Aesquillia Polla.
 - **Simplified:** stepping stones stand at street corners (their exact positions are not in the data set), tomb shapes are chosen from documented types, statues are plain figures, wall paintings are colour fields.
+- **Horizon:** Vesuvius, Monti Lattari and the bay in their present-day shape (`daten/umland_cop30.npz`, `skripte/umland_holen.py`).
+- **Open against `tools/DETAIL_STANDARD.md`:** no people yet, statues and riders are still simple shapes; both wait for the shared figures in `tools/figures/`.
 - **Not reconstructed:** ancient coastline, harbour and the river Sarno.
 
 Coordinates: local metres, x = east, y = north, z = height above sea level. Origin 40.7500, 14.4861.
