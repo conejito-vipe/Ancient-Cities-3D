@@ -55,4 +55,8 @@ Q42,Wikimedia Commons: Category:Amarna,https://commons.wikimedia.org/wiki/Catego
 Q43,ambientCG,https://ambientcg.com/,Texturen,CC0,A,2026-12-24,Materialliste abgefragt
 Q44,Poly Haven,https://polyhaven.com/textures,Texturen,CC0,A,2026-12-24,Materialliste abgefragt
 Q46,"Great Aten Temple, East Gateway, Bericht Herbst 2022 (Balestra)",https://www.amarnaproject.com/wp-content/uploads/Great-Aten-Temple-East-Gateway-Autumn-2022-Report.pdf,Grabungsbericht,"© Amarna Project, keine freie Lizenz; nur Link und Messwerte",A,2026-12-24,Maße durchsucht
+Q47,"Peet, T. E. / Woolley, C. L.: The City of Akhenaten I (London 1923)",https://archive.org/details/EXCMEM38,Grabungspublikation,keine Lizenz angegeben; nur Link und Messwerte,A,2026-12-24,"Hauptstadt, Arbeiterdorf (teils), Maru-Aton gelesen; Tafeln 3, 29, 30 vermessen"
+Q48,"Frankfort, H. / Pendlebury, J. D. S.: The City of Akhenaten II (London 1933)",https://archive.org/details/MEEF40,Grabungspublikation,keine Lizenz angegeben; nur Link und Messwerte,A,2026-12-24,"Einleitung, Haus V37.1, Wüstenaltäre gelesen; Tafeln 1, 2, 16 vermessen"
+Q49,"Pendlebury, J. D. S.: The City of Akhenaten III, Text (London 1951)",https://archive.org/details/EXCMEM44.1,Grabungspublikation,keine Lizenz angegeben; nur Link und Messwerte,A,2026-12-24,Kapitel 1 bis 5 in Auszügen gelesen
+Q50,"Pendlebury, J. D. S.: The City of Akhenaten III, Tafeln (London 1951)",https://archive.org/details/EXCMEM44.2,Pläne,keine Lizenz angegeben; nur Link und Messwerte,A,2026-12-24,"Tafel 1 vermessen; Tafeln 2, 6, 15 angesehen"
 Q45,Copernicus DEM GLO-30 (im Repo: daten/amarna_dem_cop30.asc),https://dataspace.copernicus.eu/,Geländedaten,Copernicus-Lizenz,A,2026-12-24,ausgewertet

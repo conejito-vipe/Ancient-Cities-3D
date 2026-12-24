@@ -4,12 +4,17 @@
 
 | Thema | Angaben | Umgang |
 |---|---|---|
-| Umfassung Großer Aton-Tempel | 800 × 300 m (Q02, Q08, Q18); 730 × 229 m (Q21); Plan Q02-1 747 × 265 m; OSM 697 × 298 m | Der Lange Tempel beginnt 36 m hinter der Westmauer und ist 212 m lang; sein hinterer Teil liegt rund 490 m vor dem Osttor (Q08, Q13). Das ergibt rund 740 m. Vorschlag: **750 × 300 m**; 800 m gilt als gerundet. Die Angabe der Ausgräber bleibt notiert |
+| Umfassung Großer Aton-Tempel | 800 × 300 m (Q02, Q08, Q18); 730 × 229 m (Q21); Plan Q02-1 747 × 265 m; OSM 697 × 298 m; Plan von 1951 (Q50) 765 × 274 m | Der Lange Tempel beginnt 36 m hinter der Westmauer und ist 212 m lang; sein hinterer Teil liegt rund 490 m vor dem Osttor (Q08, Q13). Das ergibt rund 740 m. Vorschlag: **765 × 290 m**; auch Q49 schreibt 800 × 300 m, zeichnet aber 765 × 274 m. 800 m gilt als gerundet. Die Angabe der Ausgräber bleibt notiert |
 | Kleiner Tempel, Breite | 111 m (Q02); OSM 117; Plan Q02-1 rund 99 m | 111 m |
 | Königshaus | 138 × 120 m (Q02); OSM 143 × 137 m | 138 × 120 m |
 | Krönungshalle | 130 × 135 m (Q02); 130 m im Quadrat (Q16); OSM 130 × 110 m, ohne Nordteil | Q02 |
 | Pfeiler der Mittelhalle | 544 (Q02); 542 (Q15) | 544; Petries Abstände ergeben 32 × 17 |
 | Lücke im 1. Pylonpaar, Kleiner Tempel | 11,1 m (Q10); 8,7 m (Q13); 9 bis 12 m (Q11) | wohl mit und ohne Mauernasen; 11,1 m zwischen den Pylonen |
+| Opfertische | Langer Tempel 756 aus Stein (Q12); draußen 900 je Seite aus Ziegel (Q49); Q21 nennt 40 × 20 je Seite | verschiedene Gruppen; Ziegeltische im Endzustand vielleicht nicht mehr in Gebrauch (Q16) |
+| Beginn der Krönungshalle | um Jahr 15 (Q49); Ende der Amarnazeit (Q02) | Endzustand zeigt sie in jedem Fall |
+| Beginn des Langen Tempels | nach Jahr 9 (Q49); ab Jahr 12 (Q11) | Q11, da jünger |
+| Erscheinungsfenster | auf der Brücke (Q49); dort unwahrscheinlich (Q02) | Brücke mit Obergeschoss, Fenster als Option |
+| Fronthalle der Häuser | offene Loggia (Q15); geschlossen mit hohen Gitterfenstern (Q48) | Q48 |
 | Innere Pylone Langer Tempel | L-Form (Lavers); normale Form mit Statuenpodesten (Q13, Kemp) | Q13, da jünger |
 | Bodenhöhe im Langen Tempel | vertiefte Tischfelder (Lavers); überall gleiche Höhe (Q11) | Q11 |
 | Halle der Fremdtribute | Bau auf der Nordmauer (Q02); Altar in der Nordostecke (Q21) | Q02 |
@@ -24,14 +29,14 @@
 
 ## 2. Lücken
 
-- Wandhöhen fast aller Bauten; Säulenhöhe und Zahl in den Sanktuaren; Größe der Kolosse.
+- Wandhöhen der Großbauten; Säulenhöhe in den Sanktuaren.
 - Fahrbahnhöhe der Brücke („viele Meter“).
 - Antiker Nillauf, Ufer und Anlegestellen.
 - Westteil und Nordfront des Großen Palasts; Nördlicher Uferpalast bis auf Mauer und Tor.
-- Koordinaten von Maru-Aton, Statuenkapelle R43.2, Haus U25.11 und den Einzelhäusern der Hauptstadt.
-- Ecken von Borchardts 200-m-Raster in WGS84.
+- Genaue Lage von Maru-Aton, Flusstempel, Statuenkapelle R43.2, Haus U25.11 und den Einzelhäusern der Hauptstadt.
 - Baumarten nach Fundplatz.
 - Der englische Hauptartikel „Amarna“ bei Wikipedia wurde nicht gelesen, weil der Abruf nicht freigegeben war; `standort.json` stützt sich auf ihn, die Lage ist über Q20 geprüft.
+- In Q47 bis Q50 sind noch nicht ausgewertet: Detailpläne der Nordvorstadt (Q48 Tafeln 3 bis 15), Straße A in der Hauptstadt (Q47 Tafel 1), Verwaltungsviertel und Kaserne im Text (Q49 Kapitel 7 bis 9).
 
 ## 3. Annahmen dieser Recherche
 

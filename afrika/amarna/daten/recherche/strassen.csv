@@ -1,4 +1,7 @@
 strasse,richtung,breite_m,quelle,konfidenz,bemerkung
+West Road North,N-S,rund 26,gemessen in Q48 Tafel 2,B,
+East Road North,N-S,rund 23,gemessen in Q48 Tafel 2,B,
+"Oberpriesterstraße, breiteste Stellen",N-S,über 50,Q47,A,"ungepflastert, wie alle Straßen"
 "Königsstraße (Royal Road), am Kleinen Aton-Tempel","N-S, Azimut rund 13",rund 37,gemessen in Q02-5,B,
 "Königsstraße, am Königshaus",N-S,rund 38,gemessen in Q02-5,B,von der Brücke überspannt
 "Königsstraße, am Speicherbezirk",N-S,rund 45,gemessen in Q02-5,B,

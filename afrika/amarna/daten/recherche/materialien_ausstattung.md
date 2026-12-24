@@ -13,7 +13,7 @@
 | Fayence | Wandfliesen, Säulenverkleidung, Einlagen | Q02, Q15 | A |
 | Holz | Säulen, Türen, Balken in Brücke und Pylonen | Q02, Q17 | A |
 
-Talatat-Höhe: in den gelesenen Quellen nicht genannt (Lücke).
+Talatat genauer: 50,4 × 25,7 cm, Schichthöhe rund 25 cm (Q49, A). Ziegel der Umfassung am Kleinen Tempel 37 × 19 × 14,5 cm (Q49, A). Oberteile der Steinmauern vermutlich Bruchsteinkern mit dünner Steinschale (Q49).
 
 ## 2. Farben
 
@@ -28,6 +28,12 @@ Talatat-Höhe: in den gelesenen Quellen nicht genannt (Lücke).
 | Bemalte Böden | Fischteich, Pflanzen, Vögel, Kälber, gefesselte Feinde, Randsträuße | Q15 | A |
 | Speiseraum Ramose | Wand grünlich braun wie Nilschlamm; Türen schwarz-weiß gerahmt; Türblätter gelb und rotbraun; Säulenschaft rotbraun, Basis weiß; Blumenfries | Q17 | A |
 | Wandnische im Privathaus | kräftiges Hämatitrot | Q15 | A |
+| Haus des Nacht | Wände weiß, Decke der Fronthalle leuchtend blau, Fries aus blauen Lotosblättern auf Grün, Türrahmen gelb mit blauen Zeichen, Nische dunkelrot mit gelber Mitte | Q47 | A |
+| Haus V37.1 | Mittelhalle warm braun, Türrahmen und Balken rot, Fensterrahmen und Decke weiß | Q48 | A |
+| Brücke, Innenraum | Blumen auf Schwarz und Gelb: Mohn, Kornblume, Gänseblümchen, Lotos | Q49 | A |
+| Maru-Aton, Bau IV | Wand unten weiß, darüber gelb mit Rot und Blau; Stufen rot; Säulen mit blauen Kehlen auf Rot | Q47 | A |
+| Maru-Aton, Tempelsäulen | Schaft grün, Bänder gelb, Trauben rot, Kapitelle Alabaster mit blauer und grüner Paste | Q47 | A |
+| Wüstenaltäre | Streifen in Hellblau und Rot | Q48 | A |
 | Kapellen Arbeiterdorf | Malerei auf Gelb, teils Weiß | Q28 | C |
 
 Pigmente: Rot und Gelb aus Ocker, Blau und Grün aus Fritte, Schwarz aus Ruß (Q15, A). Außenfarbe einfacher Häuser: kein Beleg. **Annahme (D):** ungestrichener Schlammputz, große Häuser weiß getüncht.
@@ -50,9 +56,11 @@ Talatat-Verband (52 × 26 cm) und Lehmziegelverband besser als eigene Textur erz
 
 ## 4. Statuen, Altäre, Stelen
 
-- **Statuenhof (C02):** Reihen von Königsfiguren an Ost- und Westseite, viele als Granitkolosse (Q02, A). Größe nicht gefunden.
+- **Statuenhof (C02):** Reihen von Königsfiguren an Ost- und Westseite, viele als Granitkolosse (Q02, A). Knapp doppelt lebensgroß; Seitenreihen wohl sitzend, Südseite stehend; Sockel 2,50 × 1,25 m, Abstand gut 2 m (Q49, A).
+- **Sanktuar des Großen Tempels:** vier Osiris-Statuen des Königs zwischen acht Säulen; Räuchergefäße neben den Tischen (Q49, A).
+- **Palasthof südlich davon:** 24 Alabasterstelen, rund 1 m hoch (Q49, A).
 - **Sonnenplattform (A05):** Treppe mit Steinbalustraden, Plattform rund 2 m hoch; auf der Achse womöglich ein Stelenpodest, vier größere Tische (Q11, Q14, A).
-- **Opfertische:** 756 frei stehende im Langen Tempel, Kalkstein, 1,12 × 0,86 m (Q12, A). Ältere Ziegeltische rund 1 × 0,8 m (Q10, A). Höhe: Lücke; **Annahme (D)** 0,9 m.
+- **Opfertische:** 756 frei stehende im Langen Tempel, Kalkstein, 1,12 × 0,86 m (Q12, A). Ältere Ziegeltische rund 1 × 0,8 m (Q10, A). Höhe der Steintische: Lücke. Die Ziegeltische draußen (900 je Seite) waren knapp 1 m hoch (Q49, A); **Annahme (D)** 1,0 m für alle.
 - **Weiße Becken** und Podest im Vorbereich des Großen Tempels (Q09, Q18, A).
 - **Stele am Sanktuar (A07):** purpurner Quarzit, daneben Sitzstatue des Königs (Q08, A).
 - **Palast:** zwei Alabasterstelen, Alabasterplatten mit Gefangenen im Durchgang (Q15, A).
@@ -85,6 +93,8 @@ B entspricht A. J ist mindestens 1,91 m breit. F, L und V: keine brauchbaren Ma�
 ## 6. Vegetation
 
 - **Königshaus:** Allee aus Baumreihen; im Plan Q02-3 sechs Reihen, zwei davon mit rund 14 Gruben.
+- **Maru-Aton und Tempel:** Bäume in Erdgruben mit Lehmrand bis 0,60 m Höhe, wie große Töpfe (Q47, A).
+- **Straße zwischen Kleinem Tempel und Königshaus:** Baumallee (Q49, A).
 - **Kleiner Tempel:** doppelte Baumreihe um das Sanktuar (Q02, A).
 - **Beete:** quadratische Pflanzfelder mit Schlammrändern, Seitenlänge eine Elle (rund 0,52 m), in Nordpalast und Kom el-Nana (Q06, Q25, A).
 - **Maru-Aton:** Bäume und Beete um einen flachen See (Q26, A).

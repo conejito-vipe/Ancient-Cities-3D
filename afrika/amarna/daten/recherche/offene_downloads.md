@@ -1,4 +1,6 @@
-# Amarna: Dateien, die der Nutzer selbst beschaffen müsste
+# Amarna: nicht frei zugängliche Quellen
+
+Der Nutzer hat am 24.12.2026 mitgeteilt, dass er an keines dieser Werke herankommt. Das Modell wird ohne sie geplant; die Tabelle bleibt als Nachweis der Lücken.
 
 | Priorität | Datei | Link | Grund | Wofür |
 |---|---|---|---|---|
@@ -12,7 +14,7 @@ Frei abrufbar, aber noch nicht ganz ausgewertet: die übrigen Berichte zum Groß
 
 ## Nachtrag: Grabungsbände offen im Internet Archive
 
-Zuerst fälschlich als nicht frei zugänglich eingetragen. Die Dateien lassen sich ohne Login laden; der Nutzer muss sie nicht beschaffen. Rechte: Die Einträge nennen keine Lizenz, daher nur auswerten und verlinken, keine Tafeln ins Repo legen. Noch **nicht ausgewertet**.
+Zuerst fälschlich als nicht frei zugänglich eingetragen. Die Dateien lassen sich ohne Login laden; der Nutzer muss sie nicht beschaffen. Rechte: Die Einträge nennen keine Lizenz, daher nur auswerten und verlinken, keine Tafeln ins Repo legen. Ausgewertet als Q47 bis Q50; was noch offen ist, steht in `widersprueche_luecken.md`.
 
 | Band | Link | Wofür |
 |---|---|---|

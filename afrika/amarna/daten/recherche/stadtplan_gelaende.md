@@ -18,11 +18,11 @@
 
 ## 2. Straßen
 
-- **Königsstraße:** gerade Achse, an der beide Tempel und beide Paläste ausgerichtet sind (Q02, A); vermutlich bis zum Nördlichen Uferpalast (Q07). Breite 37 bis 45 m, gemessen am Plan Q02-5 (B).
-- **Hauptstadt:** East Road South, West Road South und Main Road laufen etwa parallel zum Fluss, weder gerade noch genau parallel (Q04, A). Quergassen 1,50 bis 10 m (Q17, A).
-- **Nordvorstadt:** East Road North und West Road North (Q18, B).
+- **Königsstraße:** gerade Achse, an der beide Tempel und beide Paläste ausgerichtet sind (Q02, A); vermutlich bis zum Nördlichen Uferpalast (Q07). Breite 37 bis 45 m, gemessen am Plan Q02-5 (B); vor dem Großen Tempel weitet sie sich zu einem Platz (Q49, A).
+- **Hauptstadt:** East Road South, West Road South und Main Road laufen etwa parallel zum Fluss, weder gerade noch genau parallel (Q04, A). Quergassen 1,50 bis 10 m (Q17, A). Die östliche Hauptstraße ist stellenweise über 50 m breit; eine schmalere läuft rund 160 m westlich davon (Q47, A).
+- **Nordvorstadt:** East Road North rund 23 m, West Road North rund 26 m (Q48 Tafel 2, gemessen, B).
 - **Wüstenwege:** 1,5 bis 11 m breit, freigeräumt mit Steinrändern (Q18, B).
-- Kein Straßenpflaster belegt. **Annahme (D):** Sand und festgetretener Schutt; im Kasernenviertel eine 15 cm dicke Mistschicht (Q02, A).
+- Keine Straße war gepflastert (Q47, A). **Annahme (D):** Sand und festgetretener Schutt; im Kasernenviertel eine 15 cm dicke Mistschicht (Q02, A).
 
 Alle Breiten: [`strassen.csv`](strassen.csv).
 
@@ -40,17 +40,21 @@ Alle Breiten: [`strassen.csv`](strassen.csv).
 | Speicherbauten mit Straßen (Q02-5) | Balken 200 m, 1,61 m/px | geschützt, nur Messwerte |
 | Großer Palast, Königshaus, Kleiner Tempel (Q02-2 bis -4) | 0,25 bis 0,77 m/px im Webbild | geschützt, nur Messwerte |
 | Nordpalast (Q06-1), Arbeiterdorf (Q27-1), Kom el-Nana (Q25-1), Wüstenaltäre (Q24-1) | mit Balken | geschützt, nur Messwerte |
+| Zentralstadt mit 200-m-Raster (Q50 Tafel 1) | Balken 400 m, 0,64 m/px | ohne Lizenzangabe, nur Messwerte |
+| Nordvorstadt mit Raster und Hausnummern (Q48 Tafel 2) | Raster 200 m, 0,55 m/px | ohne Lizenzangabe, nur Messwerte |
+| Maru-Aton (Q47 Tafel 29), Haus des Nacht (Q47 Tafel 3) | mit Balken | ohne Lizenzangabe, nur Messwerte |
 | Lepsius, General- und Spezialplan der Ruinen ([Commons](https://commons.wikimedia.org/wiki/File:Specialplan_der_Ruinen_von_El_Amarna_(NYPL_b14291191-37567).jpg)) | 19. Jh. | gemeinfrei |
 | Borchardt, Grabungsfläche bis 1914 (Q17, Tafel 1) | 1:4000 | gemeinfrei |
 | Petrie, Tafeln 34 bis 42 (Q15) | verschieden | gemeinfrei |
 | Kemp und Garfi 1993, acht Blätter | großmaßstäblich | nicht frei, siehe [`offene_downloads.md`](offene_downloads.md) |
 
-Borchardts Raster hat Quadrate von 200 m; Buchstabe plus Zahl bezeichnen das Feld, etwa P47.2 (Q04, A). Umrechnung aus den Plänen: Feldgrenzen in Koordinaten liegen hier **nicht** vor.
+Borchardts Raster hat Quadrate von 200 m; Buchstabe plus Zahl bezeichnen das Feld, etwa P47.2 (Q04, A). Die Feldgrenzen sind aus Q50 Tafel 1 abgeleitet und stehen in [`raster_200m.csv`](raster_200m.csv): Ein Feld reicht von der genannten Südostecke 200 m nach Westen und Norden. Genauigkeit ±20 m in der Zentralstadt, nach außen bis ±100 m. Probe: K50 trifft die Südvorstadt, U25 die Nordstadt, T34 bis V37 die Nordvorstadt.
 
 ## 5. Einpassung
 
 - Feste Punkte: OSM-Umrisse von Königshaus, Kleinem Tempel, Krönungshalle, Großem Aton-Tempel (Q20, C).
 - Zentralstadtplan affin eingepasst über 14 Ecken: mittlerer Restfehler **17 m**. Zweiter Plan (Q02-5) über 11 Ecken: ebenfalls 17 m. Am Ostrand (S40.1) weichen beide um rund 40 m voneinander ab.
+- Grabungsplan von 1951 (Q50 Tafel 1), affin über 16 Ecken: ebenfalls 17 m. Er bestätigt die meisten Lagen aus Q02-1 auf 1 bis 20 m und liefert jetzt die Koordinaten der Zentralstadt.
 - Übersichtskarte (Q03) über sieben Punkte: Restfehler 15 bis 120 m, im Mittel rund 60 m.
 - OSM-Umrisse sind bis 12 m größer als die Maße der Ausgräber. Für die Größe gelten die Grabungsmaße, für die Mitte OSM.
 
@@ -65,7 +69,7 @@ Borchardts Raster hat Quadrate von 200 m; Buchstabe plus Zahl bezeichnen das Fel
 
 ## 7. Nil und Wasser
 
-- Die antike Flussfront ist wahrscheinlich unter dem Feldstreifen zerstört (Q18, B). Der Große Palast reichte bis ans Wasser; ein Grabbild zeigt Kolonnade, Ufer mit Pflanzen und Boote mit Landestegen (Q02, A).
+- Die antike Flussfront ist wahrscheinlich unter dem Feldstreifen zerstört (Q18, B). Der Große Palast reichte bis ans Wasser; Q49 schätzt ihn auf rund 300 m Breite; ein Grabbild zeigt Kolonnade, Ufer mit Pflanzen und Boote mit Landestegen (Q02, A).
 - Eine Vermessung des antiken Flusslaufs bei Amarna wurde nicht gefunden (Lücke).
 - **Annahme (D):** Ostufer in der Zentralstadt bei x rund −320 m, also gleich westlich der Staatsgemächer, deren Westende bei rund −275 m liegt. Heute liegt das Ufer rund 200 bis 450 m weiter westlich.
 - Kein gebauter Hafen belegt. Das Modell braucht nur Uferböschung und Stege.

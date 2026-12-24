@@ -17,7 +17,7 @@ Belegte Raumfolge nach Petries Haus 6 (Q15, A) und dem Haus des Hatiay (Q05-1):
 
 1. Ummauertes Grundstück mit Garten, Brunnen, Kapelle, Speichern, Stall und Küche an der Südseite.
 2. Flache Stufen, Pförtnerraum mit leichten Stützen, Vorraum.
-3. Loggia, fast immer nach Norden, mit Säulen.
+3. Fronthalle mit Säulen, meist nach Norden. Petrie sah eine offene Loggia; Q48 weist hoch sitzende Gitterfenster nach. Bei der Westhalle ist eine Fensteröffnung von rund 3 m belegt (Q47).
 4. Quadratische Mittelhalle mit ein bis zwei Säulen, in großen Häusern mehr; niedrige Bank, Feuerstelle davor, Waschplatte aus Kalkstein.
 5. Dahinter Schlafraum, Bad mit Steinplatte, Abort mit Kalksteinsitz (Q04, Q05).
 6. Treppe zum Dach an der Ost- oder Westseite der Mittelhalle.
@@ -25,6 +25,8 @@ Belegte Raumfolge nach Petries Haus 6 (Q15, A) und dem Haus des Hatiay (Q05-1):
 - Haus steht oft ein bis zwei Fuß erhöht (Q15, A).
 - Fenster hoch unter der Decke, vergittert (Q17, A). Türen etwa mannshoch, mit Steinrahmen.
 - Rundspeicher aus Ziegeln; Haus T35.9 hatte elf (Q05, A). Zwei Großspeicher maßen innen 8,08 und 9,12 m (Q15, A).
+- **Haus des Nacht (K50.1):** 29 × 26 m, mit Vorbau 35 m, auf 0,60 m Podest. Mittelhalle 8 × 8 m mit vier Säulen, Fronthalle mit acht, Westhalle mit sechs (Q47, A). Bestes Vorbild für eine Prachtvilla.
+- Größere Häuser messen im Schnitt rund 20 × 20 m, das Haus des Hohepriesters Pawah 25 × 22 m (Q47, A).
 - Maße Hatiay: Grundstück rund 52 × 49 m, Haus rund 19 × 17 m (gemessen, B).
 - Vorgarten an der Straße mit Baumgruben und niedriger Einfassung bei Haus O48.14 (Q17, A).
 
@@ -43,9 +45,22 @@ Belegte Raumfolge nach Petries Haus 6 (Q15, A) und dem Haus des Hatiay (Q05-1):
 
 ## 5. Geschosse
 
-Die meisten Häuser haben eine Treppe, also mindestens ein genutztes Dach und wahrscheinlich oft ein zweites Geschoss (Q18, B; Q04, A). Wandhöhen sind selten über Schulterhöhe erhalten. **Annahmen (D):** Erdgeschoss 3,0 m, Mittelhalle 4,0 m, Obergeschoss 2,6 m; Obergeschoss bei etwa der Hälfte der Häuser über Teilen des Grundrisses; Flachdach mit 0,6 m Brüstung.
+Die meisten Häuser haben eine Treppe, also mindestens ein genutztes Dach und wahrscheinlich oft ein zweites Geschoss (Q18, B; Q04, A). Wandhöhen sind selten über Schulterhöhe erhalten. 
 
-## 6. Einwohner und Dichte
+Anhaltspunkte für Höhen:
+
+- **Schnitt durch Haus V37.1** (Q48 Tafel 16, Rekonstruktion des Grabungsarchitekten, abgemessen, B): Mittelhalle 5,5 m licht, Fronthalle 3,3 m, Obergeschoss darüber 2,0 m, hintere Räume 3,2 m, Brüstung 4,0 m über Boden, Türen rund 1,9 m, Boden rund 0,35 m über dem Gelände.
+- Kleine Säulenbasen aus dem Obergeschoss lagen neben den großen Basen der Fronthalle. Ein Obergeschoss über der Fronthalle ist in V37.1 sicher (Q48, A).
+- **Arbeiterdorf:** Vorderräume rund 2,30 m hoch, aus den Treppen berechnet; Säulenschaft 2,10 m. Leichte Dachkammern (Q47, A).
+- Decken: Rundbalken, Palmrippen, Schlammputz, weiß getüncht (Q48, A).
+
+**Annahme (D) für das Modell:** große Häuser nach dem Schnitt V37.1; Häuser unter 100 m² Erdgeschoss 2,3 bis 2,6 m; Dachkammer oder Obergeschoss bei etwa der Hälfte.
+
+## 6. Maru-Aton
+
+Plan in Q47 Tafel 29, Aufriss in Tafel 30, Maße in [`raeume_masse.csv`](raeume_masse.csv). Nordhof mit See, Steg, Empfangsbau, Wasserhof mit T-Becken, Insel mit Pavillon und kleinem Tempel; Südhof mit Eingangshalle aus 36 Säulen und kleinem See. Eingang von der Straße im Westen (Q47, A).
+
+## 7. Einwohner und Dichte
 
 - 20.000 bis 50.000 Einwohner (Q18, B); Q36 nennt „bis zu 50.000“ nach Kemp 2012.
 - Rund 1.000 Bauten wurden früh freigelegt (Q18, B). Eine Gesamtzahl der Häuser wurde nicht gefunden.
