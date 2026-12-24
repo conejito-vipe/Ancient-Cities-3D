@@ -11,6 +11,9 @@
 | Nordtheater, oben | grau mit hellrot bis rosa | Q23 | B |
 | Säulenstraße | weiß bis hellgrau; weiß und gelbgrau | Q23 | B |
 | Große Säulentrommeln | auch Caliche, weil er kaum Risse hat | Q23 | B |
+| Brücken | örtlicher Kalkstein, glatte Quader in gleich hohen Lagen, Läufer und Binder | Q30 | A |
+| Nordtetrapylon | unten harter, oben sehr weicher Kalkstein, innen und wohl an den Pilastern verputzt | Q18 | A |
+| Straßenwände am Norddecumanus | weicher Kalkstein, Quader mit Randschlag, Lagen rund 0,50 m hoch | Q18 | A |
 | Säulen am Südtetrakionion | rosa Granit aus Assuan | Q16-cardo | C |
 | Nymphäum | unten Cipollino, oben bemalter Putz; Säulen gelber Kalkstein; Halbkuppel aus Schlacke, vielleicht bemalt oder vergoldet; Schale aus rotem Granit | Q17 | B |
 | Nymphäum, Malerei | rot und grün | Q19 | C |
@@ -52,7 +55,10 @@ Vorschläge nach Name und Zweck. Sie stammen aus den Texturlisten für Timgad un
 | Vier gleiche Steinaltäre, 209–212 n. Chr. | über den Startboxen des Hippodroms | Q20 | C |
 | Marmorstatuen, unter anderem Asklepios | Nordhalle der Ostthermen | Q07, Q09 | A |
 | Werkstatt für Bronzeguss, 2. Jh. | am Nordeingang der Zeusterrasse | Q05 | A |
-| Reliefs von Mond (West) und Sonne (Ost) | Nordtetrapylon | Q18, nur als Zusammenfassung gelesen | C |
+| Reliefs von Mond (West) und Sonne (Ost) | Nordtetrapylon | Q18 | A |
+| Löwenköpfe als Brunnen, von einer Tonleitung gespeist | Sockel der Säulen am Nordtetrapylon | Q18 | A |
+| Runde Kanaldeckel mit Eisenringen, Löcher zum Anbinden in den Bordsteinen | Norddecumanus | Q18 | A |
+| Ehreninschrift für Decimus Iunius Arabianus, 222–235 | Nordwestpfeiler des Nordtetrapylons, Westseite | Q18 | A |
 
 ## Vegetation
 

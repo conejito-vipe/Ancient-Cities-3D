@@ -13,6 +13,8 @@
 | Läden am Südtor | 13 Läden, innen rund 4,7 × 2,5 m | Q02 | A |
 | Hippodrom | 92 geschlossene Kammern im Plan messbar, die kleineren im Mittel 7,0 × 2,7 m | Q02 | A |
 | Südtheater | Orchestra fast 20 m, Bühne 6,30 m tief und 1,50–1,60 m hoch, Türen 1,85 m breit | Q16-suedtheater | C |
+| Eckhaus Cardo und Norddecumanus | Zwei Räume zum Cardo, aus Abb. 10 gemessen rund 6 × 5 m und 6 × 3,5 m; dünne Gipsböden, einfarbig bemalter Putz, Wände in Reihen von rund 0,50 m. Im 3. und 4. Jh. bewohnt oder genutzt, im späten 4. Jh. verbrannt | Q18 | A |
+| Vorhalle des Nordtheaters | rund 31 × 10 m, Seitenwände mit Nischen, zwei Treppen mit Absatz zum Gehweg | Q18 | A |
 | Nordtheater | Orchestra 14,33 m; unten vier, oben acht Keile; Sitze mit griechischen Namen der Stadtbezirke | Q10 | B |
 
 Alle messbaren Räume mit Lage stehen in `raeume_masse_plan.csv`. **Vorsicht beim Macellum:** Der Plan zeigt auch spätantike Einbauten; der Markt wurde später zur Werkstattzone (Q29, nur Titel gelesen). Die Raumtabelle ist dort nicht nach Zeit getrennt. Kleine Einträge können auch Mauerlücken sein.
@@ -24,6 +26,10 @@ Alle messbaren Räume mit Lage stehen in `raeume_masse_plan.csv`. **Vorsicht bei
 - Das Nordwestviertel war in römischer Zeit wenig bebaut (Q04). Die dort ergrabenen Häuser sind spätantik bis frühislamisch und wurden 749 zerstört (Q04).
 - Der Plan nennt weitere Hausreste: römisches Haus oder Kirche (Nr. 13), byzantinische Villa (Nr. 15), „House of the Blues“ (Nr. 17), „House of the Poets and Muses“ (Nr. 38), frühislamisches Viertel am Süddecumanus (Nr. 28), umayyadische Häuser (Nr. 53) (Q01).
 - Ein umayyadisches Haus am Süddecumanus maß 13 × 21 m bei 200 m² Wohnfläche, um 660 (Q16-cardo, C). Es ist ein Anhalt für Hausgrößen, aber nicht für die römische Zeit.
+
+- Am Norddecumanus blieb das Gelände im Norden offen; im Süden standen vermutlich Läden (Q18).
+- Im Südwesten gab es ein älteres, schräg laufendes Straßennetz neben dem rechtwinkligen Raster (Q30). Das passt zu den hangparallelen Gassen in der Fernerkundung.
+- Das Ostufer war um 300 nur dünn besiedelt (Q30).
 
 **Lücke:** Für römische Häuser um 215 oder 300 fand sich kein Grundriss mit Maßen, keine Geschosszahl und keine Einwohnerzahl.
 

@@ -11,7 +11,7 @@
 - **Genauigkeit:** 0,27 m je Pixel; Strichbreite 1 bis 2 m. Gemessene Außenmaße sind dadurch rund 1 bis 2 m zu groß. Beleg: Hadriansbogen 38,8 × 9,9 m im Plan gegen 37,45 × 9,25 m (Q14); Ostthermen 203,9 × 115,9 m gegen 204 × 116 m (Q07).
 - **Lizenz:** Der Artikel spricht von einer Creative-Commons-Lizenz ohne Version; das Lizenzfeld bei figshare ist leer. Darum liegt nur unsere Messung im Repo, nicht die Karte.
 
-Koordinaten in allen Tabellen: echte Meter um 32,2806 / 35,8972, x = Ost, y = Nord, dazu WGS84. Das Geländeskript des Repos rechnet mit 110.574 m je Breitengrad, also rund 0,3 % anders. Am Südrand der Stadt macht das unter 3 m aus.
+Koordinaten in allen Tabellen: echte Meter um 32,2806 / 35,8972, x = Ost, y = Nord, dazu WGS84. Das Geländeskript des Repos rechnet mit 110.574 m je Breitengrad, also rund 0,3 % anders. Am Südrand der Stadt macht das unter 3 m aus. Q30 zeigt in Abb. 19 dasselbe Raster als „UTM Zone 36“; die Ostwerte sind dort mit 722… statt 772… beschriftet, wohl ein Druckfehler.
 
 ## Straßen
 
@@ -22,25 +22,34 @@ Koordinaten in allen Tabellen: echte Meter um 32,2806 / 35,8972, x = Ost, y = No
 | Cardo Nord bis Nordtor | 238 m | 25° | 6,4 m | Säulen gut 5 m hoch, ionisch (Q16-norden) |
 | Süddecumanus West | 155 m sichtbar | 116° | 6,4 m | Fahrbahn 7 m, rund 620 m lang, Säulen rund 6 m, korinthisch (Q16-cardo) |
 | Süddecumanus Ost | 77 m sichtbar | 115° | 6,3 m | wie oben |
-| Norddecumanus | 98 m | 115° | 8,7 m | Fahrbahn über 9 m, Gehwege über 4 m (Q16-norden); 9,20 m und je 4,25 m (Q18, nur als Zusammenfassung gelesen) |
+| Norddecumanus | 98 m | 115° | 8,7 m | Fahrbahn 9,20 m mit Bordsteinen, Gehwege je 4,25 m (Q18) |
 
 - Quelle der Messung: Q02, Tabelle `strassen.csv` mit Anfangs- und Endpunkten. Gemessen ist die lichte Weite zwischen den Strichen; sie liegt rund 1 bis 2 m unter dem Achsabstand.
 - Der Cardo ist im Süden und in der Mitte deutlich weiter als im Norden. Das passt zu der Angabe, dass er im 2. Jh. verbreitert und von ionisch auf korinthisch umgestellt wurde (Q13, Q19). Der Nordteil blieb ionisch (Q16-norden).
-- Pflaster: schräg verlegte Kalksteinplatten (Q16-norden). Unter der Straße läuft ein Kanal mit Deckeln von rund 0,60 m Durchmesser etwa alle 14 m (Q18, nur als Zusammenfassung gelesen).
+- Pflaster: harte Kalksteinplatten, schräg verlegt, Reihen rund 0,50 m breit; Fahrbahn leicht gewölbt. Kanal in der Mitte mit runden Deckeln (0,60 m) etwa alle 14 m, Bordsteine 0,28 m dick mit Löchern zum Anbinden, Spurrillen 1,85 m (Q18).
+
+### Säulenstraßen im Detail (Q18)
+
+- **Cardo südlich des Nordtetrapylons:** im letzten Viertel des 2. Jh. verbreitert und korinthisch. Die alten ionischen Schäfte wurden wiederverwendet und bekamen Sockel, obere Trommeln und Kapitelle dazu. Keine zwei Säulen sind gleich; Basen schwanken bis 14 cm, Kapitelle bis 15 cm. Gehweg im Westen 4 m; neben den Westthermen fehlt der östliche Gehweg.
+- **Cardo nördlich davon:** schmal und ionisch geblieben. Aus Abb. 11 gemessen: Säulenabstand 3,1 m, Reihen 8,0 m auseinander, Plinthen 1,0 m.
+- **Norddecumanus:** frühestens 165 mit ionischen Säulen aus dem alten Cardo gebaut. Aus Abb. 15 und 16 gemessen (± 0,1 m): Säulenabstand 2,55–2,8 m, Reihen 10,3 m auseinander, Säule vom Gehweg bis Oberkante Kapitell rund 5,8 m, Architrav 0,65 m, Durchmesser rund 0,65 m. Vier Säulen auf der Nordseite (N9–N12) sind korinthisch, zwei davon monolithisch.
+- **Südseite des Norddecumanus:** ursprünglich acht Türen, wohl Läden; um 300 noch offen (zugesetzt Anfang 5. Jh.). Nordseite: Mauer aus weichem Kalkstein mit einem einzigen, 3,20 m breiten Eingang.
+- Östlich des Nordtetrapylons blieb der Decumanus ungepflastert und ohne Säulen.
+- Der Süddecumanus lief über die Südbrücke wahrscheinlich bis zum Südosttor (Q30).
 - Abstand der beiden Kreuzungen: 395 m. Eine einheitliche Insulagröße nennt keine gelesene Quelle; die Fernerkundung zeigt im Südwesten Gassen, die dem Hang folgen.
 - Das Zeusheiligtum liegt schräg dazu: Tempelachse 55°, also rund 30° gegen den Cardo gedreht. Der Ovalplatz verbindet beide Richtungen. Q21 nennt 10°, was der Messung widerspricht.
 
 ## Viertel
 
 - **Westseite:** Tempel, Theater, Markt und die meisten Häuser, Villen und Läden (Q07).
-- **Ostseite:** Ostthermen; heute von der modernen Stadt überbaut (Q23). Zwei Brücken verbinden die Seiten (Q07).
+- **Ostseite:** Ostthermen, Quellbezirk und eine vornehme Residenz (Q30); auf der mittleren Terrasse gibt es Bauten erst ab dem 3. oder 4. Jh. (Q30). **Für 300 also dünn bebaut zeigen.** Heute von der modernen Stadt überbaut. Zwei gesicherte Brücken, eine dritte ist möglich (Q30).
 - **Nordwesten:** in römischer Zeit wenig bebaut, vor allem Wasserbauten und Steinbrüche (Q04).
 - **Süden vor der Mauer:** Hippodrom und Hadriansbogen, dazu Gräber an den Straßen (Q08, Q24).
 
 ## Mauer und Tore
 
 - Rund 3.460 m lang, Türme alle 17 bis 20 m (Q13). Eigene Messung: 3.670 m Innenkante, 85,0 ha, 102 Türme oder Torpfeiler. Im Plan fehlen Türme an einigen Strecken im Norden, also ist die Zahl eine Untergrenze.
-- Tore laut Plan: Nordtor, Südtor, Südwesttor, zugesetztes Südosttor, Wassertor am Wadi. Ein Nordwesttor nennt Q04.
+- Tore laut Plan: Nordtor, Südtor, Südwesttor, zugesetztes Südosttor, Wassertor am Wadi. Q30 führt zusätzlich ein Nordwesttor (Straße nach Pella) und ein nördliches Wassertor. Um 300 führten Straßen nach Abila (Nord), Pella (Nordwest), Kitti (Südwest), Philadelphia (Süd) und wahrscheinlich Mafraq (Südost).
 - Dicke und Höhe: keine Zahl gefunden. Im Plan sind die Türme rund 6 bis 8 m breit gezeichnet.
 - Die Datierung ist strittig, siehe `widersprueche_luecken.md`.
 
@@ -50,6 +59,14 @@ Koordinaten in allen Tabellen: echte Meter um 32,2806 / 35,8972, x = Ost, y = No
 - Quellen: Ain Karawan am Ostufer in der Stadt (Q02 Nr. 47, Q07), Hauptquellen bei Suf rund 6 km nordwestlich (Q24).
 - Aquädukte laut Plan von Nordwesten (Nr. 60) und möglicherweise von Südwesten (Nr. 19). Der auffällige Kanal Nr. 61 ist neuzeitlich und gehört nicht ins Modell.
 - Eine Küste oder einen Hafen gibt es nicht.
+
+## Schlucht und antikes Bachbett
+
+- Die Stadt teilt eine bis 75 m breite und 20 m tiefe Felsschlucht mit Stufen (Q30). Sie ist heute durch Schutt und moderne Bauten verdeckt.
+- Das Westufer steigt steil an. Im Osten folgen Terrassen: Ostthermen (bis 125 m breit), mittlere Terrasse (bis 500 m breit), darüber mehrere obere Stufen (Q30, Abb. 2).
+- Bachbett nach Q30, Abb. 3: 537 m am südlichen Wassertor, 544 m an der Südbrücke, 555 m an der Nordbrücke, 560,5 m am Norddecumanus, 563,5 m an der Qairawan-Brücke, 567 m am nördlichen Wassertor. Gefälle im Mittel 3,3 %; direkt vor der Südmauer fällt ein Wasserfall rund 9 m ab.
+- Das Copernicus-Gelände liegt dort 4 bis 11 m zu hoch. **Für das Modell das Tal nach `hoehenpunkte.csv` eintiefen.**
+- In römischer Zeit war es feuchter als heute, mit starken Winterfluten (Q30). Der Bach darf also Wasser führen.
 
 ## Gelände
 
@@ -68,6 +85,7 @@ Koordinaten in allen Tabellen: echte Meter um 32,2806 / 35,8972, x = Ost, y = No
 | Nordtor | 579 m |
 | Mauer, tiefster und höchster Punkt | 540 m und 633 m |
 
+- Am Norddecumanus passen Grabung und Geländemodell gut zusammen: Gehweg 580,9–581,4 m (Q18, Abb. 15), Modell 582–583 m. Einige Zahlen in Q18 beginnen mit 380 statt 580, das ist ein Druckfehler.
 - Das sind Oberflächenhöhen im 30-m-Raster, keine Grabungshöhen. Bauten, Bäume und moderne Häuser heben sie an. Gerade um das Theater und am Wadi ist der Fehler groß.
 - Belegt ist ein Unterschied: Der Artemishof liegt 25 m über dem Cardo (Q16-artemis, C). Das Geländemodell zeigt dort nur rund 16 m zum Punkt an den Propyläen. **Für das Modell hat die belegte Differenz Vorrang; der Punkt bleibt zu prüfen.**
 - Q20-oval und Q13 setzen das heutige Pflaster des Ovalplatzes ins 4. Jh. oder später. Das ältere Platzniveau ist nicht als Zahl gefunden.
