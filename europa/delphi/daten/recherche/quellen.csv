@@ -1,0 +1,53 @@
+id,titel,link,art,lizenz,konfidenz,abrufdatum,stand
+Q01,"OpenStreetMap, Kartenausschnitt Delphi",https://www.openstreetmap.org/way/145690079,Karte,"ODbL 1.0, © OpenStreetMap-Mitwirkende",B,2026-12-24,ausgemessen mit osm_auslesen.py
+Q02,Tomisti: Plan Delphi full.svg (2017),https://commons.wikimedia.org/wiki/File:Plan_Delphi_full.svg,Lageplan aller Bezirke,CC BY-SA 4.0,C,2026-12-24,1920 Pixel breite Fassung ausgemessen mit plan_umrechnen.py
+Q03,"Bommelaer, J.-F. / Laroche, D. (EFA): Sanct Apollon plan restitué.JPG (2007)",https://commons.wikimedia.org/wiki/File:Sanct_Apollon_plan_restitu%C3%A9.JPG,"restituierter Plan des Apollonheiligtums, Maßstabsleiste 100 m, mit Nummern",GFDL und CC BY-SA 3.0 (umlizenziert),B,2026-12-24,1280 Pixel breite Fassung ausgemessen
+Q04,"Courby, F.: Fouilles de Delphes II, La terrasse du temple (Paris 1915 bis 1927)",https://archive.org/details/fouillesdedelphe224ecoluoft,Grabungspublikation,Internet Archive: NOT_IN_COPYRIGHT; EU-Status nicht geprüft,A,2026-12-24,"S. 1 bis 80, 119 bis 122, 142 bis 169, 266 bis 282, 300 bis 310 mit Texterkennung; S. 17 bis 19, 25, 27, 39 am Seitenbild geprüft"
+Q05,"Audiat, J.: Fouilles de Delphes II, Le trésor des Athéniens (Paris 1933)",https://archive.org/details/fouillesdedelphe25ecoluoft,Grabungspublikation,Internet Archive: NOT_IN_COPYRIGHT; EU-Status nicht geprüft,A,2026-12-24,S. 1 bis 32 mit Texterkennung
+Q06,"Hansen, E. / Algreen-Ussing, G. / Frederiksen, R.: A Short-Cut to Delphi (Proceedings of the Danish Institute at Athens VIII)",https://tidsskrift.dk/pdia/article/download/115345/163664/237646,Fachaufsatz,keine Lizenz im PDF gefunden,A,2026-12-24,"nach Höhen durchsucht; Abb. 68 mit Höhenangabe 572,8"
+Q07,"Jacquemin, A. / Laroche, D.: À la recherche de Déméter à Delphes (Chroniques d'Archimède 4)",https://archimede.unistra.fr/websites/misha/archimede/Chroniques_Archimede/Chroniques_N__4/Archimede-Chroniques-2025-V5-Article7.pdf,Fachaufsatz,nicht angegeben,B,2026-12-24,"gelesen, letzter Teil nur zusammengefasst"
+Q07b,"Demangel, R. / Daux, G. / Charbonneaux, J.: Fouilles de Delphes II, Le sanctuaire d'Athèna Pronaia (Paris 1923 bis 1926)",https://archive.org/details/fouillesdedelpt2f8t10homo,"Grabungspublikation (Tempel, Schatzhäuser, Tholos, Topographie)",keine Angabe im Internet Archive; urheberrechtlich zu prüfen,A,2026-12-24,nach Maßen durchsucht; jeder Faszikel hat eigene Seitenzählung
+Q08,"Jannoray, J.: Fouilles de Delphes II, Le gymnase (Paris 1953)",https://archive.org/details/fouillesdedelphe211ecoluoft,Grabungspublikation,Internet Archive: NOT_IN_COPYRIGHT; EU-Status nicht geprüft,A,2026-12-24,S. 10 bis 95 mit Texterkennung nach Maßen durchsucht
+Q09,"Bousquet, J.: Fouilles de Delphes II, Le trésor de Cyrène (Paris 1952)",https://archive.org/details/fouillesdedelphe26ecoluoft,Grabungspublikation,Internet Archive: NOT_IN_COPYRIGHT; EU-Status nicht geprüft,A,2026-12-24,nach Maßen durchsucht; Texterkennung schwach
+Q10,"Amandry, P.: Fouilles de Delphes II, La colonne des Naxiens et le portique des Athéniens (Paris 1953)",https://archive.org/details/fouillesdedelpht2f7homo,Grabungspublikation,keine Angabe im Internet Archive; urheberrechtlich zu prüfen,A,2026-12-24,nach Maßen durchsucht
+Q11,"Pouilloux, J.: Fouilles de Delphes II, La région nord du sanctuaire (Paris 1960)",https://archive.org/details/fouillesdedelpht2f12homo,Grabungspublikation,keine Angabe im Internet Archive; urheberrechtlich zu prüfen,A,2026-12-24,"nach Maßen durchsucht, S. 124 bis 134 gelesen"
+Q12,"Le Roy, C. / Ducat, J.: Fouilles de Delphes II, Les terres cuites architecturales (Paris 1967)",https://archive.org/details/fouillesdedelpht2f13homo,Grabungspublikation,keine Angabe im Internet Archive; urheberrechtlich zu prüfen,A,2026-12-24,"nur nach Dachneigungen und Farben durchsucht (S. 122, 215 und Register)"
+Q13,"Pétridis, P.: Delphes dans l'Antiquité tardive (BCH 121, 1997, S. 681 bis 695)",https://www.persee.fr/doc/bch_0007-4217_1997_num_121_2_4581,Fachaufsatz,nicht angegeben; Abbildungen gesperrt,B,2026-12-24,S. 681 bis 689 gelesen (Fassung der Universität Athen)
+Q14,"Jacquemin, A. / Laroche, D.: Rochers et sources à la naissance d'un sanctuaire oraculaire",https://archimede.unistra.fr/websites/misha/archimede/ITI_HiSAAR/colloque_sanctuaires_et_paysages/12_JACQUEMIN_Anne_LAROCHE_Didier.pdf,Fachaufsatz,nicht angegeben,B,2026-12-24,"gelesen, letzter Teil nur zusammengefasst"
+Q15,"Driscoll, E.: Rezension zu Trouki, Soutènements et périboles de Delphes (BMCR 2024.12.16)",https://bmcr.brynmawr.edu/?p=89608,Rezension,nicht angegeben,B,2026-12-24,gelesen
+Q16,"Maravelakis, P. u. a.: 3D Modeling & Analysis Techniques for the Apollo Temple in Delphi (Buildings 13, 1730, 2023)",https://www.mdpi.com/2075-5309/13/7/1730,Fachaufsatz mit Laserscan,CC BY 4.0; Daten nur auf Anfrage,B,2026-12-24,"Abschnitt 1.2 gelesen, Rest zusammengefasst"
+Q17,"Poulsen, F.: Delphi (London 1920)",https://archive.org/details/delphidelphi00pouluoft,Fachbuch,Internet Archive: NOT_IN_COPYRIGHT; Verfasser 1950 gestorben (eigene Kenntnis),B,2026-12-24,"nach Maßen und Farben durchsucht, einzelne Seiten gelesen; Seitenzahlen aus Kopfzeilen erschlossen, plus oder minus 1"
+Q18,"Pausanias, Beschreibung Griechenlands, Buch 10 (Übersetzung W. H. S. Jones, 1918 bis 1935)",https://www.theoi.com/Text/Pausanias10A.html,antike Quelle,"Übersetzung vermutlich gemeinfrei, nicht geprüft",A,2026-12-24,"10,8,6 bis 10,16 und Auszüge bis 10,25 gelesen; zweiter Teil unter https://www.theoi.com/Text/Pausanias10B.html"
+Q19,"Behördenseite delphi.culture.gr, Übersicht der Monumente (Ephorie Phokis)",https://delphi.culture.gr/archaelogical-site/monuments/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q20,delphi.culture.gr: Apollontempel,https://delphi.culture.gr/the-temple-of-apollo/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q21,delphi.culture.gr: Theater,https://delphi.culture.gr/the-theater-of-delphi/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q22,Diazoma: Ancient Theatre of Delphi,https://diazoma.gr/en/theaters/ancient-theatre-of-delphi,Fachverein,© Diazoma,B,2026-12-24,großteils gelesen
+Q23,delphi.culture.gr: Stadion,https://delphi.culture.gr/stadium/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q24,delphi.culture.gr: Altar der Chier,https://delphi.culture.gr/the-chion-altar/,Behörde,nicht angegeben,A,2026-12-24,"gelesen, ohne Maße"
+Q25,"Ancient Theatre Archive: Delphi (nach Sear, Roman Theatres, 2006)",https://ancienttheatrearchive.com/theatre/delphi,Fachseite,nicht angegeben,B,2026-12-24,gelesen
+Q26,delphi.culture.gr: Schatzhaus von Kyrene,https://delphi.culture.gr/the-treasure-of-the-kirenae/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q27,delphi.culture.gr: Schatzhaus der Athener,https://delphi.culture.gr/athenians-treasure/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q28,delphi.culture.gr: Schatzhaus von Sikyon,https://delphi.culture.gr/treasure-sikionion/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q29,delphi.culture.gr: Schatzhaus der Thebaner,https://delphi.culture.gr/thivaion-treasure/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q30,delphi.culture.gr: Schatzhaus der Siphnier,https://delphi.culture.gr/the-treasure-of-the-sifnians/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q31,delphi.culture.gr: Schatzhaus von Megara,https://delphi.culture.gr/the-treasure-of-megarewn/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q32,Wikipedia (en): Athenian Treasury,https://en.wikipedia.org/wiki/Athenian_Treasury,Lexikon,CC BY-SA 4.0,C,2026-12-24,nach Maßen und Datierung gelesen
+Q33,Wikipedia (en): Siphnian Treasury,https://en.wikipedia.org/wiki/Siphnian_Treasury,Lexikon,CC BY-SA 4.0,C,2026-12-24,nach Maßen gelesen
+Q34,Wikipedia (en): Delphi,https://en.wikipedia.org/wiki/Delphi,Lexikon,CC BY-SA 4.0,C,2026-12-24,in Auszügen gelesen
+Q35,Wikipedia (de): Delphi,https://de.wikipedia.org/wiki/Delphi,Lexikon,CC BY-SA 4.0,C,2026-12-24,Abschnitte zu den Bauten gelesen
+Q36,delphi.culture.gr: Gymnasion,https://delphi.culture.gr/gymnasium/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q37,delphi.culture.gr: Halle der Athener,https://delphi.culture.gr/stoa-of-athens/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q38,delphi.culture.gr: Lesche der Knidier,https://delphi.culture.gr/lesche-of-the-cnidians/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q39,delphi.culture.gr: Kastalia,https://delphi.culture.gr/kastalia-source/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q40,delphi.culture.gr: Tholos,https://delphi.culture.gr/the-tholos/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q41,delphi.culture.gr: Tempel der Athena Pronaia,https://delphi.culture.gr/the-temple-of-athina-pronaina/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q42,delphi.culture.gr: Schatzhaus von Massalia,https://delphi.culture.gr/stoa-of-the-aitolonthe-treasure-of-the-massaliots/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q43,delphi.culture.gr: Sphinx der Naxier,https://delphi.culture.gr/the-sphinix-of-the-naxians/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q44,delphi.culture.gr: Schlangensäule,https://delphi.culture.gr/the-tripod-of-plataea/,Behörde,nicht angegeben,A,2026-12-24,gelesen
+Q45,Wikipedia (en): Monument of Prusias II,https://en.wikipedia.org/wiki/Monument_of_Prusias_II,Lexikon,CC BY-SA 4.0,C,2026-12-24,gelesen
+Q46,Wikipedia (en): Monument of Aemilius Paullus,https://en.wikipedia.org/wiki/Monument_of_Aemilius_Paullus,Lexikon,CC BY-SA 4.0,C,2026-12-24,gelesen
+Q47,Wikipedia (en): Dancers of Delphi,https://en.wikipedia.org/wiki/Dancers_of_Delphi,Lexikon,CC BY-SA 4.0,C,2026-12-24,gelesen
+Q48,"Levy, T. u. a.: Delphi4Delphi (Antiquity 90, 2016)",https://www.cambridge.org/core/journals/antiquity/article/delphi4delphi-first-results-of-the-digital-archaeologyinitiative-for-ancient-delphi-greece/3C6F779833335F504B972DF9FDCA3316,Fachaufsatz zu Scans,© Antiquity Publications,B,2026-12-24,zusammengefasst gelesen
+Q49,"Universität der Ägäis: 3D models (Theater, Omphalos, Tholos)",https://archsci.aegean.gr/index.php/3dmodels/,3D-Modelle,"Rechte bei Ephorie, EFA und Universität; keine offene Lizenz",B,2026-12-24,gelesen
+Q50,CNRS Images: Restitution 3D du Trésor des Marseillais,https://images.cnrs.fr/en/node/21357,Rekonstruktionsbild,Nutzung nur mit Genehmigung,B,2026-12-24,gelesen
+Q51,"Copernicus DEM GLO-30, im Repo",../delphi_dem_cop30.asc,Gelände,siehe README des Stadtordners,B,2026-12-24,Höhen an den Bauten abgelesen

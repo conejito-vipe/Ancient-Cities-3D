@@ -1,0 +1,28 @@
+bau_id,bau,raum,laenge_m,breite_m,hoehe_m,quelle,konfidenz,bemerkung
+D01,Apollontempel,Kernbau am Sockel,"44,14","13,34",,Q04 S. 25,A,
+D01,Apollontempel,Vorhalle (Pronaos),"6,831","10,535",,"Q04 S. 26, 27",A,"Sprüche der Weisen, Homerstatue"
+D01,Apollontempel,Cella zwischen den Wandsockeln,"25,35","10,73",,Q04 S. 39,A,zwei ionische Säulenreihen
+D01,Apollontempel,Rückhalle (Opisthodom),"5,54","10,535",,Q04 S. 27,A,
+D01,Apollontempel,Türschwelle,"5,877","2,00",,Q04 S. 38,A,Länge der Schwelle; Türhöhe Lücke; Türflügel mit Elfenbein
+D01,Apollontempel,Säulenabstand innen,"3,04",,,Q04 S. 42,A,"Säulenfuß höchstens 1,20; Stylobat 1,20 breit, Seitengang 1,15 bis 1,20"
+D01,Apollontempel,Kapelle im Adyton (Vorschlag Courby),,"rund 4,60 außen, 2,90 innen","Krypta höchstens 2,20 unter dem Boden","Q04 S. 66, 69",B,Lage an der Südseite im Westteil; Deutung umstritten
+D05,Schatzhaus der Athener,"Türöffnung, Sturzlänge","2,48",,"Schwelle 0,30 hoch, 1,942 lang","Q05 S. 16, 29",A,
+D09,Schatzhaus von Kyrene,Türdurchgang,,"1,26",,"Q09 S. 62, 63",A,"68 Daktylen zu 0,01856 m, eigene Umrechnung"
+D19,Lesche der Knidier,Saal,rund 17,rund 8,,"Q17 S. 241, gerechnet",B,acht Holzstützen in zwei Reihen; Westteil verloren
+D24,Schatzhaus XVII,Raum,"4,71","4,50",,Q11 S. 34,A,
+D30,Xystos,Halle innen,"184,83","7,50",,Q08 S. 36,A,Sandboden
+D31,Palästra,Hof,"13,31","13,31",,Q08 S. 69,A,
+D31,Palästra,"Säle A, B, C im Norden, je","8,00","5,50",,Q08 S. 76,A,"B mit Vorraum 2,00 tief"
+D31,Palästra,Saal F (Westflügel),"10,70","7,00",,Q08 S. 76,A,
+D31,Palästra,Saal G (Westflügel),"11,50","10,70",,Q08 S. 76,A,
+D31,Palästra,Umgang,,"4,00",,Q08 S. 75,A,
+D33,Thermen am Gymnasion,"zwei Säle, je","22,00","6,00",,Q08 S. 79,A,Ost-West
+D33,Thermen am Gymnasion,"zwei kleine Räume, je","7,00","4,00",,Q08 S. 79,A,
+D33,Thermen am Gymnasion,dritter Raum,"9,50","5,00",,Q08 S. 79,A,
+D36,Tholos,"Cella innen, Durchmesser","8,41",,,Q40,A,
+D36,Tholos,Statuenbank ringsum,,"1,17","0,595","Q07b S. 19, 20",A,"dunkler Kalkstein; freie Mitte 4,646 Durchmesser"
+D36,Tholos,Tür,,"2,18","3,80",Q07b S. 15,A,Höhe erschlossen
+D37,Tuffsteintempel,Kernbau außen,"rund 20,57","7,71",,"Q07b, Temples de tuf S. 5 bis 20",A,"Cella rund 16,10, Vorhalle rund 2,73"
+D37,Tuffsteintempel,Cella innen,,"5,91",,"Q07b, Temples de tuf S. 5 bis 20",A,
+D40,Dorisches Schatzhaus,Vorhalle innen,"2,87","5,331",,Q07b S. 101,A,
+D41,Größerer Bau im Osten,zwei Räume,"8,00","6,05",,"Q07b, Topographie",A,"Trennwand rund 4,20 vom einen Ende"
