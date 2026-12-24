@@ -613,7 +613,8 @@ function spawnFrom(v) {
   const p = new THREE.Vector3(...v.p), t = new THREE.Vector3(...v.t);
   let s = p.distanceTo(t) < 150 ? p : t;
   if (!(terrainH(s.x, s.z) > WATER + 0.3)) s = new THREE.Vector3(...VIEWS["ForumAugenhoehe"].p);
-  walk.pos.set(s.x, terrainH(s.x, s.z), s.z); walk.pos.y = Math.max(walk.pos.y, groundAt(s.x, s.z, walk.pos.y + 3) || 0); walk.vy = 0;
+  walk.pos.set(s.x, terrainH(s.x, s.z), s.z); camera.position.copy(s); if (typeof detailTick === "function") detailTick(true);   // houses near the start point need their colliders first
+  walk.pos.y = Math.max(walk.pos.y, groundAt(s.x, s.z, s === p && p.y - walk.pos.y < 14 ? Math.max(p.y - STEP, walk.pos.y) : walk.pos.y + 3) || 0); walk.vy = 0;
   const f = t.clone().sub(p); walk.yaw = Math.atan2(-f.x, -f.z); walk.face = walk.yaw; walk.pitch = -0.12;
 }
 function startWalk() {

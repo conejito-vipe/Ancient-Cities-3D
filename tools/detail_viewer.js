@@ -1,8 +1,8 @@
 // ---- Detail standard in the browser: textured city, instanced parts with levels of detail, ground types, foliage, grass (tools/DETAIL_STANDARD.md)
 // Input: GLB with materials "E_<kind>_<variant>", prototypes P_<name>__<lod>, scene extra "stadt" {inst, ground}
 const DET = { solids: [], protos: [], last: null, t: 0, grass: null, map: null };
-const DET_TEX = { ashlar: 5.6, brick: 1.3, plaster: 4, marble: 3.6, tile: 2.7, tilez: 2.7, slab: 5, basalt: 4.4 };
-const DET_LOD = [[/^Haus/, [120, 620]], [/^S_/, [130, 1500]], [/^Baum/, [140, 1e9]], [/^Statue/, [140, 900]], [/^Circusjoch/, [330, 1e9]], [/./, [900]]];
+const DET_TEX = { ashlar: 5.6, brick: 1.3, plaster: 4, marble: 3.6, tile: 2.7, tilez: 2.7, slab: 5, basalt: 4.4, mosaic: 1.6 }, DET_STR = { plaster: 0.5 };
+const DET_LOD = [[/^Haus/, [120, 620]], [/^S_/, [130, 1500]], [/^Baum/, [140, 1e9]], [/^Statue/, [140, 900]], [/^Circusjoch/, [330, 1e9]], [/^Joch/, [75, 320]], [/^(Stufen|Sockel)/, [320]], [/^Schiff/, [2500]], [/^Strauch/, [60, 420]], [/./, [900]]];
 const detMats = {};
 function detMat(kind) {
   if (detMats[kind]) return detMats[kind]; const D = THREE.DoubleSide; let m;
@@ -15,7 +15,7 @@ function detMat(kind) {
     for (let i = 0; i < 46; i++) { const g = 150 + r() * 105 | 0; x.fillStyle = `rgb(${g},${g},${g})`; x.save(); x.translate(6 + r() * 52, 6 + r() * 52); x.rotate(r() * 6.3); x.beginPath(); x.ellipse(0, 0, 6.5, 1.9, 0, 0, 7); x.fill(); x.restore(); }
     const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; m = new THREE.MeshStandardMaterial({ vertexColors: true, map: t, alphaTest: 0.35, roughness: 1, envMapIntensity: 0.25, side: D });
     m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace("#include <normal_fragment_begin>", "vec3 normal = normalize(vNormal); vec3 geometryNormal = normal;"); }; m.customProgramCacheKey = () => "leaf";
-  } else { m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, envMapIntensity: ENV_K, side: D }); if (DET_TEX[kind]) { TEX[kind] = [DET_TEX[kind], 1]; m.color.setScalar(1.05); applyTex(m, kind); } }
+  } else { m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, envMapIntensity: ENV_K, side: D }); if (DET_TEX[kind]) { TEX[kind] = [DET_TEX[kind], DET_STR[kind] || 1]; m.color.setScalar(1.05); applyTex(m, kind); } }
   m.name = "E_" + kind; return detMats[kind] = m;
 }
 const detKind = n => { const k = (n.match(/^E_([a-z]+)_/) || [])[1] || "plain"; return DET_TEX[k] ? k : k === "water" ? "water" : k === "gold" || k === "bronze" ? "metal" : k === "foliage" ? "foliage" : "plain"; };
@@ -34,7 +34,7 @@ function detMerge(meshes, world) {        // merge primitives by texture kind; c
   }
   return out;
 }
-function detGround(b) {                   // ground types by map, slope and noise
+function detGround(b, dryer = 0) {                   // ground types by map, slope and noise
   const m = new THREE.MeshStandardMaterial({ roughness: 1, envMapIntensity: 0.25 }), T = k => { const t = loadTex("tex/tex_" + k + ".jpg", "#c0c0c0"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return { value: t }; };
   const mp = texLoader.load("tex/boden.png", t => { const c = document.createElement("canvas"); c.width = t.image.width; c.height = t.image.height; const x = c.getContext("2d"); x.drawImage(t.image, 0, 0); DET.map = { w: c.width, h: c.height, d: x.getImageData(0, 0, c.width, c.height).data, b }; }); mp.flipY = false; mp.generateMipmaps = true;
   m.onBeforeCompile = sh => { Object.assign(sh.uniforms, { gG: T("grass"), gD: T("dry"), gE: T("earth"), gR: T("rock"), gB: T("basalt"), gM: { value: mp }, gQ: { value: new THREE.Vector4(b[0], b[1], b[2], b[3]) } });
@@ -43,7 +43,7 @@ function detGround(b) {                   // ground types by map, slope and nois
       .replace("#include <map_fragment>", `{ float far = smoothstep(200.0, 1500.0, length(cameraPosition - gP)); vec2 q = vec2((gP.x - gQ.x) / (gQ.y - gQ.x), (gQ.w + gP.z) / (gQ.w - gQ.z)); vec3 mk = texture2D(gM, q).rgb; float inn = step(0.0, q.x) * step(q.x, 1.0) * step(0.0, q.y) * step(q.y, 1.0); mk *= inn;
         float n1 = texture2D(gE, gP.xz / 310.0).r, n2 = texture2D(gD, gP.zx / 97.0).g, n = (n1 + n2) * 0.5; float dt = texture2D(gD, gP.xz / 7.0).g;
         vec3 grass = tx(gG, 2.6) * vec3(0.120, 0.145, 0.050), dry = tx(gD, 6.0) * vec3(0.33, 0.275, 0.135), earth = tx(gE, 5.0) * vec3(0.46, 0.335, 0.205), rock = tx(gR, 9.0) * vec3(0.42, 0.385, 0.33), lane = tx(gB, 4.4) * vec3(0.30, 0.285, 0.265);
-        float g = smoothstep(0.42, 0.60, n + mk.g * 0.35 + (dt - 0.72) * 0.35); vec3 c = mix(dry, grass, clamp(g, 0.0, 1.0)); float e = smoothstep(0.32, 0.62, mk.b + (dt - 0.72) * 0.9); c = mix(c, earth, e);
+        float g = smoothstep(${(0.42 + dryer).toFixed(3)}, ${(0.60 + dryer).toFixed(3)}, n + mk.g * 0.35 + (dt - 0.72) * 0.35); vec3 c = mix(dry, grass, clamp(g, 0.0, 1.0)); float e = smoothstep(0.32, 0.62, mk.b + (dt - 0.72) * 0.9); c = mix(c, earth, e);
         float sl = 1.0 - normalize(gN).y; c = mix(c, rock, smoothstep(0.10, 0.28, sl + (dt - 0.72) * 0.12) * (1.0 - e * 0.5)); c = mix(c, lane, smoothstep(0.40, 0.72, mk.r + (dt - 0.72) * 0.3)); float big = texture2D(gD, gP.xz / 1900.0).g + texture2D(gE, gP.zx / 720.0).r - 1.44; c = mix(c, mix(dry * 0.95, vec3(0.045, 0.065, 0.025), smoothstep(-0.02, 0.10, big)), (1.0 - inn) * smoothstep(-0.12, 0.05, abs(big)) * 0.45); c *= 0.82 + 0.36 * smoothstep(0.3, 0.7, texture2D(gE, gP.zx / 43.0).r + (n1 - 0.72));
         diffuseColor.rgb = c; }`); };
   m.name = "Detail_Boden"; return m;
@@ -53,7 +53,7 @@ function buildDetail(root) {
   for (const o of root.children.slice()) {
     const ms = []; o.traverse(c => { if (c.isMesh) ms.push(c); }); const pr = o.name.match(/^P_(.+)__(\d)$/) || (o.userData.proto && [0, o.userData.proto, o.userData.lod]);
     if (pr) { (P[pr[1]] = P[pr[1]] || [])[+pr[2]] = ms; continue; }
-    if (/^(Gelaende|Umland)/.test(o.name)) { DET.ground = DET.ground || detGround(info.ground); const m = ms[0]; m.material = DET.ground; if (/^Umland/.test(o.name)) { m.name = "Umland"; m.userData.detail = true; } else { m.name = "Gelaende"; } m.receiveShadow = true; m.matrixAutoUpdate = false; keep.push(m); continue; }
+    if (/^(Gelaende|Umland)/.test(o.name)) { DET.ground = DET.ground || detGround(info.ground, info.dry || 0); const m = ms[0]; m.material = DET.ground; if (/^Umland/.test(o.name)) { m.name = "Umland"; m.userData.detail = true; } else { m.name = "Gelaende"; } m.receiveShadow = true; m.matrixAutoUpdate = false; keep.push(m); continue; }
     for (const [k, g] of detMerge(ms, true)) { const m = new THREE.Mesh(g, detMat(k)); m.name = o.name; m.castShadow = k !== "water"; m.receiveShadow = true; keep.push(m); if (/_Dach$/.test(o.name)) cat.dach.push(m); }
   }
   scene.remove(root); keep.forEach(m => scene.add(m));      // the raw export must not be drawn as well
@@ -62,10 +62,11 @@ function buildDetail(root) {
   for (const [name, list] of Object.entries(info.inst)) {
     const lods = P[name]; if (!lods) continue; const n = list.length, mat = new Float32Array(n * 16), cen = new Float32Array(n * 4); let rad = 0; const levels = lods.map(ms => detMerge(ms, true)); for (const [, g] of levels[0]) rad = Math.max(rad, g.boundingSphere.center.length() + g.boundingSphere.radius);
     list.forEach((e, i) => { p.set(e[0], e[2], -e[1]); q.setFromAxisAngle(Y, e[3]); s.set(e[4], e[6], e[5]); M.compose(p, q, s); M.toArray(mat, i * 16); cen[i * 4] = p.x; cen[i * 4 + 1] = p.y; cen[i * 4 + 2] = p.z; cen[i * 4 + 3] = rad * Math.max(e[4], e[5], e[6]); });
-    const grp = /^Haus/.test(name) ? gH : /^Baum/.test(name) ? gB : gX, L = levels.map(parts => { const at = new THREE.InstancedBufferAttribute(new Float32Array(n * 16), 16); at.setUsage(THREE.DynamicDrawUsage);
+    const grp = /^Haus/.test(name) ? gH : /^(Baum|Strauch)/.test(name) ? gB : gX, L = levels.map(parts => { const at = new THREE.InstancedBufferAttribute(new Float32Array(n * 16), 16); at.setUsage(THREE.DynamicDrawUsage);
       const im = parts.map(([k, g]) => { const m = new THREE.InstancedMesh(g, detMat(k), n); m.instanceMatrix = at; m.count = 0; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; m.name = name; m.userData.detail = true; grp.add(m); return m; }); return { at, im }; });
     const dist = DET_LOD.find(d => d[0].test(name))[1], pr = { name, n, mat, cen, L, dist };
-    if (/^(Haus|S_|Circusjoch)/.test(name)) { const g = levels[levels.length - 1].map(x => x[1]); pr.col = g.map(x => { const m = new THREE.InstancedMesh(x, detMat("plain"), 64); m.count = 0; m.updateMatrixWorld(); DET.solids.push(m); return m; }); }
+    const open = info.walkin && new RegExp(info.walkin).test(name);      // houses with real doors: collide with the full model
+    if (open || /^(Haus|S_|Circusjoch)/.test(name)) { const g = levels[open ? 0 : levels.length - 1].filter(x => x[0] !== "foliage" && x[0] !== "water").map(x => x[1]); pr.col = g.map(x => { const m = new THREE.InstancedMesh(x, detMat("plain"), 64); m.count = 0; m.updateMatrixWorld(); DET.solids.push(m); return m; }); }
     DET.protos.push(pr);
   }
   // grass tufts around the viewer

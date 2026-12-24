@@ -21,7 +21,7 @@ Overview and viewers: https://conejito-vipe.github.io/Ancient-Cities-3D/
 | Asia | [`asien/angkor-wat/`](asien/angkor-wat/) | Angkor Wat | in progress, stage D |
 | Asia | [`asien/babylon/`](asien/babylon/) | Babylon | in progress, stage C |
 | Asia | [`asien/changan/`](asien/changan/) | Chang'an | planning, terrain viewer |
-| Asia | [`asien/ephesos/`](asien/ephesos/) | Ephesos | live |
+| Asia | [`asien/ephesos/`](asien/ephesos/) | Ephesos | live, stage I |
 | Asia | [`asien/gerasa/`](asien/gerasa/) | Gerasa (Jerash) | planning, terrain viewer |
 | Asia | [`asien/hattusa/`](asien/hattusa/) | Hattusa | planning, terrain viewer |
 | Asia | [`asien/jerusalem/`](asien/jerusalem/) | Jerusalem | planning, terrain viewer |
@@ -74,11 +74,11 @@ The detailed Colosseum is the standard for every city and everything in it (buil
 
 ## Publishing
 
-`python3 tools/build_site.py` builds `docs/` (overview, one page per city, the Ephesos viewer under `docs/ephesos/`). GitHub Pages serves the `docs/` folder of `main`. After a model change, regenerate the viewer payload first: `gzip -c -9 asien/ephesos/modell/<model>.glb | base64 -w0 > asien/ephesos/viewer/model.b64.txt`.
+`python3 tools/build_site.py` builds `docs/` (overview, one page per city, the Ephesos viewer under `docs/ephesos/`). GitHub Pages serves the `docs/` folder of `main`. Ephesos: `asien/ephesos/skripte/build_stufe_i.py` writes the model payload, `build_viewer.py` the page.
 
 ## Sources
 
-Listed on the overview page (section "Sources"): project data set v5 and its research references, ambientCG textures (CC0), three.js (MIT), Blender (GPL). All models are reconstructions based on these data, not surveys. Terrain: Ephesos uses a synthetic 10 m grid; the cities added in December 2026 use Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved).
+Listed on the overview page (section "Sources"): project data set v5 and its research references, ambientCG textures (CC0), three.js (MIT), Blender (GPL). All models are reconstructions based on these data, not surveys. Ephesos: footprints © OpenStreetMap contributors (ODbL 1.0). Terrain: Ephesos and the cities added in December 2026 use Copernicus DEM GLO-30 (© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA; all rights reserved).
 
 ## Deutsch
 

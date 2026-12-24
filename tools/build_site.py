@@ -160,8 +160,8 @@ def sources_html():
     tl = "".join(f'<li><a href="{u}" rel="noopener">{t(E(a), E(b))}</a><br><span class="lic">{E(l)}</span></li>' for a, b, u, l in tools)
     return f"""<h2 id="sources">{t("Sources", "Quellen")}</h2>
 <details open><summary>{t("Ephesos: data and research references", "Ephesos: Daten und Recherchequellen")}</summary><div class="in">
-<p>{t("The Ephesos model is built from the project data set v5 (structures, coordinates, materials) in <code>ephesos/daten/</code>. The data file lists these sources; licences are as stated there and often unconfirmed.",
-     "Das Ephesos-Modell entsteht aus dem Projektdatensatz v5 (Bauwerke, Koordinaten, Materialien) in <code>ephesos/daten/</code>. Die Datendatei nennt diese Quellen; die Lizenzen stehen so dort und sind oft unbestätigt.")}</p>
+<p>{t("The Ephesos model takes positions from OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0), terrain from the Copernicus DEM GLO-30 and sizes and materials from the project data set v5 in <code>ephesos/daten/</code>. The data file lists these sources; licences are as stated there and often unconfirmed.",
+     "Das Ephesos-Modell nutzt Positionen aus OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0), Gelände aus dem Copernicus DEM GLO-30 sowie Maße und Materialien aus dem Projektdatensatz v5 in <code>ephesos/daten/</code>. Die Datendatei nennt diese Quellen; die Lizenzen stehen so dort und sind oft unbestätigt.")}</p>
 <ul class="plain src">{"".join(items)}</ul></div></details>
 <details open><summary>{t("Assets and tools", "Assets und Werkzeuge")}</summary><div class="in"><ul class="plain src">{tl}</ul></div></details>
 <details><summary>{t("Other cities", "Weitere Städte")}</summary><div class="in"><p>{t("Sources for the other cities are not verified yet; checking them is the first step for each area.", "Die Quellen der übrigen Städte sind noch nicht verifiziert; ihre Prüfung ist jeweils der erste Schritt im Bereich.")}</p></div></details>"""
@@ -670,7 +670,8 @@ def ported_viewer(c, cfg):
 
 def viewer():
     src = os.path.join(cdir("ephesos"), "viewer")
-    tpl = open(os.path.join(src, "index.template.html"), encoding="utf-8").read()
+    built = os.path.join(src, "index.html")        # stage I and later: page made by asien/ephesos/skripte/build_viewer.py
+    tpl = open(built if os.path.exists(built) else os.path.join(src, "index.template.html"), encoding="utf-8").read().replace('<meta charset="utf-8">\n', "", 1)
     views = open(os.path.join(src, "views.json"), encoding="utf-8").read().strip()
     out = tpl.replace("__VIEWS__", views)
 
@@ -689,7 +690,9 @@ def viewer():
     open(os.path.join(dst, "index.html"), "w", encoding="utf-8").write('<meta charset="utf-8">\n' + mobile_bar.inject(figures_tag(out, 1)))
     shutil.copyfile(os.path.join(src, "model.b64.txt"), os.path.join(dst, "model.b64.txt"))
     shutil.rmtree(os.path.join(dst, "tex"), ignore_errors=True)
-    shutil.copytree(os.path.join(src, "tex"), os.path.join(dst, "tex"))
+    shutil.copytree(os.path.join(src, "tex"), os.path.join(dst, "tex"))        # also used by the viewers of other cities
+    if os.path.isdir(os.path.join(src, "tex_i")):
+        shutil.copytree(os.path.join(src, "tex_i"), os.path.join(dst, "tex_i"), dirs_exist_ok=True)
 
 
 def load_cities():
