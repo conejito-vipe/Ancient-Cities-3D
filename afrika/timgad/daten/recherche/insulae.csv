@@ -1,0 +1,133 @@
+id,reihe_von_nord,spalte_von_west,x_m,y_m,breite_ow_m,tiefe_ns_m,sw_x,sw_y,so_x,so_y,no_x,no_y,nw_x,nw_y,belegung,messung,konfidenz,bodenhoehe_heute_m
+I01-01,1,1,-117.3,250.0,20.7,20.3,-126.7,239.0,-106.1,240.8,-107.8,261.0,-128.4,259.2,Wohnbau,alle vier Kanten gemessen,A,1051.1
+I01-02,1,2,-90.8,252.4,21.1,20.5,-100.4,241.3,-79.4,243.1,-81.2,263.4,-102.2,261.7,Wohnbau,alle vier Kanten gemessen,A,1050.6
+I01-03,1,3,-62.9,254.8,23.1,20.7,-73.5,243.5,-50.5,245.5,-52.3,266.0,-75.2,264.1,Wohnbau,alle vier Kanten gemessen,A,1049.9
+I01-04,1,4,-37.3,256.3,21.0,21.9,-46.8,244.5,-25.9,246.3,-27.8,268.0,-48.7,266.2,Wohnbau,alle vier Kanten gemessen,A,1049.0
+I01-05,1,5,-10.8,259.6,20.0,20.5,-19.9,248.6,0.0,250.3,-1.7,270.7,-21.6,269.0,Wohnbau,alle vier Kanten gemessen,A,1048.1
+I01-06,1,6,21.4,262.7,21.1,21.2,11.9,251.3,32.9,253.1,31.0,274.2,10.0,272.4,T20 Kleine Nordthermen,alle vier Kanten gemessen,A,1047.0
+I01-07,1,7,47.7,264.9,20.3,21.4,38.5,253.4,58.7,255.1,56.9,276.4,36.7,274.7,Wohnbau,alle vier Kanten gemessen,A,1045.8
+I01-08,1,8,74.2,267.1,21.0,22.4,64.7,255.0,85.6,256.8,83.6,279.1,62.7,277.3,Wohnbau,"3 Kanten gemessen, Rest aus Raster (20,4 m)",B,1044.4
+I01-09,1,9,100.7,269.4,20.6,22.5,91.4,257.3,111.9,259.1,110.0,281.4,89.5,279.7,Wohnbau,"3 Kanten gemessen, Rest aus Raster (20,4 m)",B,1042.9
+I01-10,1,10,127.2,271.7,20.7,22.5,117.9,259.6,138.5,261.4,136.6,283.7,116.0,281.9,Wohnbau,"3 Kanten gemessen, Rest aus Raster (20,4 m)",B,1042.0
+I01-11,1,11,154.1,272.9,20.8,20.4,144.7,261.9,165.4,263.7,163.6,283.9,142.9,282.2,T28 Nordostthermen,"2 Kanten gemessen, Rest aus Raster (20,4 m)",B,1041.5
+I02-01,2,1,-114.7,225.3,20.3,20.4,-124.0,214.3,-103.8,216.0,-105.5,236.3,-125.7,234.5,Wohnbau,"2 Kanten gemessen, Rest aus Raster (20,4 m)",B,1052.6
+I02-02,2,2,-88.3,226.5,21.0,22.4,-97.8,214.5,-76.9,216.3,-78.9,238.5,-99.8,236.8,Wohnbau,"3 Kanten gemessen, Rest aus Raster (20,4 m)",B,1051.9
+I02-03,2,3,-60.8,228.2,22.0,20.5,-70.9,217.1,-49.0,219.0,-50.8,239.4,-72.7,237.5,Wohnbau,alle vier Kanten gemessen,A,1051.1
+I02-04,2,4,-35.1,230.8,20.9,20.7,-44.7,219.7,-23.9,221.5,-25.6,242.0,-46.4,240.2,Wohnbau,alle vier Kanten gemessen,A,1050.1
+I02-05,2,5,-8.4,233.3,20.5,20.6,-17.7,222.2,2.7,223.9,0.9,244.4,-19.5,242.6,Wohnbau,alle vier Kanten gemessen,A,1049.2
+I02-06,2,6,24.0,237.7,20.6,23.4,14.7,225.2,35.2,226.9,33.2,250.2,12.7,248.4,T38 Haus mit später Kapelle,alle vier Kanten gemessen,A,1048.0
+I02-07,2,7,50.2,238.8,20.3,20.3,40.9,227.8,61.1,229.5,59.4,249.7,39.2,248.0,Wohnbau,alle vier Kanten gemessen,A,1046.9
+I02-08,2,8,76.6,241.5,21.0,20.9,67.1,230.3,88.0,232.0,86.2,252.8,65.3,251.0,Wohnbau,alle vier Kanten gemessen,A,1045.9
+I02-09,2,9,103.2,243.9,20.8,20.8,93.7,232.7,114.4,234.5,112.7,255.2,92.0,253.4,Wohnbau,alle vier Kanten gemessen,A,1044.4
+I02-10,2,10,129.5,246.7,20.8,21.2,120.1,235.3,140.8,237.1,139.0,258.1,118.3,256.3,Wohnbau,alle vier Kanten gemessen,A,1043.3
+I02-11,2,11,156.3,248.8,20.7,20.7,146.8,237.7,167.4,239.4,165.7,260.0,145.1,258.2,Wohnbau,alle vier Kanten gemessen,A,1042.4
+I03-01,3,1,-112.5,197.2,21.2,19.6,-122.2,186.5,-101.1,188.3,-102.8,207.8,-123.9,206.0,Wohnbau,"3 Kanten gemessen, Rest aus Raster (20,4 m)",B,1054.5
+I03-02,3,2,-85.5,199.1,20.9,20.4,-95.1,188.1,-74.3,189.8,-76.0,210.1,-96.8,208.3,Wohnbau,alle vier Kanten gemessen,A,1053.4
+I03-03,3,3,-59.1,201.4,20.2,20.3,-68.3,190.5,-48.2,192.2,-49.9,212.3,-70.0,210.6,Wohnbau,alle vier Kanten gemessen,A,1052.5
+I03-04,3,4,-32.5,203.9,21.4,20.4,-42.2,192.9,-21.0,194.7,-22.7,215.0,-44.0,213.1,T37 Haus des Corfidius,alle vier Kanten gemessen,A,1051.5
+I03-05,3,5,-5.2,206.7,21.6,20.9,-15.0,195.4,6.5,197.3,4.7,218.0,-16.8,216.2,Wohnbau,alle vier Kanten gemessen,A,1050.5
+I03-06,3,6,26.5,209.6,20.2,20.5,17.3,198.6,37.4,200.3,35.6,220.7,15.5,218.9,Wohnbau,alle vier Kanten gemessen,A,1049.4
+I03-07,3,7,52.8,212.0,20.4,20.8,43.6,200.8,63.9,202.6,62.1,223.2,41.8,221.5,Wohnbau,alle vier Kanten gemessen,A,1048.7
+I03-08,3,8,79.1,214.7,20.8,21.0,69.6,203.4,90.3,205.1,88.5,226.0,67.8,224.2,Wohnbau,alle vier Kanten gemessen,A,1047.7
+I03-09,3,9,105.7,217.1,20.9,21.0,96.2,205.7,117.0,207.5,115.2,228.4,94.4,226.6,Wohnbau,alle vier Kanten gemessen,A,1046.3
+I03-10,3,10,131.9,219.5,20.9,20.8,122.4,208.3,143.2,210.1,141.4,230.7,120.6,228.9,Wohnbau,alle vier Kanten gemessen,A,1045.0
+I03-11,3,11,158.7,222.2,20.4,21.3,149.5,210.7,169.8,212.4,167.9,233.6,147.6,231.9,Wohnbau,alle vier Kanten gemessen,A,1044.0
+I04-01,4,1,-109.8,170.2,20.7,20.5,-119.2,159.2,-98.6,161.0,-100.4,181.3,-121.0,179.5,Wohnbau,alle vier Kanten gemessen,A,1056.7
+I04-02,4,2,-83.5,172.9,20.5,20.8,-92.8,161.7,-72.4,163.4,-74.2,184.0,-94.6,182.3,Wohnbau,alle vier Kanten gemessen,A,1055.2
+I04-03,4,3,-56.8,175.9,20.4,21.0,-66.1,164.6,-45.8,166.4,-47.6,187.2,-67.9,185.5,"T36 Haus des Ianuarius (mit 4,4)",alle vier Kanten gemessen,A,1054.1
+I04-04,4,4,-30.9,177.7,22.8,20.1,-41.4,166.8,-18.7,168.7,-20.4,188.7,-43.1,186.7,"T36 Haus des Ianuarius (mit 4,3)",alle vier Kanten gemessen,A,1052.9
+I04-05,4,5,-3.4,181.0,20.4,22.4,-12.6,169.0,7.7,170.8,5.8,193.0,-14.5,191.3,Wohnbau,alle vier Kanten gemessen,A,1052.3
+I04-06,4,6,29.0,183.1,20.4,20.3,19.7,172.2,40.0,173.9,38.2,194.1,17.9,192.3,Wohnbau,alle vier Kanten gemessen,A,1051.6
+I04-07,4,7,55.2,185.6,20.7,20.9,45.7,174.3,66.3,176.1,64.6,196.8,44.0,195.1,Wohnbau,alle vier Kanten gemessen,A,1050.8
+I04-08,4,8,81.5,188.2,20.8,21.0,72.1,176.9,92.8,178.7,91.0,199.5,70.3,197.7,Wohnbau,alle vier Kanten gemessen,A,1049.7
+I04-09,4,9,108.1,190.9,20.9,20.7,98.6,179.8,119.4,181.5,117.6,202.1,96.8,200.3,Wohnbau,alle vier Kanten gemessen,A,1048.3
+I04-10,4,10,134.6,193.7,21.2,20.7,124.9,182.5,146.0,184.3,144.3,204.9,123.2,203.1,Wohnbau,alle vier Kanten gemessen,A,1046.6
+I04-11,4,11,161.3,196.1,20.4,20.8,152.1,184.9,172.4,186.7,170.6,207.3,150.3,205.6,Wohnbau,alle vier Kanten gemessen,A,1045.4
+I05-01,5,1,-107.3,143.8,20.8,20.3,-116.8,132.8,-96.1,134.6,-97.8,154.7,-118.5,152.9,Wohnbau,alle vier Kanten gemessen,A,1059.0
+I05-02,5,2,-81.0,146.5,20.6,20.3,-90.3,135.6,-69.8,137.3,-71.6,157.5,-92.1,155.7,Wohnbau,alle vier Kanten gemessen,A,1057.5
+I05-03,5,3,-54.3,148.8,20.4,20.5,-63.6,137.8,-43.3,139.5,-45.0,159.8,-65.3,158.1,Wohnbau,alle vier Kanten gemessen,A,1055.8
+I05-04,5,4,-27.8,151.4,20.4,20.2,-37.0,140.5,-16.7,142.3,-18.5,162.3,-38.8,160.6,Wohnbau,alle vier Kanten gemessen,A,1054.3
+I05-05,5,5,-1.1,154.1,20.6,20.5,-10.5,143.0,10.0,144.8,8.3,165.1,-12.2,163.4,Wohnbau,alle vier Kanten gemessen,A,1054.0
+I05-06,5,6,30.2,157.8,22.0,18.4,20.1,147.7,42.0,149.6,40.4,167.9,18.5,166.0,T18 Bibliothek,alle vier Kanten gemessen,A,1054.1
+I05-07,5,7,57.5,159.5,20.8,20.5,48.1,148.4,68.8,150.2,67.0,170.5,46.3,168.8,Wohnbau,alle vier Kanten gemessen,A,1053.1
+I05-08,5,8,84.1,161.9,20.5,20.8,74.7,150.7,95.1,152.5,93.4,173.1,73.0,171.4,Wohnbau,alle vier Kanten gemessen,A,1051.9
+I05-09,5,9,110.5,164.5,20.9,21.4,101.0,153.0,121.8,154.7,120.0,176.0,99.2,174.2,Wohnbau,alle vier Kanten gemessen,A,1050.6
+I05-10,5,10,136.4,166.3,,,,,,,,,,,T22 Große Ostthermen (Insula teils Wohnbau),Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1048.8
+I05-11,5,11,164.6,168.3,,,,,,,,,,,T22 Große Ostthermen (Insula teils Wohnbau),Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1047.1
+I06-01,6,1,-104.6,114.9,21.1,25.8,-114.0,101.2,-93.1,103.0,-95.3,128.6,-116.2,126.8,Wohnbau,alle vier Kanten gemessen,A,1059.9
+I06-02,6,2,-78.0,117.4,20.9,25.9,-87.3,103.6,-66.5,105.4,-68.7,131.1,-89.5,129.3,Wohnbau,alle vier Kanten gemessen,A,1059.0
+I06-03,6,3,-51.4,119.7,20.2,25.7,-60.3,106.1,-40.2,107.9,-42.4,133.4,-62.5,131.6,Wohnbau,alle vier Kanten gemessen,A,1057.8
+I06-04,6,4,-25.0,122.3,20.4,25.6,-34.1,108.7,-13.8,110.4,-16.0,135.8,-36.3,134.1,Wohnbau,alle vier Kanten gemessen,A,1056.6
+I06-05,6,5,1.4,125.0,20.4,25.5,-7.7,111.4,12.6,113.2,10.4,138.5,-9.9,136.8,Läden am Decumanus,alle vier Kanten gemessen,A,1056.3
+I06-06,6,6,33.9,128.0,20.7,25.8,24.8,114.3,45.3,116.1,43.1,141.7,22.5,139.9,Wohnbau,alle vier Kanten gemessen,A,1056.5
+I06-07,6,7,60.5,130.4,20.8,25.4,51.2,116.9,71.9,118.7,69.7,143.9,49.0,142.1,Wohnbau,alle vier Kanten gemessen,A,1055.6
+I06-08,6,8,86.7,132.4,20.6,24.6,77.5,119.3,98.0,121.1,95.9,145.5,75.4,143.8,Wohnbau,"3 Kanten gemessen, Rest aus Raster (20,4 m)",B,1054.5
+I06-09,6,9,112.5,134.1,22.5,29.1,102.6,118.7,124.9,120.6,122.5,149.5,100.1,147.6,Wohnbau,alle vier Kanten gemessen,A,1053.3
+I06-10,6,10,139.1,138.1,,,,,,,,,,,T22 Große Ostthermen,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1051.2
+I06-11,6,11,166.9,138.8,,,,,,,,,,,T22 Große Ostthermen,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1049.4
+I07-01,7,1,-101.8,82.0,20.7,20.4,-111.2,71.0,-90.6,72.7,-92.4,93.0,-113.0,91.2,"T35 Haus der Piscina (mit 8,1)","2 Kanten gemessen, Rest aus Raster (20,4 m)",B,1059.6
+I07-02,7,2,-75.2,83.4,20.9,18.6,-84.8,73.2,-64.0,75.0,-65.6,93.5,-86.4,91.7,Wohnbau,"3 Kanten gemessen, Rest aus Raster (20,4 m)",B,1059.3
+I07-03,7,3,-48.4,84.9,20.1,21.1,-57.5,73.6,-37.5,75.3,-39.3,96.2,-59.3,94.5,Wohnbau,alle vier Kanten gemessen,A,1059.2
+I07-04,7,4,-22.4,87.6,,,,,,,,,,,T01 Forum,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1059.4
+I07-05,7,5,3.2,90.6,,,,,,,,,,,T01 Forum,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1059.3
+I07-06,7,6,36.7,93.8,,,,,,,,,,,T01 Forum,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1059.2
+I07-07,7,7,63.7,95.9,20.5,20.9,54.4,84.7,74.8,86.4,73.0,107.2,52.6,105.4,T32 Haus mit den Blumenkübeln,alle vier Kanten gemessen,A,1058.5
+I07-08,7,8,88.8,97.6,,,,,,,,,,,T31 Ostmarkt,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1057.9
+I07-09,7,9,116.7,100.6,20.9,20.8,107.2,89.4,128.0,91.2,126.2,111.8,105.4,110.0,Wohnbau,alle vier Kanten gemessen,A,1056.3
+I07-10,7,10,143.8,103.4,20.8,20.5,134.3,92.3,155.0,94.1,153.2,114.4,132.5,112.7,Wohnbau,alle vier Kanten gemessen,A,1053.9
+I07-11,7,11,170.3,105.8,20.6,21.2,161.0,94.4,181.5,96.1,179.7,117.2,159.2,115.4,Wohnbau,alle vier Kanten gemessen,A,1051.4
+I08-01,8,1,-99.3,53.4,20.7,21.0,-108.7,42.1,-88.1,43.9,-89.9,64.7,-110.4,62.9,"T35 Haus der Piscina (mit 7,1)",alle vier Kanten gemessen,A,1059.8
+I08-02,8,2,-72.7,55.8,20.9,21.0,-82.2,44.5,-61.4,46.2,-63.2,67.1,-84.0,65.3,Wohnbau,alle vier Kanten gemessen,A,1059.9
+I08-03,8,3,-46.1,58.5,20.5,20.0,-55.4,47.7,-35.0,49.4,-36.7,69.3,-57.1,67.5,Wohnbau,alle vier Kanten gemessen,A,1060.1
+I08-04,8,4,-20.3,60.9,,,,,,,,,,,T01 Forum,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1060.5
+I08-05,8,5,5.7,64.0,,,,,,,,,,,T01 Forum,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1060.2
+I08-06,8,6,39.7,66.9,,,,,,,,,,,T01 Forum,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1060.2
+I08-07,8,7,65.0,70.0,,,,,,,,,,,T02 Forumsbasilika,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1060.3
+I08-08,8,8,91.6,71.8,,,,,,,,,,,T31 Ostmarkt,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1060.3
+I08-09,8,9,118.6,73.3,22.3,22.6,108.5,61.1,130.7,63.0,128.8,85.4,106.6,83.5,T23 Kleine Ostthermen,alle vier Kanten gemessen,A,1059.3
+I08-10,8,10,146.1,76.2,20.8,22.0,136.7,64.4,157.4,66.2,155.5,88.0,134.8,86.2,Wohnbau,alle vier Kanten gemessen,A,1057.0
+I08-11,8,11,172.6,79.2,20.6,20.3,163.2,68.3,183.7,70.0,182.0,90.2,161.5,88.4,Wohnbau,alle vier Kanten gemessen,A,1053.4
+I09-01,9,1,-96.8,27.2,20.5,20.2,-106.1,16.3,-85.7,18.1,-87.5,38.1,-107.9,36.4,Wohnbau,alle vier Kanten gemessen,A,1060.4
+I09-02,9,2,-70.2,29.5,20.5,20.6,-79.6,18.4,-59.2,20.1,-60.9,40.6,-81.3,38.8,Wohnbau,alle vier Kanten gemessen,A,1060.6
+I09-03,9,3,-43.6,32.0,20.5,21.2,-52.9,20.6,-32.5,22.3,-34.3,43.4,-54.7,41.6,Wohnbau,alle vier Kanten gemessen,A,1060.9
+I09-04,9,4,-17.5,34.8,,,,,,,,,,,T01 Forum,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1061.1
+I09-05,9,5,8.9,35.2,,,,,,,,,,,T01 Forum,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1061.3
+I09-06,9,6,41.3,38.8,,,,,,,,,,,T01 Forum,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1062.7
+I09-07,9,7,66.8,40.9,,,,,,,,,,,T02 Forumsbasilika,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1063.7
+I09-08,9,8,94.7,45.2,21.4,20.7,84.9,34.0,106.2,35.8,104.4,56.3,83.1,54.5,Wohnbau,alle vier Kanten gemessen,A,1063.1
+I09-09,9,9,120.1,45.9,24.0,24.4,109.2,32.8,133.1,34.8,131.0,59.0,107.2,57.0,Wohnbau,alle vier Kanten gemessen,A,1062.2
+I09-10,9,10,148.4,48.9,21.0,19.2,138.7,38.5,159.6,40.3,158.0,59.3,137.1,57.5,Wohnbau,"3 Kanten gemessen, Rest aus Raster (20,4 m)",B,1059.7
+I09-11,9,11,175.5,51.1,20.6,19.4,166.1,40.6,186.6,42.4,184.9,61.6,164.4,59.9,Wohnbau,"3 Kanten gemessen, Rest aus Raster (20,4 m)",B,1055.9
+I10-01,10,1,-94.3,0.6,20.5,20.6,-103.6,-10.5,-83.2,-8.7,-85.0,11.7,-105.4,10.0,Wohnbau,alle vier Kanten gemessen,A,1061.4
+I10-02,10,2,-68.9,3.3,18.1,20.7,-77.0,-7.7,-59.0,-6.2,-60.8,14.4,-78.8,12.8,Wohnbau,alle vier Kanten gemessen,A,1061.5
+I10-03,10,3,-42.1,5.8,18.1,20.5,-50.3,-5.1,-32.3,-3.6,-34.0,16.8,-52.0,15.2,T24 Kleine Zentralthermen,alle vier Kanten gemessen,A,1061.6
+I10-04,10,4,-16.2,8.2,18.2,20.7,-24.4,-2.9,-6.3,-1.3,-8.1,19.2,-26.2,17.7,Wohnbau,alle vier Kanten gemessen,A,1062.1
+I10-05,10,5,11.3,10.1,,,,,,,,,,,T07 Theater,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1062.1
+I10-06,10,6,44.2,12.9,,,,,,,,,,,T07 Theater,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1065.3
+I10-07,10,7,70.8,14.2,,,,,,,,,,,T39 Tempelbezirk über dem Theater,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1067.1
+I10-08,10,8,96.0,18.2,20.4,21.2,86.7,6.8,107.0,8.6,105.2,29.6,84.9,27.9,Wohnbau,"2 Kanten gemessen, Rest aus Raster (20,4 m)",B,1065.8
+I10-09,10,9,124.0,20.8,20.8,21.0,114.6,9.5,135.3,11.3,133.5,32.1,112.8,30.4,Wohnbau,alle vier Kanten gemessen,A,1063.6
+I10-10,10,10,149.6,23.3,18.9,21.0,141.1,12.1,159.9,13.7,158.1,34.5,139.3,32.9,Wohnbau,"3 Kanten gemessen, Rest aus Raster (20,4 m)",B,1060.8
+I10-11,10,11,177.9,25.9,20.9,20.7,168.4,14.7,189.2,16.5,187.5,37.1,166.7,35.3,Wohnbau,alle vier Kanten gemessen,A,1057.5
+I11-01,11,1,-92.0,-25.8,20.5,20.5,-101.4,-36.9,-81.0,-35.1,-82.7,-14.8,-103.1,-16.5,Wohnbau,alle vier Kanten gemessen,A,1062.5
+I11-02,11,2,-65.5,-23.2,20.3,20.8,-74.7,-34.4,-54.5,-32.7,-56.3,-12.0,-76.5,-13.8,Wohnbau,alle vier Kanten gemessen,A,1062.4
+I11-03,11,3,-39.0,-20.7,20.2,20.2,-48.2,-31.6,-28.1,-29.9,-29.8,-9.9,-49.9,-11.6,Wohnbau,alle vier Kanten gemessen,A,1062.7
+I11-04,11,4,-13.0,-18.3,20.0,20.4,-22.1,-29.3,-2.2,-27.6,-4.0,-7.3,-23.9,-9.0,Wohnbau,"3 Kanten gemessen, Rest aus Raster (20,4 m)",B,1063.4
+I11-05,11,5,13.6,-16.5,,,,,,,,,,,T07 Theater,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1064.1
+I11-06,11,6,46.5,-13.7,,,,,,,,,,,T07 Theater,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1067.7
+I11-07,11,7,72.7,-10.5,,,,,,,,,,,T39 Tempelbezirk über dem Theater,Rasterzelle von Großbau überbaut; Mitte aus Raster,D,1068.9
+I11-08,11,8,99.3,-7.8,22.6,20.7,89.0,-19.1,111.4,-17.2,109.7,3.4,87.2,1.5,Wohnbau,"3 Kanten gemessen, Rest aus Raster (20,4 m)",B,1066.8
+I11-09,11,9,125.8,-5.7,22.6,21.5,115.5,-17.3,137.9,-15.4,136.1,6.0,113.6,4.0,Wohnbau,"3 Kanten gemessen, Rest aus Raster (20,4 m)",B,1064.0
+I11-10,11,10,153.0,-4.5,21.1,23.7,143.5,-17.2,164.5,-15.4,162.5,8.1,141.5,6.3,Wohnbau,alle vier Kanten gemessen,A,1061.1
+I11-11,11,11,178.5,-2.2,20.4,23.4,169.4,-14.7,189.7,-13.0,187.7,10.3,167.4,8.5,Wohnbau,"2 Kanten gemessen, Rest aus Raster (20,4 m)",B,1058.8
+I12-01,12,1,-89.6,-52.4,20.6,20.9,-98.9,-63.7,-78.5,-61.9,-80.2,-41.2,-100.7,-42.9,Wohnbau,alle vier Kanten gemessen,A,1063.7
+I12-02,12,2,-63.0,-50.0,20.7,20.8,-72.4,-61.2,-51.8,-59.4,-53.6,-38.8,-74.2,-40.6,Wohnbau,alle vier Kanten gemessen,A,1063.5
+I12-03,12,3,-36.5,-47.3,20.0,20.7,-45.6,-58.4,-25.7,-56.7,-27.4,-36.2,-47.3,-37.9,Wohnbau,alle vier Kanten gemessen,A,1063.7
+I12-04,12,4,-10.6,-44.8,19.7,20.5,-19.5,-55.8,0.1,-54.1,-1.7,-33.7,-21.3,-35.4,Wohnbau,"3 Kanten gemessen, Rest aus Raster (20,4 m)",B,1064.8
+I12-05,12,5,15.6,-43.0,20.4,20.0,6.3,-53.8,26.6,-52.0,24.9,-32.2,4.6,-33.9,Wohnbau,"1 Kanten gemessen, Rest aus Raster (20,4 m)",D,1067.1
+I12-06,12,6,47.8,-40.4,19.9,20.4,38.8,-51.4,58.6,-49.7,56.9,-29.4,37.1,-31.1,Wohnbau,"1 Kanten gemessen, Rest aus Raster (20,4 m)",D,1070.0
+I12-07,12,7,74.7,-38.2,20.6,23.3,65.4,-50.6,85.9,-48.8,83.9,-25.7,63.4,-27.5,Wohnbau,alle vier Kanten gemessen,A,1069.5
+I12-08,12,8,101.6,-35.2,22.5,21.2,91.3,-46.7,113.7,-44.8,111.9,-23.7,89.5,-25.6,Wohnbau,"3 Kanten gemessen, Rest aus Raster (20,4 m)",B,1066.6
+I12-09,12,9,128.6,-33.6,21.3,22.9,119.0,-45.9,140.2,-44.1,138.3,-21.4,117.1,-23.2,Wohnbau,alle vier Kanten gemessen,A,1063.6
+I12-10,12,10,153.6,-31.3,20.4,23.4,144.4,-43.8,164.7,-42.1,162.7,-18.9,142.4,-20.6,Wohnbau,"2 Kanten gemessen, Rest aus Raster (20,4 m)",B,1061.2
+I12-11,12,11,181.6,-28.4,18.8,23.0,173.2,-40.7,191.9,-39.1,189.9,-16.2,171.2,-17.8,Wohnbau,"3 Kanten gemessen, Rest aus Raster (20,4 m)",B,1058.8
