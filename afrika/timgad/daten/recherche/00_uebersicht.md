@@ -4,13 +4,13 @@ Stand: 24.12.2026. Nur Recherche, noch kein Modell. Konfidenz: A Grabungspublika
 
 ## Zeitschnitt
 
-**Empfehlung: um 215 n. Chr.** (nach der Einweihung des Quellheiligtums 213). Der Nutzer hat das noch nicht bestätigt.
+**Entschieden (Nutzer, 24.12.2026): um 215 n. Chr.**, nach der Einweihung des Quellheiligtums 213. Für das Modell gilt die Spalte `um_215` in `bauwerke.csv`. Gründe:
 
 - Die Stadt steht auf einem Höhepunkt, und fast alle gut vermessenen Bauten sind da: Raster von 100, Forum, Theater (158 bis 168), Trajansbogen (spätestens 203), Markt des Sertius, Kapitol, Süd- und Ostthermen, Quellheiligtum (213).
 - Die Stadtmauer ist spätestens in severischer Zeit gefallen, der Streifen im Westen und Süden überbaut (Q11). Genau diesen Zustand zeigen Grabung und Plan.
 - Mehrere Bauten sind durch Inschriften datiert: 158, 167 bis 169, 197 bis 199, 203, 209 bis 211, 213.
 
-**Alternative: um 365 n. Chr.** Kapitol unter Valentinian und Valens erneuert (364 bis 367), Kleidermarkt, Bibliothek und erste Kirchen. Der heutige Mauerbestand passt noch besser, aber die Datierung vieler Umbauten ist offen, und die Portiken des Kapitols sind schlechter bekannt. Für einen zweiten Zeitschnitt genügt es, einzelne Bauten ein- und auszublenden (Spalte `um_215` in `bauwerke.csv`).
+**Verworfene Alternative: um 365 n. Chr.** Kapitol unter Valentinian und Valens erneuert (364 bis 367), Kleidermarkt, Bibliothek und erste Kirchen. Der heutige Mauerbestand passt noch besser, aber die Datierung vieler Umbauten ist offen, und die Portiken des Kapitols sind schlechter bekannt. Für einen zweiten Zeitschnitt genügt es, einzelne Bauten ein- und auszublenden (Spalte `um_215` in `bauwerke.csv`).
 
 Nicht empfohlen: um 100 bis 120 (nur Raster, Mauer und Forum, Holz- und Lehmbauten unbekannt) und 539 (Festung gut belegt, Stadt zerstört).
 

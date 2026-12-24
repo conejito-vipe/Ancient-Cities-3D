@@ -47,7 +47,7 @@
 
 ## 3. Annahmen dieser Recherche (D, wenn nicht anders genannt)
 
-- Zeitschnitt um 215, solange der Nutzer nicht anders entscheidet.
+- Zeitschnitt um 215 n. Chr. ist keine Annahme mehr, sondern vom Nutzer entschieden (24.12.2026).
 - Datum des Plans Q05 ist Nord Sahara 1959 / UTM 32N; die Einpassung auf OSM macht die Lage davon unabhängig.
 - Mauerecken aus Toren und Raster abgeleitet.
 - Statuen und Bauten ohne Datum gelten um 215 als vorhanden, wenn nichts dagegenspricht (`ja (Annahme)` oder `unsicher`).
