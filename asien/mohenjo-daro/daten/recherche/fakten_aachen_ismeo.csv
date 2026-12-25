@@ -1,0 +1,121 @@
+thema,ort,angabe_de,wert_original,wert_m,quelle,konfidenz_a_text_b_messung_c_hypothese
+Vermessungsraster,Gesamtgelände,Dreiecksnetz aus Festpunkten 1979/80 über alle Grabungsflächen; Koordinatenachsen astronomisch orientiert (Gitternord = geographisch Nord),triangulation net; axes oriented according to astronomical calculations,,Q07 S. 33 (Wanzke),A
+Vermessungsraster,Gesamtgelände,"Pläne auf Basis des Netzes: Grabungsflächen 1:200, Topographie 1:1000 (aus Luftbildern); Netzname DFG 80. Nullpunkt wird in beiden Bänden NICHT genannt (Verweis auf Wanzke 1983)",1:200; 1:1000,,"Q07 S. 33; Q06 S. 178, 186",A
+Vermessungsraster,Gesamtgelände,"Koordinatenschreibweise Rechtswert/Hochwert (E/N) in m, Hochwert wächst nach Norden; am Plan mit Ticks 2000/2500/3000 (E) und 500/1000/1500/2000 (N) geprüft",E 2000-3000; N 500-2000,,"Q06 S. 27 Fig. 9; Q07 S. 22 Fig. 8, 85 Fig. 1",B
+Vermessungsraster,HR,"Gedruckte Grenzen der 'HR-A area': N 1070, S 1180, E 2520, W 2330. Nach Planvergleich sind N und S vertauscht, und das Rechteck umfasst HR-A und HR-B zusammen","N: 1070 m, S: 1180 m, E: 2520 m, W: 2330 m",190 x 110,Q06 S. 42 (Jansen); Prüfung an Q06 S. 27 Fig. 9,A
+Vermessungsraster,HR,"Ausgrabungsfläche HR gesamt, Eigenmessung (ca. ±5-10 m)",E 2340-2520 / N 1070-1190,180 x 120,Q06 S. 27 Fig. 9,B
+Vermessungsraster,DK-G,"Ausgrabungsfläche Hauptblock, Eigenmessung (ca. ±10 m); westlicher Vorsprung bis E 2380",E 2440-2575 / N 1625-1820,135 x 195,Q06 S. 27 Fig. 9,B
+Vermessungsraster,VS,"Ausgrabungsfläche, Eigenmessung (ca. ±10 m), unregelmäßiger Umriss",E 2365-2510 / N 1230-1390,145 x 160,Q06 S. 27 Fig. 9,B
+Vermessungsraster,"MN (Moneer, DK-I)","Ausgrabungsfläche, Eigenmessung (ca. ±10 m)",E 2715-2820 / N 1270-1365,105 x 95,Q06 S. 27 Fig. 9,B
+Vermessungsraster,DK-B/C,"Ausgrabungsfläche, Eigenmessung (ca. ±10 m), unregelmäßig",E 2690-2875 / N 1510-1630,185 x 120,Q06 S. 27 Fig. 9,B
+Vermessungsraster,DK-A,"Ausgrabungsfläche, Eigenmessung (ca. ±10 m)",E 2858-2880 / N 1423-1471,22 x 48,Q06 S. 27 Fig. 9,B
+Vermessungsraster,SD,"Ausgrabungsfläche SD samt REM (Granary), Eigenmessung (ca. ±10 m)",E 1975-2150 / N 1430-1620,175 x 190,Q06 S. 27 Fig. 9,B
+Vermessungsraster,L,"Ausgrabungsfläche, Eigenmessung (ca. ±10 m)",E 2015-2120 / N 1290-1395,105 x 105,Q06 S. 27 Fig. 9,B
+Vermessungsraster,Stupa,"Mittelpunkt des Stupa, Eigenmessung (ca. ±3 m), 100-m-Kreuze im Plan",E 2120 / N 1536,,Q07 S. 86 Fig. 3,B
+Vermessungsraster,HR (Feldbücher),"Altes Fundraster ab 31.12.1925: 100-Fuß-Quadrate nach magnetisch Nord, unterteilt in 25 Quadrate zu 20 Fuß","100' grid, magnetic N; 20' squares","30,48 / 6,10","Q06 S. 45, 54",A
+Höhen,Ebene heute,Mittlere Höhe der umgebenden Ebene; Höhenmarke am Museum (Wert der Marke selbst nicht genannt),approx. 48 m a.m.s.l.,48,"Q07 S. 10, 19",A
+Höhen,Unterstadt heute,Mittlere Höhe,approx. 52-53 m,52-53,Q07 S. 10,A
+Höhen,Zitadelle heute,Mittlere Höhe (Großes Bad),approx. 54-55 m,54-55,Q07 S. 10,A
+Höhen,Gelände heute,Höchste Bereiche,around 59-60 m,59-60,Q07 S. 10,A
+Höhen,DK-G,"Mackays Datum-Niveau; Umrechnung im Band uneinheitlich (178,9 ft = 54,46 m; 178,7 ft = 54,47 m; 54,45 m)",178.9 ft / 54.46 m,"54,46","Q07 S. 10 Tab. 1, 16, 19",A
+Höhen,DK-G,"Mackays Phasen, Mittelwerte: Late Ia 53,54; Ib 52,94; II 52,33; III 51,46; Interm. I 50,50; II 49,61; III 48,24; Early I 47,14 m ü. NN",53.54 ... 47.14 m,"53,54-47,14",Q07 S. 10 Tab. 1,A
+Höhen,Ebene antik,"Jansen: antike Ebene um 2500 v. Chr. ca. 41 m ü. NN, also ca. 7 m unter heutiger Oberfläche",approx. 41 m a.m.s.l.; at least 7 m,41,"Q07 S. 10, 13",C
+Höhen,Ebene antik,"Cucarzi nach Jansens Zitat: ca. 33 m ü. NN, ca. 15 m Aufhöhung",33 m a.m.s.l.; 15 m,33,Q07 S. 10,C
+Höhen,Ebene antik,Annahme für die unterste Bauebene der Zitadellen-Ummauerung im idealisierten Schnitt,40 m a.m.s.l.,40,Q07 S. 21 Fig. 4,C
+Höhen,Indus-Ebene,Aufsedimentierung des Indus (berechnet),20 cm/100 years,"0,20 je 100 J.",Q07 S. 17 Anm. 23,A
+Höhen,HR,"HR-Rücken: im W ca. 57 m ü. NN (ca. 10 m über Ebene), am O-Ende 49 m; Länge ca. 700 m, Breite 180 m (W) bis 20 m (O)",57 m; 49 m; 700 m; 180-20 m,700 x 180-20,Q06 S. 43 (Jansen),A
+Höhen,HR-A / VS-Süd,"Gleichzeitig bewohnte Bereiche lagen bis 5 m unterschiedlich hoch; Terrassenbau, VS-Süd von ca. 50 auf 53 m ü. NN",differences of up to 5 m; 50 m to 53 m,5,Q06 S. 43,A
+Höhen,MN,"Freigelegte Böden/Schwellen 53-54,5 m ü. NN, im Mittel 5 m über der Ebene",53-54.5 m above m.s.l.,"53-54,5",Q07 S. 23 (Th. Urban),A
+Entwässerung,DK-G Süd,"Tiefster belegter Straßenkanal der Unterstadt, zwischen Block 1 und 10, Gefälle nach Osten",45.47 m a.m.s.l.,"45,47",Q07 S. 11,A
+Bohrungen/Tiefgrabungen,"DK-G Süd, Block 7, Haus 1","Lehmziegelplattform, Unterkante 28 ft unter Datum; darunter 2,10 m Scherben-/Schuttpackung",45.93 m a.m.s.l.,"45,93",Q07 S. 11,A
+Bohrungen/Tiefgrabungen,VS,"Tiefste VS-Grabung (DD2) bis ca. 42 m ü. NN, Grundwasser, kein gewachsener Boden",42 m a.m.s.l.,42,Q07 S. 11,A
+Bohrungen/Tiefgrabungen,"VS, DD1",Lehmziegelfüllung in regelmäßigen Lagen bis 21 ft unter Hofniveau (Westrand VS; mögliche Westgrenze der Unterstadt),21 feet,"6,4",Q07 S. 11,A
+Bohrungen/Tiefgrabungen,Unterstadt,Keine größeren Bauten unterhalb 45 m ü. NN nachgewiesen,No major structures below 45 m,45,Q07 S. 12,A
+Bohrungen/Tiefgrabungen,"Zitadelle W, Wheeler 1950","Kulturschichten vom heutigen Gelände (ca. 49 m) bis mindestens 41 m ü. NN, gewachsener Boden nicht erreicht",41 m a.m.s.l. (8 m b.s.),41,"Q07 S. 12-13, 20",A
+Bohrungen/Tiefgrabungen,"Old Site (Nedeco 1966), ca. E 2420 / N 1450",Ziegel und Keramik bis 18 m unter Gelände; Lage Eigenmessung,-18 b.g.l. (31 m a.s.l.),31,Q07 S. 82; Lage 85 Fig. 1,A
+Bohrungen/Tiefgrabungen,"Old Site, Schnitt W-O","Ziegelschicht reicht im Osten bis -15 m, bei W2 nur von -2 bis -6 m; bei VES 20 (80 m westlich VS) keine Ziegelbauten",-15; -2 to -6 m b.g.l.,-15 / -2 bis -6,"Q07 S. 81-82, 89 Fig. 10",A
+Bohrungen/Tiefgrabungen,"HR-Süd, BC1",Bohrung 19 m: bis -17 m Ton und Sand ohne Keramik/Ziegel,19 m; -17 b.g.l.,-17,Q07 S. 81-82,A
+Bohrungen/Tiefgrabungen,"HR-Nordsenke, BC2","5,30 m Lehmziegel und Ton, darunter gebrannte Ziegel",5.30 m,"5,30",Q07 S. 81,A
+Bohrungen/Tiefgrabungen,südlich SD,"Brunnenausgrabung 1986: bis ca. 13 m Tiefe (ca. 35 m ü. NN) Wasserspiegel, Brunnensohle nicht erreicht",about 13 m depth (approx. 35 m a.m.s.l.),35,Q07 S. 17 Anm. 40,A
+Plattformen,Zitadelle,Plattformgröße; dort aufgefüllt innerhalb einer Lehmziegel-Stützmauer,"approx. 200x400 m, at least 5 m high",200 x 400 x 5,"Q07 S. 13, 21",C
+Plattformen,Zitadelle,Fläche der künstlich erhöhten Zitadelle,"approx. 80,000 sqm",80000 m²,Q07 S. 15,A
+Plattformen,Zitadelle,Volumen der Plattform; 2000 Arbeiter bräuchten ca. 6 Monate (1 m³/Person/Tag),"400.000 m³; 2000 labourers, 6 months",400000 m³,"Q07 S. 13, 17, 21",C
+Plattformen,Zitadelle,"Lehmziegelwand am Westrand, dahinter Verfüllung aus Alluvium; mindestens drei Bauphasen",more than 6 m thick,> 6,"Q07 S. 12, 20 Fig. 2",A
+Plattformen,Zitadelle,Stützmauer nach Untersuchung 1986 um die gesamte Zitadelle nachgewiesen,exists around the whole citadel,,Q07 S. 17 Anm. 27,A
+Plattformen,Zitadelle SW-Ecke,"Steht noch über 7 m über Gelände; außen Lehmziegel, Kern reiner Sand",more than 7 meters above ground,> 7,Q07 S. 17 Anm. 28,A
+Plattformen,Granary,"Unterbau aus Lehmziegeln erst ab ca. 46 m ü. NN aufwärts, darunter Lehm und Lehmziegelschutt",from 46 m a.m.s.l. onwards,46,Q07 S. 13,A
+Plattformen,HR-Süd,"Magnetische Grenzlinie: gebrannte Ziegel im N, Ton/Lehmziegel im S; gedeutet als Südgrenze/Plattformkante",2285/1000 to 2700/1087; some 400 m long,ca. 424 (aus Koordinaten),"Q06 S. 194-195, 199 Fig. 11 (Cucarzi)",A
+Plattformen,HR-Süd,Grenzlinie später auf 800 m Länge verfolgt,"800 meters, E-W, 2° north",800,"Q07 S. 81, 85 Fig. 2 (Cucarzi)",A
+Plattformen,Unterstadt,"Mögliche Baugrube/Graben um beide Plattformen (Materialentnahme), wassergefüllt; Konzept ausdrücklich konjektural","at least 5 m deep, more than 100 m wide",5 x >100,Q07 S. 13,C
+Ausdehnung,Unterstadt,Fläche der Unterstadt,about 800.000 sqm,800000 m²,Q07 S. 15,A
+Ausdehnung,Gesamthügel,Fläche über der 48-m-Linie,125 hectares,1250000 m²,"Q06 S. 15, 18 (Bondioli/Tosi/Vidale)",A
+Ausdehnung,Hügel über 50 m ü. NN,"45,0 ha gesamt: Zitadelle 6,7 ha, Unterstadt 38,3 ha",45.0 / 6.7 / 38.3 ha,450000 m²,Q06 S. 18 Tab. 2,A
+Ausdehnung,Ausgegraben,"9,5 ha ausgegrabene Fläche = 7,6 % des Geländes; Architekturaufnahme ca. 100.000 m²","9.5 ha; 100,000 sqm",95000 m²,"Q06 S. 7, 18",A
+Ausdehnung,Gesamtstadt (Piggott/Wheeler),"Hypothetisches Rechteck 'Roman castrum', 3 x 4 Blöcke; von Jansen als bloßes Modell behandelt","1211 m N-S, 1028 m E-W; 1.250.000 m²",1211 x 1028,"Q07 S. 9, 14, 22 Fig. 6",C
+Ausdehnung,Zitadelle,"Gestricheltes Rechteck in Jansens Plan, Eckpunkte (Eigenmessung ±10 m): NW 1977/1706, NO 2203/1677, SO 2157/1273, SW 1935/1299",dashed outline,228 x 409,Q07 S. 22 Fig. 8,B
+Ausdehnung,Zitadelle,Breite zwischen den Randachsen,210 m,210,Q07 S. 42 Fig. 11,A
+Ausdehnung,südlich UPM (A),"Dichte reifharappische Bauten direkt unter der Oberfläche, vom Drainagekanal geschnitten; Kreisfläche im Plan, Mitte ca. E 2180 / N 740, Radius ca. 160 m (Eigenmessung)",area A,r ca. 160,"Q07 S. 14, 22 Fig. 8",B
+Ausdehnung,östlich Unterstadt (B),Baureste direkt unter Oberfläche; Plan ca. E 2990-3165 / N 1260-1655 (Eigenmessung),area B,175 x 395,"Q07 S. 14, 22 Fig. 8",B
+Ausdehnung,SW der Zitadelle (I),"Baureste direkt unter Oberfläche; Kreis Mitte ca. E 1795 / N 1105, Radius ca. 160 m (Eigenmessung)",area I,r ca. 160,"Q07 S. 14, 22 Fig. 8",B
+Ausdehnung,Osten,"Harappische Bauten ca. 2 m unter Oberfläche, ca. 500 m östlich der Unterstadt (Dammbau 1985); Muschelwerkstatt",about 500 m east; approx. 2 m below surface,500,Q07 S. 14,A
+Ausdehnung,Indusbett,"Ca. 2 km von der Zitadelle entfernt: ca. 200 m langer Komplex mit Räumen, Straßen, Brunnen, Siegeln (1987)",about 2 km; about 200 m long,2000; 200,Q07 S. 14,A
+Ausdehnung,östliche Vorstädte,"Oberkante der Bauten 44-46 m ü. NN; ungeklärt, ob Stadtkern oder Vorstädte; östlich von B zunächst fundleer",44-46 m a.m.s.l.,44-46,Q07 S. 14,A
+Ausdehnung,Hasan Wahan,"Ziegel in Brunnen ca. 1,5 km nördlich; Bauern melden Ziegelbauten 3-4 m tief",approx. 1.5 km north; 3-4 m,1500; 3-4,"Q07 S. 9, 16 Anm. 1",A
+Stadtmauer,Gesamtstadt,"Keine Befestigungsmauer der Stadt gefunden, auch nicht in Mackays Suchschnitten 1931",did not come across city walls,,"Q07 S. 13, 14",A
+Stadtmauer,First Street,Keine Stadttore am N- und S-Ende; Jansen vermutet Rampen als Zugang,no city gates; ramps,,Q07 S. 13,C
+Straßenachsen,"DK-G Süd, First Street","Abweichung von der Himmelsrichtung, positiv = im Uhrzeigersinn (gon, umgerechnet 6,5°)",7.2 gon,,Q07 S. 33 (Tabelle),A
+Straßenachsen,"DK-G Süd, Central Street","Abweichung von der Himmelsrichtung, positiv = im Uhrzeigersinn (gon, umgerechnet 4,0°)",4.5 gon,,Q07 S. 33 (Tabelle),A
+Straßenachsen,"DK-A, Kanal","Abweichung von der Himmelsrichtung, positiv = im Uhrzeigersinn (gon, umgerechnet 5,0°)",5.5 gon,,Q07 S. 33 (Tabelle),A
+Straßenachsen,"DK-G Nord, West Street","Abweichung von der Himmelsrichtung, positiv = im Uhrzeigersinn (gon, umgerechnet 4,7°)",5.2 gon,,Q07 S. 33 (Tabelle),A
+Straßenachsen,"VS-A, First Street","Abweichung von der Himmelsrichtung, positiv = im Uhrzeigersinn (gon, umgerechnet 9,2°)",10.2 gon,,Q07 S. 33 (Tabelle),A
+Straßenachsen,"HR, First Street","Abweichung von der Himmelsrichtung, positiv = im Uhrzeigersinn (gon, umgerechnet 7,5°)",8.3 gon,,Q07 S. 33 (Tabelle),A
+Straßenachsen,"HR, Third Street (Südteil)","Abweichung von der Himmelsrichtung, positiv = im Uhrzeigersinn (gon, umgerechnet 3,5°)",3.9 gon,,Q07 S. 33 (Tabelle),A
+Straßenachsen,"SD, Main Street","Abweichung von der Himmelsrichtung, positiv = im Uhrzeigersinn (gon, umgerechnet 4,0°)",4.4 gon,,Q07 S. 33 (Tabelle),A
+Straßenachsen,"SD, Granary","Abweichung von der Himmelsrichtung, positiv = im Uhrzeigersinn (gon, umgerechnet 5,0°)",5.5 gon,,Q07 S. 33 (Tabelle),A
+Straßenachsen,"SD, Great Bath West","Abweichung von der Himmelsrichtung, positiv = im Uhrzeigersinn (gon, umgerechnet 4,8°)",5.3 gon,,Q07 S. 33 (Tabelle),A
+Straßenachsen,"SD, Divinity Street","Abweichung von der Himmelsrichtung, positiv = im Uhrzeigersinn (gon, umgerechnet 5,2°)",5.8 gon,,Q07 S. 33 (Tabelle),A
+Straßenachsen,Stupa,"Abweichung von der Himmelsrichtung, positiv = im Uhrzeigersinn (gon, umgerechnet 5,0°)",5.5 gon,,Q07 S. 33 (Tabelle),A
+Straßenachsen,"DK-B/C, N-S-Straße","Abweichung von der Himmelsrichtung, positiv = im Uhrzeigersinn (gon, umgerechnet 5,2°)",5.8 gon,,Q07 S. 33 (Tabelle),A
+Straßenachsen,"Moneer, NS 5","Abweichung von der Himmelsrichtung, positiv = im Uhrzeigersinn (gon, umgerechnet -0,4°)",-0.4 gon,,Q07 S. 33 (Tabelle),A
+Straßenachsen,"Moneer, NS 6","Abweichung von der Himmelsrichtung, positiv = im Uhrzeigersinn (gon, umgerechnet -0,1°)",-0.1 gon,,Q07 S. 33 (Tabelle),A
+Straßenachsen,"Achse 1, östl. Moneer","Topographische Achse, Abweichung ±1 gon (umgerechnet 8,1°)",9.0 gon; 300 m,300,"Q07 S. 34 (Tabelle), 42 Fig. 11",A
+Straßenachsen,"Achse 2, westl. Moneer","Topographische Achse, Abweichung ±1 gon (umgerechnet 8,6°)",9.6 gon; 500 m,500,"Q07 S. 34 (Tabelle), 42 Fig. 11",A
+Straßenachsen,"Achse 3, First Street HR-VS","Topographische Achse, Abweichung ±1 gon (umgerechnet 9,9°)",11.0 gon; 560 m,560,"Q07 S. 34 (Tabelle), 42 Fig. 11",A
+Straßenachsen,"Achse 4, Straße Dales/UPM","Topographische Achse, Abweichung ±1 gon (umgerechnet 9,1°)",10.1 gon; 240 m,240,"Q07 S. 34 (Tabelle), 42 Fig. 11",A
+Straßenachsen,"Achse 5, O-W-Senke","Topographische Achse, Abweichung ±1 gon (umgerechnet 8,8°)",9.8 gon; 1000 m,1000,"Q07 S. 34 (Tabelle), 42 Fig. 11",A
+Straßenachsen,"Achse 6, N-S-Senke VS-Moneer","Topographische Achse, Abweichung ±1 gon (umgerechnet 0,1°)",0.1 gon; 250 m,250,"Q07 S. 34 (Tabelle), 42 Fig. 11",A
+Straßenachsen,"Achse 7, NS 5 Moneer","Topographische Achse, Abweichung ±1 gon (umgerechnet 0,3°)",0.3 gon; 400 m,400,"Q07 S. 34 (Tabelle), 42 Fig. 11",A
+Straßenachsen,Gesamtstadt,"Zwei Systeme: System 1 ca. 8 gon (7,2°) im Uhrzeigersinn, rechtwinklige Kreuzungen; System 2 exakt nach Himmelsrichtungen (Moneer, DK-C). S. 37 nennt abweichend nur 1-2°",ca. 8 gon clockwise,,"Q07 S. 34, 37",A
+Straßenachsen,Unterstadt,Abstand der parallelen N-S-Achsen ca. 190 m; im Plan 190 / 195 / 195 m,about 190 m,190-195,"Q07 S. 34, 42 Fig. 11",A
+Straßenbreiten,"HR-A, High Lane","Breite; Zickzackverlauf, Aufgang von First Street über drei Stufen; Gehniveau ca. 53,80 m ü. NN",about 3 m broad,3,Q06 S. 46-47,A
+Brunnen,Gesamtstadt,"Runde Brunnen aus Keilziegeln, vermutlich schon bei der Stadtgründung angelegt; Durchmesser, Anzahl und Dichte werden nicht genannt","circular wells, wedge-shaped bricks",,Q07 S. 15,C
+Brunnen,"HR-A Haus VIII, Raum 6","Brunnenraum, vom Zugang ohne Durchqueren des Hofs erreichbar (halböffentlich); Rinne/Durchreiche zu Raum 7",well room R6,,Q06 S. 48-50,A
+Entwässerung,HR-A High Lane,"Fallrohr aus Keramik von ca. 57 m (Haus VI) in Straßenkanal bei ca. 53,50 m, verbunden mit Haus VIII",57 m; 53.50 m,"57 -> 53,50",Q06 S. 47,A
+Entwässerung,HR First Street,"Sickerschacht auf 52 m ü. NN, verbunden mit Kanälen der Deadman Lane auf 55 m und Schacht bis 57 m",52 / 55 / 57 m,52-57,Q06 S. 58 Anm. 30,A
+Großes Bad,SD,Beckenmaße nach Wheeler/Graf bei Rottländer; Breite weicht von der üblichen Angabe ab und ist zu prüfen,11 978.64 mm x 10 314.94 mm,"11,98 x 10,31",Q06 S. 204 (Rottländer),A
+Stupa,"SD, Stupa","Sockel aus wiederverwendeten Backsteinen, Trommel aus Lehmziegeln, innen hohl; treppenartiger Aufgang im Osten; buddhistisch, nicht harappisch (für 2500-1900 v. Chr. wegzulassen)",,,Q07 S. 46-47 (Verardi),A
+Stupa,"SD, Stupa",Harappische Reste beginnen unmittelbar unter den frühesten buddhistischen Böden; Verardi: evtl. ältere Monumentalanlage umgebaut,immediately below,,Q07 S. 51-52,C
+Stupa,"SD, Stupa","Harappische Plattform aus Lehmziegeln/Alluvium ab 19 ft unter dem untersten buddhistischen Boden, mit Stützmauern O und W; Kulturreste bis 40 ft (ca. 43 m ü. NN)","below 19 ft; 40 feet, approx. 43 m a.m.s.l.","5,8 / 43",Q07 S. 11,A
+Häuser,Gesamtgrabung,Zahl der dokumentierten Hauseinheiten: ca. 300 (Vorwort) bzw. mehr als 250 (Jansen),about 300; more than 250 house units,,"Q06 S. 7, 41, 57",A
+Häuser,HR-A,Ausgegrabene Fläche HR-A 7800 m²; HR-B ca. 14.000 m²,"7,800 m²; approx. 14.000 m²",7800; 14000 m²,"Q06 S. 42, 58 Anm. 25",A
+Häuser,HR-A Haus VIII,Hof 18 ca. 100 m² = ca. 30 % der Nutzfläche; kein typisches Haus (Anm. 33),100 m²; about 30 %,100 m²,"Q06 S. 48, 58",A
+Häuser,HR-A Haus VIII,"Eingangsraum 5: 27 m² (6,0 x 4,5 m); Eingang erst 3 m, später 2,20 m breit",27 m²; 3 m -> 2.20 m,"6,0 x 4,5; 3,0/2,2","Q06 S. 48, 51",A
+Häuser,HR-A Haus VIII,"Räume 7/8 4,0 x 4,5 m, Raum 16 5,5 x 3,5 m, Raum 17 5 x 8 m (evtl. ungedeckt)",4.0x4.5; 5.5x3.5; 5x8 m,,Q06 S. 51,A
+Häuser,HR-A Haus VIII,"Hauptnutzungsniveau; Haus gründet als Kern von Block 3, Anbau in drei Phasen",average 54.25 m,"54,25",Q06 S. 46-47,A
+Häuser,HR-A Haus VIII,"Treppe in Raum 14 (Ende bei 55,33 m), dicke Mauern und Fallrohr sprechen nach den Ausgräbern für ein Obergeschoss; die Annahme (Besitzer oben, Personal unten) gilt Jansen als nicht ausreichend belegt",staircase ends at 55.33 m,"55,33","Q06 S. 46, 49, 58 Anm. 43",C
+Häuser,allgemein,"Holzdecken: größte Spannweite 4,5-5 m; Balken 18-24 cm stark; Zeder und Sissoo nachgewiesen",4.5-5 m; 18-24 cm,"4,5-5,0; 0,18-0,24","Q06 S. 51, 58 Anm. 45-46",A
+Häuser,HR-A Haus I,"Unterer Hof 51 m, über Doppeltreppe mit oberem Hof 54 m ü. NN verbunden",51 m; 54 m,51 / 54,Q06 S. 58 Anm. 29,A
+Häuser,HR-A Haus I,"Symmetrische Treppen, Ziegelring im Hof, zwei Skulpturen: Deutung als Tempel/Schrein (Wheeler, von Ardeleanu-Jansen gestützt); mit Rekonstruktionszeichnung",temple or shrine,,Q06 S. 141-142 Fig. 6a (PDF 145),C
+Häuser,Moneer Haus B II,"Gesamtfläche 159,60 m², davon 51,44 m² Mauern/Treppen (32,23 %)",159.60 sqm; 51.44 sqm,"159,60 m²","Q07 S. 24, 30 Fig. 10",A
+Häuser,Moneer Haus B II,"Phase 2 fast quadratisch, Zentralraum mit Treppe; Kombination zwei Räume + Treppe bei 10 % von Sarcinas 112 Häusern",11 x 10.5 m,"11 x 10,5",Q07 S. 24,A
+Häuser,Moneer,"Ausgegrabene Fläche; Lage ca. 200 m südlich DK-A/B/C, ca. 130 m östlich VS",approx. 8000 m²,8000 m²,Q07 S. 23,A
+Ziegel,gesamt,"Mittleres Ziegelformat, Verhältnis 1:2:4",7 x 14 x 28 cm,"0,07 x 0,14 x 0,28",Q06 S. 202 (Rottländer nach Jansen 1982),A
+Fluss/Umwelt,Indus,Lage direkt am Indus hält Jansen für unwahrscheinlich; keine Siedlung unmittelbar am Ufer. Cucarzi dagegen: möglicher Altarm in der HR-Südsenke,,,"Q07 S. 13, 17 Anm. 25, 81-83",C
+Fluss/Umwelt,Indus,"Wasserstand Februar/März 1984 ca. 39-40 m, Grundwasser 42 m ü. NN (Bohrprofil/Schnitt, schlecht lesbar)",42 m; 39/40 m,42; 39-40,"Q07 S. 86 Fig. 4, 90 Fig. 11",B
+Werkstätten,Moneer SO (AA 40),"Größte Nicht-Keramik-Werkstatt (Achat/Chalzedon-Perlen, Bohrer), dazu Öfen für Steinzeug-Armreifen im Süden; Gefäßfund E 2852 / N 1236",2852 (Long) 1236 (Lat); 1200 m²,1200 m²,"Q06 S. 24-25, 30, 67-68",A
+Werkstätten,DK-G Nord (AA 32),"Töpferviertel der Spätzeit, 7-10 Öfen geschätzt, Abfallhügel 3-5 m hoch; gedruckte Koordinate 2250-1845, laut Plan eher E ca. 2540 (Druckfehler 2550?)",A.A. 32 (2250-1845); 7 to 10,E ca. 2540 / N ca. 1850,Q06 S. 27-29; Q07 S. 153,B
+Werkstätten,südlich DK-B/C,"Einzelner Töpferofen, Grundriss dreieckig, Spätzeit",2820-1395,E 2820 / N 1395,Q07 S. 151-153 (Pracchia),A
+Werkstätten,SO von AA 27,"Töpferofen, Brennkammer ca. 2,00 x 1,70 m, Schürloch 0,60 x 0,70 m","2870-1030; 200 x 1,70","2,00 x 1,70",Q07 S. 153,A
+Werkstätten,HR-Ost,"Werkstattreihen beiderseits der O-W-Senke, zwischen 50- und 52-m-Linie: Keramik, Muschel, Chalzedon; Rücken 55-56 m hoch auf Lehmziegelplattformen",50-52 m; 55-56 m,50-56,Q06 S. 30,A
+Werkstätten,SO-Quadrant,"Gebiet südlich DK-A und östlich First Street als 'Handwerkerviertel' gedeutet: Mosaik kleiner Werkstätten, keine Großbetriebe",craftsmen quarter,,Q06 S. 31,C
+Werkstätten,nordöstlich (AA 39),"Vorstädtische Muschelwerkstatt, ca. 500 m NO der Unterstadt",c. 500 m north-east,500,Q06 S. 31,A

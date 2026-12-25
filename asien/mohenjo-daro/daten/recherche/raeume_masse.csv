@@ -1,0 +1,458 @@
+areal,haus,raum,funktion_de,masse_original,laenge_m,breite_m,tuer_breite_m,ausstattung,quelle,konfidenz
+HR,A-VIII,18,Haupthof,33 × 32 ft,10.06,9.75,,"Laut S. 18 gepflastert, gedeckter Kanal O-Seite, Tongefäß 2 ft 3 in tief vor Raum 11","Q01 S. 18, 182-183",A
+HR,A-VIII,5,Eingangshalle mit Pförtnerraum 5a,ca. 20.0 (O–W) × 21.2 (N–S) ft (Plan),6.46,6.10,,"Haustür fast 10 ft, später 7 ft 6 in; Lehmputz","Q01 S. 18, 182; Plan Taf. XXXIX",B
+HR,A-VIII,5 (Haustür),Hauseingang,"fast 10 ft, später 7 ft 6 in",,,2.29–3.05,,Q01 S. 18,A
+HR,A-VIII,6,Brunnenraum (Brunnen 3),ca. 8.8 (O–W) × 16.0 (N–S) ft (Plan),4.88,2.68,,Drei Stufen hinauf; Boden 2 ft 6 in über Hof; Durchreiche zum Bad,"Q01 S. 18, 182; Plan Taf. XXXIX",B
+HR,A-VIII,7+8,Bad,ca. 13.2 (O–W) × 11.6 (N–S) ft (Plan),4.02,3.54,,"Feinfugiger Ziegelboden, durch flache Schwelle geteilt; Holzfenster zum Hof; Abfluss zur High Lane","Q01 S. 18-19, 182; Plan Taf. XXXIX",B
+HR,A-VIII,9,Raum mit waagrechtem Tonrohr,ca. 12.2 (O–W) × 11.2 (N–S) ft (Plan),3.72,3.41,,,Q01 S. 182; Plan Taf. XXXIX,B
+HR,A-VIII,10,"Kleiner Raum, vermutlich Bedienstete",ca. 7.8 (O–W) × 10.8 (N–S) ft (Plan),3.29,2.38,,,"Q01 S. 19, 182; Plan Taf. XXXIX",B
+HR,A-VIII,11,"Kleiner Raum, vermutlich Bedienstete",ca. 8.4 (O–W) × 7.1 (N–S) ft (Plan),2.56,2.16,,,"Q01 S. 19, 183; Plan Taf. XXXIX",B
+HR,A-VIII,13,Kleiner Raum,ca. 5.9 (O–W) × 6.5 (N–S) ft (Plan),1.98,1.80,,Senkrechtes Tonrohr in der S-Seite der dicken Wand,"Q01 S. 19, 182; Plan Taf. XXXIX",B
+HR,A-VIII,15,Gang/Raum auf massivem Sockel,ca. 22.0 (O–W) × 10.8 (N–S) ft (Plan),6.71,3.29,,Ohne Eingang im Erdgeschoss; Stufen von 14,"Q01 S. 19, 182; Plan Taf. XXXIX",B
+HR,A-VIII,16,Großer Raum auf Sockel,ca. 21.2 (O–W) × 17.3 (N–S) ft (Plan),6.46,5.27,,Spätere Einbauten im NW,"Q01 S. 19, 182; Plan Taf. XXXIX",B
+HR,A-VIII,17,Gästekammer (Deutung),ca. 15.9 (O–W) × 12.4 (N–S) ft (Plan),4.85,3.78,,Vier Nischen; umlaufender Gang; Decke unter 7 ft; verkohlte Balken aus Deodar und Sissoo,"Q01 S. 19, 182; Plan Taf. XXXIX",B
+HR,A-I,10,Unterer Hof,ca. 16.5 (O–W) × 20.0 (N–S) ft (Plan),6.10,5.03,,Mauerring; Kanal; zwei Treppen an NO- und NW-Ecke; Siegel 30,Q01 S. 177; Plan Taf. XXXIX,B
+HR,A-I,18,Oberer Hof,ca. 35.5 (O–W) × 32.7 (N–S) ft (Plan),10.82,9.97,,Rohziegelfüllung; Skelett 1 (rezente Bestattung),Q01 S. 177; Plan Taf. XXXIX,B
+HR,A-I,14,Fundraum Kopf HR 910,ca. 18.8 (O–W) × 14.1 (N–S) ft (Plan),5.73,4.30,,Kopf 6 ft 7 in unter Gelände nahe Westwand; bis 22 ft Tiefe gegraben,Q01 S. 177; Plan Taf. XXXIX,B
+HR,A-I,8,Raum (urspr. mit 9 verbunden),ca. 8.0 (O–W) × 16.1 (N–S) ft (Plan),4.91,2.44,,,Q01 S. 177; Plan Taf. XXXIX,B
+HR,A-I,9,Raum,ca. 21.0 (O–W) × 15.3 (N–S) ft (Plan),6.40,4.66,,,Q01 S. 177; Plan Taf. XXXIX,B
+HR,A-I,4,Raum,ca. 13.9 (O–W) × 9.8 (N–S) ft (Plan),4.24,2.99,,Pflasterreste,Q01 S. 177; Plan Taf. XXXIX,B
+HR,A-I,5,Raum,ca. 8.6 (O–W) × 10.2 (N–S) ft (Plan),3.11,2.62,,,Q01 S. 177; Plan Taf. XXXIX,B
+HR,A-I,19,Raum,ca. 8.8 (O–W) × 15.5 (N–S) ft (Plan),4.72,2.68,,,Q01 S. Plan Taf. XXXIX,B
+HR,A-II,2,Hof,ca. 23.9 (O–W) × 28.8 (N–S) ft (Plan),8.78,7.28,,,Q01 S. 179; Plan Taf. XXXIX,B
+HR,A-II,1,Raum,ca. 5.9 (O–W) × 10.6 (N–S) ft (Plan),3.23,1.80,,,Q01 S. 179; Plan Taf. XXXIX,B
+HR,A-II,6,Hof (südlicher Teil),ca. 28.2 (O–W) × 13.7 (N–S) ft (Plan),8.60,4.18,,Acht Stufen auf der Westseite zum Brunnen,Q01 S. 179; Plan Taf. XXXIX,B
+HR,A-II,Brunnen 1,Brunnen,Dm. 3 ft 5 in; geräumt bis 41 ft,1.04,1.04,,Keilziegel; Wasser stand 4 ft; Seilrillen; Pflaster mit Krugmulden,Q01 S. 179-180,A
+HR,A-III,Kasten Deadman Lane,Abfallbehälter gegenüber South Lane,8 × 4 ft,2.44,1.22,,Gehört nicht zu Haus III; Westseite der Gasse,Q01 S. 179,A
+HR,A-III,13,Hof,ca. 24.0 (O–W) × 25.0 (N–S) ft (Plan),7.62,7.32,,Späte Schädeldeponierung in SO-Ecke,Q01 S. 180-181; Plan Taf. XXXIX,B
+HR,A-III,16,Sehr schmaler Raum,ca. 5.3 (O–W) × 24.3 (N–S) ft (Plan),7.41,1.62,,Westwand 8½–9½ ft dick mit Abfluss,Q01 S. 180; Plan Taf. XXXIX,B
+HR,A-III,17,Schmaler Hof,ca. 24.1 (O–W) × 10.0 (N–S) ft (Plan),7.35,3.05,,Kanal,Q01 S. 180; Plan Taf. XXXIX,B
+HR,A-III,19,Raum,ca. 11.0 (O–W) × 8.6 (N–S) ft (Plan),3.35,2.62,,Fundort sitzender Stier HR 1072,Q01 S. 180-181; Plan Taf. XXXIX,B
+HR,A-III,22,Aufgefüllter Raum,ca. 9.2 (O–W) × 6.9 (N–S) ft (Plan),2.80,2.10,,,Q01 S. 180-181; Plan Taf. XXXIX,B
+HR,A-III,23,Aufgefüllter Raum,ca. 9.5 (O–W) × 10.0 (N–S) ft (Plan),3.05,2.90,,,Q01 S. 180; Plan Taf. XXXIX,B
+HR,A-IV,34,Großer Hof,ca. 34.0 (O–W) × 33.0 (N–S) ft (Plan),10.36,10.06,,,Q01 S. 179; Plan Taf. XXXIX,B
+HR,A-V,52,Raum,ca. 13.9 (O–W) × 11.0 (N–S) ft (Plan),4.24,3.35,,,Q01 S. Plan Taf. XXXIX,B
+HR,A-VI,38,Raum,ca. 14.6 (O–W) × 10.2 (N–S) ft (Plan),4.45,3.11,,,Q01 S. 182; Plan Taf. XXXIX,B
+HR,A-VI,39,Raum,ca. 6.8 (O–W) × 10.4 (N–S) ft (Plan),3.17,2.07,,,Q01 S. 182; Plan Taf. XXXIX,B
+HR,A-VI,42,Raum südlich des 12-ft-Mauerblocks,ca. 6.8 (O–W) × 6.3 (N–S) ft (Plan),2.07,1.92,,,Q01 S. 181; Plan Taf. XXXIX,B
+HR,A-VI,46,Raum,ca. 16.7 (O–W) × 16.1 (N–S) ft (Plan),5.09,4.91,,,Q01 S. 181; Plan Taf. XXXIX,B
+HR,A-VI,45,Raum,ca. 6.4 (O–W) × 10.6 (N–S) ft (Plan),3.23,1.95,,,Q01 S. Plan Taf. XXXIX,B
+HR,A-IX,19,Hof mit Brunnen 4,ca. 17.6 (O–W) × 13.3 (N–S) ft (Plan),5.36,4.05,,Pflaster; Treppe,Q01 S. 183; Plan Taf. XXXIX,B
+HR,A-IX,20,Raum zur Straße,ca. 12.7 (O–W) × 13.7 (N–S) ft (Plan),4.18,3.87,,,Q01 S. 183; Plan Taf. XXXIX,B
+HR,A-IX,22,Raum ohne Zugang,ca. 6.9 (O–W) × 9.6 (N–S) ft (Plan),2.93,2.10,,Vermutlich Sockel eines Obergeschossraums,Q01 S. 183; Plan Taf. XXXIX,B
+HR,A-IX,24,Langer schmaler Raum,ca. 20.3 (O–W) × 7.2 (N–S) ft (Plan),6.19,2.19,,,Q01 S. 183; Plan Taf. XXXIX,B
+HR,Straße (First Street),Sickerschacht Deadman Lane,Sickerschacht,"5 ft 5½ in × 4 ft 4 in, 6 ft 9 in tief",1.66,1.32,,"Ziegel, Boden aus harter Erde",Q01 S. 184,A
+HR,Straße (First Street),Schacht klein (Mackay),Sickerschacht,"4 ft 8 in × 3 ft 3½ in, 5 ft tief",1.42,1.00,,Zwei Trittstufen; Abstand beider Schächte 65 ft,Q01 S. 280,A
+HR,Straße (First Street),Schacht groß (Mackay),Sickerschacht,"5 ft 2 in × 4 ft 2½ in, 6 ft tief",1.57,1.28,,Vermutlich mit Bohlen abgedeckt,Q01 S. 280,A
+HR,B-I,2,Brunnenraum,Brunnen Dm. 4 ft 3 in,1.30,1.30,,Waschplattform zwischen Schwelle und Brunnen,Q01 S. 189,A
+HR,B-II,7,Brunnenraum,Brunnen Dm. 5 ft 9 in; 40 ft tief,1.75,1.75,,Pflaster; Rinne in SO-Ecke,Q01 S. 189,A
+HR,B-V,70,Großer Hof,57 × 43 ft,17.37,13.11,,Fünf Mauervorlagen an der Westwand; massiv mit Rohziegeln verfüllt,Q01 S. 190,A
+HR,B-V,Korridor N von 70,Korridor,4 ft breit,,1.22,,"Im Osten geschlossen, führt zu Raum 60",Q01 S. 190,A
+HR,B-V,54,Kellerartiger Raum,39 × 25 ft,11.89,7.62,,"Rohziegelpfeiler, ca. 3 ft hoch erhalten",Q01 S. 190-191,A
+HR,B-V,54/49 (Tür),Überkragte Tür,8 ft 4 in hoch × 2 ft 5 in breit,,,0.74,"Zugesetzt; Mackay S. 275: 8 ft 2 in hoch, 2 ft 6 in breit an der Schwelle, 2 ft 4 in am Bogenansatz, Bogen aus 8 Lagen","Q01 S. 190, 275",A
+HR,B-V,49,Langer Raum mit Steinringen,44 ft 4 in × 10–11 ft,13.51,3.05–3.35,,"Balkenlöcher 12 in breit × ca. 20 in hoch × 12 in tief, 10 ft 6 in über Boden; oberes Pflaster ca. 18 in darunter; 18 Steinringe, 2 Kapitelle",Q01 S. 191,A
+HR,B-V,60,Raum (Tiefgrabung),bis ca. 16 ft Tiefe,,,,Darunter ältere Schicht,Q01 S. 190,A
+HR,B-V,74,"Vestibül, Fundort der Skelette",ca. 9.6 (O–W) × 16.3 (N–S) ft (Plan),4.97,2.93,,14 Skelette,"Q01 S. 184-186, 190; Plan Taf. XXXIX",B
+HR,B-V,37,Raum,ca. 20.2 (O–W) × 13.5 (N–S) ft (Plan),6.16,4.11,,,Q01 S. Plan Taf. XXXIX,B
+HR,B-V,41,Raum,ca. 5.9 (O–W) × 8.0 (N–S) ft (Plan),2.44,1.80,,,Q01 S. Plan Taf. XXXIX,B
+HR,B-V,51,Raum,ca. 10.8 (O–W) × 12.2 (N–S) ft (Plan),3.72,3.29,,Siegel 365 und 372,Q01 S. 184; Plan Taf. XXXIX,B
+HR,B-VI,32,Offener Hof,14 ft im Quadrat,4.27,4.27,,Ungepflastert,Q01 S. 192,A
+HR,B-VI,unter Treppe,"Kammer, vermutlich Abort",3 ft im Quadrat,0.91,0.91,,Mit Abfluss,Q01 S. 192,A
+HR,B-VI,26,Empfangsraum,ca. 6.8 (O–W) × 8.0 (N–S) ft (Plan),2.44,2.07,,,Q01 S. 192; Plan Taf. XXXIX,B
+HR,B-VI,27,Empfangsraum,ca. 12.6 (O–W) × 8.4 (N–S) ft (Plan),3.84,2.56,,,Q01 S. 192; Plan Taf. XXXIX,B
+HR,B-VI,33,Schlaf- oder Vorratsraum,ca. 8.2 (O–W) × 8.0 (N–S) ft (Plan),2.50,2.44,,,Q01 S. 192; Plan Taf. XXXIX,B
+HR,B-VI,35,Schlaf- oder Vorratsraum,ca. 9.8 (O–W) × 10.2 (N–S) ft (Plan),3.11,2.99,,,Q01 S. 192; Plan Taf. XXXIX,B
+HR,B-VI,36,Schlaf- oder Vorratsraum,ca. 7.6 (O–W) × 10.0 (N–S) ft (Plan),3.05,2.32,,,Q01 S. 192; Plan Taf. XXXIX,B
+HR,B-VII,17,Hof mit Töpferofen,"Ofen 7 × 5 ft, Mündung 13 in",2.13,1.52,,Maße gelten für den Ofen,Q01 S. 193,A
+HR,B-VIII,8,Fundraum Schmuckhort,8 × 7 ft innen,2.44,2.13,,Hort unmittelbar unter dem Boden,Q01 S. 194,A
+HR,B-VIII,2,Hof,ca. 19.8 (O–W) × 15.5 (N–S) ft (Plan),6.04,4.72,,,Q01 S. 193; Plan Taf. XXXIX,B
+HR,B-VIII,6,Raum,ca. 13.3 (O–W) × 7.3 (N–S) ft (Plan),4.05,2.23,,,Q01 S. Plan Taf. XXXIX,B
+HR,B-IX,85,Raum mit Balkenlöchern,ca. 9.6 (O–W) × 13.1 (N–S) ft (Plan),3.99,2.93,,Drei Balkenlöcher 10 ft über dem Boden; breiter Eingang; Ziegeltrog 2 ft 10 in je Seite (Herd?),Q01 S. 195; Plan Taf. XXXIX,B
+HR,B-IX,86,Raum mit Balkenlöchern,ca. 9.4 (O–W) × 13.5 (N–S) ft (Plan),4.11,2.87,,Drei Balkenlöcher 10 ft über dem Boden; breiter Eingang,Q01 S. 195; Plan Taf. XXXIX,B
+HR,B-IX,87,Raum mit Balkenlöchern,ca. 9.4 (O–W) × 13.3 (N–S) ft (Plan),4.05,2.87,,Drei Balkenlöcher 10 ft über dem Boden; breiter Eingang,Q01 S. 195; Plan Taf. XXXIX,B
+HR,B-IX,66,Raum,ca. 12.7 (O–W) × 14.3 (N–S) ft (Plan),4.36,3.87,,,Q01 S. Plan Taf. XXXIX,B
+HR,B-X,134,Färberraum (Deutung),"Bottiche Dm. 2 ft 7 in, gleich tief",0.79,0.79,,Zwei Bottiche im Boden; dritter in 135; Maße gelten für den Bottich,Q01 S. 197,A
+HR,B-X,124,Hof,ca. 28.5 (O–W) × 27.8 (N–S) ft (Plan),8.69,8.47,,,Q01 S. 22; Plan Taf. XXXIX,B
+HR,B-X,130,Raum,ca. 11.4 (O–W) × 12.0 (N–S) ft (Plan),3.66,3.47,,,Q01 S. Plan Taf. XXXIX,B
+HR,B-X,131,Raum,ca. 7.6 (O–W) × 10.8 (N–S) ft (Plan),3.29,2.32,,,Q01 S. 197; Plan Taf. XXXIX,B
+HR,B-X,126,Raum,ca. 11.5 (O–W) × 8.0 (N–S) ft (Plan),3.51,2.44,,,Q01 S. 184; Plan Taf. XXXIX,B
+HR,B-X,136,Raum,ca. 10.7 (O–W) × 10.2 (N–S) ft (Plan),3.26,3.11,,,Q01 S. Plan Taf. XXXIX,B
+HR,B-XI,117,Eingangsraum,Tür 5 ft 3 in; Fenster 3 ft über Boden,,,1.60,Fenster nahe SO-Ecke,Q01 S. 197,A
+HR,B-XI,117,Eingangsraum (Raummaß),ca. 20.5 (O–W) × 7.4 (N–S) ft (Plan),6.25,2.26,,,Q01 S. 197; Plan Taf. XXXIX,B
+HR,B-XI,118,Treppenraum,Überkragte Tür 5 ft 2 in hoch × 2 ft 2 in breit,,,0.66,Treppe zum Obergeschoss,Q01 S. 197,A
+HR,B-XII,105,Hof,25 ft 6 in × 9 ft 4 in,7.77,2.84,,,Q01 S. 197,A
+HR,B-XII,101,Raum,ca. 11.9 (O–W) × 8.8 (N–S) ft (Plan),3.63,2.68,,,Q01 S. 197-198; Plan Taf. XXXIX,B
+HR,B-XII,102,Raum,ca. 11.4 (O–W) × 8.0 (N–S) ft (Plan),3.47,2.44,,,Q01 S. 197-198; Plan Taf. XXXIX,B
+HR,B-XII,103,Raum,ca. 7.1 (O–W) × 7.3 (N–S) ft (Plan),2.23,2.16,,,Q01 S. 197-198; Plan Taf. XXXIX,B
+HR,B-XII,104,Eingangsraum,ca. 7.6 (O–W) × 9.6 (N–S) ft (Plan),2.93,2.32,,Steinring HR 6127,Q01 S. 197-198; Plan Taf. XXXIX,B
+HR,B-XII,106,Raum,ca. 11.9 (O–W) × 8.2 (N–S) ft (Plan),3.63,2.50,,,Q01 S. 197-198; Plan Taf. XXXIX,B
+HR,B-XII,107,Raum,ca. 10.6 (O–W) × 8.4 (N–S) ft (Plan),3.23,2.56,,Pflasterrest,Q01 S. 197-198; Plan Taf. XXXIX,B
+HR,B-XII,108,Raum,ca. 6.8 (O–W) × 8.0 (N–S) ft (Plan),2.44,2.07,,,Q01 S. 197-198; Plan Taf. XXXIX,B
+HR,B-XIV,1,Lange schmale Veranda,ca. 7.6 (O–W) × 44.1 (N–S) ft (Plan),13.44,2.32,,Mehrere Fuß tiefer als der Westteil,Q01 S. 199; Plan Taf. XXXIX,B
+HR,B-XIV,2,Raum,ca. 5.3 (O–W) × 12.2 (N–S) ft (Plan),3.72,1.62,,,Q01 S. Plan Taf. XXXIX,B
+HR,B-XIV,3,Raum,ca. 9.4 (O–W) × 12.4 (N–S) ft (Plan),3.78,2.87,,,Q01 S. Plan Taf. XXXIX,B
+HR,B-XIV,4,Raum,ca. 6.2 (O–W) × 13.1 (N–S) ft (Plan),3.99,1.89,,,Q01 S. Plan Taf. XXXIX,B
+HR,B-XV,17,Raum mit massiven Mauern,ca. 7.1 (O–W) × 8.4 (N–S) ft (Plan),2.56,2.16,,,Q01 S. 199; Plan Taf. XXXIX,B
+HR,B-XV,18,Raum mit massiven Mauern,ca. 10.3 (O–W) × 8.8 (N–S) ft (Plan),3.14,2.68,,,Q01 S. 199; Plan Taf. XXXIX,B
+HR,B-XV,21,Kleiner Hof,ca. 14.0 (O–W) × 9.2 (N–S) ft (Plan),4.27,2.80,,"Ziegeltrog, vermutlich Herd",Q01 S. 200; Plan Taf. XXXIX,B
+HR,B-XV,13,Nördlicher Hof,ca. 48.0 (O–W) × 19.0 (N–S) ft (Plan),14.63,5.79,,Später durch dünne Wand geteilt,Q01 S. 199; Plan Taf. XXXIX,B
+HR,B-XVI,27,Zweiter Hof (vermutlich),ca. 17.1 (O–W) × 16.1 (N–S) ft (Plan),5.21,4.91,,Später mit Lehmziegeln verfüllt,Q01 S. 200; Plan Taf. XXXIX,B
+HR,B-XVI,36,Großes Bad,ca. 8.8 (O–W) × 7.2 (N–S) ft (Plan),2.68,2.19,,"Erhöhter Boden, gedeckter Kanal",Q01 S. 200; Plan Taf. XXXIX,B
+HR,B-XVII,44,Mittelkammer,22 × 6 ft,6.71,1.83,,Lichtschlitz 5 in breit in der Nordwand,Q01 S. 200,A
+HR,B-XVII,42/43,Räume im Osten,Breite je 7 ft 3 in,,2.21,,Längen laut Plan ca. 13.5 bzw. 13.3 ft,Q01 S. 200,A
+HR,B-XVII,39,Hof,ca. 20.0 (O–W) × 24.5 (N–S) ft (Plan),7.47,6.10,,"Holzkohle, Fayence-Gitterwerk HR 6148",Q01 S. 200; Plan Taf. XXXIX,B
+HR,B-XVIII,3,Massive Ziegelplattform,16 ft im Quadrat,4.88,4.88,,Senkrechter Abfluss in der Außenwand,Q01 S. 201,A
+HR,B-XVIII,"5, 6 (Türen)",Schmale Türen,1½ ft breit,,,0.46,,Q01 S. 201,A
+HR,B-XVIII,8,Osthof,ca. 36.8 (O–W) × 33.0 (N–S) ft (Plan),11.22,10.06,,Räume 9 und 10 ragen im Süden hinein,Q01 S. 201; Plan Taf. XXXIX,B
+HR,B-XVIII,10,Großes Bad,ca. 14.1 (O–W) × 10.4 (N–S) ft (Plan),4.30,3.17,,Brunnen an der NW-Ecke; Abfluss zur Second Lane,Q01 S. 201; Plan Taf. XXXIX,B
+HR,B-XVIII,1,Raum,ca. 11.0 (O–W) × 19.2 (N–S) ft (Plan),5.85,3.35,,,Q01 S. 201; Plan Taf. XXXIX,B
+HR,B-XVIII,2,Raum,ca. 6.5 (O–W) × 8.8 (N–S) ft (Plan),2.68,1.98,,,Q01 S. 201; Plan Taf. XXXIX,B
+HR,B-XVIII,4,Raum ohne Tür zum Hof,ca. 9.4 (O–W) × 17.1 (N–S) ft (Plan),5.21,2.87,,,Q01 S. 201; Plan Taf. XXXIX,B
+HR,B-XVIII,7,Raum,ca. 19.6 (O–W) × 14.5 (N–S) ft (Plan),5.97,4.42,,,Q01 S. 201; Plan Taf. XXXIX,B
+HR,B-XVIII,19,Westhof,ca. 32.4 (O–W) × 30.0 (N–S) ft (Plan),9.88,9.14,,Mit Lehmziegeln verfüllt; Grenze nur ungefähr,Q01 S. 201; Plan Taf. XXXIX,B
+HR,B-XVIII,24,Raum,ca. 6.1 (O–W) × 10.0 (N–S) ft (Plan),3.05,1.86,,,Q01 S. 201; Plan Taf. XXXIX,B
+HR,B-XVIII,27,Raum,ca. 18.8 (O–W) × 9.4 (N–S) ft (Plan),5.73,2.87,,Nordteil,Q01 S. 201; Plan Taf. XXXIX,B
+HR,B-XXIII,1,Raum,ca. 6.9 (O–W) × 8.4 (N–S) ft (Plan),2.56,2.10,,,Q01 S. 202; Plan Taf. XXXIX,B
+HR,B-XXIII,7,Raum,ca. 9.1 (O–W) × 6.9 (N–S) ft (Plan),2.77,2.10,,,Q01 S. 202; Plan Taf. XXXIX,B
+HR,B-XXIII,9,Raum,ca. 10.5 (O–W) × 7.3 (N–S) ft (Plan),3.20,2.23,,,Q01 S. 202; Plan Taf. XXXIX,B
+HR,B-XXIII,10,Raum,ca. 6.9 (O–W) × 7.6 (N–S) ft (Plan),2.32,2.10,,,Q01 S. 202; Plan Taf. XXXIX,B
+HR,B-XXIII,13,Raum,ca. 8.0 (O–W) × 11.2 (N–S) ft (Plan),3.41,2.44,,,Q01 S. 202; Plan Taf. XXXIX,B
+HR,B-XXVII,28,Raum,ca. 7.8 (O–W) × 10.0 (N–S) ft (Plan),3.05,2.38,,,Q01 S. Plan Taf. XXXIX,B
+HR,B-XXVII,30,Raum,ca. 7.1 (O–W) × 10.6 (N–S) ft (Plan),3.23,2.16,,,Q01 S. Plan Taf. XXXIX,B
+HR,B-XXVII,31,Raum,ca. 14.9 (O–W) × 10.8 (N–S) ft (Plan),4.54,3.29,,,Q01 S. Plan Taf. XXXIX,B
+HR,B-XXVII,32,Raum,ca. 7.1 (O–W) × 10.4 (N–S) ft (Plan),3.17,2.16,,,Q01 S. Plan Taf. XXXIX,B
+HR,B-XXVII,33,Raum,ca. 14.5 (O–W) × 10.0 (N–S) ft (Plan),4.42,3.05,,,Q01 S. Plan Taf. XXXIX,B
+HR,B-XXIX,37,Raum,ca. 13.5 (O–W) × 17.8 (N–S) ft (Plan),5.43,4.11,,,Q01 S. Plan Taf. XXXIX,B
+HR,B-XXX,55,Größte Kammer,23 × 18 ft 6 in bis 19 ft 6 in,7.01,5.64–5.94,,"Türlos, massiv verfüllt",Q01 S. 204,A
+HR,B-XXX,50,Türlose Kammer,ca. 8.2 (O–W) × 13.5 (N–S) ft (Plan),4.11,2.50,,,Q01 S. 204; Plan Taf. XXXIX,B
+HR,B-XXXIII,74,Kleiner Raum (Westen),ca. 5.6 (O–W) × 10.9 (N–S) ft (Plan),3.32,1.71,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XXXIII,75,"Großer Raum (Osten, zu Lane 7)",ca. 12.2 (O–W) × 11.2 (N–S) ft (Plan),3.72,3.41,,Reihenquartier; Pflaster- oder Badeplatz an der Ostseite gezeichnet,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XXXIV,76,Kleiner Raum (Westen),ca. 5.6 (O–W) × 11.1 (N–S) ft (Plan),3.38,1.71,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XXXIV,77,"Großer Raum (Osten, zu Lane 7)",ca. 12.5 (O–W) × 11.6 (N–S) ft (Plan),3.81,3.54,,Reihenquartier; Pflaster- oder Badeplatz an der Ostseite gezeichnet,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XXXV,78,Kleiner Raum (Westen),ca. 5.6 (O–W) × 11.8 (N–S) ft (Plan),3.60,1.71,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XXXV,79,"Großer Raum (Osten, zu Lane 7)",ca. 11.9 (O–W) × 12.0 (N–S) ft (Plan),3.66,3.63,,Reihenquartier; Pflaster- oder Badeplatz an der Ostseite gezeichnet,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XXXVI,80,Kleiner Raum (Westen),ca. 5.6 (O–W) × 10.9 (N–S) ft (Plan),3.32,1.71,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XXXVI,81,"Großer Raum (Osten, zu Lane 7)",ca. 11.9 (O–W) × 11.2 (N–S) ft (Plan),3.63,3.41,,Reihenquartier; Pflaster- oder Badeplatz an der Ostseite gezeichnet,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XXXVII,82,Kleiner Raum (Westen),ca. 4.9 (O–W) × 8.0 (N–S) ft (Plan),2.44,1.49,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XXXVII,83,"Großer Raum (Osten, zu Lane 7)",ca. 11.1 (O–W) × 8.4 (N–S) ft (Plan),3.38,2.56,,Reihenquartier; Pflaster- oder Badeplatz an der Ostseite gezeichnet,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XLVII,116,Großer Raum,ca. 13.5 (O–W) × 11.2 (N–S) ft (Plan),4.11,3.41,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XLVII,117,Schmaler Hinterraum,ca. 3.0 (O–W) × 11.0 (N–S) ft (Plan),3.35,0.91,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XLVII,114,Großer Raum,ca. 13.0 (O–W) × 11.0 (N–S) ft (Plan),3.96,3.35,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XLVII,115,Schmaler Hinterraum,ca. 3.2 (O–W) × 10.8 (N–S) ft (Plan),3.29,0.98,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XLVI,112,Großer Raum,ca. 13.2 (O–W) × 10.8 (N–S) ft (Plan),4.02,3.29,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XLVI,113,Schmaler Hinterraum,ca. 2.9 (O–W) × 10.6 (N–S) ft (Plan),3.23,0.88,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XLVI,110,Großer Raum,ca. 12.5 (O–W) × 10.8 (N–S) ft (Plan),3.81,3.29,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XLVI,111,Schmaler Hinterraum,ca. 2.9 (O–W) × 10.7 (N–S) ft (Plan),3.26,0.88,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XLV,108,Großer Raum,ca. 12.6 (O–W) × 11.0 (N–S) ft (Plan),3.84,3.35,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XLV,109,Schmaler Hinterraum,ca. 3.1 (O–W) × 10.4 (N–S) ft (Plan),3.17,0.94,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XLIV,106,Großer Raum,ca. 10.2 (O–W) × 11.0 (N–S) ft (Plan),3.35,3.11,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XLIII,105,Raum,ca. 12.3 (O–W) × 10.0 (N–S) ft (Plan),3.75,3.05,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XLIII,103,Öffentliche Trinkstelle (Deutung),ca. 11.6 (O–W) × 6.5 (N–S) ft (Plan),3.54,1.98,,"Brunnen in der Ecke, Pflaster, Mulden für Krüge",Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XLII,101,Raum,ca. 7.1 (O–W) × 10.8 (N–S) ft (Plan),3.29,2.16,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XLII,102,Raum,ca. 10.7 (O–W) × 10.8 (N–S) ft (Plan),3.29,3.26,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XXXVIII,88,Raum,ca. 8.7 (O–W) × 7.2 (N–S) ft (Plan),2.65,2.19,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-XXXVIII,89,Raum,ca. 6.4 (O–W) × 7.6 (N–S) ft (Plan),2.32,1.95,,Reihenquartier,Q01 S. 204-205; Plan Taf. XXXIX,B
+HR,B-LI,13,Raum,ca. 7.3 (O–W) × 10.4 (N–S) ft (Plan),3.17,2.23,,,Q01 S. Plan Taf. XXXIX,B
+HR,B-LII,28,"Laden, großer Raum",ca. 10.1 (O–W) × 19.3 (N–S) ft (Plan),5.88,3.08,,,Q01 S. 208-209; Plan Taf. XXXIX,B
+HR,B-LIII,30,Offener Hof,ca. 13.7 (O–W) × 11.3 (N–S) ft (Plan),4.18,3.44,,,Q01 S. 209; Plan Taf. XXXIX,B
+HR,B-LIV,32,Offener Hof,ca. 17.5 (O–W) × 15.5 (N–S) ft (Plan),5.33,4.72,,,Q01 S. 209; Plan Taf. XXXIX,B
+HR,B-LIV,33,Vermutlich Küche,ca. 7.6 (O–W) × 10.6 (N–S) ft (Plan),3.23,2.32,,Zwei Mahlsteine,Q01 S. 209; Plan Taf. XXXIX,B
+HR,B-L,10,Vordere Zellen,höchstens 2 ft breit,,0.61,,Verfüllt,Q01 S. 208,A
+HR,B-L,9,Hintere Zelle,ca. 11.3 (O–W) × 16.0 (N–S) ft (Plan),4.88,3.44,,Verfüllt,Q01 S. 208; Plan Taf. XXXIX,B
+HR,B-LVI,2,Hof,ca. 18.4 (O–W) × 11.9 (N–S) ft (Plan),5.61,3.63,,,Q01 S. 211; Plan Taf. XXXIX,B
+HR,B-LVI,3,Raum,ca. 6.5 (O–W) × 12.4 (N–S) ft (Plan),3.78,1.98,,,Q01 S. 211; Plan Taf. XXXIX,B
+HR,B-LVII,11,Raum,ca. 7.8 (O–W) × 8.6 (N–S) ft (Plan),2.62,2.38,,,Q01 S. 211; Plan Taf. XXXIX,B
+HR,B-LVIII,16,Vorderraum mit Bad,6 × 11 ft innen,3.35,1.83,,Bad mit Abfluss zur Gasse,Q01 S. 211,A
+HR,B-LVIII,18,Vorderraum mit Bad,6 × 9 ft innen,2.74,1.83,,Bad mit Abfluss zur Gasse,Q01 S. 211,A
+HR,B-LIX,20,Raum,ca. 16 ft je Seite innen,4.88,4.88,,Mahlsteine,Q01 S. 211,A
+HR,B-LXI,30,Raum,ca. 6.5 (O–W) × 9.8 (N–S) ft (Plan),2.99,1.98,,,Q01 S. 212; Plan Taf. XXXIX,B
+HR,B-LXI,31,Laden/Werkstatt,ca. 16.0 (O–W) × 9.4 (N–S) ft (Plan),4.88,2.87,,,Q01 S. 212; Plan Taf. XXXIX,B
+HR,B-LXI,32,Werkstatt,ca. 8.6 (O–W) × 9.0 (N–S) ft (Plan),2.74,2.62,,,Q01 S. 212; Plan Taf. XXXIX,B
+HR,B-LXI,27,Raum mit Ziegelboden,ca. 10.8 (O–W) × 15.5 (N–S) ft (Plan),4.72,3.29,,,Q01 S. 212; Plan Taf. XXXIX,B
+HR,B-LXI,28,Raum mit Ziegelboden,ca. 9.0 (O–W) × 5.9 (N–S) ft (Plan),2.74,1.80,,,Q01 S. 212; Plan Taf. XXXIX,B
+HR,B-LXII,36,Offener Hof,ca. 13.7 (O–W) × 8.8 (N–S) ft (Plan),4.18,2.68,,,Q01 S. 212; Plan Taf. XXXIX,B
+HR,B-LXII,35,Raum,ca. 8.0 (O–W) × 5.9 (N–S) ft (Plan),2.44,1.80,,,Q01 S. 212; Plan Taf. XXXIX,B
+HR,B-LXIII,40,Raum,ca. 5.5 (O–W) × 6.8 (N–S) ft (Plan),2.07,1.68,,,Q01 S. 212; Plan Taf. XXXIX,B
+HR,B-LXV,1,Raum,ca. 7.1 (O–W) × 10.6 (N–S) ft (Plan),3.23,2.16,,,Q01 S. 213; Plan Taf. XXXIX,B
+HR,B-LXV,3,Empfangsraum,ca. 13.0 (O–W) × 5.9 (N–S) ft (Plan),3.96,1.80,,,Q01 S. 213; Plan Taf. XXXIX,B
+HR,B-LXVI,6,Hof,ca. 14.2 (O–W) × 11.7 (N–S) ft (Plan),4.33,3.57,,,Q01 S. 213; Plan Taf. XXXIX,B
+HR,B-LXVI,7,Raum,ca. 7.1 (O–W) × 8.2 (N–S) ft (Plan),2.50,2.16,,,Q01 S. 213; Plan Taf. XXXIX,B
+HR,B-LXVI,9,Raum,ca. 7.1 (O–W) × 6.9 (N–S) ft (Plan),2.16,2.10,,,Q01 S. 213; Plan Taf. XXXIX,B
+HR,B-LXVI,10,Raum,ca. 7.9 (O–W) × 7.3 (N–S) ft (Plan),2.41,2.23,,,Q01 S. 213; Plan Taf. XXXIX,B
+HR,B-LXVI,8,Schmale Kammer,3 ft breit,,0.91,,Vielleicht ursprünglich für Treppe vorgesehen,Q01 S. 213,A
+HR,B-LXVI,12/13,Zwei kleine Kammern,je 4 ft tief,,1.22,,Überkragte Öffnungen; Breite laut Plan ca. 6.7 bzw. 5 ft,Q01 S. 213,A
+VS,A-I,33,offener Hof,34 ft 6 in x 32 ft,10.52,9.75,,,Q01 S. 215,A
+VS,A-I,32,langer schmaler Treppenraum,,,,,"Treppenruine ins Obergeschoss; Kupfersiegel VS 3524, 7 ft tief",Q01 S. 215,A
+VS,A-I,37,Raum,,,,,"Gefäßdepot NO-Ecke, 6 ft tief (VS 3622–3662), u. a. Spitzbodengefäß VS 3638c H 2 ft 3 in; Dattelkerne",Q01 S. 215,A
+VS,A-I,30,großer Raum,,,,,"Siegel VS 3553, 3546; Kupfersiegel VS 3526; Siegelabdruck VS 3513; Glimmer (7–10 ft tief)",Q01 S. 215,A
+VS,A-II,23,Eingangsraum,,,,,"Ziegel auf Kante; 5 konische, ziegelgefasste Gruben für Spitzboden-Vorratskrüge; sehr schmaler Brunnen SO-Ecke; Stufen zur Straße",Q01 S. 216,A
+VS,A-II,2,Raum,,,,,"Abgetrennte Kammer NW; gepflastertes Bad/Spülplatz, abgedeckter Kanal zur Sickergrube vor Raum 1",Q01 S. 216,A
+VS,A-II,25,Treppenraum,,,,,"Treppe, 5 Stufen erhalten",Q01 S. 216,A
+VS,A-II,21,Küche (?),,,,,Voll Asche und Holzkohle; Krug VS 3541,Q01 S. 216,A
+VS,A-II,22,Nebenraum,,,,,Pflaster flach verlegt; Siegelfragment VS 3359,Q01 S. 216,A
+VS,A-III,1,Vorderraum,,,,,Pflaster; senkrechter Wasserschacht in Ostwand → Sickergrube unter Türstufe,Q01 S. 216,A
+VS,A-V,10,offener Hof,,,,,,Q01 S. 217,A
+VS,A-V,19,evtl. offener Raum,,,,,2–3 Stufen führen zu Raum 14,Q01 S. 217,A
+VS,A-V,15,Bad,,,,,"Gepflastert, Kanal an Westwand; großer Krug VS 3454, 2 ft 3 in in den Boden eingelassen",Q01 S. 217,A
+VS,A-VI,46,Raum,,,,,"Nische Nordwand 1 ft 9 in (0,53 m) tief, evtl. Holzborde",Q01 S. 217,A
+VS,A-VI,52,offener Hof,,,,,Eingang Nord,Q01 S. 217,A
+VS,A-VI,50,Raum,,,,,"Siegel VS 3594, SW-Ecke, 5 ft tief",Q01 S. 217,A
+VS,A-VIII,6,Brunnenraum,"Brunnen Dm 4 ft 5 in (1,35 m)",,,,"Keilziegel; ausgeräumt bis 34 ft 9 in (10,59 m); Pflaster; Kanal zum gemauerten Außentank",Q01 S. 218,A
+VS,A-VIII,14,schmaler Raum,5 ft,,1.52,,Boden mit Asche bedeckt,Q01 S. 218,A
+VS,A-VIII,15,Hof,,,,,Schiefergewicht VS 1899,Q01 S. 218,A
+VS,A-VIII,5,Raum,,,,,"Großes Siegel VS 2040, 2 ft 6 in tief",Q01 S. 218,A
+VS,A-XIII,57,Straßenhof Süd / Küche-Vorrat (?),"ca. 24 ft 6 in x 12 ft 6 in (Planmaß, ca. ±1–2 ft); Text: Länge knapp unter 25 ft; Tür 4 ft 8 in",7.47,3.81,1.42,Ziegel auf Kante; 2 runde Mulden für Vorratskrüge; Pfeiler an Südwand; Fenster zu 59; Westhälfte evtl. überdacht; Tür direkt zur First Street,Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIII,67,"Mittelhof, offen","ca. 16 ft x 13 ft (Planmaß, ca. ±1–2 ft)",4.88,3.96,,Westtreppe zum Obergeschoss; 3 Ziernischen Nordwand; breiter Pfeiler Süd,Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIII,69,Nordhof mit Vorraum 69a,"ca. 25 ft 6 in x 10 ft 6 in (Planmaß, ca. ±1–2 ft); Tür 5 ft 6 in",7.77,3.20,1.68,Ziegel-auf-Kante-Reste; Abortkanal quert zur Sickergrube in First Street,Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIII,68,Vestibül Haupteingang,"ca. 11 ft 8 in x 8 ft (Planmaß, ca. ±1–2 ft); Tür 4 ft",3.56,2.44,1.22,"Pförtnerloge links (58 laut Plan), schräge Ostwand",Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIII,70,kleiner Raum (Gast/Pförtner?),"ca. 8 ft 6 in x 5 ft 3 in (Planmaß, ca. ±1–2 ft)",2.59,1.60,,Später vermauert und verfüllt; Nischen,Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIII,71,kleiner Raum,"ca. 6 ft x 6 ft (Planmaß, ca. ±1–2 ft)",1.83,1.83,,Später vermauert und verfüllt,Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIII,72,Abort (Marshall) / Bad (Sahni),"ca. 5 ft 6 in x 3 ft 6 in (Planmaß, ca. ±1–2 ft)",1.68,1.07,,Fein gepflastert; Kanal; Schacht für senkrechtes Rohr aus dem Obergeschoss,Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIII,73,Durchgangsraum,"ca. 9 ft 9 in x 4 ft 6 in (Planmaß, ca. ±1–2 ft)",2.97,1.37,,"Sehr breite Tür von 69, gegenüber großes Fenster zu 75",Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIII,74,Raum,"ca. 10 ft x 5 ft 9 in (Planmaß, ca. ±1–2 ft)",3.05,1.75,,,Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIII,75,Treppenlobby,"ca. 11 ft 6 in x 4 ft 9 in (Planmaß, ca. ±1–2 ft)",3.51,1.45,,"Haupttreppe 5 ft (1,52 m) breit, 9 Stufen erhalten; Fenster zu 73",Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIII,76,kleine Halle,"ca. 16 ft 6 in x 13 ft 3 in (Planmaß, ca. ±1–2 ft)",5.03,4.04,,"Ziernischen (S. 21: einfache, S. 219: 5 mit doppeltem Rücksprung); Fragmente Alabastergitter VS 2766 → hohe Obergadenfenster Südwand (S. 21); dahinter dritte, schmalere Treppe",Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIII,81,Nebenraum bei 3. Treppe,"ca. 9 ft 9 in x 6 ft 9 in (Planmaß, ca. ±1–2 ft)",2.97,2.06,,"Oberlicht über der Tür vermutet (Türhöhe ca. 5 ft 3 in = 1,60 m; Raumnummer nach Plan)",Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIII,59,Vorrats-/Küchenraum (?),"ca. 15 ft 3 in x 8 ft 9 in (Planmaß, ca. ±1–2 ft)",4.65,2.67,,Ziegel auf Kante; großes Fenster zu 57,Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIII,77,verfüllte Kammer,"ca. 9 ft x 3 ft 9 in (Planmaß, ca. ±1–2 ft)",2.74,1.14,,Teil der ca. 10 ft hohen Terrasse,Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIII,78,verfüllte Kammer,"ca. 9 ft 6 in x 3 ft 6 in (Planmaß, ca. ±1–2 ft)",2.90,1.07,,Schmale Kragöffnung zu enger Zelle dahinter,Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIII,79,verfüllte Kammer,"ca. 7 ft x 5 ft (Planmaß, ca. ±1–2 ft)",2.13,1.52,,Terrassenfüllung,Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIII,65,verfüllter Raum,"ca. 16 ft 6 in x 5 ft (Planmaß, ca. ±1–2 ft)",5.03,1.52,,Terrassenfüllung,Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIII,Brunnenkammer,Brunnen,"ca. 8 ft 9 in x 6 ft 6 in (Planmaß, ca. ±1–2 ft)",2.67,1.98,,Brunnen nicht ausgeräumt; kleine Hintertür später vermauert,Q01 S. 218–219; 20–21; Pl. LIII,B
+VS,A-XIV,85/86,hintere Räume,,,,,3 Wandpfeiler statt Südwand,Q01 S. 219–220,A
+VS,A-IX–XII,Platz,offener Platz zwischen den Häusern,54 ft x 20 ft,16.46,6.10,,Zugang über schmale Gassen Nord und Süd,Q01 S. 221,A
+VS,A-IX,19,größter Raum/Hof,Tür 6 ft,,,1.83,"7 breite Nischen 5 ft (1,52 m) über Boden; Treppe SW-Ecke; 6-ft-Tür: Zuordnung ""this court""",Q01 S. 221,A
+VS,A-XI,SW-Raum,Brunnenraum,"Brunnen Dm 2 ft 10 in (0,86 m)",,,,Ausgeräumt bis 13 ft; Kanal zur quadratischen Sickergrube in Südgasse,Q01 S. 221,A
+VS,A-XI,39,Bad,,,,,Feines Pflaster,Q01 S. 221,A
+VS,A-XII,43,Raum,,,,,2 polychrome Gefäße VS 3092; Elfenbeinscheibe VS 2985,Q01 S. 221–222,A
+VS,A-XII,54,Raum,,,,,"2 Fayence-Eichhörnchen VS 2869, 2994 (2 ft 6 in / 4 ft tief)",Q01 S. 221,A
+VS,A-XV,91,Durchgang,,,,,Siegel VS 1574 (Mischwesen gegen gehörnten Tiger) knapp unter Pflaster,Q01 S. 220,A
+VS,A-XVII,113,Raum,,,,,"Siegel VS 3026, 8 ft tief; Kegelgewicht VS 2321",Q01 S. 221,A
+VS,A-XIX,13,Küche (wahrscheinlich),,,,,"Dicke Ascheschicht; Elefantensiegel VS 665, 2 ft 6 in tief",Q01 S. 223,A
+VS,A-XIX,22,Südhof,,,,,"Brunnen in einer Ecke, gepflastert; Kanal zu Lane 3",Q01 S. 223,A
+VS,A-XIX,24,Längsraum,Tür 2 ft,,,0.61,"2 tiefe Nischen Ostwand; 2 Türen Südwand, die 2-ft-Tür vermauert",Q01 S. 223,A
+VS,A-XXI,3,"Kammer, gepflastert",6 ft 10 in x 2 ft 4 in,2.08,0.71,,"Asche, Holzkohle, menschliche Knochen, Spitzbecher",Q01 S. 224,A
+VS,A-XXI,4,offener Hof,,,,,,Q01 S. 224,A
+VS,A-XXII,5,Brunnenraum,,,,,Pflaster mit Krugmulde; Zugang über schmalen Gang,Q01 S. 225,A
+VS,A-XXII,13,Bad,,,,,"Geräumig, gepflastert; Alabasterwidder VS 2139",Q01 S. 225,A
+VS,A-XXIV,29,Nordraum,19 ft,5.79,,,2 Türen zum Hof; Fayencegefäße VS 2743,Q01 S. 226,A
+VS,A-XXIV,30,Bad,,,,,"SO-Ecke Hof, gepflastert",Q01 S. 226,A
+VS,A-XXIV/Gasse,Ofen,Töpferofen,"Dm 6 ft (1,83 m), Höhe 1 ft 9 in (0,53 m)",,,,"Rund, eine Ziegellage, vorspringendes Schürloch",Q01 S. 226,A
+VS,A-XXV,39,Raum,,,,,Siegel VS 1753 mit Mischwesen,Q01 S. 226–227,A
+VS,A-XXVII,72,Westraum,24 ft x 10 ft; Länge über 24 ft,7.32,3.05,,Stufeneingang von Lane 5,Q01 S. 227–228,A
+VS,A-XXVII,68,Westraum,10 ft,,3.05,,Pflasterstreifen,Q01 S. 227,A
+VS,A-XXVII,69,Westraum,10 ft,,3.05,,Pflasterstreifen; Elfenbeinstab VS 958,Q01 S. 227–228,A
+VS,A-XXVII/Lane 5,Sickergrube,Sickergrube mit Gefäßdepot,3 ft 9 in x 2 ft 9 in,1.14,0.84,,Vor Stufeneingang Raum 72; Gefäße und Menschenknochen,Q01 S. 228,A
+VS,A-XXX,11,schmaler Raum,,,,,"Hort: 7 Kupferbeile, 3 Schalen VS 1450, 5 ft tief",Q01 S. 229,A
+VS,A-XXXI,1,Brunnenraum,,,,,"Feinfugiges Pflaster, quadratische Brüstung",Q01 S. 230,A
+VS,A-XXXIII,4,Brunnenraum,,,,,Kanal,Q01 S. 231,A
+VS,A-XXXIII,7,Raum (DD IV),"Wandhöhe gesamt 22 ft (6,71 m)",,,,"Türen Nordwand übereinander, 10 ft Höhenunterschied",Q01 S. 231,A
+VS,A-XXXV,Hof,Hof mit Treppe,"Treppe 3 ft breit (0,91 m)",,,,,Q01 S. 231,A
+L,Block 7,100,großer Raum,42 ft 10 in x 14 ft 9 in; Tür 4 ft 8 in,13.06,4.50,1.42,"Kalksteinkopf L 127 nahe Raummitte, 1,1 ft unter Datum; Tür SW-Ecke",Q01 S. 154–155,A
+L,Block 7,111,Raum,14 ft x 9 ft 10 in; Wand 1 ft 3 in hoch,4.27,3.00,,,Q01 S. 154,A
+L,Block 7,118,Bad,,,,,Abflussöffnung 5 x 6 in Westwand; 2 große Wasserkrüge (L 240),Q01 S. 153,A
+L,Block 7,119,Raum,Südwand/Trennwand 1 ft 4 in,,,,,Q01 S. 154,A
+L,Block 7,120,Raum,7 ft 9 in x 7 ft 6 in,2.36,2.29,,,Q01 S. 154,A
+L,Block 7,121,Hof,25 ft 10 in x 23 ft 9 in,7.87,7.24,,Wohl nie überdacht,Q01 S. 154,A
+L,Block 7,122,Raum mit Bad,15 ft 9 in x 7 ft 4 in,4.80,2.24,,"Bad im Norden, Kante 3–5 in; Abfluss 11 x 7 1/2 in",Q01 S. 153–154,A
+L,Block 8,104,Fundraum,,,,,"3 Siegel (Nr. 304, 341, 382), Kupferbeil L 383, Rasiermesser L 238, Elfenbeinplatte L 375, Bleikegel L 418",Q01 S. 156,A
+L,Block 8,110,Bad,,,,,Ziegel 11 x 5 3/4 x 2 1/4 in; Kante 2 1/2 in; Gefälle SW,Q01 S. 156,A
+L,Block 8,126,Bad,,,,,Ziegel 10 x 4 1/2 x 2 in; Kante 3 in; Gefälle SO,Q01 S. 156,A
+L,Block 8,128,Fundbereich,,,,,"Steatit-Dogge L 590, 3 ft tief",Q01 S. 156,A
+L,Block 8,129,Bad,,,,,Ziegel 11 x 5 x 2 1/4 in; Kante 3 in; Gefälle NO,Q01 S. 155,A
+L,Block 9,93,Kammer,Tür 3 ft,,,0.91,"Türschwelle Süd; zweite Tür West nur 2 ft (0,61 m), vermauert; Treppenreste",Q01 S. 158,A
+L,Block 9,94,Kammer,10 ft 9 in x 8 ft,3.28,2.44,,Pflaster 2 1/2 in; Siegel L 323 auf Pflasterniveau,Q01 S. 157–158,A
+L,Block 9,95,Kammer,10 ft 6 in x 8 ft; Tür 3 ft,3.20,2.44,0.91,Tür Nordwand vermauert,Q01 S. 157,A
+L,Block 9,96,Kammer,10 ft 6 in x 5 ft; Breite wenig über 5 ft,3.20,1.52,,"Nische Westwand 2 ft 9 in breit, 18 in tief",Q01 S. 157,A
+L,Block 9,97,Kammer,"Nordwand 3 ft 3 in dick, 2 ft 6 in hoch",,,,2 Vorratskrüge; Holzkohle,Q01 S. 157,A
+L,Block 4,85,Brunnen,"Dm 7 ft 5 in (2,26 m)",,,,"Einfache Keilziegelschale 11 1/2 x 5 1/2 x 3 1/4–4 3/4 in; OK 6,6 ft unter Datum",Q01 S. 160,A
+L,Pfeilerhalle,Halle,Pfeilerhalle (Gesamtmaß),87 ft 6 in x 85 ft; Tür 8 ft 10 in,26.67,25.91,2.69,"20 Pfeiler, s. Häuser-CSV",Q01 S. 160–165,A
+L,Pfeilerhalle,25,westlichstes Schiff,"2 Pflasterstreifen 1 ft 11 1/2 in und 2 ft 10 1/2 in (0,60 / 0,88 m)",,,,Randziegel 5 1/2 in hoch,Q01 S. 161,A
+L,Pfeilerhalle,23/24,mittlere Schiffe,"östlichster Streifen 3 ft 5 1/2 in (1,05 m); ungepflastert 3 ft 6 in (1,07 m)",,,,Krugmulden im Oststreifen von 23,Q01 S. 161–162,A
+L,Pfeilerhalle,Trennwand Süd,Late-Trennwand,"Wand 2 ft dick (0,61 m); Tür 3 ft 2 in",,,0.97,"Tür am Ostende, Falz für Holztür; Schwelle 8,1 ft unter Datum",Q01 S. 161,A
+L,Pfeilerhalle,20/21,östlicher Langraum (Umbau),Tür 3 ft 4 in,,,1.02,Ziegelbank 18 in hoch; Nische 7 ft 6 in x 10 in Nordwand; Türleibungen NO 5 ft 9 in; älterer Kanal 5 x 5 in,Q01 S. 163,A
+L,Pfeilerhalle,22,Eingangsraum (Umbau),Tür 8 ft 10 in,,,2.69,Haupteingang der Halle; Pflaster 13 in; Kupfertafel L 982,Q01 S. 164,A
+L,Pfeilerhalle,26,Südraum (Umbau),22 ft; O–W unbestimmt,6.71,,,Gut erhaltenes Pflaster; 9 Becher L 487–489,Q01 S. 163,A
+L,Pfeilerhalle,27,Südraum / Muschelwerkstatt,,,,,Muscheln (L 440; insgesamt 23); Kleeblattperle L 445; Kupfertafel L 461,"Q01 S. 162, 165",A
+L,Pfeilerhalle,28,Südraum (Umbau),22 ft x 7 ft 3 in,6.71,2.21,,Pflaster beschädigt; Westtür vermauert,Q01 S. 162,A
+L,Block 4,29,Vorraum SW,7 ft 6 in x 7 ft 6 in; Tür 2 ft 6 in,2.29,2.29,0.76,"Tür Ost in die Halle, vermauert; Siegel L 899",Q01 S. 164–165,A
+L,Block 4,14,lange Halle nördlich,12 ft 6 in; Tür 4 ft,,3.81,1.22,"Tür Ostende etwas über 4 ft, vermauert, Schwelle 5,8 ft unter Datum",Q01 S. 165,A
+L,Block 4,nördlich 14,3 runde Ziegelgitter (Baumschutz?),"Dm innen 3 ft, Höhe 3 ft (0,91 m)",,,,"20,4 ft unter Datum, älter als die Halle",Q01 S. 165,A
+L,Block 5,4,Raum,11 ft x 10 ft; Wände 5 ft hoch,3.35,3.05,,Fußkante 9 in,Q01 S. 166,A
+L,Block 5,5,Raum,19 ft x 16 ft 9 in; Westwand 4 ft 6 in hoch; Tür 2 ft 8 in,5.79,5.11,0.81,Pflaster 8 in,Q01 S. 167,A
+L,Block 5,6,Raum (Lederschneider?),16 ft x 8 ft 6 in; Wand 4 ft 7 in hoch,4.88,2.59,,"Stein in situ 2 ft x 1 ft 7 in x 1 ft 2 1/2 in, oben poliert; Schlacke",Q01 S. 167,A
+L,Block 5,7,Raum,9 ft 6 in x 8 ft 10 in,2.90,2.69,,Bärtiger Tonkopf L 722,Q01 S. 167,A
+L,Block 5,9,Raum (Datumspunkt),10 ft x 10 ft,3.05,3.05,,Datum 181 ft ü. M.,"Q01 S. 152, 167",A
+L,Block 5,10/11,Räume,Tür 2 ft 6 in,,,0.76,Verbindungstür; Leibungen über 2 ft,Q01 S. 168,A
+L,Block 5,15,Raum mit Treppe,"Treppe 1 ft 10 in breit, 5 ft hoch",,,,"5 Stufen, Auftritt 9 in, Steigung ca. 1 ft; halbrunde Mauer 11 in dick",Q01 S. 166,A
+L,Block 1,41,Raum,14 ft x 7 ft; Tür 2 ft,4.27,2.13,0.61,,Q01 S. 169,A
+L,Block 1,42,Raum mit Krugring,"Ring Dm 2 ft 2 in (0,66 m)",,,,,Q01 S. 169,A
+L,Block 1,43,Vorratsraum,12 ft 2 in x 7 ft 4 in,3.71,2.24,,3 große Vorratskrüge,Q01 S. 169,A
+L,Block 1,44,langer Raum,62 ft x 10 ft,18.90,3.05,,Bad am Südende; 35 Muscheln,Q01 S. 169–170,A
+L,Block 1,45,kleinere Pfeilerhalle / Muschelwerkstatt,"Pfeiler 6 ft x 3 ft 6 in, 1 ft 9 in hoch; Abstand 7 ft 8 in",,,,"4–5 Pfeiler erhalten, vermutet 2 x 5; 5 Krugringe Dm 2 ft im Norden",Q01 S. 170,A
+L,Block 1,49,Raum,10 ft x 6 ft,3.05,1.83,,,Q01 S. 171,A
+L,Block 1,81,lange Galerie,64 ft x 9 ft 2 in,19.51,2.79,,Intermediate; im Osten nie offen,Q01 S. 171,A
+L,Block 2,56,Raum,11 ft 3 in x 10 ft 8 in; Tür 2 ft 7 in,3.43,3.25,0.79,Tür Südwand,Q01 S. 171,A
+L,Block 2,55,Raum,Tür 3 ft,,,0.91,"Westtür, Leibung 2 ft 4 in; zweite Tür zu 54",Q01 S. 172,A
+L,Block 2,54,Raum,13 ft 2 in x 6 ft,4.01,1.83,,"Schilfmattenreste, evtl. Dach",Q01 S. 172,A
+L,Block 2,60/61,Raum,25 ft x 12 ft,7.62,3.66,,Verkohlter Weizen L 855; Pflaster 7 in,Q01 S. 172,A
+L,Block 2,62,Treppenraum,Treppe 3 ft 6 1/2 in hoch; Tür 3 ft 3 in,,,0.99,"4 Stufen, Auftritt 9 in, Steigung 7 in; Tür zu 68 später vermauert",Q01 S. 172,A
+L,Block 2,67,Raum,Tür 2 ft 6 in,,,0.76,Tür von 63,Q01 S. 173,A
+L,Block 2,68,Raum,21 ft 4 in x 6 ft,6.50,1.83,,,Q01 S. 173,A
+L,Block 2,80,Brunnen,"Dm 5 ft 10 in (1,78 m)",,,,"Schlechtes Mauerwerk; OK 2,3 ft unter Datum",Q01 S. 173,A
+L,Block 3,69,Hof,Tür 2 ft 10 in,,,0.86,Voll Fehlbrand-Keramik; 15 Muscheln,Q01 S. 173,A
+L,Block 3,73/74,Platz mit Pfeilern,"Pfeiler 3 ft x 1 ft 9 in, 1 ft 6 in hoch",,,,2 Reihen (3 + 2); westlich 3 Kalksteinringe + Fragment (Dm 1 ft 6 in–1 ft 7 in),Q01 S. 174,A
+L,Block 3,75,Fundraum,,,,,"Kopflose Statue L 950, nahe NW-Ecke, 2,5 ft unter Datum",Q01 S. 175,A
+L,Block 3,77,Raum mit Kanal,21 ft x 7 ft 8 in; Wände 4 ft 3 in hoch,6.40,2.34,,"Statuenkopf L 898 auf dem Kanal, 2,3 ft unter Datum; Abflussöffnung 15 x 5 1/2 in",Q01 S. 175,A
+L,Block 3,78,Bad,Tür 2 ft 9 in,,,0.84,Ziegel 11 x 6 x 2 1/2 in; Kante 3 1/2 in,Q01 S. 174–175,A
+DK,A-Block 2,2,Hauptraum,25 ft x 12 ft; Länge über 25 ft,7.62,3.66,,"Pflaster; Ostwand 3,6 ft hoch",Q01 S. 234,A
+DK,A-Block 2,südlich 2,Raum,28 ft,8.53,,,,Q01 S. 234,A
+DK,A-Block 2,3,Brunnenraum,"Brunnen Dm 1 ft 10 in (0,56 m)",,,,Runde Ziegelkante 10 in vom Rand,Q01 S. 233–234,A
+DK,B-Block 2,1,Hypokaust/Bad (?),"3 Gänge je 2 ft 3 1/2 in, Quergang 1 ft 10 in; Wände 4 ft",,,,"Steatitstatue DK 1909 (Pl. XCVIII), 4 ft 6 in tief, in einem der Gänge","Q01 S. 236–237, 254",A
+DK,B-Block 2,3,Hof,"Treppe westlich 3 ft 7 in breit (1,09 m)",,,,"Hohlpfeiler 4 ft 6 in quadratisch; Treppe mit Zwischenpodest, Auftritt 8 in, Steigung 7,5 in",Q01 S. 237,A
+DK,B-Block 2,7,Raum,,,,,"3 quadratische Balkenlöcher Ostwand, UK 11,2 ft ü. Datum",Q01 S. 237,A
+DK,B-Block 2,8,Treppe,"4 ft 5,5 in breit (1,36 m)",,,,"5 Stufen, 9,5 x 7,5 in",Q01 S. 238,A
+DK,B-V,2,schmaler Raum,18 ft 1 in x 5 ft 4 in,5.51,1.63,,,Q01 S. 239,A
+DK,B-Block 3,30 / Brunnen,öffentlicher Brunnen,"Dm 4 ft 1 in (1,24 m)",,,,Gepflasterte Kammer am Eingang von Lane 30,Q01 S. 239,A
+DK,B-XI/XII,Straßenfront,Laden (?),,,,,"Ziegelbank an Ostwand, Krugbasis; Sickergrube 2 ft x 1 ft 4,5 in",Q01 S. 240,A
+DK,B-XVI,9,Treppenraum,,,,,"3 Stufen, 11 in hoch, 5 in tief",Q01 S. 241,A
+DK,C-Block 1,2,Pfeilerraum,Pfeiler 3 ft 6 in x 3 ft,,,,,Q01 S. 242,A
+DK,C-Block 2,8/9,Raum mit Treppe,"Treppe 2 ft 7 1/2 in breit (0,80 m); Tür 3 ft 5 in",,,1.04,"6 Stufen, 11 in x 5,25 in; Leibungen 4 ft 8 in",Q01 S. 243,A
+DK,C-Block 3,SO-Ecke,Brunnen,"Dm 3 ft 2 in (0,97 m)",,,,,Q01 S. 243,A
+DK,C-Block 3,8,Raum,Treppe 1 ft 11 in breit,,,,"2 Stufen 10 x 8,5 in; Zierverband",Q01 S. 243–244,A
+DK,C-Block 5,6,großer Raum,26 ft 6 in x 15 ft,8.08,4.57,,,Q01 S. 245,A
+DK,C-Block 5,1,türlose Kammer,13 ft 8 in x 3 ft,4.17,0.91,,,Q01 S. 245,A
+DK,C-Block 5,3,Brunnen,"Dm 3 ft 2 in (0,97 m)",,,,Wasserspiegel März 1927: 27 ft unter OK,Q01 S. 245,A
+DK,C-Block 6,1,Treppe,"2 ft 3 in breit (0,69 m)",,,,"Steigung 1 ft, Auftritt 6,5 in; 4,6 ft hoch",Q01 S. 246,A
+DK,C-Block 7,1,Raum,17 ft 8 in,5.38,,,Füllung Brennofenschutt,Q01 S. 246,A
+DK,C-Block 7,südlich 2,Kammer,6 ft x 3 ft 6 in,1.83,1.07,,3 Fundamentabsätze,Q01 S. 246,A
+DK,C-Block 8,5,Pfeilerraum,"2 Pfeiler 3 ft 9 in x 1 ft 10 in, 5 ft 5 in hoch",,,,,Q01 S. 247,A
+DK,C-Block 8,14,Fundraum,,,,,"Kupfer-/Bronzehort C 1978, 2 ft tief","Q01 S. 247, 257",A
+DK,C-Block 10,12/13,Raum mit Brunnen,"Säule 2 ft quadratisch; Brunnen Dm 3 ft 9 in inkl. Mantel (1,14 m)",,,,"Quadratische Brunnenkappe 1 ft 9 in, 2 ft hoch",Q01 S. 248,A
+DK,C-Block 10,3,Brunnen,"Dm 2 ft 4 in (0,71 m)",,,,,Q01 S. 248,A
+DK,C-Block 10,7/8,Raum mit Treppe,"16 ft 9 in x 13 ft 5 in; Treppe 3 ft 3 in breit, 5 ft 9 in hoch",5.11,4.09,,"6 Stufen, 1 ft 1 in x 6,5 in",Q01 S. 248,A
+DK,C-Block 11,6,Brunnenraum,"Dm 2 ft 9 in (0,84 m)",,,,"Datum DK (162,7 ft ü. M.); dunkelroter Belag auf den Bodenziegeln",Q01 S. 249,A
+DK,C-Block 16,2,Fundraum,,,,,"Silbergefäß DK 1341 mit Gold- und Silberschmuck, SW-Ecke, 3 ft tief",Q01 S. 250,A
+DK,E-Westende,Hof,Zentralhof,60 ft 6 in x 47 ft 4 in,18.44,14.43,,Nische SO 8 ft 9 in x 5 ft; Brunnen Südwand Dm 3 ft 9 in,Q01 S. 251,A
+DK,E-Westende,Westgang,Kanaltunnel,"3 ft 4 in breit, Wände über 5 ft 6 in; Rinne 1 ft 1 in x 1 ft",,,,Zu großer Sickergrube; Schacht 11 in,Q01 S. 251,A
+DK,E-Haus I,1,großer Pfeilerraum,"2 Pfeiler 2 ft 11,5 in x 3 ft 9,5 in",,,,"Nische 4 ft 6 in x 1 ft 5 in; Schmuckhort im Kupfergefäß, NW-Ecke, 4 ft tief",Q01 S. 252–253,A
+DK,E-Haus II,8,Raum,Tür 3 ft 2 in,,,0.97,Tür Südwand vermauert,Q01 S. 253,A
+DK,E-Haus II,9,Durchgang,3 ft 2 in,,0.97,,Nordende vermauert,Q01 S. 253,A
+SD,Block 1 (Collegiate Building),55,Eingangshalle,23 ft x 14.5 ft,7.01,4.42,,"Tür zum Fensterhof 4 ft 8 in; Türstopper aus zwei Ziegeln 6,5 x 5,5 in",Q04 S. 11-13,A
+SD,Block 1 (Collegiate Building),"61, 66, 67",offener Hof mit durchfensterten Mauern,33 ft x 33 ft; Tür 4 ft 8 in,10.06,10.06,1.42,Pfeiler 3 ft x 2 ft 7 in; Öffnungen 3 ft 7 in bis 4 ft 2 in; an drei Seiten,Q04 S. 11-12,A
+SD,Block 1 (Collegiate Building),"59, 68 u. a.",vier Umgänge um den Hof (Breite),6 ft 8 in,,2.03,,Nordgang durch geschlossene Mauer vom Hof getrennt,Q04 S. 12,A
+SD,Block 1 (Collegiate Building),52,Treppe,3 ft 7 in,,1.09,,"Stufen 8 in tief, 9,5 in hoch",Q04 S. 12,A
+SD,Block 1 (Collegiate Building),41-43,kleinerer Hof mit Treppe (Treppenmaß),9 ft x 4 ft 6.5 in,2.74,1.38,,"sieben Stufen erhalten, 8 in tief, 11,5 in hoch; Gesamthöhe über 12 ft",Q04 S. 13,A
+SD,Block 1 (Collegiate Building),53,Treppe,4 ft 2 in,,1.27,,"Stufen 8 in tief, 9 in hoch",Q04 S. 13,A
+SD,Block 1 (Collegiate Building),14,gepflasterter Raum,17 ft 4 in x 7 ft,5.28,2.13,,Boden glatt poliert; Ablauf in Divinity Street,Q04 S. 14,A
+SD,Block 1 (Collegiate Building),12,gepflasterter Raum,,,,,"Ziegel 10,25 x 5,5 x 2 in, drei Lagen; tiefrote Patina",Q04 S. 13,A
+SD,Block 1 (Collegiate Building),40,Bad der Wohnung des Vorstehers,,,,,"Ablauf 1 ft 4,5 in x 1 ft 7 in zur Main Street",Q04 S. 12,A
+SD,Block 6 (Badeanlage),16,Brunnenraum mit ovalem Brunnen (Brunnenmaß),6 ft 2 in x 4 ft 3 in; Tür 8 ft 3 in,1.88,1.30,2.51,"Kranz aus Keilziegeln 10,9 x 5,4 x 1,75-1,85 in; Pflaster auf Kante; Kranz 0,9 ft unter Datum",Q04 S. 17-18,A
+SD,Block 6 (Badeanlage),13,Baderaum,"9 ft 6 in x 5 ft 8.5 in; Tür 1 ft 10 in bis 2 ft 2.5 in; Türmaß gilt für alle Baderäume, Mittel 2 ft",2.90,1.74,0.56-0.67,"Treppe 1 ft 9,2 in, Stufen 8,75 x 11 in; Pflasterziegel 10,25 x 5,25 x 2 in",Q04 S. 19,A
+SD,Block 6 (Badeanlage),19,Baderaum,11 ft x 5 ft 6 in; Tür 1 ft 10 in bis 2 ft 2.5 in; Türmaß gilt für alle Baderäume,3.35,1.68,0.56-0.67,"Treppe 1 ft 3 in, Stufen 7,5 x 11 in",Q04 S. 19,A
+SD,Block 6 (Badeanlage),Gang,Gang zwischen den Baderäumen,3 ft 5 in,,1.04,,"Rinne 9,25 in breit, 1 ft 8 in tief, Gefälle 1 ft auf 68 ft",Q04 S. 18,A
+SD,Block 6 (Badeanlage),14,Treppenraum (Treppe),2 ft,,0.61,,"Stufen 9,5 in hoch, 8 in tief",Q04 S. 17,A
+SD,Block 8,7,Raum an Main Street,19.6 ft x 9 ft 10 in; Tür 2 ft 10 in,5.97,3.00,0.86,grobes Pflaster; zweite Tür 2 ft 2 in,Q04 S. 22,A
+SD,Block 9,"5, 6, 9, 12, 16",fünf Zellen (Mittel),10 ft 9 in x 10 ft 1 in,3.28,3.07,,zumeist ohne Tür,Q04 S. 23,A
+SD,Block 9,3,schmaler Raum,13 ft 7 in x 3 ft 3 in,4.14,0.99,,,Q04 S. 23,A
+DK,Block 1 (Palast),"20, 23",westlicher Hof,42 ft x 42 ft,12.80,12.80,,"dreilagiges unebenes Pflaster, runder Brotofen in der Südostecke; rund 42 ft im Quadrat",Q04 S. 48,A
+DK,Block 1 (Palast),Westhof,Brotofen (Durchmesser),3 ft 8 in; Tür 1 ft 6 in,1.12,,0.46,gut 3 ft 6 in hoch; Kuppel vermutet,Q04 S. 48,A
+DK,Block 1 (Palast),Südportal,Hauptportal (Intermediate II),Tür 8 ft,,,2.44,führt in Gang mit doppeltem Knick,Q04 S. 47,A
+DK,Block 1 (Palast),71,langer Mittelgang mit doppeltem Knick (Intermediate III),5 ft,,1.52,,ohne Seitentüren; Intermediate I 6 ft 6 in breit,"Q04 S. 46, 52",A
+DK,Block 1 (Palast),Osthof an 71,Treppe,5 ft,,1.52,,"sieben Stufen, 7 in tief, 8,5 in hoch; Intermediate I zweiter Lauf 5 ft 3 in","Q04 S. 51, 53",A
+DK,Block 1 (Palast),25,Torraum (Intermediate III),Tür 3 ft 4 in,,,1.02,sehr gutes Pflaster,Q04 S. 46,A
+DK,Block 1 (Palast),28,Treppenraum Westflügel,17 ft 1 in x 16 ft 3 in; Tür 6 ft 9 in,5.21,4.95,2.06,"Treppe 3 ft 6 in mit Podest, 11 ft hoch; Tür später 3 ft 9 in","Q04 S. 49, 52-53",A
+DK,Block 1 (Palast),"29, 30",verschließbarer Doppelraum,Tür 5 ft 11 in,,,1.80,"Riegelloch 8 x 11 x 14 in, 4 ft 3 in über Schwelle",Q04 S. 49,A
+DK,Block 1 (Palast),31,Wirtschaftsraum,,,,,gefalzte Türleibung für Holztür,Q04 S. 49,A
+DK,Block 1 (Palast),33,Werkstatt mit zwei Öfen (Ofendurchmesser),3 ft 3 in,0.99,,,Öfen 4 ft 3 in tief; Nische 4 ft 5 in x 2 ft 9 in,Q04 S. 49-50,A
+DK,Block 1 (Palast),72,Treppe im Nordflügel (Wachräume),3 ft 3 in,,0.99,,geschätzte Höhe 13 ft,Q04 S. 48,A
+DK,Block 1 (Palast),80,Abort mit eingelassenem Tongefäß,,,,,,Q04 S. 48,A
+DK,Block 1 (Palast),19,Brunnenraum,11 ft 10 in x 7 ft 9 in; Tür 5 ft 3 in,3.61,2.36,1.60,Brunnen innen 2 ft 10 in; Treppe 3 ft; Tür nur Intermediate I,"Q04 S. 50, 52",A
+DK,Block 1 (Palast),"III, Ostflügel","Nebenhof, Ställe oder Lager",Tür 4 ft 7 in,,,1.40,"vier Balkenlöcher in der Nordwand, z. B. 1 ft 2 in x 1 ft; nur 6 ft über altem Mauerabsatz; Mauerabstand 24 ft 6 in","Q04 S. 47, 51",A
+DK,"Block 1, Haus VII",38,Brunnenraum,Tür 3 ft 5 in,,,1.04,"Brunnen innen 2 ft 10 in; Keilziegel 10,25 x 3,5 x 2,25 in; Late: Tür 5 ft 3 in","Q04 S. 54, 58",A
+DK,"Block 1, Haus VI",51,Raum mit Grube für Kupfererz (Grubenmaß),5 ft 6 in x 4 ft 3 in,1.68,1.30,,4 ft 6 in tief; Kupfererz und Blei,Q04 S. 54,A
+DK,Block 1A,Doppeltreppe,Doppeltreppe (je Lauf),21 ft x 3 ft 4 in,6.40,1.02,,"Abstand 1 ft 8 in; Stufen 8,5 in tief, 2,25 in hoch; Gesamthöhe etwa 5 ft 7 in; Ziegel 10,5 x 5,45 x 2,14 in",Q04 S. 58-59,A
+DK,Block 1A,93,Gang mit Doppeltreppe,9 ft 7 in; Tür 5 ft 9 in,,2.92,1.75,vorstehender Ziegel als Lampenhalter 6 ft 4 in über Absatz,Q04 S. 59,A
+DK,Block 1A,58/59,steile Treppe,6 ft 9 in,,2.06,,"zwölf Stufen, 8 in tief und hoch",Q04 S. 59,A
+DK,"Block 2, Haus II",25,Raum mit Treppe,3 ft 9 in; Tür 4 ft 10 in,,1.14,1.47,"Stufen 7 in tief, 9 in hoch (Breite = Treppe)",Q04 S. 61,A
+DK,"Block 2, Haus II","26, 27",Pflaster mit Gefäßmulden,,,,,"fünf Mulden im Mittel 22 in; Ziegel 11 x 5,5 x 2,5 in auf Kante",Q04 S. 61,A
+DK,"Block 2, Haus II",24/25 NW,kleiner Raum mit drei Nischen,8 ft x 7 ft; Tür 2 ft 11 in,2.44,2.13,0.89,"Nischen 2 ft 11 in breit, 3 ft 8 in über Schwelle",Q04 S. 62,A
+DK,Block 2,nördlich Haus II,runder Waschplatz (Durchmesser),4 ft 9 in,1.45,,,"Keilziegel; eingelassenes Gefäß, Mündung 2 ft",Q04 S. 61,A
+DK,Block 2,15,elliptischer Töpferofen (Innenmaß),6 ft x 4 ft 9 in,1.83,1.45,,"Late I; Heizlöcher 3,75 in",Q04 S. 62,A
+DK,"Block 2, Haus IV",21,Raum mit Kasten,16 ft x 14 ft,4.88,4.27,,grob gepflastert,Q04 S. 61,A
+DK,"Block 3, Haus II",23,gepflasterter Vorraum,16 ft 10 in x 13 ft 8 in; Tür 3 ft 6 in,5.13,4.17,1.07,Boden 6 in unter Schwelle; Sockelstreifen aus Ziegeln,Q04 S. 63,A
+DK,"Block 3, Haus II",41,großer Raum,16 ft 9 in x 15 ft 2 in,5.11,4.62,,"Pflasterziegel 11,75 x 5,5 x 2,5 in auf Kante; Gefäßmulde 1 ft 8 in",Q04 S. 64,A
+DK,"Block 3, Haus V",21,Raum mit drei Nischen und Durchreiche,,,,,"Nischen 10,5-11,4 in breit, 1 ft 2 in hoch; Durchreiche 9,75 x 8,5 in, 2 ft über Boden",Q04 S. 65,A
+DK,"Block 3, Haus VI",47,"Hof (Late), fast quadratisch",20 ft x 20 ft,6.10,6.10,,nahezu 20 ft im Quadrat,Q04 S. 66,A
+DK,Block 4,11-16,großer Raum (Intermediate I),35 ft x 19 ft; Tür 3 ft 9 in,10.67,5.79,1.14,,Q04 S. 69,A
+DK,Block 4,6,Treppe,4 ft,,1.22,,"zehn Stufen, 10,75 in tief, 7,25 in hoch",Q04 S. 68,A
+DK,Block 4,3,Treppe im Gang,13 ft x 4 ft,3.96,1.22,,"Stufen 8,75 in tief, 9,25 in hoch; Höhe 13 ft 9 in; Erdgeschossräume gut 12 ft hoch",Q04 S. 68,A
+DK,Block 4,3 (Late),schmaler Raum,25 ft x 3 ft 8 in,7.62,1.12,,,Q04 S. 70,A
+DK,Block 4,5 (Late),Raum,16 ft 6 in x 7 ft 10 in; Tür 4 ft,5.03,2.39,1.22,Leibungen 4 ft hoch erhalten,Q04 S. 70,A
+DK,Block 4,14 (Late),Raum,16 ft 2 in x 11 ft 2 in; Tür 3 ft 6 in,4.93,3.40,1.07,,Q04 S. 70,A
+DK,Block 4,12 (Late),Raum mit fünf Nischen (Nischenmaß),2 ft 4 in,,0.71,,"1 ft 3 in tief, 6 ft 3 in über Boden",Q04 S. 70,A
+DK,"Block 5, Haus I",12,Brunnenraum,,,,,Brunnen innen 2 ft 2 in; Ablaufrutsche in First Street 2 ft 7 in breit,"Q04 S. 27, 71",A
+DK,"Block 5, Haus I",2,großer Raum (Intermediate I),25 ft x 10 ft 6 in,7.62,3.20,,,Q04 S. 71,A
+DK,"Block 6, Haus I",3,Hof mit Brunnen,24 ft 6 in x 23 ft 6 in; Tür 5 ft,7.47,7.16,1.52,Brunnen innen 2 ft; Pflaster 8 ft x 4 ft 9 in,Q04 S. 72-73,A
+DK,"Block 6, Haus II",10,Treppe,2 ft 4 in,,0.71,,"drei Stufen, 6 in tief, 9 in hoch",Q04 S. 73,A
+DK,"Block 6, Haus III",20,Treppe (Late II),9 ft x 3 ft,2.74,0.91,,"Stufen 6 in tief, 6,5 in hoch; Höhe gut 9 ft",Q04 S. 75,A
+DK,Block 6A,Trennwand,Treppe,3 ft 6 in,,1.07,,Stufen 9 x 9 in; Höhe wohl über 12 ft,Q04 S. 75,A
+DK,Block 6A,35,kleiner Eckraum (Wächter?),5 ft 6 in x 5 ft 6 in; Tür 2 ft 1 in,1.68,1.68,0.64,etwas unter 5 ft 6 in im Quadrat,Q04 S. 76,A
+DK,"Block 7, Haus V","68, 77, 81",Brunnenraum,16 ft x 8 ft,4.88,2.44,,zwei breite Türen; Mulden von Wasserkrügen,Q04 S. 79,A
+DK,Block 7,72,großer Raum,19 ft x 16 ft,5.79,4.88,,vier Türen; drei Nischen 2 ft 9 in x 1 ft 2 in,Q04 S. 80-81,A
+DK,"Block 7, Haus VI","74, 75",Brunnenraum,,,,,Brunnen innen 2 ft 6 in,Q04 S. 80,A
+DK,Block 7,28,Treppe zur Obergeschosserschließung,4 ft 8 in bis 5 ft 3 in,,1.42-1.60,,"Stufen 9 in tief, 7 in hoch; Lampennische 5 in im Quadrat",Q04 S. 79,A
+DK,Block 7,19 (Nordtür),zwei Treppen (größere),6 ft 3 in; Tür 2 ft 8 in,,1.91,0.81,"Stufen 10 in tief, 12 in hoch",Q04 S. 81,A
+DK,"Block 7, Haus II","92, 93",Treppe zu Obergeschosswohnung (Late III),25 ft 10 in x 3 ft 11 in,7.87,1.19,,"Stufen 8,25 in tief, 8,5 in hoch; mindestens 15 ft Höhe",Q04 S. 83,A
+DK,Block 7,"IX, 29",großer Rundofen (Late),15 ft 10 in x 15 ft 5 in,4.83,4.70,,"Wand 1 ft 6 in dick, 5 ft hoch erhalten",Q04 S. 84-85,A
+DK,"Block 7, Haus I",Hof,Hof mit Brunnen,51 ft x 17 ft,15.54,5.18,,Pflasterziegel 10 x 5 x 2 in,Q04 S. 84,A
+DK,"Block 7, Haus III",44,Hof,26 ft x 21 ft,7.92,6.40,,unregelmäßig,Q04 S. 85,A
+DK,"Block 7, Haus V/VIII",53,gemeinsamer Hof,28 ft 6 in x 24 ft 9 in,8.69,7.54,,,Q04 S. 87,A
+DK,Block 7 (Early),West,kleiner Raum,5 ft 4 in x 3 ft 5 in; Tür 1 ft 5 in,1.63,1.04,0.43,,Q04 S. 43,A
+DK,Block 7 (Early),Ost,kleiner Raum,5 ft 4 in x 2 ft 8 in; Tür 2 ft 4 in,1.63,0.81,0.71,Türpfanne aus Ziegel,Q04 S. 43,A
+DK,"Block 8, Haus II","16, 20, 21",großer Hof (Intermediate II),34 ft 10 in x 16 ft 6 in; Tür 7 ft 10 in,10.62,5.03,2.39,"Intermediate I teilweise überdacht; verjüngter Pfeiler 3 ft unten, 2 ft 6 in oben, 8,3 ft hoch erhalten",Q04 S. 88,A
+DK,"Block 8, Haus II",19,Brunnenraum,Tür 2 ft 10 in,,,0.86,"Brunnen innen 2 ft 2 in; zwei Rutschen aus geschliffenen Ziegeln, 5,25 in breit",Q04 S. 87-89,A
+DK,Block 8A,Halle,Pfeilerhalle innen,76 ft x 26 ft; Tür 4 ft 11 in,23.16,7.92,1.50,Pfeilervorlagen für Dach oder Galerie,Q04 S. 92,A
+DK,Block 8A,36,Vorraum (Late II),10 ft 6 in x 6 ft 8 in; Tür 2 ft 4 in,3.20,2.03,0.71,,Q04 S. 92,A
+DK,Block 8A,42,Brunnenraum,Tür 5 ft 5 in,,,1.65,Brunnen innen 3 ft; später Treppe 2 ft 9 in hinab; Skelette,Q04 S. 93-94,A
+DK,Block 8A,"40, 41",öffentliche Latrine (Late II),Tür 2 ft 4 in,,,0.71,Ablauf in Low Lane,Q04 S. 93,A
+DK,Block 8A,38,Speicher (Late Ib),11 ft 8 in x 9 ft 11 in,3.56,3.02,,"ohne Tür, Zugang von oben über Treppe 2 ft",Q04 S. 94,A
+DK,"Block 9, Haus VI",Brunnenraum,Brunnenraum (Intermediate II),Tür 9 ft,,,2.74,"Brunnen innen 2 ft 6 in; Keilziegel 10,5 x 4,5 x 2,5 in",Q04 S. 96,A
+DK,"Block 9, Haus III",SO-Raum,Bad,6 ft 5 in; Tür 3 ft 4 in,,1.96,1.02,"Gefälle zur Südostecke; Ost-West-Maß im Druck fehlerhaft (""6 to 9 ins.""), daher leer",Q04 S. 95,A
+DK,"Block 9, Haus V","38, 39, 40",Raum (Intermediate I),19 ft 9 in x 12 ft 6 in; Tür 3 ft 4 in,6.02,3.81,1.02,,Q04 S. 98,A
+DK,"Block 9, Haus I",NO-Ecke,Brunnenraum (Late),Tür 2 ft 6 in,,,0.76,Brunnen innen 2 ft 3 in; Krugmulden im Pflaster,Q04 S. 100,A
+DK,Block 9,"21, 26",Töpferofen (Innendurchmesser),7 ft 1 in; Tür 2 ft 10 in,2.16,,0.86,Late Ia; Lochtenne auf Mittelpfeiler; kleiner Ofen 4 ft 8 in,Q04 S. 102-103,A
+DK,"Block 9, Haus VII",18,Flurraum,34 ft x 8 ft,10.36,2.44,,,Q04 S. 104,A
+DK,"Block 9A, Haus VIII",64,Küche mit sechs Kochkanälen (Kanalmaß),5 ft 2 in x 6.5 in; Tür 3 ft 10 in,1.57,0.17,1.17,10 in tief,Q04 S. 105,A
+DK,"Block 10, Haus III",65-67,Hof,33 ft 11 in x 14 ft 8 in; Tür 3 ft 11 in,10.34,4.47,1.19,wohl offen,Q04 S. 108,A
+DK,"Block 10, Haus III",1,Ladenraum mit eigener Tür,Tür 4 ft 5 in,,,1.35,vom Haus getrennt,Q04 S. 108,A
+DK,"Block 10, Haus III",62/63,Küche mit Durchreiche (Durchreiche),2 ft 1 in x 1 ft 3.5 in,0.64,0.39,,3 ft 3 in über Mauerabsatz; erster Wert = Höhe,Q04 S. 108,A
+DK,"Block 10, Haus II","26, 27",Brunnenraum,15 ft 6 in x 4 ft 8 in; Tür 2 ft,4.72,1.42,0.61,Brunnen innen 4 ft 3 in; zwei Türen,Q04 S. 107,A
+DK,"Block 10, Haus IV","74, 82",Hof mit Eckbrunnen,Tür 5 ft 4 in,,,1.63,Brunnen innen 3 ft 4 in; Tür bald auf 4 ft 3 in verengt,Q04 S. 109,A
+DK,"Block 10, Haus IV",81 (Late),Hof,20 ft 6 in x 15 ft 3 in,6.25,4.65,,,Q04 S. 115,A
+DK,"Block 10, Haus IV","74, 87, 88 (Late)",langer Raum mit Brunnen,45 ft 3 in x 7 ft 9 in,13.79,2.36,,Brunnen innen 2 ft 9 in,Q04 S. 115,A
+DK,"Block 10, Haus I",4 (Intermediate II),Raum mit Badepflaster (N-S-Maß),19 ft; Tür 3 ft 4 in,,5.79,1.02,"Badeplatz 5 ft 1 in x 4 ft 5 in; Rutsche 1 ft 11,5 in",Q04 S. 110,A
+DK,"Block 10, Haus I","6, 7 (Late)",großer überdachter Raum,17 ft 10 in x 17 ft 4 in,5.44,5.28,,dünne Vormauer trug Balken,Q04 S. 113,A
+DK,Block 11 (Khan),25,Treppenraum,7 ft 4 in; Tür 5 ft 11 in,,2.24,1.80,"Stufen 3 in hoch, 6 in tief; rund 8 ft Höhe",Q04 S. 118,A
+DK,Block 11 (Khan),42,Mittelhof (am Plan gemessen),65 ft x 61 ft,19.81,18.59,,Intermediate II mit Lehmziegeln verfüllt laut Plan,Q04 S. Tafel XVII,B
+DK,Block 11 (Khan),35,Brunnenraum,Tür 2 ft 5 in,,,0.74,"Treppe 2 ft 9 in; Rutsche 1 ft 3,5 in",Q04 S. 119-120,A
+DK,Block 12,"90, 100",zwei gepflasterte Räume,Tür 3 ft 6 in,,,1.07,"Ziegel 10,5 x 5,5 x 2,5 in; Wände 5 ft 5 in hoch erhalten",Q04 S. 121,A
+DK,Block 12,"11, 99",langer Gang mit Lehmziegelwand,6 ft 6 in; Tür 3 ft 8 in,,1.98,1.12,"verbrannter Lehmputz, verkohlter Balken; Treppe 3 ft 9 in",Q04 S. 121-122,A
+DK,Block 12,"1, 2",Turmraum (Intermediate II),6 ft x 4 ft,1.83,1.22,,,Q04 S. 122,A
+DK,Block 12A,15,Raum (Intermediate III),13 ft x 6 ft 6 in; Tür 3 ft 2 in,3.96,1.98,0.97,Türleibungen 5 ft hoch; Metallhort,Q04 S. 124,A
+DK,"Block 14, Haus I",,Brunnen (Innendurchmesser),2 ft 10 in,0.86,,,,Q04 S. 143,A
+DK,"Block 14, Haus III",18,Abort,Tür 2 ft 9 in,,,0.84,Treppe 1 ft 11 in; Abflussschacht 10 in,Q04 S. 143-144,A
+DK,"Block 15, Haus I",,Brunnenraum (Brunnendurchmesser),2 ft 5 in; Tür 3 ft 4 in,0.74,,1.02,"Keilziegel 11,1 x 5-5,4 x 2,15 in; später Treppe hinab",Q04 S. 144,A
+DK,Block 16,11,Brunnen im Hof (Innendurchmesser),3 ft 3 in,0.99,,,öffentlich genutzt; Kranz 10 in dick,Q04 S. 145,A
+DK,"Block 17, Haus IV",42,Bad auf hoher Ebene,9 ft 3 in x 6 ft 2 in,2.82,1.88,,"Ziegel 9,6 x 5 x 2 in; Rutsche 1 ft 10 in; daneben Abortschacht",Q04 S. 147,A
+DK,"Block 17, Haus IV",43,Bad auf hoher Ebene,7 ft 2 in x 3 ft 3 in,2.18,0.99,,"Sägeziegel 8,9 x 4,5 x 2 in",Q04 S. 148,A
+DK,Block 18,NO-Ecke,Brunnen (Durchmesser),5 ft 5 in,1.65,,,nur von innen zugänglich,Q04 S. 150,A
+DK,Block 22,"12, 13, 14","Hof, teilweise überdacht",23 ft 5 in x 20 ft 2 in; Tür 3 ft 10 in,7.14,6.15,1.17,massiver T-Pfeiler,Q04 S. 153,A
+DK,"Block 23, Haus I",4,Brunnenraum,Tür 7 ft,,,2.13,"Brunnenkranz 20,5 in über Boden",Q04 S. 154,A
+DK,"Block 23, Haus I",5,ovaler Ofen aus Lehm,6 ft 5 in x 4 ft 5 in,1.96,1.35,,über 1 ft hoch erhalten,Q04 S. 154,A
+DK,"Block 23, Haus III",15,Abort,3 ft x 3 ft,0.91,0.91,,Nische 1 ft 9 in x 1 ft 4 in mit zwei Trittflächen 1 ft über Boden,Q04 S. 155-156,A
+DK,Block 24,NW-Ecke,Brunnen (Innendurchmesser),3 ft 4.5 in,1.03,,,,Q04 S. 156,A
+DK,"Block 25, Haus I","2, 3, 4",Hauptraum an Central Street,19 ft 7 in x 7 ft,5.97,2.13,,,Q04 S. 156,A
+DK,"Block 27, Haus I",4,Raum,16 ft x 14 ft; Tür 4 ft 9 in,4.88,4.27,1.45,zweite Tür (Räume 1/3) 3 ft 9 in,Q04 S. 158,A
+allgemein,,Tür,häufigste Türbreite,Tür 3 ft 4 in,,,1.02,"schmal 2 ft 4 in; breit 3 ft 8 in, 4 ft 10 in, 5 ft 11 in, 8 ft; flache Stürze wohl häufiger als Kraggewölbe",Q04 S. 167-168,A
+allgemein,,Brunnen,Innendurchmesser der Brunnen (Angabe im Kapitel Architektur),2 ft bis 3 ft,0.61-0.91,,,häufigstes Maß 2 ft 2 in; Einzelbeschreibungen nennen auch 4 ft 3 in und 5 ft 5 in,Q04 S. 165,A

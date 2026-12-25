@@ -1,0 +1,197 @@
+id,name_de,plan,ecke,lat,lon,x_m,y_m,bemerkung
+B01,"Großes Bad, Außenmauer",BAD,1,27.325556,68.132511,-632.6,-403.8,Nordkante ohne spätere Vormauer
+B01,"Großes Bad, Außenmauer",BAD,2,27.325528,68.132833,-600.7,-406.8,Nordkante ohne spätere Vormauer
+B01,"Großes Bad, Außenmauer",BAD,3,27.325067,68.132803,-603.6,-457.9,Nordkante ohne spätere Vormauer
+B01,"Großes Bad, Außenmauer",BAD,4,27.325093,68.132484,-635.2,-455.0,Nordkante ohne spätere Vormauer
+B01a,"Großes Bad, Becken",BAD,1,27.325347,68.132598,-623.9,-426.9,ohne Treppennischen; Falz berücksichtigt
+B01a,"Großes Bad, Becken",BAD,2,27.325344,68.132668,-617.0,-427.3,ohne Treppennischen; Falz berücksichtigt
+B01a,"Großes Bad, Becken",BAD,3,27.325236,68.132662,-617.6,-439.2,ohne Treppennischen; Falz berücksichtigt
+B01a,"Großes Bad, Becken",BAD,4,27.325240,68.132592,-624.5,-438.8,ohne Treppennischen; Falz berücksichtigt
+B01b,Brunnen in Raum 16,BAD,1,27.325310,68.132767,-607.2,-431.0,Mittelpunkt
+B02,Ziegelsockel westlich des Bades („Getreidespeicher“),REF,1,27.325329,68.131950,-688.1,-428.9,sichtbare Reste
+B02,Ziegelsockel westlich des Bades („Getreidespeicher“),REF,2,27.325320,68.132460,-637.6,-429.9,sichtbare Reste
+B02,Ziegelsockel westlich des Bades („Getreidespeicher“),REF,3,27.325077,68.132460,-637.6,-456.9,sichtbare Reste
+B02,Ziegelsockel westlich des Bades („Getreidespeicher“),REF,4,27.325091,68.131950,-688.1,-455.3,sichtbare Reste
+B03,„College“ (SD Block 1),REF,1,27.325715,68.132873,-596.7,-386.1,
+B03,„College“ (SD Block 1),REF,2,27.325706,68.133135,-570.7,-387.2,
+B03,„College“ (SD Block 1),REF,3,27.325067,68.133103,-573.9,-457.9,
+B03,„College“ (SD Block 1),REF,4,27.325077,68.132840,-599.9,-456.9,
+B04,Badehaus (SD Block 6),REF,1,27.325887,68.132626,-621.2,-367.1,nur der auf Pl. VI gezeichnete Teil
+B04,Badehaus (SD Block 6),REF,2,27.325868,68.132873,-596.7,-369.2,nur der auf Pl. VI gezeichnete Teil
+B04,Badehaus (SD Block 6),REF,3,27.325572,68.132851,-598.9,-401.9,nur der auf Pl. VI gezeichnete Teil
+B04,Badehaus (SD Block 6),REF,4,27.325591,68.132604,-623.3,-399.8,nur der auf Pl. VI gezeichnete Teil
+B05,"Pfeilerhalle (L, Block 4)",L,1,27.324046,68.132745,-609.4,-571.1,Ostwand verloren
+B05,"Pfeilerhalle (L, Block 4)",L,2,27.324015,68.132980,-586.1,-574.5,Ostwand verloren
+B05,"Pfeilerhalle (L, Block 4)",L,3,27.323800,68.132956,-588.5,-598.3,Ostwand verloren
+B05,"Pfeilerhalle (L, Block 4)",L,4,27.323787,68.132729,-610.9,-599.7,Ostwand verloren
+B06,"Stupa-Hügel, heutige Stupa",REF,1,27.325372,68.133409,-543.6,-424.1,Mitte; um 2300 v. Chr. nicht vorhanden
+B07,Großbau südlich des Bades (Block 3),BAD,1,27.325069,68.132425,-641.0,-457.7,Teilweise freigelegt; Umriss grob
+B07,Großbau südlich des Bades (Block 3),BAD,2,27.325015,68.132940,-590.1,-463.7,Teilweise freigelegt; Umriss grob
+B07,Großbau südlich des Bades (Block 3),BAD,3,27.324828,68.132920,-592.0,-484.4,Teilweise freigelegt; Umriss grob
+B07,Großbau südlich des Bades (Block 3),BAD,4,27.324941,68.132413,-642.2,-471.9,Teilweise freigelegt; Umriss grob
+B08,Südbauten Block 3,SDS,1,27.325045,68.132954,-588.6,-460.3,
+B08,Südbauten Block 3,SDS,2,27.325035,68.133101,-574.1,-461.4,
+B08,Südbauten Block 3,SDS,3,27.324850,68.133100,-574.2,-482.0,
+B08,Südbauten Block 3,SDS,4,27.324872,68.132942,-589.9,-479.6,
+B09,Südbauten Block 4,SDS,1,27.325035,68.133114,-572.8,-461.4,
+B09,Südbauten Block 4,SDS,2,27.324998,68.133372,-547.2,-465.6,
+B09,Südbauten Block 4,SDS,3,27.324844,68.133318,-552.6,-482.6,
+B09,Südbauten Block 4,SDS,4,27.324854,68.133098,-574.4,-481.6,
+B10,"L-Areal, Sektion D, Block 1 und 2",L,1,27.323978,68.132464,-637.2,-578.6,
+B10,"L-Areal, Sektion D, Block 1 und 2",L,2,27.323929,68.132678,-616.0,-584.1,
+B10,"L-Areal, Sektion D, Block 1 und 2",L,3,27.323737,68.132668,-617.0,-605.3,
+B10,"L-Areal, Sektion D, Block 1 und 2",L,4,27.323753,68.132429,-640.7,-603.5,
+B11,"L-Areal, Sektion A, Block 7",L,1,27.323518,68.132671,-616.7,-629.6,
+B11,"L-Areal, Sektion A, Block 7",L,2,27.323496,68.132823,-601.7,-632.0,
+B11,"L-Areal, Sektion A, Block 7",L,3,27.323250,68.132791,-604.8,-659.3,
+B11,"L-Areal, Sektion A, Block 7",L,4,27.323262,68.132639,-619.9,-657.9,
+B12,„Palast“ (DK-G Block 1),DKG,1,27.326662,68.136621,-225.7,-281.2,"Kernbau, Umriss grob"
+B12,„Palast“ (DK-G Block 1),DKG,2,27.326675,68.137161,-172.2,-279.7,"Kernbau, Umriss grob"
+B12,„Palast“ (DK-G Block 1),DKG,3,27.326637,68.137323,-156.2,-283.9,"Kernbau, Umriss grob"
+B12,„Palast“ (DK-G Block 1),DKG,4,27.326459,68.137310,-157.4,-303.8,"Kernbau, Umriss grob"
+B12,„Palast“ (DK-G Block 1),DKG,5,27.326361,68.137031,-185.0,-314.5,"Kernbau, Umriss grob"
+B12,„Palast“ (DK-G Block 1),DKG,6,27.326383,68.136653,-222.4,-312.1,"Kernbau, Umriss grob"
+B13,DK-G Block 12,DKG,1,27.326999,68.136515,-236.1,-243.8,
+B13,DK-G Block 12,DKG,2,27.327008,68.136759,-212.0,-242.9,
+B13,DK-G Block 12,DKG,3,27.326808,68.136753,-212.5,-265.0,
+B13,DK-G Block 12,DKG,4,27.326806,68.136536,-234.0,-265.3,
+B14,DK-G Block 11 („Khan“),DKG,1,27.327127,68.136025,-284.6,-229.7,mit Hof
+B14,DK-G Block 11 („Khan“),DKG,2,27.327089,68.136502,-237.4,-233.9,mit Hof
+B14,DK-G Block 11 („Khan“),DKG,3,27.326887,68.136507,-236.9,-256.3,mit Hof
+B14,DK-G Block 11 („Khan“),DKG,4,27.326911,68.136012,-286.0,-253.6,mit Hof
+B15,"DK-G Block 10, Haus III",DKG,1,27.326789,68.136699,-217.9,-267.2,
+B15,"DK-G Block 10, Haus III",DKG,2,27.326789,68.136877,-200.3,-267.1,
+B15,"DK-G Block 10, Haus III",DKG,3,27.326684,68.136874,-200.6,-278.7,
+B15,"DK-G Block 10, Haus III",DKG,4,27.326683,68.136696,-218.2,-278.9,
+B16,DK-G Block 18/19,REF,1,27.328027,68.137094,-178.8,-130.0,Spätzeit; Umriss grob
+B16,DK-G Block 18/19,REF,2,27.328003,68.137432,-145.3,-132.6,Spätzeit; Umriss grob
+B16,DK-G Block 18/19,REF,3,27.327245,68.137406,-148.0,-216.6,Spätzeit; Umriss grob
+B16,DK-G Block 18/19,REF,4,27.327288,68.137073,-180.9,-211.8,Spätzeit; Umriss grob
+B17,HR-A Haus I,HR,1,27.321524,68.136957,-192.4,-850.5,
+B17,HR-A Haus I,HR,2,27.321479,68.137262,-162.1,-855.5,
+B17,HR-A Haus I,HR,3,27.321282,68.137235,-164.9,-877.3,
+B17,HR-A Haus I,HR,4,27.321289,68.136952,-192.9,-876.5,
+B18,HR-A Haus VIII,HR,1,27.322245,68.137030,-185.2,-770.6,
+B18,HR-A Haus VIII,HR,2,27.322239,68.137276,-160.8,-771.2,
+B18,HR-A Haus VIII,HR,3,27.321990,68.137272,-161.2,-798.9,
+B18,HR-A Haus VIII,HR,4,27.321990,68.137020,-186.1,-798.9,
+B19,HR-B Haus V,HR,1,27.321819,68.136562,-231.5,-817.8,
+B19,HR-B Haus V,HR,2,27.321806,68.136749,-213.0,-819.3,
+B19,HR-B Haus V,HR,3,27.321518,68.136705,-217.3,-851.1,
+B19,HR-B Haus V,HR,4,27.321563,68.136461,-241.5,-846.1,
+B19,HR-B Haus V,HR,5,27.321782,68.136477,-239.9,-821.9,
+B19a,"HR-B Haus V, Hof 70",HR,1,27.321694,68.136475,-240.1,-831.6,
+B19a,"HR-B Haus V, Hof 70",HR,2,27.321677,68.136661,-221.7,-833.6,
+B19a,"HR-B Haus V, Hof 70",HR,3,27.321563,68.136648,-223.0,-846.1,
+B19a,"HR-B Haus V, Hof 70",HR,4,27.321574,68.136466,-241.0,-845.0,
+B20,HR-B Haus XVIII (Block 4),HR,1,27.321588,68.135979,-289.2,-843.4,
+B20,HR-B Haus XVIII (Block 4),HR,2,27.321547,68.136247,-262.7,-848.0,
+B20,HR-B Haus XVIII (Block 4),HR,3,27.321232,68.136141,-273.2,-882.9,
+B20,HR-B Haus XVIII (Block 4),HR,4,27.321238,68.135971,-289.9,-882.1,
+B21,HR-B Haus XXIII,HR,1,27.321753,68.136139,-273.4,-825.1,
+B21,HR-B Haus XXIII,HR,2,27.321725,68.136283,-259.0,-828.2,
+B21,HR-B Haus XXIII,HR,3,27.321564,68.136249,-262.5,-846.1,
+B21,HR-B Haus XXIII,HR,4,27.321594,68.136107,-276.5,-842.8,
+B22,HR-B Haus XXX,HR,1,27.322076,68.136056,-281.6,-789.3,
+B22,HR-B Haus XXX,HR,2,27.322056,68.136164,-270.9,-791.6,
+B22,HR-B Haus XXX,HR,3,27.321847,68.136130,-274.3,-814.7,
+B22,HR-B Haus XXX,HR,4,27.321871,68.136022,-284.9,-812.0,
+B23,HR-B Reihenhäuser Ost (XXXII–XXXVIII),HR,1,27.322111,68.135959,-291.2,-785.5,
+B23,HR-B Reihenhäuser Ost (XXXII–XXXVIII),HR,2,27.322098,68.136039,-283.3,-786.9,
+B23,HR-B Reihenhäuser Ost (XXXII–XXXVIII),HR,3,27.321784,68.136015,-285.7,-821.7,
+B23,HR-B Reihenhäuser Ost (XXXII–XXXVIII),HR,4,27.321795,68.135941,-292.9,-820.5,
+B24,HR-B Reihenhäuser West (XLIII–XLVII),HR,1,27.322065,68.135895,-297.5,-790.6,
+B24,HR-B Reihenhäuser West (XLIII–XLVII),HR,2,27.322057,68.135954,-291.7,-791.5,
+B24,HR-B Reihenhäuser West (XLIII–XLVII),HR,3,27.321802,68.135936,-293.4,-819.7,
+B24,HR-B Reihenhäuser West (XLIII–XLVII),HR,4,27.321809,68.135873,-299.7,-818.9,
+B25,HR-B Haus LV (Fundort der Tänzerin),HR,1,27.321753,68.135568,-329.9,-825.2,
+B25,HR-B Haus LV (Fundort der Tänzerin),HR,2,27.321740,68.135674,-319.4,-826.6,
+B25,HR-B Haus LV (Fundort der Tänzerin),HR,3,27.321662,68.135647,-322.1,-835.2,
+B25,HR-B Haus LV (Fundort der Tänzerin),HR,4,27.321686,68.135556,-331.1,-832.6,
+B26,HR-B Häuser LXV und LXVI (Block 9),HR,1,27.321352,68.135696,-317.2,-869.6,
+B26,HR-B Häuser LXV und LXVI (Block 9),HR,2,27.321344,68.135839,-303.1,-870.5,
+B26,HR-B Häuser LXV und LXVI (Block 9),HR,3,27.321242,68.135836,-303.4,-881.8,
+B26,HR-B Häuser LXV und LXVI (Block 9),HR,4,27.321250,68.135688,-318.0,-880.9,
+B27,VS Haus XIII,VS,1,27.323413,68.136791,-208.7,-641.2,
+B27,VS Haus XIII,VS,2,27.323379,68.137028,-185.3,-644.9,
+B27,VS Haus XIII,VS,3,27.323224,68.136994,-188.7,-662.1,
+B27,VS Haus XIII,VS,4,27.323264,68.136769,-210.9,-657.7,
+B28,VS Häuser II bis V,VS,1,27.322961,68.136686,-219.2,-691.3,
+B28,VS Häuser II bis V,VS,2,27.322924,68.136948,-193.3,-695.4,
+B28,VS Häuser II bis V,VS,3,27.322751,68.136913,-196.7,-714.5,
+B28,VS Häuser II bis V,VS,4,27.322769,68.136646,-223.1,-712.6,
+B29,VS Haus I,VS,1,27.322779,68.136540,-233.6,-711.5,Südseite offen
+B29,VS Haus I,VS,2,27.322746,68.136911,-196.9,-715.1,Südseite offen
+B29,VS Haus I,VS,3,27.322653,68.136882,-199.8,-725.4,Südseite offen
+B29,VS Haus I,VS,4,27.322673,68.136538,-233.8,-723.1,Südseite offen
+B30,VS Haus VIII,VS,1,27.323229,68.136902,-197.8,-661.6,
+B30,VS Haus VIII,VS,2,27.323216,68.136995,-188.6,-663.0,
+B30,VS Haus VIII,VS,3,27.323009,68.136956,-192.5,-686.0,
+B30,VS Haus VIII,VS,4,27.323015,68.136873,-200.7,-685.3,
+B31,VS-B Haus III (Block 2),VS,1,27.323005,68.137029,-185.2,-686.4,
+B31,VS-B Haus III (Block 2),VS,2,27.322987,68.137155,-172.7,-688.4,
+B31,VS-B Haus III (Block 2),VS,3,27.322921,68.137143,-174.0,-695.7,
+B31,VS-B Haus III (Block 2),VS,4,27.322935,68.137019,-186.2,-694.1,
+B32,VS-B Häuser I und II (Block 1),VS,1,27.322916,68.137018,-186.4,-696.3,
+B32,VS-B Häuser I und II (Block 1),VS,2,27.322892,68.137155,-172.8,-698.9,
+B32,VS-B Häuser I und II (Block 1),VS,3,27.322648,68.137134,-174.8,-726.0,
+B32,VS-B Häuser I und II (Block 1),VS,4,27.322653,68.136988,-189.3,-725.4,
+G01,Fuß des Zitadellenhügels heute,UEB,1,27.326266,68.132255,-657.8,-325.1,"Höhenlinien 1927, grob ±15 m"
+G01,Fuß des Zitadellenhügels heute,UEB,2,27.326582,68.133050,-579.1,-290.1,"Höhenlinien 1927, grob ±15 m"
+G01,Fuß des Zitadellenhügels heute,UEB,3,27.326504,68.133757,-509.1,-298.8,"Höhenlinien 1927, grob ±15 m"
+G01,Fuß des Zitadellenhügels heute,UEB,4,27.325953,68.134158,-469.5,-359.8,"Höhenlinien 1927, grob ±15 m"
+G01,Fuß des Zitadellenhügels heute,UEB,5,27.325169,68.133931,-492.0,-446.6,"Höhenlinien 1927, grob ±15 m"
+G01,Fuß des Zitadellenhügels heute,UEB,6,27.324619,68.133361,-548.4,-507.5,"Höhenlinien 1927, grob ±15 m"
+G01,Fuß des Zitadellenhügels heute,UEB,7,27.323991,68.133754,-509.5,-577.2,"Höhenlinien 1927, grob ±15 m"
+G01,Fuß des Zitadellenhügels heute,UEB,8,27.323130,68.133228,-561.5,-672.6,"Höhenlinien 1927, grob ±15 m"
+G01,Fuß des Zitadellenhügels heute,UEB,9,27.323132,68.131544,-728.3,-672.4,"Höhenlinien 1927, grob ±15 m"
+G01,Fuß des Zitadellenhügels heute,UEB,10,27.323759,68.131902,-692.8,-602.8,"Höhenlinien 1927, grob ±15 m"
+G01,Fuß des Zitadellenhügels heute,UEB,11,27.324381,68.131677,-715.1,-533.9,"Höhenlinien 1927, grob ±15 m"
+G01,Fuß des Zitadellenhügels heute,UEB,12,27.325171,68.131773,-705.6,-446.4,"Höhenlinien 1927, grob ±15 m"
+G01,Fuß des Zitadellenhügels heute,UEB,13,27.325877,68.131992,-683.9,-368.2,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,1,27.328579,68.136851,-202.9,-68.8,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,2,27.328616,68.138710,-18.8,-64.7,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,3,27.328460,68.139767,85.8,-82.0,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,4,27.327754,68.140036,112.4,-160.3,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,5,27.326652,68.140829,191.0,-282.3,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,6,27.325084,68.141446,252.1,-456.1,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,7,27.323749,68.141882,295.2,-603.9,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,8,27.322570,68.142012,308.1,-734.6,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,9,27.321709,68.141500,257.4,-830.0,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,10,27.321233,68.138875,-2.4,-882.8,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,11,27.320923,68.137636,-125.2,-917.1,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,12,27.320615,68.135339,-352.6,-951.2,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,13,27.321004,68.134632,-422.5,-908.1,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,14,27.321949,68.134903,-395.7,-803.4,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,15,27.322810,68.135524,-334.2,-708.0,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,16,27.323594,68.135430,-343.5,-621.2,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,17,27.324222,68.136051,-282.1,-551.6,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,18,27.325166,68.136672,-220.6,-446.9,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,19,27.325477,68.137204,-167.9,-412.5,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,20,27.326105,68.136760,-211.8,-342.9,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,21,27.326890,68.136324,-255.0,-256.0,"Höhenlinien 1927, grob ±15 m"
+G02,Unterstadt: Rand der Hügel heute,UEB,22,27.327835,68.136325,-254.9,-151.2,"Höhenlinien 1927, grob ±15 m"
+S01,"First Street, Achse",REF,1,27.321331,68.136735,-214.3,-871.9,zwischen VS und DK-G nicht ausgegraben
+S01,"First Street, Achse",REF,2,27.322236,68.136848,-203.2,-771.6,zwischen VS und DK-G nicht ausgegraben
+S01,"First Street, Achse",REF,3,27.322641,68.136971,-191.0,-726.7,zwischen VS und DK-G nicht ausgegraben
+S01,"First Street, Achse",REF,4,27.323356,68.137041,-184.1,-647.5,zwischen VS und DK-G nicht ausgegraben
+S01,"First Street, Achse",REF,5,27.326287,68.137701,-118.7,-322.7,zwischen VS und DK-G nicht ausgegraben
+S01,"First Street, Achse",REF,6,27.327245,68.137754,-113.4,-216.6,zwischen VS und DK-G nicht ausgegraben
+S02,"East Street, Achse",REF,1,27.322632,68.135877,-299.3,-727.8,"Senke zwischen VS und HR, nicht ausgegraben"
+S02,"East Street, Achse",REF,2,27.322522,68.136950,-193.1,-739.9,"Senke zwischen VS und HR, nicht ausgegraben"
+S02,"East Street, Achse",REF,3,27.322255,68.141837,290.7,-769.5,"Senke zwischen VS und HR, nicht ausgegraben"
+S03,"Central Street, Achse",REF,1,27.327288,68.136832,-204.8,-211.8,
+S03,"Central Street, Achse",REF,2,27.327231,68.137749,-114.0,-218.2,
+S04,"Low Lane, Achse",REF,1,27.327217,68.137577,-131.0,-219.8,
+S04,"Low Lane, Achse",REF,2,27.326597,68.137529,-135.7,-288.4,
+S05,"HR Second Street, Achse",HR,1,27.322012,68.136356,-251.8,-796.4,
+S05,"HR Second Street, Achse",HR,2,27.321577,68.136269,-260.5,-844.7,
+S05,"HR Second Street, Achse",HR,3,27.321394,68.136249,-262.5,-864.9,
+S06,"HR Third Street, Achse",HR,1,27.322067,68.135874,-299.6,-790.3,
+S06,"HR Third Street, Achse",HR,2,27.321298,68.135849,-302.0,-875.5,
+S07,"Main Street der Zitadelle, Achse",REF,1,27.326216,68.132883,-595.7,-330.7,
+S07,"Main Street der Zitadelle, Achse",REF,2,27.325048,68.132819,-602.0,-460.0,
+S08,"Divinity Street, Achse",REF,1,27.325691,68.133152,-569.1,-388.7,
+S08,"Divinity Street, Achse",REF,2,27.325048,68.133114,-572.8,-460.0,
+P01,Möglicher Torbau Site 3,UEB,1,27.326853,68.134086,-476.6,-260.1,nur Lage
+P02,"Moneer-Areal, Mitte",REF,1,27.323404,68.139739,83.1,-642.2,im Luftbild
