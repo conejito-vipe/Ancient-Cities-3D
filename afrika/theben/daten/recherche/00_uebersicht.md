@@ -25,6 +25,7 @@ Der Auftrag lief als geplante Aufgabe ohne Rückfragen. Der Nutzer hat danach de
 | [`plan_umrisse.csv`](plan_umrisse.csv) | Ecken von 43 Umrissen aus OpenStreetMap |
 | [`strassen_wasser.csv`](strassen_wasser.csv) | Prozessionsweg, heutiger Nil, heutige Umfassungsmauern |
 | [`karnak_ufer_1155.csv`](karnak_ufer_1155.csv) | Uferlinie, Insel, Becken und Kanal vor Karnak nach Abb. 19 der Ausgräber (hypothetisch), Ostmauer des Neuen Reichs |
+| [`statuen_karnak.csv`](statuen_karnak.csv) | 19 Statuen aus der Cachette mit Höhe und Material; Standort um 1155 unbekannt |
 | [`graeber.csv`](graeber.csv) | 111 Gräber mit Lage |
 | [`stadtplan_gelaende.md`](stadtplan_gelaende.md) | Lage, Achsen, Wohnstadt, Nil, Höhen, Nullpunkt und Gelände, Pläne |
 | [`innenraeume_wohnen.md`](innenraeume_wohnen.md) | Raummaße, Haustypen |
@@ -66,4 +67,4 @@ Der Auftrag lief als geplante Aufgabe ohne Rückfragen. Der Nutzer hat danach de
 - **Stufe B:** Medinet Habu begehbar nach Hölscher, Säulensaal mit Obergaden, Obelisken, Masten, bemalte Tünche.
 - **Stufe C:** Reihenhäuser Medinet Habu, Deir el-Medina, ein Königsgrab, Menschen; Wohnstadt am Ostufer als gekennzeichnete Annahme.
 
-Fortschritt Theben: Rechercheauftrag rund 85 %, Gesamtprojekt rund 9 % (eigene Schätzung).
+Fortschritt Theben: Rechercheauftrag rund 88 %, Gesamtprojekt rund 9 % (eigene Schätzung).

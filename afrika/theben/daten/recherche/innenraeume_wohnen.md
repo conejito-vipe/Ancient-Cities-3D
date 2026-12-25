@@ -76,6 +76,15 @@ Sechs Häuser je Reihe im Norden, acht im Süden. Gasse 1,60 m. Innentüren 0,67
 
 58 bis 176 m² je Haus, vielleicht mehr als ein Geschoss, teils Keller, gestampfte Böden. **Sie sind jünger als der Zeitschnitt** (Dritte Zwischenzeit bis Spätzeit) und taugen nur als Größenvergleich.
 
+### Stadthäuser des Neuen Reichs, allgemein (Q37, Q38, B)
+
+- In gewachsenen Städten „wie Theben“ hatten Häuser **zwei oder mehr Geschosse** (Q38, S. 6). Stadthäuser mit zwei oder drei Geschossen kennt man aus Grabbildern, Papyri und Siedlungen (Q37, S. 1).
+- Hohe Turmhäuser gibt es erst ab der Dritten Zwischenzeit (Q37, S. 1): nicht für 1155 verwenden.
+- Hausmauern meist einen halben oder einen Ziegel dick, also mit Ziegeln wie in Medinet Habu rund 0,18 bis 0,37 m (Q37, S. 2; Umrechnung eigene Rechnung).
+- Kern des Hauses ist ein zentraler Wohnraum, seltener ein Hof (Q38, S. 5). Eingang teils erhöht mit Rampe oder Stufen; Fenster im Erdgeschoss klein und hoch (Q37, S. 3 f.).
+- Flachdach: Holzbalken, darüber Palmrippen oder Schilf und Lehm (Q38, S. 4).
+- Im Mittel rund sechs, meist fünf bis acht Bewohner je kleinem bis mittlerem Haus (Q41, S. 4 f.).
+
 ### Vorschlag für die Wohnstadt am Ostufer (D)
 
-Haustypen aus Medinet Habu und Deir el-Medina übernehmen, 60 bis 180 m² Grundfläche, ein bis zwei Geschosse und Dachterrasse, Gassen 1,5 bis 3 m, Lehmputz mit Kalktünche. Lage östlich von Karnak und am Mut-Bezirk, weil dort Reste belegt sind. Als Annahme kennzeichnen.
+Haustypen aus Medinet Habu und Deir el-Medina übernehmen, 60 bis 180 m² Grundfläche, zwei, vereinzelt drei Geschosse und Dachterrasse, Gassen 1,5 bis 3 m, Lehmputz mit Kalktünche. Lage östlich von Karnak und am Mut-Bezirk, weil dort Reste belegt sind. Als Annahme kennzeichnen.

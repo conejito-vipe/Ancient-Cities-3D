@@ -33,7 +33,7 @@ Von West nach Ost: Landeplatz (Lage unbekannt), frei stehende Bauten Sethos’ I
 
 - **Umfassungsmauer:** Lehmziegel, 6 m dick, außen Bastionen alle 17 m (Q02, B). Sie wird Thutmosis III. zugeschrieben, kann aber älter sein (Q07). Die Ostseite ist auf rund 317 m ergraben und läuft schräg östlich am Heiligen See vorbei; ihre Punkte stehen in [`karnak_ufer_1155.csv`](karnak_ufer_1155.csv) (Q34 Abb. 19, abgenommen). Die übrigen Seiten sind unbekannt. **Die heutige Mauer (12 m dick, 21 m hoch) stammt von Nektanebos I. und gehört nicht ins Modell** (Q02, Q07).
 - **Sphingen:** Die Widdersphingen vor dem ersten Pylon standen um 1155 wahrscheinlich noch **am Luxortempel**; erst Pinodjem brachte rund 100 davon nach Karnak (Q02, B). Zwischen Pylon X und Mut-Bezirk standen schon seit Tutanchamun zwei Reihen (Q02, B).
-- **Weg Karnak–Luxor:** Die heutige Allee mit Menschenkopf-Sphingen baute erst Nektanebos I. (Q02, Q07). Unter ihr liegt nur Nilschlamm: Sie füllt einen verlandeten Flussarm. **Der Weg des Neuen Reichs verlief wohl rund 100 m weiter östlich**, ausgehend vom Westtor der Hatschepsut im Mut-Bezirk (Q34, A). Breite und Belag: nicht gefunden.
+- **Weg Karnak–Luxor:** Die heutige Allee mit Menschenkopf-Sphingen baute erst Nektanebos I. (Q02, Q07). Unter ihr liegt nur Nilschlamm: Sie füllt einen verlandeten Flussarm. **Der Weg des Neuen Reichs verlief wohl rund 100 m weiter östlich**, ausgehend vom Westtor der Hatschepsut im Mut-Bezirk (Q34, A). Breite und Belag: nicht gefunden. Beim Opet-Fest fuhren die Barken um 1155 in beide Richtungen auf dem Fluss (Q39).
 
 ## Wohnstadt
 

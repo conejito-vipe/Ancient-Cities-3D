@@ -68,7 +68,26 @@ Geprüft sind nur Namen und Lizenz, nicht das Aussehen. ambientCG war in diesem 
 
 Ob die Obelisken Thutmosis’ I. und III. bei Pylon IV um 1155 noch alle standen, ist nicht belegt.
 
+### Statuen aus der Cachette von Karnak (Q36, A)
+
+Im Hof vor Pylon VII fand Legrain ab 1903 über 700 vergrabene Statuen. Viele waren um 1155 schon alt genug, um im Tempel zu stehen. **Der ursprüngliche Standort ist bei den ausgewählten Stücken nicht bekannt**, nur der Fundort. [`statuen_karnak.csv`](statuen_karnak.csv) nennt 19 Stücke mit Höhe und Material, darunter:
+
+- zwei Kolosse Ramses’ II. aus Kalzit-Alabaster, je rund 10 m hoch (aus Bruchstücken errechnet), und einer aus rosa Granit, 6,5 m;
+- ein Koloss Ramses’ III. als Standartenträger, 3,80 m, rosa Granit;
+- zwei Kolosse Sesostris’ III., 3,00 und 3,15 m;
+- Beamten- und Priesterstatuen von 0,5 bis 1,1 m, meist kniend oder als Würfelhocker.
+
+**Vorschlag (D):** die großen Königsstatuen paarweise an den Pylonen VII und VIII, die kleinen Privatstatuen an den Wänden des Hofs vor Pylon VII. Statuen Ramses’ IV. und jünger weglassen. Die Fotos der Datenbank sind geschützt.
+
 **Straßenmobiliar:** Tränken und Futtertröge im Stall von Medinet Habu 1,2 × 0,6 m, dazwischen Pfeiler 50 cm im Quadrat (Q04b, A). Krugplatz vor Deir el-Medina (Q13).
+
+## Prozession und Festbetrieb (Q39, Q40, B)
+
+- **Opet-Fest:** im zweiten Monat der Überschwemmung. Zu Beginn der Regierung Ramses’ III. dauerte es 24 Tage (19. Tag des 2. bis 12. Tag des 3. Monats), am Ende vielleicht drei mehr.
+- **Weg:** Unter Hatschepsut ging es über Land nach Luxor und auf dem Fluss zurück. Seit der späten 18. Dynastie fuhren die Barken **in beide Richtungen auf dem Nil**; am Ufer zog das Volk mit. Für 1155 also eine Flussprozession, keine Prozession auf der Allee.
+- **Fahrzeuge:** Barken von Amun, Mut und Chons und eine Königsbarke; das Schiff des Amun wurde vom Königsschiff geschleppt.
+- **Menschen:** Soldaten und Matrosen, Priester und Sängerinnen, libysche und nubische Tänzer; Festzelte und Trinkbuden am Ufer.
+- **Barkengröße:** Tragstangen rund 4,50 m lang, getragen von Reihen zu fünf Mann; Breite dafür rund 2,50 m (Q04, für Medinet Habu geschätzt). Schiffsmaße: nicht gefunden.
 
 ## Pflanzen
 
@@ -76,6 +95,7 @@ Ob die Obelisken Thutmosis’ I. und III. bei Pylon IV um 1155 noch alle standen
 - **Medinet Habu, Ostfront:** Die Rekonstruktion zeigt vier Masten mit Bändern vor dem Großen Pylon, die über das Osttor ragen, und kleine Türme auf beiden Mauern (Q35 Tafel 30, A).
 - **Medinet Habu:** Im Nordwesthof standen drei Baumreihen, im Südosthof (74,5 × 36,5 m) mindestens 13 Bäume im Abstand von 3,50 m in lehmgefütterten Gruben an der Westmauer, daneben eine Vertiefung, wohl ein Brunnen oder Teich (Q04b, A). Arten unbekannt.
 - **Papyrus Harris:** Lauben, Obstgärten und ein Teich mit Lotos am Tempel Ramses’ III. (Q04, A).
+- **Papyrus, Datteln, Sykomoren:** Arten für Gärten stehen nur in Grabbildern, nicht in Funden aus Karnak.
 - **Deir el-Bahari, Mentuhotep-Tempel:** Sykomoren und Tamarisken in Reihen neben der Rampe (Q26, C). Sie wurden rund 900 Jahre vor dem Zeitschnitt gepflanzt; um 1155 weglassen (D).
 
 ## Licht

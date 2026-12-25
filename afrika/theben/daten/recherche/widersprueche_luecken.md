@@ -33,7 +33,7 @@
 
 ## Lücken
 
-1. **Wohnstadt am Ostufer:** kein Plan, keine Fläche, keine Straßen. Die Ausgräberinnen nennen sie selbst sehr schlecht bekannt (Q10).
+1. **Wohnstadt am Ostufer:** kein Plan, keine Fläche, keine Straßen; Geschosszahl nur allgemein belegt (zwei oder mehr, Q38). Die Ausgräberinnen nennen sie selbst sehr schlecht bekannt (Q10).
 2. **Nilufer und Landeplatz in Karnak um 1155:** nur ein hypothetischer Vorschlag der Ausgräber (Q34 Abb. 19). Kein Kai dieser Zeit ist sicher nachgewiesen.
 3. **Verlauf der Umfassungsmauer des Neuen Reichs** in Karnak: Ostseite bekannt, Nord-, West- und Südseite sowie Höhe nicht.
 4. **Laufhöhen im Tempel von Karnak** um 1155; bekannt sind nur Schichten der 18. Dynastie davor (72,4 bis 73,5 m).
@@ -46,6 +46,8 @@
 11. **Lage des Siptah-Tempels:** Grundriss in Q04 Tafel 2 (rund 47 × 38 m), Ort in OSM nicht benannt.
 12. **Einwohnerzahl:** keine geprüfte Quelle gefunden.
 13. **Baumarten** in Medinet Habu.
+14. **Standorte der Statuen** in Karnak: Die Cachette nennt nur den Fundort (Q36).
+15. **Maße der Götterschiffe** und der Landestellen für das Opet-Fest.
 
 ## Annahmen dieses Laufs
 
