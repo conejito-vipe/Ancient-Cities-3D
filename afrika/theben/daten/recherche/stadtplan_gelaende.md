@@ -6,16 +6,16 @@ Quellen-IDs stehen in [`quellen.csv`](quellen.csv). Konfidenz: A Grabung oder Be
 
 | Teil | Lage x / y | Entfernung zu Karnak | Quelle |
 |---|---|---|---|
-| Amun-Bezirk von Karnak | 0 / 0 | – | Q01 |
-| Mut-Bezirk | –140 / –760 | rund 0,8 km südlich | Q01 |
-| Luxortempel | –1850 / –2150 | rund 2,8 km südwestlich | Q01 |
-| Ramesseum | –4710 / 1000 | 4,8 km westlich | Q01 |
-| Memnonkolosse | –4700 / 190 | 4,7 km westlich | Q01 |
-| Medinet Habu | –5640 / 95 | 5,6 km westlich | Q01 |
-| Deir el-Medina | –5610 / 1020 | 5,7 km westlich | Q01 |
-| Deir el-Bahari | –5000 / 2120 | 5,4 km westlich | Q01 |
-| Tal der Könige | –5570 / 2290 | 6,0 km westlich | Q01 |
-| Birket Habu | –6290 / –1500 | 6,5 km südwestlich | Q01 |
+| Amun-Bezirk von Karnak (Pylon II) | 3135 / –206 | – | Q01 |
+| Mut-Tempel | 2957 / –959 | rund 0,8 km südlich | Q01 |
+| Luxortempel | 1252 / –2343 | 2,8 km südwestlich | Q01 |
+| Ramesseum | –1610 / 797 | 4,8 km westlich | Q01 |
+| Memnonkolosse | –1601 / –11 | 4,7 km westlich | Q01 |
+| Medinet Habu | –2540 / –104 | 5,7 km westlich | Q01 |
+| Deir el-Medina | –2511 / 819 | 5,7 km westlich | Q01 |
+| Deir el-Bahari | –1896 / 1913 | 5,5 km westlich | Q01 |
+| Tal der Könige | –2468 / 2088 | 6,1 km westlich | Q01 |
+| Birket Habu | –3189 / –1691 | 6,5 km südwestlich | Q01 |
 
 Alle Umrisse stehen in [`plan_umrisse.csv`](plan_umrisse.csv), alle Bauten in [`bauwerke.csv`](bauwerke.csv).
 
@@ -24,15 +24,16 @@ Alle Umrisse stehen in [`plan_umrisse.csv`](plan_umrisse.csv), alle Bauten in [`
 - **Karnak, Ost-West-Achse:** Die Umrisse der Pylone I bis VI ergeben im Mittel rund 117 bis 118° (Q01). Sparavigna misst 27,2° südlich von Ost, also 117,2° (Q19). Die Achse zielt auf den Sonnenaufgang der Wintersonnenwende (Q12, Q19).
 - **Süd-Achse:** Die Pylone VII bis X stehen quer dazu, ihre Fronten laufen bei 112 bis 116° (Q01). Sie sind nicht genau parallel.
 - **Luxortempel:** Längsachse rund 36° im Süden und rund 40° am Hof Ramses’ II. (Q01). Der Knick entstand, weil Ramses II. auf eine ältere Kapelle Rücksicht nahm (Q05).
-- **Prozessionsweg:** Azimut 45° (Q12).
+- **Heutige Sphinxallee:** Azimut 45° (Q12).
+- **Medinet Habu:** Tempelachse 138,0°; Tempel des Eje und Haremhab 131,8° (Q35, A, vom Ausgräber gemessen).
 
 ## Karnak um 1155 v. Chr.
 
 Von West nach Ost: Landeplatz (Lage unbekannt), frei stehende Bauten Sethos’ II. und Ramses’ III., Pylon II, Säulensaal, Pylon III, Obelisken, Pylon IV, Wadjit-Halle, Pylon V, Pylon VI, Barkenraum, Hof, Ach-menu, Ostmauer, Gegentempel, Osttempel. Nach Süden: Hof und Pylone VII bis X, danach die Widderallee zum Mut-Bezirk.
 
-- **Umfassungsmauer:** Lehmziegel, 6 m dick, außen Bastionen alle 17 m (Q02, B). Sie wird Thutmosis III. zugeschrieben, kann aber älter sein (Q07). Der Verlauf steht nur im gedruckten Plan von Carlotti 2001. **Die heutige Mauer (12 m dick, 21 m hoch) stammt von Nektanebos I. und gehört nicht ins Modell** (Q02, Q07).
+- **Umfassungsmauer:** Lehmziegel, 6 m dick, außen Bastionen alle 17 m (Q02, B). Sie wird Thutmosis III. zugeschrieben, kann aber älter sein (Q07). Die Ostseite ist auf rund 317 m ergraben und läuft schräg östlich am Heiligen See vorbei; ihre Punkte stehen in [`karnak_ufer_1155.csv`](karnak_ufer_1155.csv) (Q34 Abb. 19, abgenommen). Die übrigen Seiten sind unbekannt. **Die heutige Mauer (12 m dick, 21 m hoch) stammt von Nektanebos I. und gehört nicht ins Modell** (Q02, Q07).
 - **Sphingen:** Die Widdersphingen vor dem ersten Pylon standen um 1155 wahrscheinlich noch **am Luxortempel**; erst Pinodjem brachte rund 100 davon nach Karnak (Q02, B). Zwischen Pylon X und Mut-Bezirk standen schon seit Tutanchamun zwei Reihen (Q02, B).
-- **Allee Karnak–Luxor:** Der Weg bestand (Q12). Die Sphingen mit Menschenkopf, die man heute sieht, kamen erst mit Nektanebos I. (Q02, Q07). Breite der Fahrbahn: nicht gefunden.
+- **Weg Karnak–Luxor:** Die heutige Allee mit Menschenkopf-Sphingen baute erst Nektanebos I. (Q02, Q07). Unter ihr liegt nur Nilschlamm: Sie füllt einen verlandeten Flussarm. **Der Weg des Neuen Reichs verlief wohl rund 100 m weiter östlich**, ausgehend vom Westtor der Hatschepsut im Mut-Bezirk (Q34, A). Breite und Belag: nicht gefunden.
 
 ## Wohnstadt
 
@@ -64,42 +65,52 @@ Für das Westufer gibt es dagegen vermessene Wohnbauten in Medinet Habu und Deir
 
 - **Nil am Ostufer:** Um 1980 bis 1760 v. Chr. lag das Ostufer des Westarms nahe dem dritten Pylon; der Arm war 90 bis 150 m breit. Zu Beginn des Neuen Reichs wurde sein Rest bis zu 3,6 m hoch mit Sand verfüllt. Der Hauptarm wanderte nach Westen (Q06, A).
 - **Ostarm:** Karnak lag noch im Neuen Reich zwischen zwei Flussarmen. Das Westufer des Ostarms lag im Norden rund 150 m weiter östlich als im Mittleren Reich. Der Arm verlandete erst in makedonisch-ptolemäischer Zeit. Breite 220 bis 500 m, aber für die Dritte Zwischenzeit angegeben (Q06, A).
-- **T-förmiges Becken vor Karnak:** im Grab TT49 dargestellt. Es wurde wohl beim Bau des zweiten Pylons verfüllt (Q07, B). Maße fehlen.
-- **Landeplatz um 1155:** nicht belegt. Pinodjems Allee war 200 m lang und reichte von Pylon II bis zum Kai (Q02). Das trifft fast genau die heutige Kaitribüne bei (–123, 66), 175 m vor Pylon II. **Annahme (D):** Uferkante 1155 v. Chr. rund 170 bis 200 m westlich von Pylon II.
+- **Karnak von Tutanchamun bis Ramses III.:** Die Ausgräber schlagen eine Uferlinie, eine Insel, ein Becken und einen Kanal vor (Q34 Abb. 19). Sie nennen Lage und Form ausdrücklich hypothetisch, deshalb Konfidenz D. Abgenommen in [`karnak_ufer_1155.csv`](karnak_ufer_1155.csv), Lagegenauigkeit rund 5 m:
+  - Uferkante am Tempel rund 210 m westlich von Pylon II, also rund 35 m vor der heutigen Kaitribüne.
+  - Insel rund 910 × 150 m, dazwischen ein rund 100 m breiter Flussarm. Ramessidische Texte nennen mehrere Inseln vor Karnak.
+  - Becken rund 152 × 86 m vor Pylon II, Kanal rund 95 × 40 m.
+- **Becken um 1155:** Es überschneidet sich mit dem Barkentempel Ramses’ III. Nach Q07 wurde es schon beim Bau von Pylon II verfüllt. **Vorschlag (D):** Uferlinie und Insel übernehmen, das Becken weglassen und an der Uferkante auf der Tempelachse eine einfache Landestelle bauen.
+- **Heutige Kaimauer:** mindestens 6,5 m hoch, über 500 m lang, vier Treppen von 1 m Breite, Ringsteine zum Festmachen. Sie stammt überwiegend aus der 25. bis 26. Dynastie; ein Beginn im späten Neuen Reich ist möglich, aber nicht bewiesen (Q34, A). Nicht ins Modell für 1155.
 - **Westufer:** Am Rand der Talebene floss ein Nebenarm, höchstens rund 250 m breit, der im späten Neuen Reich verlandete. Ramesseum und vielleicht Medinet Habu waren auf ihn ausgerichtet (Q09, A; Breite nur aus einer Zusammenfassung).
 - **Kanäle:** Vor dem Tempel von Medinet Habu lag ein Kanal mit T-förmigem Kopf und Kai (Q04b, A). Hölscher nimmt solche Kanäle vor allen Totentempeln an. Für die Kanäle Thutmosis’ I. und III. fehlt der Grabungsnachweis (Q11).
 - **Birket Habu:** Aushubhügel um 2,4 × 1 km; die Südhälfte misst 850 × 1100 m (Q11, A).
 
 ## Höhen
 
-Hölschers Nullpunkt in Medinet Habu liegt bei **77,09 m ü. M.** (Q04b, A). Daraus folgen die besten antiken Höhen für Theben:
+**Achtung, zwei Höhensysteme.** Dasselbe Hochwasser (Jahr 6 des Taharqa) liegt bei Hölscher nach Legrain auf 75,09 m (Q04b), in den neueren Grabungen auf 74,40 m (Q34). Der Unterschied beträgt 0,69 m. Vorschlag: alles auf das neuere System umrechnen, also von Hölschers Höhen 0,7 m abziehen (D, der Grund des Versatzes ist nicht geklärt).
 
-| Punkt | Hölscher | m ü. M. |
+Medinet Habu (Q04b, A). Hölschers Nullpunkt ist die Schwelle des Großen Pylons mit 77,09 m:
+
+| Punkt | Hölscher | m ü. M. alt | neues System |
+|---|---|---|---|
+| Schwelle des Großen Pylons | 0,00 | 77,09 | 76,4 |
+| jüngere Straße hinter dem Osttor | –0,28 | 76,81 | 76,1 |
+| Kaiplattform | –1,10 | 75,99 | 75,3 |
+| Hochwasser Jahr 7 Ramses’ IX., außergewöhnlich hoch | –2,22 | 74,87 | 74,2 |
+| Ufer des Kanals unter Ramses III. | –2,48 | 74,61 | 73,9 |
+| Niedrigwasser, geschätzt | –10,59 | 66,50 | 65,8 |
+
+Karnak (neues System):
+
+| Punkt | m ü. M. | Quelle |
 |---|---|---|
-| Hochwasser Jahr 7 Ramses’ IX., außergewöhnlich hoch | –2,22 | 74,87 |
-| Ufer des Kanals unter Ramses III. | –2,48 | 74,61 |
-| Kaiplattform | –1,10 | 75,99 |
-| älterer Damm hinter dem Osttor | –1,53 | 75,56 |
-| jüngere Straße hinter dem Osttor | –0,28 | 76,81 |
-| Niedrigwasser, geschätzt | –10,59 | 66,50 |
+| Oberkante der späteren Kaimauer, zugleich höchstes markiertes Hochwasser | 74,40 | Q34, A |
+| übliche hohe Hochwasser, 22. bis 26. Dynastie | 73 bis 74 | Q34, A |
+| Laufschichten der 18. Dynastie vor dem ersten Pylon | 72,40 bis 73,50 | Q34, A |
+| alte Flussterrasse unter dem Tempel | rund 72 | Q06, A |
+| Flussbett zur Zeit Thutmosis’ III., vermutet | 54,8 bis 58,8 | Q34, B |
 
-Weitere Punkte:
+**Vorschlag (D):** Talebene am Ufer in Karnak 73,5 m, Tempelhof rund 74 m, Säulensaal rund 74,5 m; Wasserstand im Modell 71 m (mittlerer Stand) oder 73,5 m (Flut). Laufhöhen im Tempel um 1155 sind nicht belegt. Medinet Habu steigt nach Westen um 7,4 m an (Q04b).
 
-- Der Nil fällt zwischen Luxor und Karnak um 18 cm (Q04b, nach Legrain). Das Hochwasser Ramses’ IX. lag in Karnak also bei rund 74,7 m.
-- Alte Flussterrasse unter Karnak: rund 72 m; umliegendes Land im frühen Mittleren Reich rund 71 m (Q06, A).
-- Talebene am Westufer heute 75,2 bis 76,6 m an den Bohrungen (Q09, A). Hölscher schätzt das Ackerland auf rund 3 m höher als unter Ramses III.
-- Laufhöhen in Karnak um 1155: keine Angabe gefunden.
+**Vorsicht beim DEM:** Copernicus ist ein Oberflächenmodell. Es zeigt am Säulensaal 85,6 m (Säulen und Mauern) und an der Kaitribüne 74,7 m. Der Nilspiegel liegt bei 69,5 m.
 
-**Vorschlag (D):** Talebene um 1155 bei 74,5 m, Hochwasser normal knapp darunter bis darüber, Niedrigwasser 66,5 m, Säulensaal bei rund 75 m. Medinet Habu steigt nach Westen um 7,4 m an (Q04b).
+## Gelände und `daten/standort.json`
 
-**Vorsicht beim DEM:** Copernicus ist ein Oberflächenmodell. Es zeigt am Säulensaal 83,5 m (Säulen und Mauern) und am Kai 74,0 m. Der Nilspiegel liegt im Modell bei 69,5 m, passend zu Hölschers heutigem Niedrigwasser. Der Versatz zwischen Copernicus und der ägyptischen Landeshöhe ist nicht geprüft.
+Am 25.12.2026 mit Zustimmung des Nutzers geändert:
 
-## Prüfung von `daten/standort.json` (nur Vorschlag)
-
-- Der Nullpunkt 25.7188, 32.6573 liegt richtig: rund 37 m westlich vor dem zweiten Pylon, 68 m vor der Mitte des Säulensaals, also auf der Tempelachse (Q01).
-- **Die Ausdehnung reicht nicht.** Das Raster deckt 6 × 6 km um Karnak ab. Alle Tempel des Westufers außer dem von Sethos I. liegen westlich von x = –3000.
-- **Vorschlag 1 (empfohlen):** Mitte 25.7206, 32.6264, `extent_m` 4000. Das deckt x von –7100 bis 900 und y von –3800 bis 4200 (gerechnet vom heutigen Nullpunkt), also Karnak, Luxor, alle Totentempel, das Tal der Könige und Birket Habu. Alle Tabellen führen Breite und Länge und lassen sich umrechnen.
-- **Vorschlag 2:** Nur Ostufer mit unverändertem Nullpunkt. Dann fehlt der am besten vermessene Teil.
+- Mitte 25.7206, 32.6264; `extent_m` 4020, also 8,04 × 8,04 km. Das deckt Karnak, Luxor, alle Totentempel, das Tal der Könige und Birket Habu ab. (Vorher 6 × 6 km um Karnak, ohne die meisten Tempel des Westufers.)
+- Alle Tabellen sind auf den neuen Nullpunkt umgerechnet. Sie benutzen dieselben Faktoren wie `tools/new_city.py` (110 574 m je Grad Breite), damit Bauten und Gelände zusammenpassen. Gegenüber echten Metern sind das 0,2 % in Nord-Süd-Richtung.
+- Die Viewer-Ansichten schreibt `skripte/gelaende_ansichten.py`; nach jedem Lauf von `new_city.py` erneut starten.
 
 ## Pläne
 
@@ -109,4 +120,6 @@ Weitere Punkte:
 | [OIP 54, Tafel 2 und 10](https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/oip54.pdf) | neun Totentempel und Ramesseum, 1:1000 | frei lesbar, nicht frei |
 | [OIP 55, Abb. 1, Tafeln 6 bis 11](https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/oip55.pdf) | Medinet Habu gesamt; Osttor 1:200 | frei lesbar, nicht frei |
 | [Baedeker 1914](https://archive.org/details/egyptsdnhand00karl) | Karnak, Luxor, Westufer | vor 1929, in den USA gemeinfrei |
+| [OIP 21](https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/oip21.pdf) | Medinet Habu: Gesamtplan 1:1000, Aufmaß 1:333, Tempel 1:200, Osttor 1:100, Ostfront 1:500 | frei lesbar, nicht frei |
+| [Karnak’s Quaysides, Abb. 18 bis 23](https://hal.science/hal-01894903) | Karnak und Mut-Bezirk in sechs Zeitstufen | Aufsatz CC BY-NC-ND 4.0, Plan © CFEETK; nur Messwerte übernommen |
 | Carlotti 2001 (Cahiers de Karnak 11) | Gesamtplan Karnak, Grundlage von Digital Karnak | nur gedruckt oder über CFEETK, siehe `offene_downloads.md` |

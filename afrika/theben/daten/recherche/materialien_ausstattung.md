@@ -73,6 +73,7 @@ Ob die Obelisken Thutmosis’ I. und III. bei Pylon IV um 1155 noch alle standen
 ## Pflanzen
 
 - **Karnak:** Das Grab TT49 zeigt vor dem Pylon und am Becken vier Reihen Bäume, dazu Seerosen im Becken und Papyrus am Kanal. Andere Gräber zeigen Weingärten, Dattelpalmen, Sykomoren und kleine Teiche (Q08, B). Die Szene zeigt die späte 18. oder frühe 19. Dynastie.
+- **Medinet Habu, Ostfront:** Die Rekonstruktion zeigt vier Masten mit Bändern vor dem Großen Pylon, die über das Osttor ragen, und kleine Türme auf beiden Mauern (Q35 Tafel 30, A).
 - **Medinet Habu:** Im Nordwesthof standen drei Baumreihen, im Südosthof (74,5 × 36,5 m) mindestens 13 Bäume im Abstand von 3,50 m in lehmgefütterten Gruben an der Westmauer, daneben eine Vertiefung, wohl ein Brunnen oder Teich (Q04b, A). Arten unbekannt.
 - **Papyrus Harris:** Lauben, Obstgärten und ein Teich mit Lotos am Tempel Ramses’ III. (Q04, A).
 - **Deir el-Bahari, Mentuhotep-Tempel:** Sykomoren und Tamarisken in Reihen neben der Rampe (Q26, C). Sie wurden rund 900 Jahre vor dem Zeitschnitt gepflanzt; um 1155 weglassen (D).

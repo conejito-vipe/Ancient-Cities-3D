@@ -1,7 +1,7 @@
 {
-  "lat": 25.7188,
-  "lon": 32.6573,
-  "extent_m": 3000,
+  "lat": 25.7206,
+  "lon": 32.6264,
+  "extent_m": 4020,
   "step_m": 30,
-  "source": "Approximate point set by hand (Karnak); verify in the research"
+  "source": "Centre between Karnak and the Valley of the Kings, chosen so that both river banks lie in the terrain (daten/recherche/stadtplan_gelaende.md); Karnak, second pylon, is at about x 3135, y -205"
 }

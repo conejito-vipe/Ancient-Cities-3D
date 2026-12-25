@@ -18,7 +18,12 @@
 | Obelisk Thutmosis’ I. | 21,2 m (Q21); 23,0 m (Q05) | offen |
 | Einzelobelisk | 33,1 m (Q02); 32,0 m (Q05) | 32 bis 33 m; der untere Teil des heutigen Lateran-Obelisken fehlt möglicherweise |
 | Sonnenhof Luxor | 51,2 × 44,8 m (Q05); 56 × 45 m (Q14) | Q05; Q14 hat bei der Breite wohl Yards als Meter gelesen |
-| Allee Karnak–Luxor | 2 km (Q02); 2,7 km (Q14); Tempelabstand 2,8 km (Q01) | 2,7 km; Zahl der Sphingen 700 (Q02, Q07) gegen 1350 (Q14) betrifft erst die 30. Dynastie |
+| Höhen über Meer | Hochwasser Taharqa Jahr 6: 75,09 m (Q04b nach Legrain); 74,40 m (Q34) | neueres System; Hölscher minus 0,7 m |
+| Hochwasser Ramses’ IX. | 75,45 m (Q35, 1934); 74,87 m (Q04b, 1951) | 74,87 m; Hölscher nennt den ersten Wert selbst falsch gerechnet |
+| Weg Karnak–Luxor im Neuen Reich | gleiche Trasse wie heute, mindestens seit Hatschepsut (Q12); rund 100 m weiter östlich, weil unter der Allee nur Nilschlamm liegt (Q34) | Q34, Ausgräber haben Vorrang |
+| Becken vor Pylon II | verfüllt beim Bau von Pylon II (Q07); bis Ramses III. dargestellt (Q34 Abb. 19) | um 1155 weglassen, weil dort der Barkentempel Ramses’ III. steht |
+| Kaitribüne | frühestens um Scheschonq I. (Q07, Q34); Lehmziegelmauern darunter 20. Dynastie, Deutung offen (Q34) | nicht ins Modell |
+| Allee Karnak–Luxor, Länge | 2 km (Q02); 2,7 km (Q14); Tempelabstand 2,8 km (Q01) | 2,7 km; Zahl der Sphingen 700 (Q02, Q07) gegen 1350 (Q14) betrifft erst die 30. Dynastie |
 | Memnonkolosse | 18 m (Q23); 19,5 m (Q05) | 18 m heute; mit Krone einst bis 21 m |
 | Ramesseum, Pylon | rund 60 m (Q24); 67,1 m (Q05); 68,6 m am Plan (Q04) | 68 m |
 | Oberfläche der Tempel | ganz getüncht und bemalt (Q04); teils nackter Stein (Q08) | getüncht und bemalt, Obelisken und Granittüren steinsichtig |
@@ -29,9 +34,9 @@
 ## Lücken
 
 1. **Wohnstadt am Ostufer:** kein Plan, keine Fläche, keine Straßen. Die Ausgräberinnen nennen sie selbst sehr schlecht bekannt (Q10).
-2. **Nilufer und Landeplatz in Karnak um 1155:** nicht belegt. Nächste Quelle: Boraik, Gabolde, Graham 2017 (Karnak’s Quaysides).
-3. **Verlauf der Umfassungsmauer des Neuen Reichs** in Karnak; nur auf dem Plan von Carlotti 2001.
-4. **Laufhöhen in Karnak** in m ü. M.
+2. **Nilufer und Landeplatz in Karnak um 1155:** nur ein hypothetischer Vorschlag der Ausgräber (Q34 Abb. 19). Kein Kai dieser Zeit ist sicher nachgewiesen.
+3. **Verlauf der Umfassungsmauer des Neuen Reichs** in Karnak: Ostseite bekannt, Nord-, West- und Südseite sowie Höhe nicht.
+4. **Laufhöhen im Tempel von Karnak** um 1155; bekannt sind nur Schichten der 18. Dynastie davor (72,4 bis 73,5 m).
 5. **Totentempel Amenophis’ III.:** keine Maße. Für 1155 weniger wichtig, weil er Ruine war (Erdbeben um 1200, Q23, C).
 6. **Malqata:** keine Gebäudemaße; Zustand um 1155 unbekannt.
 7. **Mut- und Month-Bezirk:** Zustand und Maße des Neuen Reichs; Ptah-Tempel: Maße nur aus OSM.
@@ -44,8 +49,8 @@
 
 ## Annahmen dieses Laufs
 
-- Zeitschnitt um 1155 v. Chr. selbst gewählt; Begründung in `00_uebersicht.md`. Die Seite nennt bisher 1550 bis 1085 v. Chr.; der Vorschlag liegt darin.
-- Lage von K27, K28, K29, L06 und W03 bis W05 aus Plänen übertragen oder geschätzt (Konfidenz D in der Spalte `lage_konfidenz`).
+- Zeitschnitt um 1155 v. Chr.: Vorschlag dieses Laufs, vom Nutzer am 25.12.2026 bestätigt.
+- Lage von K27, K28 und L06 geschätzt (D). K29 und W03 bis W05 aus Plänen übertragen (B).
 - Maße aus Hölschers Tafeln sind am gedruckten Maßstab abgenommen, ±1 m.
 - Uferlinie, Bodenhöhen und Wohnstadt sind als D markiert.
 - „Steht um 1155 = fraglich“ steht überall dort, wo keine Quelle den Zustand nennt.

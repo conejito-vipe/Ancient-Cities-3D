@@ -9,12 +9,13 @@ https://www.openstreetmap.org/api/0.6/map?bbox=...:
   32.650,25.712,32.668,25.725  32.634,25.695,32.650,25.712  32.650,25.700,32.665,25.712
   32.595,25.710,32.625,25.725  32.595,25.722,32.620,25.735  32.625,25.725,32.640,25.742
   32.592,25.700,32.616,25.713  32.592,25.735,32.612,25.746
-Local metres: origin from standort.json, x east, y north.
+Origin from standort.json. Lengths are measured in true metres (xy); the columns x_m and y_m use the slightly
+different factors of tools/new_city.py (terrain), so that buildings and terrain fit together.
 """
 import csv, glob, math, os, re, sys
 import xml.etree.ElementTree as ET
 
-LAT0, LON0 = 25.7188, 32.6573
+LAT0, LON0 = 25.7206, 32.6264
 P = math.radians(LAT0)
 MLAT = 111132.92 - 559.82 * math.cos(2 * P) + 1.175 * math.cos(4 * P)
 MLON = 111412.84 * math.cos(P) - 93.5 * math.cos(3 * P)
@@ -26,6 +27,11 @@ def xy(lat, lon):
 
 def latlon(x, y):
     return LAT0 + y / MLAT, LON0 + x / MLON
+
+
+def gelaende(lat, lon):
+    """Coordinates in the terrain system of tools/new_city.py."""
+    return (lon - LON0) * 111320.0 * math.cos(math.radians(LAT0)), (lat - LAT0) * 110574.0
 
 
 def load(folder):
@@ -106,6 +112,7 @@ def main():
             for k, part in enumerate(parts, 1):
                 for j, (x, y) in enumerate(o.points(part), 1):
                     la, lo = latlon(x, y)
+                    x, y = gelaende(la, lo)
                     c.writerow([ref, name, k, j, "%.6f" % la, "%.6f" % lo, "%.1f" % x, "%.1f" % y, "Q01", "C"])
     late = re.compile(r"Ram\w+ (IV|V|VI|VII|IX|X|XI)\b|KV-?19\b")  # KV19: prince Mentuherkhepeshef, OSM node name
     seen = {}
@@ -134,10 +141,11 @@ def main():
         for key in sorted(seen, key=lambda k: (re.match(r"[A-Z]+", k)[0], int(re.search(r"\d+", k)[0]))):
             _, name, x, y, size, ref = seen[key]
             la, lo = latlon(x, y)
+            x, y = gelaende(la, lo)
             state = "nein (nach Ramses III.)" if late.search(name) else ("ja" if key[0] in "KW" and re.search(r"[a-z]{3}", name) else "zu prüfen")
             c.writerow([key, name, "%.6f" % la, "%.6f" % lo, "%.0f" % x, "%.0f" % y] +
                        (["%.1f" % size[0], "%.1f" % size[1], "%.0f" % size[2]] if size else ["", "", ""]) + [state, ref, "Q01", "C"])
-    lines = [("Sphinxallee Luxor–Karnak, Mittellinie", "w90384477", "heutige Allee aus der 30. Dynastie; Trasse nach Q12 mindestens seit Hatschepsut"),
+    lines = [("Sphinxallee Luxor–Karnak, Mittellinie", "w90384477", "heutige Allee aus der 30. Dynastie; der Weg des Neuen Reichs lag wohl rund 100 m weiter östlich (Q34)"),
              ("Nil, heutige Mittellinie", "w1435709751", "heute; um 1155 v. Chr. anderer Verlauf"),
              ("Umfassungsmauer Karnak heute, Ost und Nord", "w115784217", "Nektanebos I.; um 1155 nicht vorhanden"),
              ("Umfassungsmauer Karnak heute, Südwest", "w115784221", "Nektanebos I.; um 1155 nicht vorhanden"),
@@ -148,6 +156,7 @@ def main():
         for name, ref, note in lines:
             for j, (x, y) in enumerate(o.points(ref), 1):
                 la, lo = latlon(x, y)
+                x, y = gelaende(la, lo)
                 c.writerow([name, j, "%.6f" % la, "%.6f" % lo, "%.0f" % x, "%.0f" % y, "Q01", "C", note])
 
 

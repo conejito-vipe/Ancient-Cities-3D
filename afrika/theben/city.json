@@ -6,8 +6,8 @@
     "Theben"
   ],
   "period": [
-    "New Kingdom, c. 1550–1085 BC",
-    "Neues Reich, ca. 1550–1085 v. Chr."
+    "c. 1155 BC, end of the reign of Ramesses III (New Kingdom)",
+    "um 1155 v. Chr., Ende der Regierung Ramses’ III. (Neues Reich)"
   ],
   "summary": [
     "Thebes was Egypt's capital in the early Middle Kingdom and again for most of the New Kingdom. Its patron god Amun became the main state god, and the pharaohs poured their wealth into his temples. Karnak, the Luxor Temple and, across the Nile, the Valley of the Kings, used for royal burials from about 1539 to 1075 BC. UNESCO World Heritage Site since 1979.",
@@ -16,16 +16,16 @@
   "structures": [],
   "notes": [
     [
-      "No buildings are modelled yet; plans, dimensions and image licences still have to be researched.",
-      "Es sind noch keine Bauten modelliert; Pläne, Maße und Bildlizenzen müssen erst recherchiert werden."
+      "No buildings are modelled yet; the source research is available in the data folder on GitHub.",
+      "Es sind noch keine Bauten modelliert; die Quellenrecherche liegt im Datenordner auf GitHub."
     ],
     [
       "The terrain is the present-day surface (Copernicus GLO-30, 30 m). Ancient ground levels, coastlines and river courses are not reconstructed.",
       "Das Gelände ist die heutige Oberfläche (Copernicus GLO-30, 30 m). Antike Bodenhöhen, Küsten und Flussläufe sind nicht rekonstruiert."
     ],
     [
-      "The period shown is a working assumption until the research fixes it.",
-      "Der angegebene Zeitraum ist eine Arbeitsannahme, bis die Recherche ihn festlegt."
+      "At this date the first pylon, the first court and the great outer wall of Karnak did not exist yet; they are later.",
+      "Zu dieser Zeit gab es den ersten Pylon, den ersten Hof und die große Außenmauer von Karnak noch nicht; sie sind jünger."
     ]
   ],
   "viewer": true

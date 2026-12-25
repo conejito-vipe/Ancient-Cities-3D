@@ -163,8 +163,8 @@ body.walk #geo{bottom:46px}
 <canvas id="mini" width="340" height="340"></canvas>
 <div id="scale"><div class="bar" id="scBar"></div><span id="scTxt"></span></div>
 <script>
-const VIEWS = {"Gesamt": {"p": [-2250.0, 2326.2, 2700.0], "t": [0, 76.2, 0]}, "Zentrum": {"p": [-150, 246.2, 330], "t": [0, 76.2, 0]}, "Norden": {"p": [0, 976.2, -1650.0], "t": [0, 76.2, 0]}, "Osten": {"p": [1650.0, 976.2, 0], "t": [0, 76.2, 0]}, "Sueden": {"p": [0, 976.2, 1650.0], "t": [0, 76.2, 0]}, "Westen": {"p": [-1650.0, 976.2, 0], "t": [0, 76.2, 0]}};
-const LIST = [["Übersicht", [["Gesamt", "Gesamtes Gebiet"], ["Zentrum", "Zentrum der Fundstätte"]]], ["Himmelsrichtungen", [["Norden", "Blick von Norden"], ["Osten", "Blick von Osten"], ["Sueden", "Blick von Süden"], ["Westen", "Blick von Westen"]]]];
+const VIEWS = {"Gesamt": {"p": [-3015.0, 3091.2, 3618.0], "t": [0, 76.2, 0]}, "Norden": {"p": [0, 1282.2, -2211.0], "t": [0, 76.2, 0]}, "Osten": {"p": [2211.0, 1282.2, 0], "t": [0, 76.2, 0]}, "Sueden": {"p": [0, 1282.2, 2211.0], "t": [0, 76.2, 0]}, "Westen": {"p": [-2211.0, 1282.2, 0], "t": [0, 76.2, 0]}, "Karnak": {"p": [2615, 340.0, -54], "t": [3135, 80.0, 206]}, "Luxor": {"p": [832, 306.5, 2013], "t": [1252, 76.5, 2343]}, "MedinetHabu": {"p": [-2110, 343.2, 574], "t": [-2540, 83.2, 104]}, "Ramesseum": {"p": [-1190, 322.8, -447], "t": [-1610, 82.8, -797]}, "DeirElBahari": {"p": [-1276, 356.3, -1623], "t": [-1896, 116.3, -1913]}, "TalDerKoenige": {"p": [-2088, 526.5, -2568], "t": [-2468, 196.5, -2088]}};
+const LIST = [["Übersicht", [["Gesamt", "Gesamtes Gebiet"]]], ["Ostufer", [["Karnak", "Karnak"], ["Luxor", "Luxortempel"]]], ["Westufer", [["MedinetHabu", "Medinet Habu"], ["Ramesseum", "Ramesseum"], ["DeirElBahari", "Deir el-Bahari"], ["TalDerKoenige", "Tal der Könige"]]], ["Himmelsrichtungen", [["Norden", "Blick von Norden"], ["Osten", "Blick von Osten"], ["Sueden", "Blick von Süden"], ["Westen", "Blick von Westen"]]]];
 // Blockout-Körper, die nahe Ansichten verdecken würden
 const HIDE = {};
 
@@ -172,9 +172,9 @@ const $ = id => document.getElementById(id);
 
 // ---- Sprache (de/en); Umschalter kommt aus dem gemeinsamen Seiten-Schalter
 const TX = {
-  de: { sub: "Neues Reich, ca. 1550–1085 v. Chr.", infoAria: "Hinweise zum Modell", canvasAria: "3D-Modell: Theben", viewsAria: "Ansichten", jumpAria: "Springen", jump: "Sprung",
+  de: { sub: "um 1155 v. Chr., Ende der Regierung Ramses’ III. (Neues Reich)", infoAria: "Hinweise zum Modell", canvasAria: "3D-Modell: Theben", viewsAria: "Ansichten", jumpAria: "Springen", jump: "Sprung",
     info1: "<b>Nur Gelände, noch keine Bauten.</b> Die Bauwerke folgen nach der Quellenrecherche.",
-    info2: "Gelände: Copernicus-DEM GLO-30 (30 m, heutige Oberfläche mit moderner Bebauung und Bewuchs), 6 × 6 km. Nullpunkt der Koordinaten: 25.7188°, 32.6573°.",
+    info2: "Gelände: Copernicus-DEM GLO-30 (30 m, heutige Oberfläche mit moderner Bebauung und Bewuchs), 8.04 × 8.04 km. Nullpunkt der Koordinaten: 25.7206°, 32.6264°.",
     info3: "© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt im Rahmen von COPERNICUS durch die Europäische Union und die ESA. <a href=\"../../#sources\">Quellenübersicht</a>.",
     walkStart: "Rundgang starten", walkEnd: "Rundgang beenden", pers3: "Ansicht: 3. Person", pers1: "Ansicht: 1. Person",
     walkNote: "WASD / Pfeile: gehen · Shift: rennen · Leertaste: springen · Ziehen: umsehen · Mausrad: Abstand · V: Perspektive. Ein Klick auf einen Ort setzt dich dorthin.",
@@ -182,9 +182,9 @@ const TX = {
     hintOrbit: "Ziehen: drehen · Scrollen / Pinch: zoomen · Rechtsklick / zwei Finger: verschieben", hintWalk: "WASD gehen · Shift rennen · Leertaste springen · Ziehen umsehen · V Perspektive",
     places: "Orte", loading: "Modell wird geladen", unpack: "Modell wird entpackt …", build: "Szene wird aufgebaut …", terrain: "Gelände wird vorbereitet …", failed: "Das Modell konnte nicht geladen werden.", broken: "Das Modell ist beschädigt oder nicht lesbar.",
     cam: "Kamera", tgt: "Ziel", look: "Blick", east: "Ost", north: "Nord", height: "Höhe", tilt: "Neigung", copy: "Position kopieren", copied: "Kopiert", pos: "Position:", dirs: ["N", "NO", "O", "SO", "S", "SW", "W", "NW"] },
-  en: { sub: "New Kingdom, c. 1550–1085 BC", infoAria: "Notes on the model", canvasAria: "3D model: Thebes", viewsAria: "Views", jumpAria: "Jump", jump: "Jump",
+  en: { sub: "c. 1155 BC, end of the reign of Ramesses III (New Kingdom)", infoAria: "Notes on the model", canvasAria: "3D model: Thebes", viewsAria: "Views", jumpAria: "Jump", jump: "Jump",
     info1: "<b>Terrain only, no buildings yet.</b> The structures follow after the source research.",
-    info2: "Terrain: Copernicus DEM GLO-30 (30 m, present-day surface with modern buildings and vegetation), 6 × 6 km. Origin of the coordinates: 25.7188°, 32.6573°.",
+    info2: "Terrain: Copernicus DEM GLO-30 (30 m, present-day surface with modern buildings and vegetation), 8.04 × 8.04 km. Origin of the coordinates: 25.7206°, 32.6264°.",
     info3: "© DLR e.V. 2010–2014 and © Airbus Defence and Space GmbH 2014–2018, provided under COPERNICUS by the European Union and ESA. <a href=\"../../#sources\">Source overview</a>.",
     walkStart: "Start walk-through", walkEnd: "End walk-through", pers3: "View: 3rd person", pers1: "View: 1st person",
     walkNote: "WASD / arrows: walk · Shift: run · Space: jump · Drag: look around · Mouse wheel: distance · V: perspective. Clicking a place puts you there.",
@@ -193,7 +193,7 @@ const TX = {
     places: "Places", loading: "Loading model", unpack: "Unpacking model …", build: "Building scene …", terrain: "Preparing terrain …", failed: "The model could not be loaded.", broken: "The model is damaged or unreadable.",
     cam: "Camera", tgt: "Target", look: "Heading", east: "East", north: "North", height: "Height", tilt: "Tilt", copy: "Copy position", copied: "Copied", pos: "Position:", dirs: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] }
 };
-const EN_LIST = {"Übersicht": "Overview", "Himmelsrichtungen": "Directions", "Gesamt": "Whole area", "Zentrum": "Centre of the site", "Norden": "From the north", "Osten": "From the east", "Sueden": "From the south", "Westen": "From the west"};
+const EN_LIST = {"Übersicht": "Overview", "Ostufer": "East bank", "Westufer": "West bank", "Himmelsrichtungen": "Directions", "Gesamt": "Whole area", "Norden": "From the north", "Osten": "From the east", "Sueden": "From the south", "Westen": "From the west", "Karnak": "Karnak", "Luxor": "Luxor Temple", "MedinetHabu": "Medinet Habu", "Ramesseum": "Ramesseum", "DeirElBahari": "Deir el-Bahari", "TalDerKoenige": "Valley of the Kings"};
 let LANG = document.documentElement.getAttribute("data-lang") === "de" ? "de" : "en";
 const L = k => TX[LANG][k];
 let lmsgFn = () => "", hintKey = "hintOrbit", persThird = true, navLabels = [], navGroups = [];
@@ -515,7 +515,7 @@ function nearRay(o, d, far) {                           // distance to the first
 function spawnFrom(v) {
   const p = new THREE.Vector3(...v.p), t = new THREE.Vector3(...v.t);
   let s = p.distanceTo(t) < 150 ? p : t;
-  if (!(terrainH(s.x, s.z) > WATER + 0.3)) s = new THREE.Vector3(...VIEWS["Zentrum"].p);
+  if (!(terrainH(s.x, s.z) > WATER + 0.3)) s = new THREE.Vector3(...VIEWS["Karnak"].p);
   walk.pos.set(s.x, terrainH(s.x, s.z), s.z); camera.position.copy(s); if (typeof detailTick === "function") detailTick(true);   // houses near the start point need their colliders first
   walk.pos.y = Math.max(walk.pos.y, groundAt(s.x, s.z, s === p && p.y - walk.pos.y < 14 ? Math.max(p.y - STEP, walk.pos.y) : walk.pos.y + 3) || 0); walk.vy = 0;
   const f = t.clone().sub(p); walk.yaw = Math.atan2(-f.x, -f.z); walk.face = walk.yaw; walk.pitch = -0.12;
@@ -527,7 +527,7 @@ function startWalk() {
     if (!hf) setup(); else refreshSolids();
     walk.on = true; document.body.classList.add("walk"); controls.enabled = false;
     camera.fov = 70; camera.near = 0.25; camera.updateProjectionMatrix(); camera.rotation.order = "YXZ";
-    spawnFrom(current && VIEWS[current] ? { p: camera.position.toArray(), t: controls.target.toArray() } : VIEWS["Zentrum"]);
+    spawnFrom(current && VIEWS[current] ? { p: camera.position.toArray(), t: controls.target.toArray() } : VIEWS["Karnak"]);
     Object.values(btns).forEach(b => b.setAttribute("aria-current", "false"));
     avatar.visible = walk.third; hintKey = "hintWalk"; $("hint").textContent = L(hintKey); $("loader").hidden = true; canvas.focus();
   }, 30);
