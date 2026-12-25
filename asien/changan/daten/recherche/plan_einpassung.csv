@@ -1,0 +1,12 @@
+achse,passpunkt,plan_px,gelaende_m,rest_m,massstab_m_je_px,bemerkung
+x,Westmauer Höhe Weiyang,298,-1250,-31,7.946,"Graben im DGM bei -1350, Mauer rund 90 m innen angenommen"
+x,Westmauer Höhe Guigong,331,-1095,76,7.946,"Graben im DGM bei -1185, Mauer rund 90 m innen angenommen"
+x,Südvorsprung Westseite,661,1590,13,7.946,Wallrücken im DGM
+x,Südvorsprung Ostseite,778,2500,33,7.946,Wallrücken im DGM
+x,Ostmauer,1093,5050,-14,7.946,Wallrücken im DGM bei 5040 bis 5060
+x,Vorderhalle Mitte Ost-West,454,35,-77,7.946,Hügel im DGM
+y,Südmauer bei Weiyang,1657,-1440,-25,-7.845,Wallrücken im DGM
+y,Südmauer Vorsprung (Anmen),1690,-1690,-34,-7.845,Wallrücken im DGM bei -1670 bis -1710
+y,Südmauer bei Changle,1570,-740,-43,-7.845,Wallrücken im DGM
+y,Nordmauer Ostende,825,5080,-18,-7.845,"Wallrücken im DGM bei 5040 bis 5100, unsicher"
+y,Vorderhalle Mitte Nord-Süd,1511,-440,120,-7.845,Hügel im DGM von -240 bis -640

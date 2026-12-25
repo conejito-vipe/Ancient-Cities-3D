@@ -1,0 +1,17 @@
+name,laenge_m,breite_m,angaben,quelle,konfidenz,bemerkung
+Anmen-Straße,5400,45,Q05: 5400 m; Q08: 5500 m; Plan 5554 m,Q05; Q08,B,längste Straße der Stadt; Sondage 2009
+Luochengmen-Straße,,45,Q05: 470 m; Plan 816 m,Q05,C,kürzeste Straße; Widerspruch
+Zhichengmen-Straße,2861,61.4,"früh rund 32 m mit einem Graben, ab der mittleren Westlichen Han 61,4 m mit Gräben auf beiden Seiten; drei Bahnen ohne Gräben dazwischen",Q03,A,Länge am Plan gemessen (B)
+Hengmen-Straße,2903,45,Länge am Plan gemessen,Q01 Abb. 2; Q08,B,
+Chuchengmen-Straße,3287,45,Länge am Plan gemessen,Q01 Abb. 2; Q08,B,
+Xuanpingmen-Straße,3928,45,Länge am Plan gemessen,Q01 Abb. 2; Q08,B,
+Qingmingmen-Straße,3099,45,Länge am Plan gemessen,Q01 Abb. 2; Q08,B,
+Yongmen-Straße,2869,45,Länge am Plan gemessen; Guigong-Nordmauer liegt 80 m südlich,Q01 S. 5; Q08,B,
+"Übliche Hauptstraße, Aufbau",,45,"drei Bahnen: 12 + 20 + 12 m, dazwischen Gräben; Mitte nur für den Kaiser",Q08; Q05,B,Q03 fand 2009 keine Gräben zwischen den Bahnen
+Ringweg innen und außen an der Mauer,,,Breite nicht gefunden,Q03,B,
+"Weiyang, drei Palaststraßen",,12,"eine Nord-Süd, zwei Ost-West",Q03,A,
+"Changle, Ost-West-Straße zum Bachengmen",3115,21.8,Länge am Plan gemessen,Q03,A,
+"Changle, Nord-Süd-Straße",1506,30,Länge am Plan gemessen (Weg zum Fu'angmen; Zuordnung angenommen),Q03,A,
+"Guigong, Nord-Süd-Straße",,7.5 bis 10,"ergraben 275 m (7,5 m breit) und 567,5 m (10 m breit); 430 bis 433 m östlich der Westmauer",Q01 S. 14,A,
+"Guigong, Ost-West-Straße",572,13,"Richtung 280 Grad (magnetisch); Radspuren 8 bis 10 cm breit; 777,5 m südlich der Nordmauer","Q01 S. 14, 17",A,
+"Nordpalast, Weg",,4.5,"Radspur 1,15 m",Q03,A,

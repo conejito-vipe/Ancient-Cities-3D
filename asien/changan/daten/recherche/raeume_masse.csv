@@ -1,0 +1,46 @@
+bau_id,raum,typ,laenge_m,breite_m,angaben,quelle,konfidenz
+G02S,Nordmauer,Mauer,67.2,1.05,"erhalten 0,2 bis 0,35 m",Q01 S. 41 bis 43,A
+G02S,Haupttor Nord,Tor,4.8,1.05,"Holzschwelle 4,5 x 0,25 m; Rampe 1,9 m lang, 8 Grad",Q01 S. 44,A
+G02S,Hauptplattform,Plattform,51.1,29.0,"0,2 bis 0,36 m hoch erhalten; ringsum Umgang und Traufstreifen",Q01 S. 44,A
+G02S,Hof zwischen den Südtreppen,Hof,28.5,10.55,gepflastert,Q01 S. 51,A
+G02S,Nordweg Ost,Weg,9.1,5.8,"5,2 bis 5,8 m breit, durch Stampflehmmauer in zwei Bahnen geteilt",Q01 S. 51,A
+G02S,F1 Hauptraum,Raum,7.3,2.8,"Tür 0,7 m; Boden aus Ziegeln 34 cm",Q01 S. 53,A
+G02S,F2 Kellerraum,Kellerraum,6.75,4.1,"zwei freie Stützen; Gang 4,0 x 1,4 m; Wände noch 0,4 bis 0,6 m",Q01 S. 54 bis 55,A
+G02S,F3 Kelleranlage,Kellerraum,22,12.2,"Gesamtmaß mit Gängen; Südgang 6,0 x 2,4 m, Nordgang 5,4 x 2,2 m; Boden 0,9 m unter der Wandkrone",Q01 S. 56 bis 58,A
+G02S,F5 Wachraum,Kellerraum,3.8,1.9,"Tür 0,7 m; ganz mit Ziegeln 34 cm belegt",Q01 S. 57,A
+G02S,Hof 1,Hof,24.5,8.9,"mit Umgang; offener Teil 20,4 x 3,4 m; Umgänge 0,9 bis 2,1 m breit",Q01 S. 65,A
+G02S,Umgang nördlich der Höfe 1 und 2,Umgang,48,2.0,Ziegel 34 bis 35 cm,Q01 S. 67,A
+G02S,Brunnen J1,Brunnen,3.0,3.0,"Einfassung 3,0 x 3,0 m; Schacht Ø 1,4 m, unten 0,72 m; 5,0 m tief",Q01 S. 70,A
+G02N,Hauptplattform,Plattform,77.5,32,N-S 20 bis 32 m,Q01 S. 73,A
+G02N,Südumgang,Umgang,28.8,2.2,"drei Abschnitte: 11,7, 16,3 und 28,8 m",Q01 S. 76,A
+G02N,F2 Kellerraum,Kellerraum,5.6,5.6,"vier freie Stützen (Plan S. 75); Wand noch 0,80 bis 0,90 m; Gang 5,6 x 1,45 m; dreischichtiger Putz","Q01 S. 75, 83 bis 85",A
+G02N,Kellergang 1,Kellergang,20,2.5,"Wandpfosten alle rund 1,75 m; rund 1,2 m tief; Bodenziegel 35 cm",Q02 S. 5,A
+G02N,F1 Vorratsgrube,Grube,0.94,0.94,"Ø 0,94 m, 3,3 m tief, 16 Tonringe; Knochen von Schwein, Huhn, Schaf, Fisch",Q01 S. 83,A
+G02N,Hof 2,Hof,17.3,16.2,"offener Teil 12,5 m breit",Q01 S. 92,A
+G02N,Westhof,Hof,25,12.8,"gepflastert, 5,5 Grad Gefälle nach Norden",Q01 S. 97,A
+G03,Südbau,Plattform,15.45,13.6,"N-S nur teilweise ergraben; 0,5 m hoch",Q01 S. 126,A
+G03,Nordbau,Plattform,31.03,17.5,"O-W 16,25 bis 17,5 m",Q01 S. 126 bis 127,A
+G03,Trennwand 1,Mauer,13.54,3.85,"Nordseite 11,85 m",Q01 S. 127,A
+G03,Trennwand 2,Mauer,11.74,3.39,"0,32 m hoch",Q01 S. 127,A
+G03,F5,Raum,10.96,2.6,"öffnet nach Westen; Holzschwelle; Lehmboden, durch Brand hart",Q01 S. 133,A
+G03,F7,Raum,11.2,2.7,"Wand noch 0,55 m",Q01 S. 135,A
+G03,Kanal unter F7,Kanal,14.6,1.12,"Ziegelgewölbe; innen 0,9 bis 1,12 m breit, 0,88 bis 1,12 m hoch; ganzer Kanal rund 1100 m",Q01 S. 149 bis 153,A
+G04,Weg zwischen West- und Ostbau,Weg,95,8.9,,Q01 S. 155,A
+G04,"Westbau, Plattform",Plattform,40.6,38.2,"zwei Vorsprünge nach Westen: 14,75 x 11,9 m und 13,58 x 5,2 m",Q01 S. 155,A
+G04,"Westbau, Südhof",Hof,30.4,11.0,"Rampe 2,65 m tief, 5 Grad",Q01 S. 161,A
+G04,F1 Kellerraum,Kellerraum,9.28,7.2,"0,48 m tief; 36 Pfosten für einen Holzboden (Deutung D)",Q01 S. 158,A
+G04,"Ostbau, Plattform",Plattform,50.1,40.8,L-förmig,Q01 S. 162,A
+G04,F2 Kellerraum,Kellerraum,5.3,3.2,"Gang 4,74 x 1,0 m; Wand noch 0,77 m; Holzdielen",Q01 S. 164 bis 166,A
+G04,F3 Kellerraum,Kellerraum,7.15,6.2,"6,8 bis 7,15 x 6,02 bis 6,2 m; Gang 4,04 x 0,9 m; Wand noch 0,97 bis 1,15 m",Q01 S. 168 bis 169,A
+G04,Hof 2,Hof,12.3,6.9,"offener Teil 10,6 x 4,96 m",Q01 S. 173,A
+C06,Ostflügel am Hof 1,Plattform,25.87,9.69,,Q10,A
+C06,Westflügel am Hof 1,Plattform,22.07,3.72,,Q10,A
+C06,Hof 1,Hof,19.18,17.13,"Nordgang 2,9 m, Südgang 3,8 m breit",Q10,A
+C06,F1 Kellerbau,Kellerraum,18.6,11.29,"Hauptraum rund 9,5 x 5,4 m; Seitenräume 4,6 x 2,25 m und 2,8 x 2,92 m; fünf freie Stützen in einer Reihe; oben Ziegelboden, unten Lehm",Q10,A
+C06,Kellergang 1,Kellergang,32.19,1.91,"mit Rampen 34,29 m; Rampen 11,8 und 9,2 Grad; 11 Wandpfosten je Seite",Q10,A
+C06,Brunnen J1,Brunnen,1.4,1.4,"Ø oben 1,4 m, unten 1 m; 8,3 m tief",Q10,A
+C04,Kellerhalle,Kellerraum,24,10,"Stützen Ø rund 0,20 m, Abstand rund 2 m; vermutlich Holzboden",Q12,B
+C04,Raum mit rotem Boden,Raum,6.8,6.8,"ohne Stützen; Boden aus Lehm, rot bemalt; Treppe rot",Q12,B
+C05,Eiskammer,Raum,27,6.7,"Wände 3,6 bis 5,6 m; Ziegelboden; Rinne in der Mitte",Q12,B
+A07,Raum 1,Raum,48,32.7,"zwei Tore zu 2,1 m; Steinbasen 21 x 17, Abstand 1,1 bis 2 m",Q03,A
+W05,F10 Wachraum,Raum,5,2.2,110 Tonsiegel,Q03,A
