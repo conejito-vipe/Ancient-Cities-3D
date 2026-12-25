@@ -1,0 +1,240 @@
+{
+ "klassisch": {
+  "p": [
+   22,
+   -262,
+   482
+  ],
+  "t": [
+   -45,
+   120,
+   408
+  ],
+  "de": "Klassischer Blick",
+  "en": "Classic view"
+ },
+ "gesamt": {
+  "p": [
+   330,
+   -330,
+   640
+  ],
+  "t": [
+   0,
+   -10,
+   410
+  ],
+  "de": "Gesamte Stadt",
+  "en": "Whole city"
+ },
+ "huayna": {
+  "p": [
+   -40,
+   -20,
+   432
+  ],
+  "t": [
+   -130,
+   420,
+   470
+  ],
+  "de": "Blick zum Huayna Picchu",
+  "en": "View to Huayna Picchu"
+ },
+ "hauptplatz": {
+  "p": [
+   -22,
+   -8,
+   421.5
+  ],
+  "t": [
+   -58,
+   90,
+   416
+  ],
+  "de": "Hauptplatz",
+  "en": "Main plaza"
+ },
+ "heiligerplatz": {
+  "p": [
+   -37.5,
+   -80,
+   431
+  ],
+  "t": [
+   -40.5,
+   -54,
+   422.5
+  ],
+  "de": "Haupttempel und Heiliger Platz",
+  "en": "Principal Temple and Sacred Plaza"
+ },
+ "dreifenster": {
+  "p": [
+   -8,
+   -46,
+   419
+  ],
+  "t": [
+   -28,
+   -59,
+   422.5
+  ],
+  "de": "Tempel der Drei Fenster",
+  "en": "Temple of the Three Windows"
+ },
+ "intihuatana": {
+  "p": [
+   -66,
+   -20,
+   434
+  ],
+  "t": [
+   -74,
+   3,
+   425
+  ],
+  "de": "Intihuatana",
+  "en": "Intihuatana"
+ },
+ "sonnentempel": {
+  "p": [
+   56,
+   -92,
+   426
+  ],
+  "t": [
+   26,
+   -110,
+   419
+  ],
+  "de": "Sonnentempel",
+  "en": "Sun Temple"
+ },
+ "kondor": {
+  "p": [
+   66,
+   -49,
+   407
+  ],
+  "t": [
+   50,
+   -54,
+   399.5
+  ],
+  "de": "Kondortempel",
+  "en": "Temple of the Condor"
+ },
+ "portale": {
+  "p": [
+   -46,
+   24,
+   424
+  ],
+  "t": [
+   -10,
+   44,
+   418
+  ],
+  "de": "Drei-Portale-Palast",
+  "en": "Palace of the Three Doorways"
+ },
+ "felsen": {
+  "p": [
+   -98,
+   138,
+   420.5
+  ],
+  "t": [
+   -84.5,
+   152.5,
+   417.5
+  ],
+  "de": "Heiliger Felsen",
+  "en": "Sacred Rock"
+ },
+ "wohnviertel": {
+  "p": [
+   72,
+   18,
+   423
+  ],
+  "t": [
+   15,
+   45,
+   412
+  ],
+  "de": "Wohnviertel im Osten",
+  "en": "Eastern residential quarter"
+ },
+ "suedviertel": {
+  "p": [
+   -30,
+   -196,
+   447
+  ],
+  "t": [
+   10,
+   -140,
+   428
+  ],
+  "de": "Stadttor und Südviertel",
+  "en": "City gate and southern quarter"
+ },
+ "felder": {
+  "p": [
+   84,
+   -176,
+   428
+  ],
+  "t": [
+   122,
+   -128,
+   408
+  ],
+  "de": "Maisterrassen",
+  "en": "Maize terraces"
+ },
+ "wohnhaus": {
+  "p": [
+   -6.43,
+   85.66,
+   421.3
+  ],
+  "t": [
+   -5.49,
+   77.27,
+   420.4
+  ],
+  "de": "Wohnhaus",
+  "en": "Dwelling"
+ },
+ "lagerhaus": {
+  "p": [
+   166.43,
+   -188.42,
+   405.44
+  ],
+  "t": [
+   157.18,
+   -184.93,
+   404.49
+  ],
+  "de": "Lagerhaus",
+  "en": "Storehouse"
+ },
+ "tempelinnen": {
+  "p": [
+   -41.28,
+   -59.95,
+   423.5
+  ],
+  "t": [
+   -42.23,
+   -51.45,
+   423.4
+  ],
+  "de": "Haupttempel, innen",
+  "en": "Principal Temple, interior"
+ }
+}

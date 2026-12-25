@@ -47,7 +47,7 @@ Overview and viewers: https://conejito-vipe.github.io/Ancient-Cities-3D/
 | North America | [`nordamerika/tenochtitlan/`](nordamerika/tenochtitlan/) | Tenochtitlan | planning, terrain viewer |
 | North America | [`nordamerika/teotihuacan/`](nordamerika/teotihuacan/) | Teotihuacan | planning, terrain viewer |
 | North America | [`nordamerika/tikal/`](nordamerika/tikal/) | Tikal | planning, terrain viewer |
-| South America | [`suedamerika/machu-picchu/`](suedamerika/machu-picchu/) | Machu Picchu | in progress, stage E |
+| South America | [`suedamerika/machu-picchu/`](suedamerika/machu-picchu/) | Machu Picchu | in progress, stage F |
 
 ## Project rule: one folder per city, grouped by continent
 

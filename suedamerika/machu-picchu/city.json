@@ -10,8 +10,8 @@
   "Inka, 15. Jh. n. Chr."
  ],
  "summary": [
-  "Inca mountain citadel on its mapped plan: 94 buildings on the footprints of the ruins, 166 terrace walls, stairs and fountains, Principal Temple, Temple of the Three Windows, Sun Temple, Intihuatana, condor rock and Sacred Rock, in the real landscape to 9 km. Stage E preview with browser viewer.",
-  "Inka-Bergstadt nach kartiertem Plan: 94 Gebäude auf den Grundrissen der Ruinen, 166 Terrassenmauern, Treppen und Brunnen, Haupttempel, Tempel der Drei Fenster, Sonnentempel, Intihuatana, Kondorfels und Heiliger Felsen, in der echten Landschaft bis 9 km. Vorschau Stufe E mit Browser-Viewer."
+  "Inca mountain citadel around 1500 on its mapped plan: 90 walkable houses with household goods, terraces with maize, stairs and fountains, Principal Temple, Temple of the Three Windows, Sun Temple, Intihuatana, condor rock and Sacred Rock, with people in Inca dress and llamas, in the real landscape to 9 km. Stage F preview with browser viewer.",
+  "Inka-Bergstadt um 1500 nach kartiertem Plan: 90 begehbare Häuser mit Hausrat, Terrassen mit Mais, Treppen und Brunnen, Haupttempel, Tempel der Drei Fenster, Sonnentempel, Intihuatana, Kondorfels und Heiliger Felsen, mit Menschen in Inka-Kleidung und Lamas, in der echten Landschaft bis 9 km. Vorschau Stufe F mit Browser-Viewer."
  ],
  "structures": [],
  "notes": [
@@ -24,8 +24,12 @@
    "Quellen für die Heiligtümer: L. G. Lumbreras und A. Gibaja in „Machupicchu. Investigaciones interdisciplinarias“ (Kulturbehörde Cusco, 2020): Intihuatana rund 1,80 m hoch, Torreón mit drei Fenstern und Kegeldach auf einem Fels mit Höhle, Reste roter und gelber Farbe. Laut Gibaja blieben Sonnentempel, Drei Fenster und Intihuatana unvollendet; das Modell zeigt sie fertig."
   ],
   [
-   "Assumptions: wall heights, roofs, doors and windows of the houses, which houses were painted, height of the Principal Temple, size of the condor rock, door spacing of the Three Doorways front. Several mapped paths are today's visitor paths.",
-   "Annahmen: Wandhöhen, Dächer, Türen und Fenster der Häuser, welche Häuser bemalt waren, Höhe des Haupttempels, Größe des Kondorfelsens, Türabstand der Drei-Portale-Front. Mehrere kartierte Wege sind heutige Besucherwege."
+   "Assumptions: wall heights, roofs, doors and windows of the houses, their use and contents, which houses were painted, height of the Principal Temple, size of the condor rock, position of the maize fields, places and routes of people and llamas. Several mapped paths are today's visitor paths. Four mapped rectangles are left out because they overlap other buildings.",
+   "Annahmen: Wandhöhen, Dächer, Türen und Fenster der Häuser, ihre Nutzung und Einrichtung, welche Häuser bemalt waren, Höhe des Haupttempels, Größe des Kondorfelsens, Lage der Maisfelder, Plätze und Wege von Menschen und Lamas. Mehrere kartierte Wege sind heutige Besucherwege. Vier kartierte Rechtecke fehlen, weil sie andere Bauten überlappen."
+  ],
+  [
+   "Dress and avatar: uncu, yacolla, anaku and lliclla after Andean textiles (Wikipedia) and tunics in the Metropolitan Museum (2017.674) and LACMA; jars after Met 1978.412.68. Bodies: MakeHuman (CC0).",
+   "Kleidung und Avatar: Uncu, Yacolla, Anaku und Lliclla nach „Andean textiles“ (Wikipedia) und Tuniken im Metropolitan Museum (2017.674) und LACMA; Krüge nach Met 1978.412.68. Körper: MakeHuman (CC0)."
   ],
   [
    "Textures: masonry, thatch, plaster and plants generated procedurally, ground and rock recoloured from ambientCG (CC0). River width and vegetation are assumptions.",

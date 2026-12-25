@@ -1,6 +1,6 @@
 # Machu Picchu (Machu Picchu)
 
-Status: in progress. **Stage E is current** (23.12.2026): the city stands on its mapped plan. Stages A to D used the coordinates of the data file, which are up to about 135 m off; they are kept for reference only. Preview level, not survey-accurate.
+Status: in progress. **Stage F is current** (25.12.2026): the mapped city in the project's detail standard, with walkable houses, people in Inca dress, llamas and maize fields. Sources, assumptions and check results: [`daten/stufe_f.md`](daten/stufe_f.md). Stages A to D used the coordinates of the data file, which are up to about 135 m off; they are kept for reference only. Preview level, not survey-accurate.
 
 All development of this city's model lives in this folder and is edited only here:
 
@@ -10,7 +10,7 @@ All development of this city's model lives in this folder and is edited only her
 | `daten/` | Input data (JSON, approximate DEM), with sources |
 | `modell/` | `.blend` and `.glb` files per stage |
 | `skripte/` | Blender build scripts (`bpy`) |
-| `viewer/` | Viewer sources (template, views, textures, model payload) |
+| `viewer/` | Viewer sources (settings, views, people and paths, textures, model payload); the page itself is built by `tools/build_site.py` |
 | `renderings/` | Preview renderings |
 
 Shared tools live outside city folders: `tools/` (site build) and `site/` (page order).
@@ -134,6 +134,27 @@ Limits: OpenStreetMap maps part of the ruins (es.wikipedia: at least 172 enclosu
 - OpenStreetMap extract and licence: `daten/osm/`
 - H. Bingham, Inca Land, Boston 1922 (public domain): https://www.gutenberg.org/files/10772/10772-h/10772-h.htm
 - https://www.boletomachupicchu.com/plaza-sagrada-machu-picchu/, https://www.boletomachupicchu.com/templos-machu-picchu-peru/
+
+## Stage F: detail standard (current)
+
+Build, in this order:
+
+1. `python3 -I skripte/erzeuge_texturen_f.py` (once; needs numpy, scipy, Pillow)
+2. `python3 skripte/build_stufe_f.py` (needs `bpy`, shapely, scipy, opencv, Pillow; about 2 minutes; prints the plausibility check)
+3. `python3 -I skripte/baue_viewer_f.py` (model payload, views, settings)
+4. `python3 tools/build_site.py`
+
+| File | Content |
+|---|---|
+| `skripte/bau_f.py` | building kit: walls, openings, stone relief, thatch, household goods |
+| `skripte/pruefung_f.py` | plausibility check of the finished scene |
+| `viewer/extra.js` | materials, near grass, reduced versions for distance and phones |
+| `viewer/szene.json` | people, llamas and paths (written by the build) |
+| `tools/figures/inka.py` | people in Inca dress, avatar and llamas |
+
+`skripte/baue_viewer.py` belongs to stages D and E. Do not run it for stage F: it overwrites the model payload.
+
+![Classic view](renderings/stufe_f_klassischer_blick.jpg)
 
 ## Sources and limits
 

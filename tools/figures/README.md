@@ -6,6 +6,7 @@ Shared by all cities (rule: `tools/DETAIL_STANDARD.md`). The browser files are i
 |---|---|
 | `walker.bin` | walking man in a tunic: avatar and passer-by |
 | `people.bin` | walking woman and man, nine standing or seated people, one cheering man, one child |
+| `inka_walker.bin`, `inka_people.bin` | Machu Picchu: people in Inca dress (uncu, yacolla, anaku, lliclla), avatar in everyday uncu, llamas (`inka.py`) |
 | `statues.bin` | togatus, commander in muscle cuirass, draped woman, rider, four-horse chariot |
 
 ## How they are made

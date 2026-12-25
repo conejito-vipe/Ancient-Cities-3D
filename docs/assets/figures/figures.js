@@ -1,10 +1,11 @@
 // Shared people, statues and the walk-through avatar for every viewer (tools/DETAIL_STANDARD.md "People, statues, animals and the avatar").
+// A city with its own dress sets window.AC_FIG_PACKS = { walker: "<file>", people: "<file>" } and window.AC_FIG_COLORS = { cloth, cl2, skin, hair, lama, lama2 } before this file runs.
 // Data: walker.bin (avatar), people.bin, statues.bin next to this file, made by tools/figures/. Uses the viewer's globals: scene, camera, avatar, walk.
 (() => {
   const BASE = document.currentScript.src.replace(/[^/]*$/, ""), V = new URL(document.currentScript.src).search, packs = {}, phone = matchMedia("(pointer:coarse)").matches || innerWidth < 760;
   const FIG = window.AC_FIG = { sets: [], walkers: [], ready: false }, Yax = new THREE.Vector3(0, 1, 0), k = phone ? 0.6 : 1, lin = h => new THREE.Color(h).convertSRGBToLinear();
   const load = name => packs[name] = packs[name] || (async () => {
-    const r = await fetch(BASE + name + ".bin" + V); if (!r.ok) throw new Error(name + " " + r.status);
+    const r = await fetch(BASE + ((window.AC_FIG_PACKS || {})[name] || name) + ".bin" + V); if (!r.ok) throw new Error(name + " " + r.status);
     let u = await r.arrayBuffer(); if (new Uint8Array(u, 0, 1)[0] === 0x1f) u = await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
     const n = new Uint32Array(u, 0, 1)[0], h = JSON.parse(new TextDecoder().decode(new Uint8Array(u, 4, n))), o = 4 + n; return { h, u, o };
   })();
@@ -40,7 +41,7 @@
   // ---- avatar
   const DRESS = Object.assign({ cloth: 0xcdb78e, skin: 0xffffff, hair: 0xffffff }, window.AC_AVATAR);
   async function dress() {
-    const P = await load("walker"), g = geometry(P, "geht_mann", phone ? 1 : 0), m = material("person", g.userData, true), f = own(new THREE.Mesh(g, m)), u = m.userData.u; u.sA.value.copy(lin(DRESS.cloth));
+    const P = await load("walker"), g = geometry(P, "geht_mann", phone ? 1 : 0), m = material("person", g.userData, true), f = own(new THREE.Mesh(g, m)), u = m.userData.u; u.sA.value.copy(lin(DRESS.cloth)); if (DRESS.cloth2 !== undefined) u.sB.value.copy(lin(DRESS.cloth2)); if (Array.isArray(DRESS.skin)) u.sS.value.setRGB(...DRESS.skin);
     avatar.children.slice().forEach(c => { c.visible = false; }); f.rotation.y = Math.PI; avatar.add(f); let last = 0, amp = 0;
     const depth = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide });
     depth.onBeforeCompile = sh => { sh.uniforms.fTex = u.fTex; sh.uniforms.fT = u.fT; sh.uniforms.fAmp = u.fAmp; sh.vertexShader = sh.vertexShader.replace("#include <common>", `#include <common>\nuniform highp sampler2D fTex; uniform float fT, fAmp;\nvec4 fr(int f) { return texelFetch(fTex, ivec2(gl_VertexID % 1024, f * ${g.userData.rows} + gl_VertexID / 1024), 0); }`)
@@ -50,10 +51,11 @@
   }
 
   // ---- instanced people and statues. list: [x, y, z, a, s] in model axes (x east, y north, z up)
-  const CLOTH = [0xb99d6b, 0xcdbd98, 0x8d6f49, 0xa3532f, 0x6d7a55, 0x5d7186, 0xd8cfb8, 0x9c7f58, 0x7a3b34, 0xb58a3c, 0x55585c].map(lin), CL2 = [0xe6ddc9, 0xa14a30, 0x44606e, 0x75804e, 0xc79a45, 0x6b3a4d, 0xd9cdb2].map(lin), TOGA = [0xd6ccb8, 0xcdbfa6, 0xdbd3c4].map(lin);
+  const CLOTH = [0xb99d6b, 0xcdbd98, 0x8d6f49, 0xa3532f, 0x6d7a55, 0x5d7186, 0xd8cfb8, 0x9c7f58, 0x7a3b34, 0xb58a3c, 0x55585c].map(lin), OWN = window.AC_FIG_COLORS || {}, CL2 = [0xe6ddc9, 0xa14a30, 0x44606e, 0x75804e, 0xc79a45, 0x6b3a4d, 0xd9cdb2].map(lin), TOGA = [0xd6ccb8, 0xcdbfa6, 0xdbd3c4].map(lin);
   const SKIN = [[1, 1, 1], [.80, .74, .70], [.62, .54, .48], [.92, .88, .84], [.42, .34, .30]].map(c => new THREE.Color(...c)), HAIR = [[1, 1, 1], [.55, .5, .5], [1.7, 1.45, 1.1], [3.2, 3.0, 2.9]].map(c => new THREE.Color(...c));
   const rnd = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7 + 9.2) * 43758.5453; return x - Math.floor(x); }, pick = (a, r) => a[Math.min(a.length - 1, Math.floor(r * a.length))];
-  function tints(name, i, a, o) { const c = [pick(CLOTH, rnd(i, 1)), /toga/.test(name) ? pick(TOGA, rnd(i, 2)) : pick(CL2, rnd(i, 2)), pick(SKIN, rnd(i, 3) ** 1.4), pick(HAIR, rnd(i, 4) ** 1.5)]; c.forEach((x, j) => x.toArray(a[j], o * 3)); }
+  const pal = (k, d) => OWN[k] ? (OWN["_" + k] = OWN["_" + k] || OWN[k].map(c => Array.isArray(c) ? new THREE.Color(...c) : lin(c))) : d;
+  function tints(name, i, a, o) { const lama = /^lama/.test(name) && OWN.lama, c = lama ? [pick(pal("lama"), rnd(i, 1)), rnd(i, 2) < 0.6 ? pick(pal("lama"), rnd(i, 1)) : pick(pal("lama2", pal("lama")), rnd(i, 5)), SKIN[0], HAIR[0]] : [pick(pal("cloth", CLOTH), rnd(i, 1)), /toga/.test(name) ? pick(TOGA, rnd(i, 2)) : pick(pal("cl2", CL2), rnd(i, 2)), pick(pal("skin", SKIN), rnd(i, 3) ** 1.4), pick(pal("hair", HAIR), rnd(i, 4) ** 1.5)]; c.forEach((x, j) => x.toArray(a[j], o * 3)); }
   function addSet(P, name, kind, list, dist) {
     const n = list.length, mat = new Float32Array(n * 16), M = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), person = kind === "person";
     list.forEach((e, i) => { M.compose(p.set(e[0], e[2], -e[1]), q.setFromAxisAngle(Yax, e[3]), s.setScalar(e[4] || 1)).toArray(mat, i * 16); });
