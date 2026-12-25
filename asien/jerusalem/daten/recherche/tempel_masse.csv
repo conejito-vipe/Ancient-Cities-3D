@@ -1,0 +1,38 @@
+teil,angabe,laenge_ellen,breite_ellen,hoehe_ellen,laenge_m_0437,breite_m_0437,hoehe_m_0437,laenge_m_0488,breite_m_0488,hoehe_m_0488,laenge_m_0555,breite_m_0555,hoehe_m_0555,quelle,konfidenz
+Tempelberg nach Mischna,Quadrat,500,500,,218.5,218.5,,244.0,244.0,,277.5,277.5,,Q05 2.1,B
+Tore des Tempelbergs,Breite x Höhe,10,,20,4.4,,8.7,4.9,,9.8,5.6,,11.1,Q13,B
+Soreg,Höhe (10 Handbreit),,,,,,,,,,,,,Q05 2.3,B
+Chel,Breite,10,,6,4.4,,2.6,4.9,,2.9,5.6,,3.3,Q05 2.3 (12 Stufen),B
+Frauenhof,Länge x Breite,135,135,,59.0,59.0,,65.9,65.9,,74.9,74.9,,Q05 2.5,B
+Eckkammern Frauenhof,je,40,40,,17.5,17.5,,19.5,19.5,,22.2,22.2,,Q05 2.5,B
+Treppe zum Nikanortor,15 Stufen,,,7.5,,,3.3,,,3.7,,,4.2,Q05 2.5; Q13,B
+Hof der Israeliten,Tiefe x Breite,11,135,,4.8,59.0,,5.4,65.9,,6.1,74.9,,Q05 2.6,B
+Hof der Priester,"Tiefe x Breite; 2,5 höher",11,135,2.5,4.8,59.0,1.1,5.4,65.9,1.2,6.1,74.9,1.4,Q05 2.6,B
+Innerer Vorhof gesamt,Länge x Breite,187,135,,81.7,59.0,,91.3,65.9,,103.8,74.9,,Q05 5.1,B
+Altar unten,Quadrat,32,32,,14.0,14.0,,15.6,15.6,,17.8,17.8,,Q05 3.1,B
+Altar Feuerstelle,Quadrat,24,24,,10.5,10.5,,11.7,11.7,,13.3,13.3,,Q05 3.1,B
+Altarrampe,Länge x Breite,32,16,,14.0,7.0,,15.6,7.8,,17.8,8.9,,Q05 3.3,B
+Altar bis Vorhalle,Abstand mit 12 Stufen,22,,6,9.6,,2.6,10.7,,2.9,12.2,,3.3,Q05 3.6,B
+Tor der Vorhalle,Breite x Höhe,20,,40,8.7,,17.5,9.8,,19.5,11.1,,22.2,Q05 3.7,B
+Tor der Vorhalle nach Josephus,Breite x Höhe,25,,70,10.9,,30.6,12.2,,34.2,13.9,,38.9,Q04 5.5.4,B
+Balken über dem Tor,"fünf, unterster 22, oberster 30",30,,,13.1,,,14.6,,,16.7,,,Q05 3.7,B
+Tempelhaus,Länge x Fassade x Höhe,100,100,100,43.7,43.7,43.7,48.8,48.8,48.8,55.5,55.5,55.5,Q05 4.6 f.,B
+Bau hinter der Vorhalle,Breite,100,70,,43.7,30.6,,48.8,34.2,,55.5,38.9,,Q05 4.7,B
+Vorhalle innen,Tiefe,11,,,4.8,,,5.4,,,6.1,,,Q05 4.7,B
+Messerkammern,je Seite Überstand,15,,,6.6,,,7.3,,,8.3,,,Q05 4.7,B
+Mauer Vorhalle,Dicke,5,,,2.2,,,2.4,,,2.8,,,Q05 4.7,B
+Mauer Hechal,Dicke,6,,,2.6,,,2.9,,,3.3,,,Q05 4.7,B
+Tor des Hechal,Breite x Höhe,10,,20,4.4,,8.7,4.9,,9.8,5.6,,11.1,Q05 4.1,B
+Hechal innen,Länge x Breite x Höhe,40,20,40,17.5,8.7,17.5,19.5,9.8,19.5,22.2,11.1,22.2,Q05 4.6 f.,B
+Zwischenraum,Tiefe,1,,,0.4,,,0.5,,,0.6,,,Q05 4.7,B
+Allerheiligstes,Länge x Breite x Höhe,20,20,40,8.7,8.7,17.5,9.8,9.8,19.5,11.1,11.1,22.2,Q05 4.6 f.,B
+Hechal nach Josephus,Länge x Breite x Höhe,60,20,60,26.2,8.7,26.2,29.3,9.8,29.3,33.3,11.1,33.3,Q04 5.5.5,B
+Seitenkammern,"38; unten 5, Mitte 6, oben 7 breit",6,,,2.6,,,2.9,,,3.3,,,Q05 4.3 f.,B
+Mauer der Kammern,Dicke,5,,,2.2,,,2.4,,,2.8,,,Q05 4.7,B
+Mesibba (Rampe im Norden),Breite,3,,,1.3,,,1.5,,,1.7,,,Q05 4.7,B
+Sockel,Höhe,,,6,,,2.6,,,2.9,,,3.3,Q05 4.6,B
+Obergeschoss,Höhe,,,40,,,17.5,,,19.5,,,22.2,Q05 4.6,B
+Brüstung und Spitzen,Höhe,,,4,,,1.7,,,2.0,,,2.2,Q05 4.6,B
+Vorhofmauer nach Josephus,"außen 40, innen 25",,,40,,,17.5,,,19.5,,,22.2,Q04 5.5.2,B
+Säulen der Hallen,Höhe,,,25,,,10.9,,,12.2,,,13.9,Q04 5.5.2,B
+Hallen,Tiefe,30,,,13.1,,,14.6,,,16.7,,,Q04 5.5.2,B

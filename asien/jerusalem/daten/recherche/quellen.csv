@@ -1,0 +1,47 @@
+id,titel,link,art,lizenz,konfidenz,abrufdatum,stand
+Q01,"C. Warren, C. R. Conder: The Survey of Western Palestine, Jerusalem (London 1884)",https://archive.org/details/surveyofwesternp00warruoft,Grabungspublikation,NOT_IN_COPYRIGHT (Internet Archive),A,2026-12-25,"Text gezielt gelesen (S. 117 bis 215, 274 bis 281); automatische Texterkennung, Zahlen im Zweifel am Bild prüfen"
+Q02,"C. Warren: Plans, elevations, sections (Ausgrabungen 1867 bis 1870), Tafelband mit 35 Blättern",https://archive.org/details/planselevationss00warr,"Pläne 1:2500 und größer, 600 dpi","erschienen 1884, Warren gest. 1927: gemeinfrei; beim Archiv kein Vermerk",A,2026-12-25,Tafel II und III ausgemessen; übrige nur gesichtet
+Q03,"F. J. Bliss, A. C. Dickie: Excavations at Jerusalem 1894 to 1897 (London 1898)",https://archive.org/details/excavationsatjer00blis,Grabungspublikation mit Plänen 1:1000,erschienen 1898; beim Archiv kein Vermerk; Schutz in der EU nicht geprüft,A,2026-12-25,"General Plan I und II ausgemessen, Text gezielt gelesen"
+Q04,"Josephus: Der Jüdische Krieg, Übersetzung Whiston, Buch 5 Kap. 4 f.",https://www.gutenberg.org/ebooks/2850,antike Quelle,gemeinfrei (USA),B,2026-12-25,Kap. 5.4 und 5.5 vollständig gelesen; Zahlen teils übertrieben
+Q05,"Mischna Middot, Übersetzung J. Kulp",https://www.sefaria.org/Mishnah_Middot,antike Quelle,CC BY,B,2026-12-25,"vollständig gelesen; um 200 n. Chr. verfasst, teils ideal"
+Q06,"OpenStreetMap, Kartenausschnitt Altstadt und Umgebung",https://www.openstreetmap.org/relation/5862584,Karte,"ODbL 1.0, © OpenStreetMap-Mitwirkende",B,2026-12-25,über API geladen; Rohdaten nicht im Repo
+Q07,"K. und L. Ritmeyer: Reconstructing Herod's Temple Mount, BAR 15:6 (1989)",https://cojs.org/kathleen-ritmeyer-and-leen-ritmeyer-reconstructing-herods-temple-mount-in-jerusalem-biblical-archaeology-review-15-6-1989/,Aufsatz des Grabungsarchitekten,"geschützt, frei lesbar",B,2026-12-25,
+Q08,Encyclopaedia Judaica: Temple Mount,https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/temple-mount,Lexikon,geschützt,B,2026-12-25,"Elle 43,7 cm nach Kaufman"
+Q09,Israel Ministry of Foreign Affairs: The Western Wall and its Tunnels,https://embassies.gov.il/MFA/IsraelExperience/history/Pages/Archaeological%20Sites%20in%20Israel%20-%20The%20Western%20Wall.aspx,Behörde,geschützt,A,2026-12-25,
+Q10,Israel Ministry of Foreign Affairs: The Upper City during the Second Temple period,https://embassies.gov.il/MFA/IsraelExperience/history/Pages/Jerusalem%20-%20The%20Upper%20City%20during%20the%20Second%20Templ.aspx,Behörde,geschützt,A,2026-12-25,
+Q11,"O. Peleg-Barkat: Herod's Western Palace in Jerusalem, Electrum 26 (2019) 53 bis 72",https://ejournals.eu/en/journal_article_files/full_text/018ecedc-d501-7048-8544-ff219919e91c/download,Aufsatz,"Lizenz nicht geprüft, frei lesbar",B,2026-12-25,"rund zwei Drittel im Wortlaut, Rest als automatische Zusammenfassung"
+Q12,Jewish Virtual Library: The Citadel of Jerusalem,https://jewishvirtuallibrary.org/the-citadel-of-jerusalem,Überblick nach Grabung,geschützt,B,2026-12-25,
+Q13,"Jewish Encyclopedia (1906): Temple, Plan of Second",https://jewishencyclopedia.com/articles/14307-temple-plan-of-second,Lexikon,Text von 1906,B,2026-12-25,"Elle 21,85 Zoll"
+Q14,"F. Snyder, G. Barkay, Z. Dvira: What the Temple Mount Floor Looked Like (BAR 2016)",https://www.biblicalarchaeology.org/daily/biblical-sites-places/temple-at-jerusalem/what-the-temple-mount-floor-looked-like/,Aufsatz,geschützt,B,2026-12-25,
+Q15,H. Shanks: Ancient Jerusalem (nach H. Geva 2014),https://www.biblicalarchaeology.org/daily/biblical-sites-places/jerusalem/ancient-jerusalem/,Zusammenfassung,geschützt,B,2026-12-25,"Original: Geva, Tel Aviv 41, nicht gelesen"
+Q16,"H. Roth, Y. Gadot, D. Langgut: Wood Economy in Early Roman Period Jerusalem, BASOR 382 (2019)",https://www.journals.uchicago.edu/doi/10.1086/705729,"Aufsatz, nur Zusammenfassung","geschützt, Bezahlschranke",B,2026-12-25,nur Abstract gelesen
+Q17,R. Ngo: The Third Wall of Jerusalem (BAS 2016),https://www.biblicalarchaeology.org/daily/news/third-wall-of-jerusalem/,Nachricht,geschützt,B,2026-12-25,
+Q18,"T. Newcomb: First Wall im Kishle (Popular Mechanics, 29.12.2025)",https://www.yahoo.com/news/articles/archaeologists-uncovered-unparalleled-segment-ancient-130000449.html,Pressebericht,geschützt,C,2026-12-25,
+Q19,"Stepped Street, Pressemitteilung Taylor & Francis (2019)",https://phys.org/news/2019-10-archaeologists-uncover-year-old-street-jerusalem.pdf,Pressemitteilung,geschützt,B,2026-12-25,
+Q20,Wikipedia: Stepped street (Jerusalem),https://en.wikipedia.org/wiki/Stepped_street_(Jerusalem),Lexikon,CC BY-SA 4.0,C,2026-12-25,
+Q21,Wikipedia: Herodian Quarter,https://en.wikipedia.org/wiki/Herodian_Quarter,Lexikon,CC BY-SA 4.0,C,2026-12-25,
+Q22,Wikipedia: Royal Stoa (Jerusalem),https://en.wikipedia.org/wiki/Royal_Stoa_(Jerusalem),Lexikon,CC BY-SA 4.0,C,2026-12-25,"mit Zitat Josephus, Altertümer 15.410 bis 420"
+Q23,Wikipedia: Robinson's Arch,https://en.wikipedia.org/wiki/Robinson%27s_Arch,Lexikon,CC BY-SA 4.0,C,2026-12-25,
+Q24,Wikipedia: Wilson's Arch (Jerusalem),https://en.wikipedia.org/wiki/Wilson%27s_Arch_(Jerusalem),Lexikon,CC BY-SA 4.0,C,2026-12-25,Radiokarbondaten 2020
+Q25,Wikipedia: Struthion Pool,https://en.wikipedia.org/wiki/Struthion_Pool,Lexikon,CC BY-SA 4.0,C,2026-12-25,
+Q26,Wikipedia: Western Wall,https://en.wikipedia.org/wiki/Western_Wall,Lexikon,CC BY-SA 4.0,C,2026-12-25,
+Q27,Wikipedia: Antonia Fortress,https://en.wikipedia.org/wiki/Antonia_Fortress,Lexikon,CC BY-SA 4.0,C,2026-12-25,gibt Netzer 2007 wieder
+Q28,Wikipedia: Herod's Palace (Jerusalem),https://en.wikipedia.org/wiki/Herod%27s_Palace_(Jerusalem),Lexikon,CC BY-SA 4.0,C,2026-12-25,
+Q29,Wikipedia: Pool of Siloam,https://en.wikipedia.org/wiki/Pool_of_Siloam,Lexikon,CC BY-SA 4.0,C,2026-12-25,
+Q30,Wikipedia: Pool of Bethesda,https://en.wikipedia.org/wiki/Pool_of_Bethesda,Lexikon,CC BY-SA 4.0,C,2026-12-25,
+Q31,Wikipedia: Walls of Jerusalem,https://en.wikipedia.org/wiki/Walls_of_Jerusalem,Lexikon,CC BY-SA 4.0,C,2026-12-25,gibt Spiezer 2023 wieder
+Q32,Wikipedia: Tombs of the Kings (Jerusalem),https://en.wikipedia.org/wiki/Tombs_of_the_Kings_(Jerusalem),Lexikon,CC BY-SA 4.0,C,2026-12-25,
+Q33,Wikipedia: Temple Warning inscription,https://en.wikipedia.org/wiki/Temple_Warning_inscription,Lexikon,CC BY-SA 4.0,C,2026-12-25,
+Q34,Wikipedia: Acra (fortress),https://en.wikipedia.org/wiki/Acra_(fortress),Lexikon,CC BY-SA 4.0,C,2026-12-25,
+Q35,Wikipedia: Hezekiah's Pool,https://en.wikipedia.org/wiki/Hezekiah%27s_Pool,Lexikon,CC BY-SA 4.0,C,2026-12-25,
+Q36,Wikipedia: Warren's Gate,https://en.wikipedia.org/wiki/Warren%27s_Gate,Lexikon,CC BY-SA 4.0,C,2026-12-25,
+Q37,Wikipedia: Second Temple,https://en.wikipedia.org/wiki/Second_Temple,Lexikon,CC BY-SA 4.0,C,2026-12-25,
+Q38,Madain Project: Walls of the Temple Mount,https://madainproject.com/walls_of_the_temple_mount,Reiseseite,geschützt,C,2026-12-25,
+Q39,"BAS Library, Luftbild der Davidsstadt (Bildtext)",https://library.biblicalarchaeology.org/?p=105958,Bildtext,geschützt,B,2026-12-25,Kidrontal rund 12 m höher als in der Zeit des Ersten Tempels
+Q40,H. Siegel: 3D-Rekonstruktion des Felsens unter der Grabeskirche (2026),https://doi.org/10.57899/bkf2-pv55,"3D-Modell (GLB, 493 MB)","Lizenz auf der Seite nicht genannt, nur Nutzungsvertrag",B,2026-12-25,nicht geladen
+Q41,"C. Kuemmel: Karte der Materialien zur Topographie des alten Jerusalem, Begleittext (1906)",https://archive.org/details/materialienzurt00kmgoog,Kartenbegleittext,NOT_IN_COPYRIGHT (Internet Archive),B,2026-12-25,"geladen, nicht ausgewertet; Karte selbst nicht gefunden"
+Q42,"Poly Haven, Texturen",https://polyhaven.com/textures,Texturen,CC0,A,2026-12-25,Namen über die Schnittstelle geprüft
+Q43,Copernicus DEM GLO-30,https://registry.opendata.aws/copernicus-dem/,Geländemodell,"© DLR e.V. 2010 bis 2014, © Airbus 2014 bis 2018, bereitgestellt über COPERNICUS",A,2026-12-25,liegt im Repo
+Q44,CGTrader: Herods Temple und ähnliche Modelle,https://www.cgtrader.com/free-3d-models/exterior/historic-exterior/herods-temple--3,3D-Modelle Dritter,"Händlerlizenz, nicht geprüft",C,2026-12-25,nur Suchtreffer
+Q45,"N. Hill: Herodian Temple, Primary Sources",https://revnhill.github.io/herodian-temple/methods,Lernseite,CC BY-NC,C,2026-12-25,
+Q46,Wikipedia: Holyland Model of Jerusalem,https://en.wikipedia.org/wiki/Holyland_Model_of_Jerusalem,Lexikon,CC BY-SA 4.0,C,2026-12-25,"Modell 1:50, rund 2000 m²"
