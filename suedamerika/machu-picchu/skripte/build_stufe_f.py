@@ -703,6 +703,9 @@ allh = {q: g.minimum_rotated_rectangle for q, g in ruins.items()}
 ALLB = {**allh, **{k: d["p"] for k, d in BAU.items() if not k.startswith("H")}, "sonne": sun_area.buffer(-.8)}
 h_tree, h_keys = STRtree(list(ALLB.values())), list(ALLB)
 SIDE, VORPLATZ = {}, []
+# steep places where the automatic choice led to a cliff or a long stair: door side set by hand (compass direction the door faces, position along the wall)
+TUER_FEST = {"844988194": (127.0, .35), "844863627": (250.0, -2.9)}
+EINE_TUER = {"844863612": -2.4}              # the second door of this long house would open above a 4 m drop
 for wid in ruins:
     d = BAU["H" + wid]
     (cx, cy), L_, B_, a_, z_ = d["c"], d["L"], d["B"], d["a"], d["z"]
@@ -719,11 +722,18 @@ for wid in ruins:
     side = min((note(haz, B_), 0), (note(haz + 180, B_) + .1, 1), (note(haz + 90, L_), 2), (note(haz + 270, L_), 3))[1]
     if side == 1:
         haz += 180
+    if wid in TUER_FEST:
+        side = min(range(4), key=lambda q: abs((haz + (0, 180, 90, 270)[q] - TUER_FEST[wid][0] + 180) % 360 - 180))
+        if side == 1:
+            haz += 180
     SIDE[wid] = (haz % 360, side)
     out_ = haz + (0, 0, 90, 270)[side]
     zone = footprint(*local_to_world(cx, cy, out_, 0, (B_ if side < 2 else L_) / 2 + 1.0), (L_ if side < 2 and L_ > 8.6 else 1.6), 1.6, out_).buffer(1.5)
     m = shapely.intersects(zone, PTS) & (FINE > z_ - .06) & ~border
     FINE[m] = z_ - .06                                            # no bank in front of a door
+    if wid in TUER_FEST and TUER_FEST[wid][1] is not None:        # level landing, cut and filled
+        m = shapely.intersects(footprint(*local_to_world(cx, cy, out_, TUER_FEST[wid][1], (B_ if side < 2 else L_) / 2 + .9), 2.6, 2.6, out_), PTS) & ~border
+        FINE[m] = z_ - .06
     VORPLATZ.append(footprint(*local_to_world(cx, cy, out_, 0, (B_ if side < 2 else L_) / 2 + 1.0), (L_ if side < 2 and L_ > 8.6 else 2.0), 2.0, out_))
 
 
@@ -1164,7 +1174,10 @@ for wid, g in HOUSES.items():
     hn = f"Haus_{house_n:03d}"
     royal = wid in ROYAL
     ai, bi = L_ / 2 - th, B_ / 2 - th
-    if side < 2:
+    fest = TUER_FEST.get(wid, (0, None))[1] if wid in TUER_FEST else EINE_TUER.get(wid)
+    if fest is not None:
+        H.o.append((side if side > 1 else 0, fest, 0.0, .95, 1.80, "tuer"))
+    elif side < 2:
         doors = 3 if L_ > 11 else (2 if L_ > 8.6 else 1)
         for q in range(doors):
             s_ = (q - (doors - 1) / 2) * L_ / doors
@@ -1652,20 +1665,28 @@ for _ in range(60):                                                    # llamas 
         x, y = 40 + rp.uniform(-25, 40), -262 + rp.uniform(-18, 14)
     person(rp.choice(("lama_steht", "lama_grast", "lama_grast", "lama_liegt")), x, y, rp.uniform(0, 360), sc=rp.uniform(.86, 1.04))
 
-WAYS_F = {}
+# Everybody on one path walks at the same speed, evenly spaced, on the right-hand side; routes end before they meet another route or a standing person.
+WAYS_F, benutzt = {}, []
+steht_ = unary_union([Point(q[1], q[2]).buffer(1.75 if q[0].startswith("lama") else 1.4) for q in LEUTE])
 for k, l in enumerate(sorted(PATHS, key=lambda l: -l.length)):
-    if l.length < 14:
-        continue
-    n_ = max(int(l.length / 1.0), 2)
-    c = [l.interpolate(q / n_, normalized=True) for q in range(n_ + 1)]
-    pts_ = []
-    for q, p in enumerate(c):
-        o_ = c[min(q + 1, n_)] if q < n_ else c[q - 1]
-        az = math.degrees(math.atan2(o_.x - p.x, o_.y - p.y))
-        pts_.append([round(p.x, 2), round(p.y, 2), round(ground_range(p.x, p.y, 1.3, .6, az)[1] + .1, 2)])
-    for e in range(1 + int(l.length / 40)):
-        nm_ = ("geht_mann", "geht_frau", "geht_mann2", "geht_mann", "lama_geht")[(k * 2 + e) % 5]
-        WAYS_F.setdefault(nm_, []).append(pts_)
+    frei_ = l.difference(steht_)
+    if benutzt:
+        frei_ = frei_.difference(unary_union(benutzt).buffer(2.8))
+    for l in sorted(getattr(frei_, "geoms", [frei_]), key=lambda q: -q.length):
+        if l.length < 14:
+            continue
+        benutzt.append(l)
+        n_ = max(int(l.length / 1.0), 2)
+        c = [l.interpolate(q / n_, normalized=True) for q in range(n_ + 1)]
+        pts_ = []
+        for q, p in enumerate(c):
+            o_ = c[min(q + 1, n_)] if q < n_ else c[q - 1]
+            az = math.degrees(math.atan2(o_.x - p.x, o_.y - p.y))
+            pts_.append([round(p.x, 2), round(p.y, 2), round(ground_range(p.x, p.y, 1.3, .6, az)[1] + .1, 2)])
+        anz, v_ = 1 + int(l.length / 40), round(rp.uniform(1.0, 1.25), 2)
+        for e in range(anz):
+            nm_ = ("geht_mann", "geht_frau", "geht_mann2", "geht_mann", "lama_geht")[(len(benutzt) * 2 + e) % 5]
+            WAYS_F.setdefault(nm_, []).append(dict(w=pts_, v=v_, t=round(e / anz, 4), o=-.46))
 
 # ---------------------------------------------------------------- fine city terrain with weights: dry, forest, rock, trodden earth
 w_, _ = cover(RAW + Z0, 2.0, 8)
@@ -1761,6 +1782,7 @@ for ob in bpy.data.objects:
         bad.append((ob.name, round(worst, 2)))
 print("schwebend:", len(bad), bad[:12])
 KRONE = {"Laub": 1.9, "LaubNah": 1.9, "Farn": 1.2, "Strauch": .7, "Mais": .3, "Gras": .2}
+PF.laufprobe(WAYS_F, LEUTE)
 PF.pruefe(BUILT_F, DOORS, INNEN, LEUTE, [(o.location.x, o.location.y, KRONE[o.name.split("_")[1]] * o.scale.x) for o in bpy.data.objects if o.name.startswith("Baum_") and abs(o.location.x) < 260], PATHS, ground, STRIP_POLY, NAMED["Puerta de la Ciudad"], STUFEN)
 
 # ================================================================ compact glTF: merged by 50 m cells, instances kept, 16-bit positions, 8-bit normals

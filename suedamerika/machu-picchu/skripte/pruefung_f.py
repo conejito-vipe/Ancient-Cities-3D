@@ -16,6 +16,27 @@ def fenster_ok(H, q, name, blocks, keys, tree, ground):
     return ground(o[0], o[1]) < H.z + z - .3
 
 
+def laufprobe(ways, leute, dauer=3600, dt=.5):
+    """one hour of traffic, moved as in tools/figures/figures.js: does anybody walk into somebody else?"""
+    t = np.arange(0, dauer, dt); B = []                            # (name, discs of radius .25 as arrays (steps, 2))
+    for n, l in ways.items():
+        for e in l:
+            w = np.array(e["w"])[:, :2]; s = np.r_[0, np.cumsum(np.hypot(*np.diff(w, axis=0).T))]; L = s[-1]; q = (e["t"] * 2 * L + t * e["v"]) % (2 * L); back = q > L; u = np.where(back, 2 * L - q, q)
+            j = np.clip(np.searchsorted(s, u), 1, len(s) - 1); d = (w[j] - w[j - 1]) / (s[j] - s[j - 1])[:, None]; p = w[j - 1] + d * (u - s[j - 1])[:, None]; d = d * np.where(back, -1, 1)[:, None]; o = e["o"] * np.minimum(1, np.minimum(u / 2, (L - u) / 2)); p = p + np.stack([-d[:, 1], d[:, 0]], 1) * o[:, None]
+            B.append((n, [p + d * k for k in ((-.5, 0, .5) if "lama" in n else (0,))]))
+    X = {}
+    for i, (n, P) in enumerate(B):
+        for m, Q in B[i + 1:]:
+            h = np.zeros(len(t), bool)
+            for p in P:
+                for q in Q: h |= np.hypot(*(p - q).T) < .5
+            if h.any(): k = int(h.argmax()); X[f"{n}/{m} {i}"] = (round(float(h.mean() * 100), 2), [round(float(v)) for v in P[0][k]])
+        for m, x, y, z in leute:
+            g = min(np.hypot(*(p - [x, y]).T).min() for p in P)
+            if g < (.8 if m.startswith("lama") else .5): X[f"{n}/{m} steht"] = round(float(g), 2)
+    print("Laufprobe:", len(B), "Gehende, Zusammenstöße:", len(X), dict(list(X.items())[:12])); return X
+
+
 def pruefe(built, doors, innen, leute, baeume, wege, ground, strips, start, stufen, B0=(-160, 250, -300, 190)):
     F = collections.OrderedDict((k, []) for k in ("Tür zugestellt", "Tür mit Höhensprung über 0,25 m ohne Stufen", "Tür mit mehr als 2,5 m Treppe", "Gebäude überlappen", "Gelände über Fußboden", "Fenster im Boden oder vor Mauer", "Möbel in Wand oder Tür", "Möbel ineinander", "Person in Wand", "Person in Möbel", "Personen ineinander", "Person ohne Boden", "Pflanze im Haus", "Weg durch Haus", "Raum ohne Zugang"))
     P = [H.fussabdruck() for _, H in built]; T = STRtree(P); wand = []

@@ -31,3 +31,7 @@ The viewer's scene data holds `inst` lists `Fig_<name>` (people), `Fig_st_<name>
 ## Assumptions
 
 Cut and length of the clothes follow the general form of Roman dress (belted tunic, toga over the left shoulder, stola with palla). Exact patterns, colours, hair and body heights are assumptions, as are the statue types at each place. All male statues share one head.
+
+### Walkers
+
+`AC_FIG.populate(inst, ways)`: a way is either a plain path `[[x, y, z], …]` (speed and offset chosen by chance) or an object `{w: path, v: speed in m/s, t: start 0…1 of the round trip, o: metres to the left of the walking direction, negative = right}`. With objects, walkers on one path never run into each other: same `v`, evenly spaced `t`, `o` = -0.46. Working example with a test: `laufprobe()` in `suedamerika/machu-picchu/skripte/pruefung_f.py`.
