@@ -11,5 +11,8 @@ Etwa 99 % des geplanten Umfangs (Innenbebauung außer den Hauptbauten nicht mode
 - Stufen A, B und C nutzen dieselben Lagen (`skripte/lage.py`).
 - Löwenstraße nördlich des Tors nach Koldewey (Kap. V) mit Kalkstein- und Brekziepflaster; Etemenanki mit Stufenmaßen nach Pedersén (2024); Stadtmauer 1.700 × 2.700 m nach Pedersén (2021), Gelände vergrößert.
 
+- Stufe D (Detailgrad, in Arbeit): Lagen nach OpenStreetMap, ganze Innenstadt mit rund 2.000 Hofhäusern, Südburg-Höfe, Etemenanki-Bezirk, Esagila, Brücke, Palmen; neuer Viewer (`viewer/config.json`). Prüfung ohne Befund.
+
 ## Offen
+- Stufe D: Figuren in babylonischer Tracht; Dreiecksbudget (2,8 statt 1,5 Mio.).
 - Test auf einem echten Telefon (nur durch den Nutzer möglich).

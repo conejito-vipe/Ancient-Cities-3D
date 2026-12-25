@@ -3,6 +3,13 @@
 #bBack:hover{color:var(--accent)!important;border-color:var(--accent)!important}
 @media (max-width:760px){#bBack{width:24px!important;height:24px!important;font-size:13px!important}}
 
+.ctl{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:50;display:flex;align-items:center;gap:2px;padding:3px;border-radius:99px;background:var(--ctl-bg,var(--card));border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.ctl button{display:grid;place-items:center;width:34px;height:30px;border:0;border-radius:99px;background:none;color:var(--muted);cursor:pointer;padding:0;opacity:.6}
+.ctl button svg{display:block;border-radius:2px}
+.ctl button[aria-pressed=true]{opacity:1;background:var(--line);color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.ctl button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.ctl i{width:1px;height:18px;background:var(--line);margin:0 3px}
+
 .ctl{--ctl-bg:var(--panel);top:max(12px,env(safe-area-inset-top,0px));left:50%;right:auto;transform:translateX(-50%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 @media (max-width:760px){
  .ctl{top:max(8px,env(safe-area-inset-top,0px))!important;left:auto!important;right:max(8px,env(safe-area-inset-right,0px))!important;transform:none!important;padding:2px}
@@ -21,11 +28,10 @@
 html[data-lang=de] body [lang=en]:not(.ctl *),html[data-lang=en] body [lang=de]:not(.ctl *){display:none!important}
 html[data-lang=de] body [lang=de],html[data-lang=en] body [lang=en]{display:revert!important}
 </style>
-<title>Babylon 3D</title>
 <script>(function(){var d=document.documentElement,l,t;try{l=localStorage.getItem('ac3d-lang');t=localStorage.getItem('ac3d-theme')}catch(e){}
 l=l==='de'?'de':'en';d.setAttribute('data-lang',l);d.lang=l;if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';d.setAttribute('data-theme',t)})();</script>
+<title>Babylon 3D</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="claude:search" content="Interaktiver 3D-Viewer der antiken Stadt Babylon im Neubabylonischen Reich (Nebukadnezar II.). Man dreht und zoomt das Modell, springt zu Monumenten wie Celsus-Bibliothek, Großem Theater und Arkadiane und schaltet Bäume, Häuser, Schatten und Sonnenstand um. Dunkles Blau-Grau als Rahmen, helles Stadtmodell in Marmorfarben. Ähnlich einem Archäologie-Modellviewer auf Basis von glTF.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -43,8 +49,6 @@ canvas#stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-a
 #title{grid-column:1/3;grid-row:1;align-self:start;justify-self:start;padding:10px 14px;max-width:min(420px,100%)}
 #title .trow{display:flex;align-items:center;gap:12px;justify-content:space-between}
 #bInfo{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);background:none;color:var(--muted);font:italic 600 15px Georgia,serif;cursor:pointer;padding:0;line-height:1}
-#bBack{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:16px;border:1.5px solid var(--muted);color:var(--fg);text-decoration:none;font:600 14px/1 Inter,sans-serif;white-space:nowrap}
-#bBack:hover{color:var(--accent);border-color:var(--accent)}
 #bInfo[aria-expanded="true"]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 #title{position:relative}
 #infoBox{position:absolute;left:0;top:calc(100% + 6px);z-index:10;display:grid;gap:6px;max-height:45vh;overflow-y:auto;width:min(320px,calc(100vw - 32px));padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -121,32 +125,11 @@ body.walk #geo{bottom:46px}
  #scale{bottom:max(64px,calc(env(safe-area-inset-bottom,0px) + 56px));left:auto;right:12px;text-align:right}
  body.walk #geo{top:64px;bottom:auto}
 }
-
-.ctl{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:50;display:flex;align-items:center;gap:2px;padding:3px;border-radius:99px;background:var(--ctl-bg,var(--card));border:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,.18)}
-.ctl button{display:grid;place-items:center;width:34px;height:30px;border:0;border-radius:99px;background:none;color:var(--muted);cursor:pointer;padding:0;opacity:.6}
-.ctl button svg{display:block;border-radius:2px}
-.ctl button[aria-pressed=true]{opacity:1;background:var(--line);color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--accent)}
-.ctl button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-.ctl i{width:1px;height:18px;background:var(--line);margin:0 3px}
-
-.ctl{--ctl-bg:var(--panel);top:max(12px,env(safe-area-inset-top,0px));left:50%;right:auto;transform:translateX(-50%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-@media (max-width:760px){
- .ctl{top:max(8px,env(safe-area-inset-top,0px))!important;left:auto!important;right:max(8px,env(safe-area-inset-right,0px))!important;transform:none!important;padding:2px}
- .ctl button{width:28px;height:28px}
- #ui{grid-template-rows:auto auto auto 1fr auto!important}
- #title{grid-row:1!important;max-width:calc(100% - 146px)!important;z-index:3}
- #title h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- #title .trow>div{min-width:0}
- #side{grid-row:2!important;justify-self:start!important;max-width:100%!important;align-items:flex-start}
- #side>.panel:first-child{padding:4px!important}
- #side details>div{left:0;right:auto!important}
- #views{grid-row:5!important}
- #geo,body.walk #geo{top:116px!important}
-}
 </style>
 
+
 <div class="ctl" role="group" aria-label="Language and theme / Sprache und Darstellung"><button type="button" data-l="de" title="Deutsch" aria-label="Deutsch"><svg viewBox="0 0 15 10" width="20" height="14" aria-hidden="true"><rect width="15" height="3.4" fill="#111"/><rect y="3.3" width="15" height="3.4" fill="#d00"/><rect y="6.6" width="15" height="3.4" fill="#fc0"/></svg></button><button type="button" data-l="en" title="English (US)" aria-label="English (US)"><svg viewBox="0 0 19 10" width="20" height="14" aria-hidden="true"><rect width="19" height="10" fill="#fff"/><rect y="0.00" width="19" height="0.77" fill="#b22234"/><rect y="1.54" width="19" height="0.77" fill="#b22234"/><rect y="3.08" width="19" height="0.77" fill="#b22234"/><rect y="4.62" width="19" height="0.77" fill="#b22234"/><rect y="6.16" width="19" height="0.77" fill="#b22234"/><rect y="7.70" width="19" height="0.77" fill="#b22234"/><rect y="9.24" width="19" height="0.77" fill="#b22234"/><rect width="8" height="5.4" fill="#3c3b6e"/><circle cx="1.2" cy="1.0" r=".3" fill="#fff"/><circle cx="3.1" cy="1.0" r=".3" fill="#fff"/><circle cx="5.0" cy="1.0" r=".3" fill="#fff"/><circle cx="6.9" cy="1.0" r=".3" fill="#fff"/><circle cx="1.2" cy="2.5" r=".3" fill="#fff"/><circle cx="3.1" cy="2.5" r=".3" fill="#fff"/><circle cx="5.0" cy="2.5" r=".3" fill="#fff"/><circle cx="6.9" cy="2.5" r=".3" fill="#fff"/><circle cx="1.2" cy="4.0" r=".3" fill="#fff"/><circle cx="3.1" cy="4.0" r=".3" fill="#fff"/><circle cx="5.0" cy="4.0" r=".3" fill="#fff"/><circle cx="6.9" cy="4.0" r=".3" fill="#fff"/></svg></button><i></i><button type="button" data-t="light" title="Hell / Light" aria-label="Hell / Light"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M5.3 18.7 7 17M17 7l1.7-1.7"/></svg></button><button type="button" data-t="dark" title="Dunkel / Dark" aria-label="Dunkel / Dark"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.8 8.8 0 1 0 11.1 11.1z" fill="currentColor"/></svg></button></div>
-<canvas id="stage" tabindex="0" data-i18n-aria="canvasAria" aria-label="3D-Modell der Stadt Babylon"></canvas>
+<canvas id="stage" tabindex="0" data-i18n-aria="canvasAria" aria-label="3D-Modell: Babylon"></canvas>
 <div id="ui">
   <div id="title" class="panel"><div class="trow"><a id="bBack" href="../../" title="All cities / Alle Städte" aria-label="All cities / Alle Städte">←</a><div><h1>Babylon</h1><p data-i18n="sub"></p></div><button id="bInfo" type="button" data-i18n-aria="infoAria" aria-label="Hinweise zum Modell" aria-expanded="false">i</button></div><div id="infoBox" hidden><p class="note" data-i18n="info1"></p><p class="note" data-i18n="info2"></p><p class="note" data-i18n="info3"></p></div></div>
   <nav id="views" class="panel" data-i18n-aria="viewsAria" aria-label="Ansichten"></nav>
@@ -180,12 +163,8 @@ body.walk #geo{bottom:46px}
 <canvas id="mini" width="340" height="340"></canvas>
 <div id="scale"><div class="bar" id="scBar"></div><span id="scTxt"></span></div>
 <script>
-const VIEWS = {"Gesamtstadt": {"p": [600.0, 1500.0, 2300.0], "t": [-473.0, 20.0, 235.0]}, "Stadtkern": {"p": [-260.0, 140.0, 300.0], "t": [-40.0, 30.0, -40.0]}, "Euphrat": {"p": [-780.0, 95.0, -260.0], "t": [-120.0, 48.0, -220.0]}, "Etemenanki": {"p": [-160.0, 62.0, 140.0], "t": [10.0, 58.0, -60.0]}, "Esagila": {"p": [120.0, 70.0, 260.0], "t": [0.0, 12.0, 55.0]}, "Ischtar": {"p": [-300.0, 38.0, -500.0], "t": [-310.0, 38.0, -615.0]}, "Suedburg": {"p": [-260.0, 90.0, -300.0], "t": [-435.0, 25.0, -465.0]}, "Stadtmauer": {"p": [-2300.0, 450.0, -1000.0], "t": [-473.0, 10.0, 235.0]}, "Bruecke": {"p": [-760.0, 40.0, -60.0], "t": [-623.0, 26.0, -166.0]}, "Prozession": {"p": [-360.0, 31.0, -792.0], "t": [-318.0, 37.1, -630.0]}};
-const LIST = [
-  ["Übersicht", [["Gesamtstadt", "Gesamtstadt"], ["Stadtkern", "Stadtkern"], ["Euphrat", "Euphrat und Brücke"]]],
-  ["Bauwerke", [["Etemenanki", "Etemenanki-Zikkurat"], ["Esagila", "Esagila-Tempelbezirk"], ["Ischtar", "Ischtar-Tor (Stiere, Mušḫuššu)"], ["Prozession", "Löwenstraße nördlich des Tors"], ["Suedburg", "Südburg"]]],
-  ["Befestigung", [["Stadtmauer", "Stadtmauer (angenommen)"], ["Bruecke", "Euphrat-Brücke"]]]
-];
+const VIEWS = {"Gesamtstadt": {"p": [2433.5, 1500, 2319.1], "t": [-19.8, 20, 837.9]}, "Stadtkern": {"p": [267.5, 300, -336.8], "t": [-97.0, 30, 568.8]}, "Euphrat": {"p": [-989.7, 130, 720.7], "t": [-367.1, 25, 1041.5]}, "Ischtartor": {"p": [35.0, 33, 78.4], "t": [0.0, 36, -0.0]}, "Loewenstrasse": {"p": [-52.9, 26.9, -184.6], "t": [-5.5, 30, -19.2]}, "Prozession": {"p": [13.5, 26.6, 68.9], "t": [2.8, 27, 9.6]}, "Suedburg": {"p": [216.0, 130, 354.2], "t": [-124.8, 20, 181.4]}, "Thronsaal": {"p": [-124.3, 26.3, 110.6], "t": [-114.5, 33, 162.9]}, "Ninmah": {"p": [118.8, 42, -2.9], "t": [67.2, 30, 49.4]}, "Etemenanki": {"p": [186.4, 150, 1049.3], "t": [-133.4, 50, 815.4]}, "Hochtempel": {"p": [-104.5, 108.7, 879.9], "t": [-133.4, 105.7, 815.4]}, "Bezirk": {"p": [109.8, 26.8, 745.6], "t": [68.4, 31, 757.5]}, "Esagila": {"p": [150.9, 95, 1215.5], "t": [-96.2, 20, 1108.5]}, "Bruecke": {"p": [-243.4, 42, 1182.9], "t": [-371.7, 25, 1131.3]}, "Wohnviertel": {"p": [560.7, 90, 286.5], "t": [709.2, 25, 441.6]}, "Gasse": {"p": [214.3, 27.1, 21.8], "t": [281.6, 27.1, 2.5]}, "Stadtmauer": {"p": [1437.2, 42, 440.9], "t": [1302.6, 30, 479.5]}, "HausInnen": {"p": [201.5, 27.0, -25.3], "t": [204.1, 26.9, -16.4]}};
+const LIST = [["Übersicht", [["Gesamtstadt", "Gesamtstadt"], ["Stadtkern", "Stadtkern von Nordosten"], ["Euphrat", "Euphrat und Westteil"]]], ["Tor und Palast", [["Ischtartor", "Ischtar-Tor von der Stadt"], ["Loewenstrasse", "Löwenstraße nördlich des Tors"], ["Prozession", "Prozessionsstraße an der Südburg"], ["Suedburg", "Südburg"], ["Thronsaal", "Haupthof und Thronsaal"], ["Ninmah", "Tempel der Ninmach"]]], ["Tempel", [["Etemenanki", "Etemenanki"], ["Hochtempel", "Hochtempel auf der Etemenanki"], ["Bezirk", "Osttor des Etemenanki-Bezirks"], ["Esagila", "Esagila"]]], ["Wohnen und Straßen", [["Wohnviertel", "Wohnviertel im Osten"], ["Gasse", "Gasse zwischen Hofhäusern"], ["HausInnen", "Hofhaus, Hof und Hauptraum"]]], ["Mauer und Fluss", [["Stadtmauer", "Stadtmauer im Osten"], ["Bruecke", "Euphratbrücke"]]]];
 // Blockout-Körper, die nahe Ansichten verdecken würden
 const HIDE = {};
 
@@ -193,30 +172,28 @@ const $ = id => document.getElementById(id);
 
 // ---- Sprache (de/en); Umschalter kommt aus dem gemeinsamen Seiten-Schalter
 const TX = {
-  de: { sub: "Neubabylonisches Reich, ca. 605–562 v. Chr.", infoAria: "Hinweise zum Modell", canvasAria: "3D-Modell der Stadt Babylon", viewsAria: "Ansichten", jumpAria: "Springen", jump: "Sprung",
-    info1: "<b>Rekonstruktion nach Maßangaben aus dem Projektdatensatz</b>, kein Bauplan. Sechs Hauptbauwerke sind im Massenmodell mit Details dargestellt; die übrige Stadt ist nicht rekonstruiert.",
-    info2: "Das Gelände ist ein synthetisches 10-m-Raster. Der Verlauf der Stadtmauer ist angenommen, nicht belegt. Die Glasurreliefs sind vereinfacht, Palmen und Pappeln sind Platzhalter.",
-    info3: "Quellen: Projektdatensatz v5, Texturen von Poly Haven und dem Ephesos-Projekt (CC0). Relieffotos (Pergamonmuseum) von Wikimedia Commons: Löwe von Mary Harrsch (<a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>), Stier und Mušḫuššu von Osama Shukir Muhammed Amin (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>), zugeschnitten. Details: <a href=\"../../#sources\">Quellenübersicht</a>.",
+  de: { sub: "Neubabylonisches Reich, ca. 605–562 v. Chr. (Nebukadnezar II.)", infoAria: "Hinweise zum Modell", canvasAria: "3D-Modell: Babylon", viewsAria: "Ansichten", jumpAria: "Springen", jump: "Sprung",
+    info1: "<b>Babylon unter Nebukadnezar II., um 575 v. Chr., Rekonstruktion.</b> Lagen der Hauptbauten nach OpenStreetMap, Maße nach Koldewey (1914) und Pedersén (2021, 2024).",
+    info2: "Die Wohnhäuser sind Hofhäuser nach dem Merkes-Typ und über die ganze Innenstadt verteilt; Straßenraster, Gärten, Lauf des Euphrat, Höhen, Möbel und Pflanzen sind Annahmen. Der Schalter „Dächer“ öffnet die Häuser.",
+    info3: "Quellen und Annahmen: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/asien/babylon/daten\">asien/babylon/daten/</a> Lagen: © OpenStreetMap-Mitwirkende (ODbL). Texturen: ambientCG (CC0) und eigene. Relieffotos (Pergamonmuseum) von Wikimedia Commons: Löwe von Mary Harrsch (CC BY 2.0), Stier und Mušḫuššu von Osama Shukir Muhammed Amin (CC BY-SA 4.0).",
     walkStart: "Rundgang starten", walkEnd: "Rundgang beenden", pers3: "Ansicht: 3. Person", pers1: "Ansicht: 1. Person",
-    walkNote: "WASD / Pfeile: gehen · Shift: rennen · Leertaste: springen · Ziehen: umsehen · Mausrad: Abstand · V: Perspektive. Ein Klick auf eine Ansicht links setzt dich dorthin.",
-    display: "Anzeige", tTrees: "Bäume", tHouses: "Wohnhäuser (schematisch)", tRoof: "Dächer", tMauer: "Stadtmauer (angenommen)", tTex: "Texturen",
+    walkNote: "WASD / Pfeile: gehen · Shift: rennen · Leertaste: springen · Ziehen: umsehen · Mausrad: Abstand · V: Perspektive. Ein Klick auf einen Ort setzt dich dorthin.",
+    display: "Anzeige", tTrees: "Palmen und Bäume", tHouses: "Wohnhäuser", tRoof: "Dächer", tMauer: "Stadtmauer", tTex: "Texturen",
     hintOrbit: "Ziehen: drehen · Scrollen / Pinch: zoomen · Rechtsklick / zwei Finger: verschieben", hintWalk: "WASD gehen · Shift rennen · Leertaste springen · Ziehen umsehen · V Perspektive",
     places: "Orte", loading: "Modell wird geladen", unpack: "Modell wird entpackt …", build: "Szene wird aufgebaut …", terrain: "Gelände wird vorbereitet …", failed: "Das Modell konnte nicht geladen werden.", broken: "Das Modell ist beschädigt oder nicht lesbar.",
     cam: "Kamera", tgt: "Ziel", look: "Blick", east: "Ost", north: "Nord", height: "Höhe", tilt: "Neigung", copy: "Position kopieren", copied: "Kopiert", pos: "Position:", dirs: ["N", "NO", "O", "SO", "S", "SW", "W", "NW"] },
-  en: { sub: "Neo-Babylonian period, c. 605–562 BC", infoAria: "Notes on the model", canvasAria: "3D model of the city of Babylon", viewsAria: "Views", jumpAria: "Jump", jump: "Jump",
-    info1: "<b>Reconstruction from measured data in the project dataset</b>, not a building plan. Six main structures are modelled as massing with details; the rest of the city is not reconstructed.",
-    info2: "The terrain is a synthetic 10 m grid. The course of the city wall is assumed, not attested. Glazed reliefs are simplified; palms and poplars are placeholders.",
-    info3: "Sources: project dataset v5, textures from Poly Haven and the Ephesos project (CC0). Relief photos (Pergamon Museum) from Wikimedia Commons: lion by Mary Harrsch (<a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>), aurochs and mušḫuššu by Osama Shukir Muhammed Amin (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>), cropped. Details: <a href=\"../../#sources\">source overview</a>.",
+  en: { sub: "Neo-Babylonian period, c. 605–562 BC (Nebuchadnezzar II)", infoAria: "Notes on the model", canvasAria: "3D model: Babylon", viewsAria: "Views", jumpAria: "Jump", jump: "Jump",
+    info1: "<b>Babylon under Nebuchadnezzar II, around 575 BC, a reconstruction.</b> Positions of the main buildings from OpenStreetMap, measurements after Koldewey (1914) and Pedersén (2021, 2024).",
+    info2: "The houses are courtyard houses of the Merkes type spread over the whole inner city; street grid, gardens, course of the Euphrates, heights, furniture and plants are assumptions. The “Roofs” switch opens the houses.",
+    info3: "Sources and assumptions: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/asien/babylon/daten\">asien/babylon/daten/</a> Positions: © OpenStreetMap contributors (ODbL). Textures: ambientCG (CC0) and own. Relief photos (Pergamon Museum) from Wikimedia Commons: lion by Mary Harrsch (CC BY 2.0), aurochs and mušḫuššu by Osama Shukir Muhammed Amin (CC BY-SA 4.0).",
     walkStart: "Start walk-through", walkEnd: "End walk-through", pers3: "View: 3rd person", pers1: "View: 1st person",
-    walkNote: "WASD / arrows: walk · Shift: run · Space: jump · Drag: look around · Mouse wheel: distance · V: perspective. Clicking a view on the left places you there.",
-    display: "Display", tTrees: "Trees", tHouses: "Houses (schematic)", tRoof: "Roofs", tMauer: "City wall (assumed)", tTex: "Textures",
+    walkNote: "WASD / arrows: walk · Shift: run · Space: jump · Drag: look around · Mouse wheel: distance · V: perspective. Clicking a place puts you there.",
+    display: "Display", tTrees: "Palms and trees", tHouses: "Houses", tRoof: "Roofs", tMauer: "City wall", tTex: "Textures",
     hintOrbit: "Drag: rotate · Scroll / pinch: zoom · Right-click / two fingers: pan", hintWalk: "WASD walk · Shift run · Space jump · Drag look · V perspective",
     places: "Places", loading: "Loading model", unpack: "Unpacking model …", build: "Building scene …", terrain: "Preparing terrain …", failed: "The model could not be loaded.", broken: "The model is damaged or unreadable.",
     cam: "Camera", tgt: "Target", look: "Heading", east: "East", north: "North", height: "Height", tilt: "Tilt", copy: "Copy position", copied: "Copied", pos: "Position:", dirs: ["N", "NE", "E", "SE", "S", "SW", "W", "NW"] }
 };
-const EN_LIST = { "Übersicht": "Overview", "Bauwerke": "Structures", "Befestigung": "Fortifications",
-  Gesamtstadt: "Whole city", Stadtkern: "City centre", Euphrat: "Euphrates and bridge", Etemenanki: "Etemenanki ziggurat", Esagila: "Esagila temple precinct",
-  Ischtar: "Ishtar Gate (bulls, mušḫuššu)", Prozession: "Lion street north of the gate", Suedburg: "Southern Palace", Stadtmauer: "City wall (assumed)", Bruecke: "Euphrates bridge" };
+const EN_LIST = {"Übersicht": "Overview", "Tor und Palast": "Gate and palace", "Tempel": "Temples", "Wohnen und Straßen": "Houses and streets", "Mauer und Fluss": "Wall and river", "Gesamtstadt": "Whole city", "Stadtkern": "City centre from the north-east", "Euphrat": "Euphrates and the western part", "Ischtartor": "Ishtar Gate from the city", "Loewenstrasse": "Lion street north of the gate", "Prozession": "Processional way at the South Palace", "Suedburg": "South Palace", "Thronsaal": "Main court and throne room", "Ninmah": "Temple of Ninmah", "Etemenanki": "Etemenanki", "Hochtempel": "High temple on the Etemenanki", "Bezirk": "East gate of the Etemenanki precinct", "Esagila": "Esagila", "Bruecke": "Euphrates bridge", "Wohnviertel": "Eastern residential quarter", "Gasse": "Lane between courtyard houses", "Stadtmauer": "City wall in the east", "HausInnen": "Courtyard house, court and principal room"};
 let LANG = document.documentElement.getAttribute("data-lang") === "de" ? "de" : "en";
 const L = k => TX[LANG][k];
 let lmsgFn = () => "", hintKey = "hintOrbit", persThird = true, navLabels = [], navGroups = [];
@@ -270,13 +247,15 @@ addEventListener("resize", resize); resize();
 // ---- Ansichten
 const btns = {}; let current = null, flight = null, hidden = [];
 const nav = $("views");
-$("bInfo").onclick = () => { const h = $("infoBox").hidden = !$("infoBox").hidden; $("bInfo").setAttribute("aria-expanded", String(!h)); };
+$("bInfo").onclick = () => { const h = $("infoBox").hidden = !$("infoBox").hidden; $("bInfo").setAttribute("aria-expanded", String(!h));
+  if (!h && !nav.classList.contains("collapsed")) tgl.onclick(); };
 const tgl = document.createElement("button"); tgl.id = "bViews"; tgl.type = "button"; tgl.textContent = L("places") + " ▾";
 tgl.setAttribute("aria-expanded", "true");
-tgl.onclick = () => { const c = nav.classList.toggle("collapsed"); tgl.setAttribute("aria-expanded", String(!c)); tgl.textContent = L("places") + (c ? " ▴" : " ▾"); };
+tgl.onclick = () => { const c = nav.classList.toggle("collapsed"); tgl.setAttribute("aria-expanded", String(!c)); tgl.textContent = L("places") + (c ? " ▴" : " ▾");
+  if (!c) { $("infoBox").hidden = true; $("bInfo").setAttribute("aria-expanded", "false"); } };
 nav.appendChild(tgl);
 const mobile = () => matchMedia("(max-width:760px)").matches;
-if (mobile()) { nav.classList.add("collapsed"); tgl.setAttribute("aria-expanded", "false"); tgl.textContent = L("places") + " ▴"; }
+{ nav.classList.add("collapsed"); tgl.setAttribute("aria-expanded", "false"); tgl.textContent = L("places") + " ▴"; }
 for (const [grp, items] of LIST) {
   const h = document.createElement("h2"); h.textContent = grp; nav.appendChild(h); navGroups.push([h, grp]);
   for (const [key, label] of items) {
@@ -304,10 +283,10 @@ function stepFlight(now) {
 
 // ---- Laden
 const cat = { baum: [], haus: [], dach: [], mauer: [] };
-const catOf = n => /^Baum/.test(n) ? "baum" : /^Haus[_\d]/.test(n) ? "haus" : /Dach/.test(n) ? "dach" : /^Stadtmauer/.test(n) ? "mauer" : null;
-const COLORS = [[/marble/i, 0xe9e2d3], [/stone/i, 0xd8d2c5], [/blue/i, 0x8d969e]];
+const catOf = n => /^(Baum|Busch|Palme)/.test(n) ? "baum" : /^Haus[_\d]/.test(n) ? "haus" : /Dach|^Decke/.test(n) ? "dach" : /^Stadtmauer/.test(n) ? "mauer" : null;
+const COLORS = [];
 // ---- Triplanare Texturen (Modell hat keine UVs)
-const TEX = { lehm: [2.2, 1], glasur: [1.2, 1], marble: [2.2, 1], stone: [2.0, 1], brick: [1.0, 1], tile: [1.4, 1], plaster: [2.5, 0.95], paving: [2.2, 1], terrain: [7, 1], boden: [2.0, 1] };   // [Kachelgröße in m, Stärke] (ambientCG, CC0)
+const TEX = { marble: [2.2, 1], stone: [2.0, 1], brick: [1.0, 1], tile: [1.4, 1], plaster: [2.5, 0.95], paving: [2.2, 1], terrain: [7, 1], boden: [2.0, 1] };   // [Kachelgröße in m, Stärke] (ambientCG, CC0)
 const texU = { value: 1 }, texLoader = new THREE.TextureLoader(), texCache = {};
 function loadTex(url, fill) {
   const t = texLoader.load(url, undefined, undefined, () => { const c = document.createElement("canvas"); c.width = c.height = 2; const x = c.getContext("2d"); x.fillStyle = fill; x.fillRect(0, 0, 2, 2); t.image = c; t.needsUpdate = true; });
@@ -327,8 +306,7 @@ function nFor(kind) {
   if (!nCache[kind]) { const t = loadTex("tex/tex_" + kind + "_n.jpg", "#8080ff"); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; nCache[kind] = t; }
   return nCache[kind];
 }
-function kindOf(n) {
-  if (/PAVING|LIMESTONE/i.test(n)) return "paving"; if (/MUD_BRICK|LEHM/i.test(n)) return "lehm"; if (/GLAZED|GLASUR/i.test(n)) return "glasur";
+function kindOf(n) { return null;
   if (/^boden_/.test(n)) return "boden";
   if (/Gelaende|Umland/i.test(n)) return "terrain"; if (/Strasse/i.test(n)) return "paving"; if (/terra/i.test(n)) return "tile"; if (/brick/i.test(n)) return "brick";
   if (/plaster/i.test(n)) return "plaster"; if (/marble|blue/i.test(n)) return "marble"; if (/stone|^Mat_/i.test(n)) return "stone"; return null;
@@ -376,16 +354,16 @@ function prepare(root) {
   const mats = new Set(); meshes.forEach(m => mats.add(m.material));
   mats.forEach(m => {
     const n = m.name || ""; for (const [re, c] of COLORS) if (re.test(n)) { m.color.setHex(c); break; }
-    if (/Gelaende|Umland/i.test(n)) { if (/Gelaende/i.test(n)) m.color.setHex(0xcfd0b4); m.roughness = 1; }
+    if (/Gelaende|Umland/i.test(n)) { m.roughness = 1; }
     if (/Wasser/i.test(n)) { m.color.setHex(0x1b6676); m.roughness = 0.08; m.metalness = 0.15; }
-    m.envMapIntensity = ENV_K; m.metalness = /gold|Wasser/i.test(n) ? m.metalness : 0; m.needsUpdate = true; const kd = kindOf(n); if (kd && /^(tile|brick|paving|boden|plaster)$/.test(kd)) m.color.setHex(0xffffff); if (kd && !/Wasser|WATER|Zypresse|Olive|Pinie/i.test(n)) applyTex(m, kd);
+    m.envMapIntensity = ENV_K; m.metalness = /gold|Wasser/i.test(n) ? m.metalness : 0; m.needsUpdate = true; const kd = kindOf(n); if (kd && /^(tile|brick|paving|boden|plaster)$/.test(kd)) m.color.setHex(0xffffff); if (kd && !/Wasser|Zypresse|Olive|Pinie/i.test(n)) applyTex(m, kd);
   });
   const groups = new Map();
   for (const m of meshes) { const key = (catOf(m.name) || "x") + "|" + m.geometry.uuid + "|" + m.material.uuid; if (!groups.has(key)) groups.set(key, []); groups.get(key).push(m); }
   let inst = 0;
   for (const arr of groups.values()) {
     const c = catOf(arr[0].name);
-    if (arr.length < 6) { arr.forEach(m => { m.castShadow = m.receiveShadow = true; if (c) cat[c].push(m); }); continue; }
+    if (arr.length < 6 || /^Relief_/.test(arr[0].name)) { arr.forEach(m => { m.castShadow = m.receiveShadow = true; if (c) cat[c].push(m); }); continue; }
     const im = new THREE.InstancedMesh(arr[0].geometry, arr[0].material, arr.length);
     arr.forEach((m, i) => { im.setMatrixAt(i, m.matrixWorld); m.parent.remove(m); });
     im.name = arr[0].name; im.instanceMatrix.needsUpdate = true; im.frustumCulled = false; im.castShadow = im.receiveShadow = true; scene.add(im); inst++;
@@ -403,11 +381,11 @@ async function load() {
       $("bar").firstElementChild.style.width = Math.min(90, got / total * 90) + "%"; setMsg(() => L("loading") + ": " + (got / 1048576).toFixed(1) + " MB"); }
     setMsg(() => L("unpack"));
     const bin = atob(parts.join("")), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-    buf = await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+    buf = u8[0] === 0x1f ? await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer() : u8.buffer;
   } catch (e) { console.error(e); setMsg(() => L("failed")); return; }
   setMsg(() => L("build")); await new Promise(r => setTimeout(r, 30));
   new THREE.GLTFLoader().parse(buf, "", gltf => {
-    scene.add(gltf.scene); prepare(gltf.scene); setSun(); setup();
+    gltf.scene.traverse(o => { if (o.isLight) o.visible = false; }); scene.add(gltf.scene); prepare(gltf.scene); [["tTrees", "baum"], ["tHouses", "haus"], ["tRoof", "dach"], ["tMauer", "mauer"]].forEach(([id, k]) => { if (!cat[k].length) $(id).closest("label").hidden = true; }); $("tTex").closest("label").hidden = true; setSun(); setup();
     const start = (location.hash || "").slice(1); goTo(VIEWS[start] ? start : "Stadtkern", true);
     $("bar").firstElementChild.style.width = "100%"; $("loader").hidden = true;
   }, err => { setMsg(() => L("broken")); console.error(err); });
@@ -417,7 +395,7 @@ async function load() {
 // ---- Rundgang (Avatar, 1./3. Person)
 const walk = { on: false, third: true, pos: new THREE.Vector3(), vy: 0, yaw: 0, pitch: -0.15, dist: 4.5, face: 0, speed: 0, phase: 0, grounded: true };
 const keys = {}, joy = { x: 0, y: 0 }; let jumpReq = false, hf = null, terr = [], solids = [];
-const GRID = 2, STEP = 0.6, EYE = 1.65, WATER = 2.4;
+const GRID = 2, STEP = 0.6, EYE = 1.65, WATER = 22.0;
 const rc = new THREE.Raycaster(), DOWN = new THREE.Vector3(0, -1, 0), _o = new THREE.Vector3(), _d = new THREE.Vector3();
 const avatar = (() => {
   const g = new THREE.Group(), M = c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
@@ -435,7 +413,7 @@ const avatar = (() => {
 })();
 const isVis = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
 function setup() {
-  terr = []; scene.traverse(o => { if (o.isMesh && /Gelaende|Terrain/i.test(o.name + " " + ((o.material && o.material.name) || ""))) terr.push(o); });
+  terr = []; scene.traverse(o => { if (o.isMesh && /Gelaende/i.test(o.name + " " + ((o.material && o.material.name) || ""))) terr.push(o); });
   if (!terr.length) { let best = null; scene.traverse(o => { if (o.isMesh && !o.isInstancedMesh && (!best || o.geometry.attributes.position.count > best.geometry.attributes.position.count)) best = o; }); terr = [best]; }
   buildHF(); buildMini(); refreshSolids();
 }
@@ -537,8 +515,9 @@ function nearRay(o, d, far) {                           // distance to the first
 function spawnFrom(v) {
   const p = new THREE.Vector3(...v.p), t = new THREE.Vector3(...v.t);
   let s = p.distanceTo(t) < 150 ? p : t;
-  if (!(terrainH(s.x, s.z) > WATER + 0.3)) s = new THREE.Vector3(...VIEWS.Stadtkern.p);
-  walk.pos.set(s.x, terrainH(s.x, s.z), s.z); walk.pos.y = Math.max(walk.pos.y, groundAt(s.x, s.z, walk.pos.y + 3) || 0); walk.vy = 0;
+  if (!(terrainH(s.x, s.z) > WATER + 0.3)) s = new THREE.Vector3(...VIEWS["Prozession"].p);
+  walk.pos.set(s.x, terrainH(s.x, s.z), s.z); camera.position.copy(s); if (typeof detailTick === "function") detailTick(true);   // houses near the start point need their colliders first
+  walk.pos.y = Math.max(walk.pos.y, groundAt(s.x, s.z, s === p && p.y - walk.pos.y < 14 ? Math.max(p.y - STEP, walk.pos.y) : walk.pos.y + 3) || 0); walk.vy = 0;
   const f = t.clone().sub(p); walk.yaw = Math.atan2(-f.x, -f.z); walk.face = walk.yaw; walk.pitch = -0.12;
 }
 function startWalk() {
@@ -548,7 +527,7 @@ function startWalk() {
     if (!hf) setup(); else refreshSolids();
     walk.on = true; document.body.classList.add("walk"); controls.enabled = false;
     camera.fov = 70; camera.near = 0.25; camera.updateProjectionMatrix(); camera.rotation.order = "YXZ";
-    spawnFrom(current && VIEWS[current] ? { p: camera.position.toArray(), t: controls.target.toArray() } : VIEWS.Stadtkern);
+    spawnFrom(current && VIEWS[current] ? { p: camera.position.toArray(), t: controls.target.toArray() } : VIEWS["Prozession"]);
     Object.values(btns).forEach(b => b.setAttribute("aria-current", "false"));
     avatar.visible = walk.third; hintKey = "hintWalk"; $("hint").textContent = L(hintKey); $("loader").hidden = true; canvas.focus();
   }, 30);
@@ -706,6 +685,7 @@ let lastT = 0;
 ready = true; applyLang();
 load();
 </script>
+
 <script>(function(){var d=document.documentElement,c=document.querySelector('.ctl');if(!c)return;
 function st(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function mark(){c.querySelectorAll('[data-l]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.l===d.getAttribute('data-lang')))});c.querySelectorAll('[data-t]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.t===d.getAttribute('data-theme')))})}

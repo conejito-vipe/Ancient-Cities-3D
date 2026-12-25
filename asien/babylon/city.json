@@ -10,8 +10,8 @@
   "Neubabylonisches Reich, ca. 605–562 v. Chr. (Nebukadnezar II.)"
  ],
  "summary": [
-  "Massing model with details, textures and a walkable viewer (stage C): Euphrates plain, Etemenanki with six terraces and the high temple after the Tower of Babylon stele (Pedersén 2024), Esagila with buttresses, crenellations and red pigment band, Ishtar Gate with arched passage, rosette friezes and photo reliefs of aurochs and mušḫuššu, lion street north of the gate after Koldewey (two 180 m lion friezes, limestone and breccia paving), Southern Palace inside the double city wall with towers, Euphrates bridge, palms and poplars.",
-  "Massenmodell mit Details, Texturen und begehbarem Viewer (Stufe C): Euphratebene, Etemenanki mit sechs Terrassen und Hochtempel nach der Turmbau-Stele (Pedersén 2024), Esagila mit Wandvorlagen, Zinnen und rotem Pigmentband, Ischtar-Tor mit Bogendurchgang, Rosettenfriesen und Fotoreliefs von Stieren und Mušḫuššu, Löwenstraße nördlich des Tors nach Koldewey (zwei Löwenfriese von je 180 m, Pflaster aus Kalkstein und Brekzie), Südburg innerhalb der doppelten Stadtmauer mit Türmen, Euphrat-Brücke, Palmen und Pappeln."
+  "Stage D, in the detail standard of the project (work in progress): the whole inner city of Nebuchadnezzar II on the ancient Euphrates plain, positions of the main buildings from OpenStreetMap. Ishtar Gate with aurochs and mušḫuššu reliefs, lion street, South Palace with its five courts and the throne room, Temple of Ninmah, Etemenanki with its precinct, Esagila, Euphrates bridge on six piers, double city wall with towers, about 2,000 courtyard houses of the Merkes type with rooms, stairs and flat roofs, date palm groves, poplars and reeds; walkable viewer.",
+  "Stufe D im Detailgrad des Projekts (in Arbeit): die ganze Innenstadt Nebukadnezars II. in der antiken Euphratebene, Lagen der Hauptbauten nach OpenStreetMap. Ischtar-Tor mit Stier- und Mušḫuššu-Reliefs, Löwenstraße, Südburg mit fünf Höfen und Thronsaal, Tempel der Ninmach, Etemenanki mit Bezirk, Esagila, Euphratbrücke auf sechs Pfeilern, doppelte Stadtmauer mit Türmen, rund 2.000 Hofhäuser nach dem Merkes-Typ mit Räumen, Treppen und Flachdächern, Dattelpalmenhaine, Pappeln und Schilf; begehbarer Viewer."
  ],
  "chips": [
   [
@@ -61,6 +61,10 @@
   ]
  ],
  "notes": [
+  [
+   "Stage D (24./25.12.2026): positions of Ishtar Gate, South Palace, Temple of Ninmah, Etemenanki, Esagila, Eniggidrukalamasuma and the south wall from OpenStreetMap (© OpenStreetMap contributors, ODbL); the city grid is turned by 16° against north as in the OSM outlines. Measurements after Koldewey (1914) and Pedersén (2021, 2024), see daten/stufe_d.md. Assumptions: course of the ancient Euphrates (west of the South Palace and the precinct), street grid, gardens, house types and their spread, wall heights, furniture, plants. Stages A to C use the older positions of the data set.",
+   "Stufe D (24./25.12.2026): Lagen von Ischtar-Tor, Südburg, Ninmach-Tempel, Etemenanki, Esagila, Eniggidrukalamasuma und Südmauer nach OpenStreetMap (© OpenStreetMap-Mitwirkende, ODbL); das Stadtraster ist wie in den OSM-Umrissen um 16° gegen Norden gedreht. Maße nach Koldewey (1914) und Pedersén (2021, 2024), siehe daten/stufe_d.md. Annahmen: Lauf des antiken Euphrat (westlich von Südburg und Bezirk), Straßenraster, Gärten, Haustypen und ihre Verteilung, Mauerhöhen, Möbel, Pflanzen. Die Stufen A bis C nutzen die älteren Lagen des Datensatzes."
+  ],
   [
    "Southern Palace terrace: data gives 44 m peak, model uses 32 m terrace.",
    "Südburg-Terrasse: Datensatz nennt 44 m Spitze, das Modell nutzt 32 m Terrasse."

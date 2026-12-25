@@ -1,0 +1,87 @@
+{
+ "views": "views.json",
+ "start": "Stadtkern",
+ "walk": "Prozession",
+ "terrain": "Gelaende",
+ "water": 22.0,
+ "groups": [
+  [
+   "Übersicht",
+   "Overview",
+   [
+    "Gesamtstadt",
+    "Stadtkern",
+    "Euphrat"
+   ]
+  ],
+  [
+   "Tor und Palast",
+   "Gate and palace",
+   [
+    "Ischtartor",
+    "Loewenstrasse",
+    "Prozession",
+    "Suedburg",
+    "Thronsaal",
+    "Ninmah"
+   ]
+  ],
+  [
+   "Tempel",
+   "Temples",
+   [
+    "Etemenanki",
+    "Hochtempel",
+    "Bezirk",
+    "Esagila"
+   ]
+  ],
+  [
+   "Wohnen und Straßen",
+   "Houses and streets",
+   [
+    "Wohnviertel",
+    "Gasse",
+    "HausInnen"
+   ]
+  ],
+  [
+   "Mauer und Fluss",
+   "Wall and river",
+   [
+    "Stadtmauer",
+    "Bruecke"
+   ]
+  ]
+ ],
+ "toggles": {
+  "tTrees": [
+   "Palmen und Bäume",
+   "Palms and trees"
+  ],
+  "tHouses": [
+   "Wohnhäuser",
+   "Houses"
+  ],
+  "tRoof": [
+   "Dächer",
+   "Roofs"
+  ],
+  "tMauer": [
+   "Stadtmauer",
+   "City wall"
+  ]
+ },
+ "info": {
+  "de": [
+   "<b>Babylon unter Nebukadnezar II., um 575 v. Chr., Rekonstruktion.</b> Lagen der Hauptbauten nach OpenStreetMap, Maße nach Koldewey (1914) und Pedersén (2021, 2024).",
+   "Die Wohnhäuser sind Hofhäuser nach dem Merkes-Typ und über die ganze Innenstadt verteilt; Straßenraster, Gärten, Lauf des Euphrat, Höhen, Möbel und Pflanzen sind Annahmen. Der Schalter „Dächer“ öffnet die Häuser.",
+   "Quellen und Annahmen: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/asien/babylon/daten\">asien/babylon/daten/</a> Lagen: © OpenStreetMap-Mitwirkende (ODbL). Texturen: ambientCG (CC0) und eigene. Relieffotos (Pergamonmuseum) von Wikimedia Commons: Löwe von Mary Harrsch (CC BY 2.0), Stier und Mušḫuššu von Osama Shukir Muhammed Amin (CC BY-SA 4.0)."
+  ],
+  "en": [
+   "<b>Babylon under Nebuchadnezzar II, around 575 BC, a reconstruction.</b> Positions of the main buildings from OpenStreetMap, measurements after Koldewey (1914) and Pedersén (2021, 2024).",
+   "The houses are courtyard houses of the Merkes type spread over the whole inner city; street grid, gardens, course of the Euphrates, heights, furniture and plants are assumptions. The “Roofs” switch opens the houses.",
+   "Sources and assumptions: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/asien/babylon/daten\">asien/babylon/daten/</a> Positions: © OpenStreetMap contributors (ODbL). Textures: ambientCG (CC0) and own. Relief photos (Pergamon Museum) from Wikimedia Commons: lion by Mary Harrsch (CC BY 2.0), aurochs and mušḫuššu by Osama Shukir Muhammed Amin (CC BY-SA 4.0)."
+  ]
+ }
+}
