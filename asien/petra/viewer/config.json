@@ -1,0 +1,55 @@
+{
+ "views": "views.json",
+ "start": "Gesamtstadt",
+ "walk": "Kolonnade",
+ "terrain": "Gelaende",
+ "groups": [
+  [
+   "Übersicht",
+   "Overview",
+   [
+    "Gesamtstadt",
+    "Talkessel"
+   ]
+  ],
+  [
+   "Monumente",
+   "Monuments",
+   [
+    "Khazneh",
+    "AdDeir",
+    "Theater",
+    "Kolonnade",
+    "Qasr",
+    "Koenigsgraeber",
+    "Tor"
+   ]
+  ],
+  [
+   "Innenräume",
+   "Interiors",
+   [
+    "KhaznehInnen"
+   ]
+  ]
+ ],
+ "toggles": {
+  "tTrees": [
+   "Bäume und Büsche",
+   "Trees and shrubs"
+  ]
+ },
+ "info": {
+  "de": [
+   "<b>Rekonstruktion, keine Vermessung.</b> Maße der Bauten sind teils belegt, teils Platzhalter.",
+   "Gelände: Copernicus-DEM 30 m, auf 10 m umgerechnet (Oberflächenmodell). Innenräume von Al-Khazneh, Ad-Deir und Qasr al-Bint nach publizierten Maßen; Figuren und Reliefs sind vereinfachte Platzhalter an belegten Positionen.",
+   "Quellen: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/asien/petra/daten\">asien/petra/daten/</a> (belege_details.md)."
+  ],
+  "en": [
+   "<b>Reconstruction, not a survey.</b> Building dimensions are partly sourced, partly placeholders.",
+   "Terrain: Copernicus DEM 30 m, resampled to 10 m (surface model). Interiors of Al-Khazneh, Ad-Deir and Qasr al-Bint follow published dimensions; figures and reliefs are simplified placeholders at attested positions.",
+   "Sources: <a href=\"https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/asien/petra/daten\">asien/petra/daten/</a> (belege_details.md)."
+  ]
+ },
+ "extra": "extra.js"
+}
