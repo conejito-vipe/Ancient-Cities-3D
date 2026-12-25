@@ -1,0 +1,94 @@
+id,name,ecke,lat,lon,x_m,y_m,quelle
+B01,"Zikkurat, Hauptblock",1,30.962896,46.102738,-225.6,132.6,Q03 Taf. 116
+B01,"Zikkurat, Hauptblock",2,30.963128,46.103135,-187.8,158.3,Q03 Taf. 116
+B01,"Zikkurat, Hauptblock",3,30.962657,46.103518,-151.2,106.1,Q03 Taf. 116
+B01,"Zikkurat, Hauptblock",4,30.962419,46.103118,-189.4,79.7,Q03 Taf. 116
+B02,Zikkuratterrasse außen,1,30.963035,46.102481,-250.2,148.0,Q03 Taf. 117
+B02,Zikkuratterrasse außen,2,30.963351,46.102965,-203.9,183.1,Q03 Taf. 117
+B02,Zikkuratterrasse außen,3,30.963537,46.103222,-179.4,203.7,Q03 Taf. 117
+B02,Zikkuratterrasse außen,4,30.962887,46.103917,-113.1,131.7,Q03 Taf. 117
+B02,Zikkuratterrasse außen,5,30.962543,46.104173,-88.6,93.4,Q03 Taf. 117
+B02,Zikkuratterrasse außen,6,30.961999,46.103261,-175.7,33.1,Q03 Taf. 117
+B03,Bastion des Warad-Sîn,1,30.963432,46.102906,-209.7,192.0,Q03 Taf. 117
+B03,Bastion des Warad-Sîn,2,30.963597,46.103183,-183.2,210.3,Q03 Taf. 117
+B03,Bastion des Warad-Sîn,3,30.963490,46.103262,-175.6,198.5,Q03 Taf. 117
+B03,Bastion des Warad-Sîn,4,30.963328,46.102982,-202.3,180.5,Q03 Taf. 117
+B04,Hof des Nanna außen,1,30.963574,46.103208,-180.7,207.8,Q03 Taf. 117
+B04,Hof des Nanna außen,2,30.964039,46.103992,-105.9,259.3,Q03 Taf. 117
+B04,Hof des Nanna außen,3,30.963310,46.104580,-49.7,178.6,Q03 Taf. 117
+B04,Hof des Nanna außen,4,30.962849,46.103804,-123.8,127.4,Q03 Taf. 117
+B05,E-nun-mah,1,30.962934,46.104075,-98.0,136.8,Q03 Taf. 117
+B05,E-nun-mah,2,30.963210,46.104560,-51.5,167.5,Q03 Taf. 117
+B05,E-nun-mah,3,30.962782,46.104879,-21.1,120.0,Q03 Taf. 117
+B05,E-nun-mah,4,30.962512,46.104389,-68.0,90.0,Q03 Taf. 117
+B06,Giparku,1,30.961930,46.103283,-173.6,25.5,Q03 Taf. 117
+B06,Giparku,2,30.962323,46.103951,-109.8,69.0,Q03 Taf. 117
+B06,Giparku,3,30.961723,46.104434,-63.6,2.5,Q03 Taf. 117
+B06,Giparku,4,30.961332,46.103756,-128.4,-40.8,Q03 Taf. 117
+B07,E-hursag,1,30.961803,46.104690,-39.2,11.4,Q03 Taf. 117
+B07,E-hursag,2,30.962107,46.105131,3.0,45.2,Q03 Taf. 117
+B07,E-hursag,3,30.961721,46.105489,37.1,2.3,Q03 Taf. 117
+B07,E-hursag,4,30.961417,46.105056,-4.2,-31.3,Q03 Taf. 117
+B08,Dublalmah,1,30.962374,46.103903,-114.3,74.7,Q03 Taf. 117
+B08,Dublalmah,2,30.962570,46.104317,-74.8,96.4,Q03 Taf. 117
+B08,Dublalmah,3,30.962259,46.104760,-32.5,62.0,Q03 Taf. 117
+B08,Dublalmah,4,30.961978,46.104287,-77.7,30.8,Q03 Taf. 117
+B09,Enki-Tempel,1,30.958203,46.108555,330.1,-387.7,Q03 Taf. 116
+B09,Enki-Tempel,2,30.958595,46.108705,344.4,-344.3,Q03 Taf. 116
+B09,Enki-Tempel,3,30.958533,46.108962,369.0,-351.1,Q03 Taf. 116
+B09,Enki-Tempel,4,30.958133,46.108848,358.1,-395.5,Q03 Taf. 116
+B10,Ningizzida-Tempel,1,30.957193,46.103927,-112.1,-499.7,Q03 Taf. 116
+B10,Ningizzida-Tempel,2,30.957303,46.104043,-101.0,-487.4,Q03 Taf. 116
+B10,Ningizzida-Tempel,3,30.957193,46.104276,-78.8,-499.6,Q03 Taf. 116
+B10,Ningizzida-Tempel,4,30.956993,46.104218,-84.3,-521.9,Q03 Taf. 116
+B11,"Mausoleen der 3. Dynastie, Ort der Larsa-Häuser",1,30.961619,46.105729,60.1,-9.0,Q03 Taf. 117
+B11,"Mausoleen der 3. Dynastie, Ort der Larsa-Häuser",2,30.961766,46.105996,85.6,7.3,Q03 Taf. 117
+B11,"Mausoleen der 3. Dynastie, Ort der Larsa-Häuser",3,30.961474,46.106495,133.3,-25.0,Q03 Taf. 117
+B11,"Mausoleen der 3. Dynastie, Ort der Larsa-Häuser",4,30.961263,46.106370,121.3,-48.4,Q03 Taf. 117
+B12,"EH-Gebiet, Streifen kleiner Räume",1,30.960763,46.104508,-56.5,-103.9,Q03 Taf. 117
+B12,"EH-Gebiet, Streifen kleiner Räume",2,30.960828,46.104554,-52.2,-96.7,Q03 Taf. 117
+B12,"EH-Gebiet, Streifen kleiner Räume",3,30.960568,46.104926,-16.6,-125.5,Q03 Taf. 117
+B12,"EH-Gebiet, Streifen kleiner Räume",4,30.960512,46.104883,-20.7,-131.8,Q03 Taf. 117
+W01,Wohnviertel EM,1,30.960639,46.103395,-162.9,-117.6,Q03 Taf. 116
+W01,Wohnviertel EM,2,30.960861,46.103823,-122.0,-93.0,Q03 Taf. 116
+W01,Wohnviertel EM,3,30.960516,46.104199,-86.1,-131.2,Q03 Taf. 116
+W01,Wohnviertel EM,4,30.960347,46.104021,-103.1,-150.0,Q03 Taf. 116
+W02,Wohnviertel AH,1,30.959991,46.106891,171.1,-189.5,Q03 Taf. 124
+W02,Wohnviertel AH,2,30.960204,46.107014,182.9,-165.9,Q03 Taf. 124
+W02,Wohnviertel AH,3,30.960212,46.107294,209.6,-165.0,Q03 Taf. 124
+W02,Wohnviertel AH,4,30.960396,46.107462,225.7,-144.6,Q03 Taf. 124
+W02,Wohnviertel AH,5,30.960388,46.107651,243.7,-145.4,Q03 Taf. 124
+W02,Wohnviertel AH,6,30.960230,46.107614,240.2,-163.0,Q03 Taf. 124
+W02,Wohnviertel AH,7,30.960116,46.107751,253.3,-175.6,Q03 Taf. 124
+W02,Wohnviertel AH,8,30.959997,46.107744,252.6,-188.8,Q03 Taf. 124
+W02,Wohnviertel AH,9,30.959954,46.107635,242.2,-193.6,Q03 Taf. 124
+W02,Wohnviertel AH,10,30.959679,46.107646,243.2,-224.1,Q03 Taf. 124
+W02,Wohnviertel AH,11,30.959523,46.107769,255.0,-241.3,Q03 Taf. 124
+W02,Wohnviertel AH,12,30.959414,46.107737,252.0,-253.4,Q03 Taf. 124
+W02,Wohnviertel AH,13,30.959373,46.107494,228.8,-258.0,Q03 Taf. 124
+W02,Wohnviertel AH,14,30.959345,46.107312,211.4,-261.1,Q03 Taf. 124
+W02,Wohnviertel AH,15,30.959312,46.107239,204.4,-264.8,Q03 Taf. 124
+W02,Wohnviertel AH,16,30.959443,46.107044,185.7,-250.3,Q03 Taf. 124
+W02,Wohnviertel AH,17,30.959585,46.106870,169.1,-234.5,Q03 Taf. 124
+W03,Häuser auf der Nordostrampe,1,30.964305,46.106858,168.0,288.8,Q03 Taf. 116
+W03,Häuser auf der Nordostrampe,2,30.964535,46.107208,201.4,314.4,Q03 Taf. 116
+W03,Häuser auf der Nordostrampe,3,30.963587,46.107977,274.8,209.2,Q03 Taf. 116
+W03,Häuser auf der Nordostrampe,4,30.963587,46.107843,262.1,209.2,Q03 Taf. 116
+W03,Häuser auf der Nordostrampe,5,30.964018,46.107242,204.7,257.0,Q03 Taf. 116
+P01,Tempel des Hendursag (Church Lane 1),Punkt,30.959772,46.107460,225.4,-213.7,Q03 Taf. 124
+P02,Kapelle der Ninšubur (Carfax),Punkt,30.959650,46.107464,225.8,-227.3,Q03 Taf. 124
+P03,Widderkapelle (Church Lane 11),Punkt,30.960175,46.107499,229.2,-169.1,Q03 Taf. 124
+P04,Basarkapelle (Paternoster Row),Punkt,30.959548,46.107007,182.2,-238.5,Q03 Taf. 124
+H01,"Paternoster Row 11, „Khan“, Hof",Punkt,30.959429,46.107170,197.8,-251.8,Q03 Taf. 124
+H02,"Broad Street 1, Schule",Punkt,30.959624,46.107575,236.5,-230.1,Q03 Taf. 124
+H03,"Old Street 1, Haus des Ea-nāṣir, Hof",Punkt,30.960032,46.107350,214.9,-184.9,Q03 Taf. 124
+H04,"Straight Street 3, Hof",Punkt,30.959877,46.107308,211.0,-202.2,Q03 Taf. 124
+H05,"Straight Street 4, Hof",Punkt,30.959724,46.107342,214.2,-219.1,Q03 Taf. 124
+H06,"Store Street 5, Getreidehändler",Punkt,30.959504,46.107637,242.4,-243.5,Q03 Taf. 124
+H07,"Baker’s Square 1B, Kupferschmied",Punkt,30.959886,46.107016,183.0,-201.1,Q03 Taf. 124
+H08,"Boundary Street 1, Hof",Punkt,30.960120,46.107047,186.1,-175.2,Q03 Taf. 124
+H09,"Paternoster Row 14, Garküche",Punkt,30.959603,46.107016,183.1,-232.4,Q03 Taf. 124
+S01,"Carfax, Ziegelsockel",Punkt,30.959713,46.107516,230.8,-220.3,Q03 Taf. 124
+S02,Baker’s Square,Punkt,30.959715,46.106963,178.0,-220.1,Q03 Taf. 124
+S03,Brunnen östlich des E-hursag,Punkt,30.961770,46.105673,54.8,7.8,Q03 Taf. 117
+S04,Altar vor der Haupttreppe,Punkt,30.963030,46.103580,-145.2,147.5,Q03 Taf. 117

@@ -1,0 +1,51 @@
+bau,raum,funktion,laenge_m,breite_m,hoehe_m,boden,ausstattung,quelle,messart,konfidenz
+Giparku,A2,Torraum Nordwest,6.7,4.7,,Brennziegel,,Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,A4,„Speisesaal“ der Götterbilder,11.9,3.2,,"Brennziegel mit Bitumen, Gefälle","Bank und Rinne 0,25 m breit, 0,10 m tief für Trankopfer",Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,A5,Vorraum mit Statuensockel,11.9,2.3,,Brennziegel,"Sockel an der Rückwand, Abfluss",Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,A6,Vorhof,12.0,11.4,,Brennziegel,,Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,A9,Lager,9.5,2.5,,,,Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,A16,Haupthof des Nordwesttempels,11.9,10.7,,Brennziegel,zwei breite Türen mit Rücksprüngen zum Heiligtum,Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,A30,Allerheiligstes Nordwest,9.7,4.2,,,"gestufte Statuensockel, langer Altar am Südostende",Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,A34,„Orakelraum“,10.7,3.0,,,,Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,B7,Kapelle des Amar-Suena,7.3,2.5,,"Brennziegel, Mattenabdrücke in Bitumen","stehende Kalksteinstele, davor zwei liegende Gipsstelen, niedrige Bank",Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,C1,Eingangsraum Südost,8.3,3.1,,Brennziegel,,Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,C2,zweiter Eingangsraum,8.3,2.9,,Brennziegel,,Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,C3,Vorhof des Ningal-Tempels,7.2,7.0,,Brennziegel,,Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,C7,Haupthof des Ningal-Tempels,15.1,11.9,,Brennziegel,"Wasserbecken in der Nordecke, Steinsockel, Ziegelaltar mit Bitumen, Sockelreihe für Stelen; der Hammurapi-Sockel ist jünger als 1800",Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,C19–C20,"erster Quersaal, gewölbt",12.7,2.9,,Brennziegel,Diorit- bzw. Steinstatue der Göttin Bau vor niedrigem Sockel,Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,C21–C22,"zweiter Quersaal, gewölbt",12.7,2.8,,Brennziegel,Sockel an den Wänden; Statue der Ningal von Enannatuma,Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,C27,Allerheiligstes der Ningal,2.8,1.8,,Brennziegel,"hoher Statuensockel, Stufen für den Priester",Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,C28,Schlafkammer der Göttin,3.3,2.8,,,niedrige Ziegelbank als Bett,Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,C10,Webraum,12.0,3.1,,Brennziegel,Webgrube,Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,C32,Küchenhof,8.2,6.4,,Brennziegel,"Brunnen, Bitumenbecken, Kupferring, zwei Feuerstellen, Hackblock 0,80 m hoch, Reibstein",Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,C33,Küche,3.4,2.8,,,"Herd 0,70 m hoch mit zwei Feuerlöchern und Lochplatte",Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,C34,Backraum,4.4,3.4,,,großer kuppelförmiger Brotofen,Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,C29,Lager,12.1,4.8,,,Reihe großer Vorratskrüge an der Wand,Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,C37,Lager,12.4,6.0,,,,Q03 Taf. 118; S. 5–8,"am Plan gemessen, ±0,3 m",B
+Giparku,Umgang,Gang in der Außenmauer,,1.5,,Brennziegel Amar-Suenas,"an drei Seiten, Treppen an Süd- und Ostecke vermutet","Q03 S. 7, 43, Taf. 118",am Plan gemessen,B
+Enki-Tempel,1,Torraum,4.9,3.2,,,,Q03 Taf. 120b,"am Plan gemessen, ±0,3 m; Plan ist Rekonstruktion",B
+Enki-Tempel,2,Hof,11.8,10.1,,,,Q03 Taf. 120b,"am Plan gemessen, ±0,3 m; Plan ist Rekonstruktion",B
+Enki-Tempel,3,Vorsaal,10.2,3.2,,,Tor mit gestuften Rücksprüngen,Q03 Taf. 120b,"am Plan gemessen, ±0,3 m; Plan ist Rekonstruktion",B
+Enki-Tempel,4,Heiligtum,10.2,3.1,,,,Q03 Taf. 120b,"am Plan gemessen, ±0,3 m; Plan ist Rekonstruktion",B
+E-nun-mah,Heiligtum,fünf Räume: Vorraum und vier schmale Kammern,22.8,16.8,,,"ein Tor im Südosten, ringsum Gang",Q04 S. 45 f.,Text,A
+Gay Street 3 (EM),1,Eingangsraum,3.2,2.0,3.6,Brennziegel,"Abfluss, Wasserkrug zum Füßewaschen (Regelfall)",Q03 Taf. 122,"am Plan gemessen, ±0,3 m",B
+Gay Street 3 (EM),2,Hof mit Holzgalerie,5.3,5.0,,"Brennziegel, Gefälle zur Mitte","vier Pfosten, Galerie rund 0,90 m, Abfluss",Q03 Taf. 122,"am Plan gemessen, ±0,3 m",B
+Gay Street 3 (EM),3,Treppe,1.5,1.0,,"Brennziegel, oben Holz","unterste Stufe 0,40 m, sonst rund 0,20 m",Q03 Taf. 122,"am Plan gemessen, ±0,3 m",B
+Gay Street 3 (EM),4,Abort und Waschraum,3.0,1.0,,Brennziegel,unter dem oberen Treppenlauf,Q03 Taf. 122,"am Plan gemessen, ±0,3 m",B
+Gay Street 3 (EM),5,Empfangsraum (Liwan),5.2,2.5,3.6,,,Q03 Taf. 122,"am Plan gemessen, ±0,3 m",B
+Gay Street 3 (EM),6,Raum,4.0,2.3,3.6,,,Q03 Taf. 122,"am Plan gemessen, ±0,3 m",B
+Gay Street 3 (EM),7,Küche oder Arbeitsraum (Zuordnung offen),4.5,1.8,3.6,,,Q03 Taf. 122,"am Plan gemessen, ±0,3 m",C
+Gay Street 3 (EM),9,Raum,3.2,1.8,3.6,Brennziegel,,Q03 Taf. 122,"am Plan gemessen, ±0,3 m",B
+Quiet Street 1 (EM),2,Hof,4.3,3.9,,Brennziegel,,Q03 Taf. 122,"am Plan gemessen, ±0,3 m",B
+Quiet Street 1 (EM),6,Hauskapelle mit Grab,6.5,3.2,,Brennziegel,,Q03 Taf. 122,"am Plan gemessen, ±0,3 m",B
+Quiet Street 2 (EM),1,Eingangsraum,3.3,1.7,,,,Q03 Taf. 122,"am Plan gemessen, ±0,3 m",B
+Quiet Street 2 (EM),2,Hof,4.9,4.5,,Brennziegel,Krugständer aus Ziegel und Bitumen,Q03 Taf. 122,"am Plan gemessen, ±0,3 m",B
+Quiet Street 2 (EM),4,Empfangsraum,5.0,2.7,,,,Q03 Taf. 122,"am Plan gemessen, ±0,3 m",B
+Quiet Street 2 (EM),7,zweiter Hof,4.0,2.7,,,,Q03 Taf. 122,"am Plan gemessen, ±0,3 m",B
+"Paternoster Row 11, „Khan“ (AH)",2,Hof,7.7,6.6,,Brennziegel,,Q03 Taf. 124,"am Plan gemessen, ±0,3 m",B
+"Paternoster Row 11, „Khan“ (AH)",10,Gastraum,9.2,2.6,über 3.20,Brennziegel,eigener Vorraum zur Straße,"Q03 Taf. 124, S. 26","am Plan gemessen, ±0,3 m",B
+"Paternoster Row 11, „Khan“ (AH)",11,Hauskapelle,8.6,3.8,,Brennziegel,"Altar, Grab",Q03 Taf. 124,"am Plan gemessen, ±0,3 m",B
+Straight Street 4 (AH),2,Hof,6.0,5.3,,Brennziegel,,Q03 Taf. 124,"am Plan gemessen, ±0,3 m",B
+Hauskapelle allgemein,,,,,"rund 2.0 vorn, über 2.40 hinten",Brennziegel,"Altar rund 1 m breit und 0,35 m hoch; Kaminnische 0,60 × 0,40 × 0,30 m; Pfeilertisch 0,60 × 0,60 × 1 m; hintere Hälfte mit Pultdach, vordere offen",Q03 S. 29,Text,A
+Hendursag-Kapelle (AH),2,Hof,6.5,4.0,,Brennziegel,"Altar, zwei Pfeiler 0,75 m, Kalksteinschaft 0,74 m hoch, Statue auf Holzsockel, Büffelschädel","Q03 S. 31, 125–128, Taf. 124",am Plan gemessen,B
+Hendursag-Kapelle (AH),4,Heiligtum,3.3,2.2,,,"Kultstatue in weiß getünchter Nische, Schilftür","Q03 S. 31, Taf. 124",am Plan gemessen,B
