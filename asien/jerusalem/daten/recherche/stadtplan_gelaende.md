@@ -14,9 +14,10 @@ Koordinaten: lokale Meter, x nach Osten, y nach Norden, Nullpunkt 31,7781 / 35,2
 ## Ausdehnung
 
 - Erste Mauer ohne Tempelberg: rund 57 ha, gemessen aus `mauern_strassen.csv`. Dazu 14 ha Tempelberg.
-- Mit Dritter Mauer Variante A (heutige Nordmauer): rund 121 ha, Umfang rund 4,7 km.
-- Mit Variante B (rund 400 m weiter nördlich): rund 180 ha nach Spiezer 2023 (1.800 Dunam, wiedergegeben in Q31, Konfidenz C).
-- Josephus nennt 33 Stadien Umfang (Q04 5.4.3). Mit rund 185 m je Stadion wären das 6,1 km. Das passt schlecht zu Variante A.
+- Mit Dritter Mauer Variante B (ergrabene Nordlinie, Q47): **rund 181 ha, Umfang rund 5,8 km**, gemessen aus `mauern_strassen.csv`. Spiezer nennt 180 ha, Josephus 33 Stadien (Q04 5.4.3), also rund 6,1 km bei 185 m je Stadion.
+- Mit Variante A (heutige Nordmauer): rund 121 ha und 4,7 km. Das passt zu keiner der beiden Angaben.
+
+**Empfehlung: Variante B.** Dafür sprechen rund 500 m ergrabene Mauer mit vier Türmen, die Fläche und der Umfang. Gurevich bezweifelt die Deutung (Q49). Josephus' 90 Türme im Abstand von 200 Ellen passen zu keiner Linie.
 
 Das Gebiet zwischen Zweiter und Dritter Mauer (Bezetha) war nach Spiezer dünn bebaut: Gärten, Lagerplätze der Pilger, Viehmarkt, Teiche (Q31, C).
 
@@ -25,8 +26,8 @@ Das Gebiet zwischen Zweiter und Dritter Mauer (Bezetha) war nach Spiezer dünn b
 | Mauer | Belegt | Offen |
 |---|---|---|
 | Erste | Süden und Südosten ergraben (Q03, Q01); Rest am Quertal bei x −585 bis −491, y −181 (Q02); 40 m langes Stück im Kishle, 4,9 m dick, einst über 9 m hoch (Q18) | Davidsstadt Ost und das Stück bis zum Tempelberg ergänzt |
-| Zweite | Anfang am Tor Gennath, Ende an der Antonia (Q04) | gesamter Verlauf. Warren und Conder legen sie wegen des tiefen Tals weiter nach Westen (Q01) |
-| Dritte | Anfang am Hippikus, Turm Psephinus im Nordwesten, Ende am Kidrontal (Q04); Reste nahe dem Mandelbaumtor und im Russischen Hof, dort Turm 13 × 6,7 m (Q31) | Variante A oder B |
+| Zweite | Anfang am Tor Gennath, Ende an der Antonia (Q04); das Damaskustor steht auf vielleicht herodianischem Fundament und könnte ein Tor dieser Mauer sein (Q50) | gesamter Verlauf. Warren und Conder legen sie wegen des tiefen Tals weiter nach Westen (Q01). Kenyon hält auch das Tor Gennath für unsicher (Q56). Der Mauerrest am Jaffator ist erst nach 361 n. Chr. entstanden (Q78) |
+| Dritte | Anfang am Hippikus, Turm Psephinus im Nordwesten, Ende am Kidrontal (Q04); acht Abschnitte im Norden mit Koordinaten (Q47): Fundament 4,8 m dick, Türme 9 bis 12 m breit und 7,5 bis 12,4 m vorspringend, zugesetztes Tor 6 m breit; Rest im Russischen Hof 13 × 6,7 m (Q48) | Westseite vom Davidsturm und Ostseite zum Tempelberg |
 
 Südmauer (Q03 S. 21 bis 39 und 314 f.): Bliss fand zwei Mauern. Die obere ist nachchristlich und jünger. Für das Modell zählt die untere mit drei Bauabschnitten:
 
@@ -75,6 +76,10 @@ Ein Teil davon sind heutige Häuser, denn das Copernicus-Modell misst Dächer mi
 | Schwellen von Doppel- und Dreifachtor | 725,4 | Q01 S. 158 |
 | Straße an der Südwestecke | 716,3 | Q01 S. 178 |
 | Straße am Robinson-Pfeiler | 714,8 | Q01 S. 178 |
+| Scheitel des Wilson-Bogens, innen | 735,2 | Q61 |
+| Straße vor der Südmauer, von West nach Ost fallend | rund 726 auf 715 über 82,5 m | Q72 (nur Zusammenfassung, gegenlesen) |
+| Unterster Umgang des Beckens bei Siloah | 630,25 | Q69 |
+| Schwelle im alten Osttor | rund 714 | Q54 |
 | Kämpfer des Robinson-Bogens | 727,9 | Q01 S. 120 |
 | Fels an der Südostecke | 694,9 | Q01 S. 158 |
 | Fels im Tyropoiontal unter der Südmauer | 698,0 | Q01 S. 158 |
@@ -92,11 +97,11 @@ Ein Teil davon sind heutige Häuser, denn das Copernicus-Modell misst Dächer mi
 
 **Küste und Flüsse:** keine Küste. Der Kidron führt nur nach Regen Wasser (Allgemeinwissen). Sein altes Bett liegt östlich der Südostecke tief unter Schutt; Warren maß dort rund 30 m Auffüllung (Q01 S. 158). Den Verlauf zeigt Tafel III.
 
-**Wasser:** Gihon-Quelle mit Tunnel nach Siloah, Teiche Siloah, Bethesda, Struthion, Hiskia (Amygdalon), Birket Israil, Aquädukt über die Brücke am Wilson-Bogen (Q24). Datierung von Birket Israil offen.
+**Wasser:** Gihon-Quelle mit Tunnel nach Siloah, Teiche Siloah, Bethesda, Struthion, Hiskia (Amygdalon), Aquädukt über die Brücke am Wilson-Bogen (Q24). Birket Israil ist wahrscheinlich jünger (Q64). Der unterste Umgang des großen Beckens bei Siloah liegt auf 630,25 m (Q69).
 
 ## Prüfung von `daten/standort.json` (nur Vorschlag, nichts geändert)
 
 - **Nullpunkt** 31,7781 / 35,2358 liegt auf dem Tempelberg, 48 m östlich des Felsendoms. Die Mitte der ummauerten Stadt liegt weiter südwestlich bei etwa x −300, y −200. Vorschlag: Nullpunkt behalten, weil der Tempelberg das Zentrum des Modells ist und alle Abgriffe darauf beruhen. Nur die Startkamera auf x −200, y −150 richten.
-- **Ausdehnung** ±1.500 m reicht für die Stadt: Südtor bei y −970, Westmauer bei x −941, Königsgräber bei y 1.155.
+- **Ausdehnung** ±1.500 m reicht für die Stadt: Südtor bei y −970, Dritte Mauer im Nordwesten bei x −1.241 und im Norden bei y 1.043, Königsgräber bei y 1.155. Der Rand ist im Nordwesten mit rund 260 m knapp. Vorschlag: auf ±2.000 m erweitern.
 - Für den Horizont mit Ölberg und Skopus wäre ein zweites, gröberes Gelände von ±4.000 m bei 60 m Schrittweite sinnvoll. Der höchste Punkt der heutigen Kachel (832,7 m) liegt genau am Nordrand, der Skopus wird also abgeschnitten.
 - Schrittweite 15 m behalten; die Quelle hat ohnehin nur 30 m. Das Felsgelände braucht im Stadtgebiet 5 m.

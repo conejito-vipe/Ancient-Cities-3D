@@ -83,3 +83,23 @@ Strasse Zionsberg Sued,vom Suedwesttor nach Nordosten,1,31.770037,35.228543,-687
 Strasse Zionsberg Sued,vom Suedwesttor nach Nordosten,2,31.770246,35.228921,-651,-871,Q03 Plan I,B,"gepflastert; Tor mehrfach erneuert, letztes Stueck Annahme"
 Strasse Zionsberg Sued,vom Suedwesttor nach Nordosten,3,31.770714,35.229695,-578,-819,Q03 Plan I,B,"gepflastert; Tor mehrfach erneuert, letztes Stueck Annahme"
 Strasse Zionsberg Sued,vom Suedwesttor nach Nordosten,4,31.770949,35.230259,-524,-793,Q03 Plan I,B,"gepflastert; Tor mehrfach erneuert, letztes Stueck Annahme"
+Dritte Mauer,"Variante B, ergrabene Nordlinie",1,31.784784,35.225687,-957,741,Q47 Tabelle 1,A,"Westenden der acht Abschnitte von Sukenik und Mayer, ITM umgerechnet; Punkte 3 und 8 im Druck fehlerhaft, ergaenzt"
+Dritte Mauer,"Variante B, ergrabene Nordlinie",2,31.785055,35.226744,-857,771,Q47 Tabelle 1,A,"Westenden der acht Abschnitte von Sukenik und Mayer, ITM umgerechnet; Punkte 3 und 8 im Druck fehlerhaft, ergaenzt"
+Dritte Mauer,"Variante B, ergrabene Nordlinie",3,31.785785,35.228318,-708,852,Q47 Tabelle 1,A,"Westenden der acht Abschnitte von Sukenik und Mayer, ITM umgerechnet; Punkte 3 und 8 im Druck fehlerhaft, ergaenzt"
+Dritte Mauer,"Variante B, ergrabene Nordlinie",4,31.785749,35.229016,-642,848,Q47 Tabelle 1,A,"Westenden der acht Abschnitte von Sukenik und Mayer, ITM umgerechnet; Punkte 3 und 8 im Druck fehlerhaft, ergaenzt"
+Dritte Mauer,"Variante B, ergrabene Nordlinie",5,31.786182,35.230073,-542,896,Q47 Tabelle 1,A,"Westenden der acht Abschnitte von Sukenik und Mayer, ITM umgerechnet; Punkte 3 und 8 im Druck fehlerhaft, ergaenzt"
+Dritte Mauer,"Variante B, ergrabene Nordlinie",6,31.786318,35.230876,-466,911,Q47 Tabelle 1,A,"Westenden der acht Abschnitte von Sukenik und Mayer, ITM umgerechnet; Punkte 3 und 8 im Druck fehlerhaft, ergaenzt"
+Dritte Mauer,"Variante B, ergrabene Nordlinie",7,31.786769,35.231552,-402,961,Q47 Tabelle 1,A,"Westenden der acht Abschnitte von Sukenik und Mayer, ITM umgerechnet; Punkte 3 und 8 im Druck fehlerhaft, ergaenzt"
+Dritte Mauer,"Variante B, ergrabene Nordlinie",8,31.787472,35.233412,-226,1039,Q47 Tabelle 1,A,"Westenden der acht Abschnitte von Sukenik und Mayer, ITM umgerechnet; Punkte 3 und 8 im Druck fehlerhaft, ergaenzt"
+Dritte Mauer,"Variante B, Nordwesten ergaenzt",1,31.776657,35.227579,-778,-160,Q47; Q48,C,Turmrest Russischer Hof (St. Paul) und Schiwtei Israel aus Q47; Verlauf vom Davidsturm angenommen
+Dritte Mauer,"Variante B, Nordwesten ergaenzt",2,31.782457,35.222686,-1241,483,Q47; Q48,C,Turmrest Russischer Hof (St. Paul) und Schiwtei Israel aus Q47; Verlauf vom Davidsturm angenommen
+Dritte Mauer,"Variante B, Nordwesten ergaenzt",3,31.783702,35.2248,-1041,621,Q47; Q48,C,Turmrest Russischer Hof (St. Paul) und Schiwtei Israel aus Q47; Verlauf vom Davidsturm angenommen
+Dritte Mauer,"Variante B, Nordwesten ergaenzt",4,31.784784,35.225687,-957,741,Q47; Q48,C,Turmrest Russischer Hof (St. Paul) und Schiwtei Israel aus Q47; Verlauf vom Davidsturm angenommen
+Dritte Mauer,"Variante B, Osten ergaenzt",1,31.787472,35.233412,-226,1039,Q47 (nur Zusammenfassung),D,Nordostturm aus der Zusammenfassung; Linie zum Tempelberg angenommen
+Dritte Mauer,"Variante B, Osten ergaenzt",2,31.787508,35.235832,3,1043,Q47 (nur Zusammenfassung),D,Nordostturm aus der Zusammenfassung; Linie zum Tempelberg angenommen
+Dritte Mauer,"Variante B, Osten ergaenzt",3,31.780301,35.237057,119,244,Q47 (nur Zusammenfassung),D,Nordostturm aus der Zusammenfassung; Linie zum Tempelberg angenommen
+Zweite Mauer,Vorschlag ueber das Damaskustor,1,31.776494,35.230759,-477,-178,Q04; Q50,D,"nur Anfang, Ende und Damaskustor als moegliches Tor haben einen Anhalt; dazwischen frei angenommen"
+Zweite Mauer,Vorschlag ueber das Damaskustor,2,31.778641,35.230728,-480,60,Q04; Q50,D,"nur Anfang, Ende und Damaskustor als moegliches Tor haben einen Anhalt; dazwischen frei angenommen"
+Zweite Mauer,Vorschlag ueber das Damaskustor,3,31.781654,35.230379,-513,394,Q04; Q50,D,"nur Anfang, Ende und Damaskustor als moegliches Tor haben einen Anhalt; dazwischen frei angenommen"
+Zweite Mauer,Vorschlag ueber das Damaskustor,4,31.781077,35.232313,-330,330,Q04; Q50,D,"nur Anfang, Ende und Damaskustor als moegliches Tor haben einen Anhalt; dazwischen frei angenommen"
+Zweite Mauer,Vorschlag ueber das Damaskustor,5,31.78013,35.233528,-215,225,Q04; Q50,D,"nur Anfang, Ende und Damaskustor als moegliches Tor haben einen Anhalt; dazwischen frei angenommen"

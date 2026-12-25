@@ -195,4 +195,8 @@
 ["Stufenstrasse","Kanal und Strasse Tempelberg bis Siloah","bliss2",[[405,235],[378,693],[322,1010],[312,1110],[308,1190],[294,1280]],"Q03 Plan II","A","Strasse gegraben zwischen den letzten vier Punkten; noerdlich Kanal, oberer Teil gestrichelt"],
 ["Stufenstrasse","Zweig zum Teich","bliss2",[[294,1280],[308,1320],[340,1420]],"Q03 Plan II","A","Treppenweg"],
 ["Strasse Zionsberg Ost","Nord-Sued","bliss1",[[1328,690],[1305,870],[1290,990],[1262,1235]],"Q03 Plan I","B","gepflastert, 3,7 bis 5,5 m breit; Zeitstellung in Q03 nicht gesichert"],
-["Strasse Zionsberg Sued","vom Suedwesttor nach Nordosten","bliss1",[[612,1422],[715,1355],[925,1205],[1080,1130]],"Q03 Plan I","B","gepflastert; Tor mehrfach erneuert, letztes Stueck Annahme"]]}
+["Strasse Zionsberg Sued","vom Suedwesttor nach Nordosten","bliss1",[[612,1422],[715,1355],[925,1205],[1080,1130]],"Q03 Plan I","B","gepflastert; Tor mehrfach erneuert, letztes Stueck Annahme"],
+["Dritte Mauer","Variante B, ergrabene Nordlinie","lokal",[[-957,741],[-857,771],[-708,852],[-642,848],[-542,896],[-466,911],[-402,961],[-226,1039]],"Q47 Tabelle 1","A","Westenden der acht Abschnitte von Sukenik und Mayer, ITM umgerechnet; Punkte 3 und 8 im Druck fehlerhaft, ergaenzt"],
+["Dritte Mauer","Variante B, Nordwesten ergaenzt","lokal",[[-778,-160],[-1241,483],[-1041,621],[-957,741]],"Q47; Q48","C","Turmrest Russischer Hof (St. Paul) und Schiwtei Israel aus Q47; Verlauf vom Davidsturm angenommen"],
+["Dritte Mauer","Variante B, Osten ergaenzt","lokal",[[-226,1039],[3,1043],[119,244]],"Q47 (nur Zusammenfassung)","D","Nordostturm aus der Zusammenfassung; Linie zum Tempelberg angenommen"],
+["Zweite Mauer","Vorschlag ueber das Damaskustor","lokal",[[-477,-178],[-480,60],[-513,394],[-330,330],[-215,225]],"Q04; Q50","D","nur Anfang, Ende und Damaskustor als moegliches Tor haben einen Anhalt; dazwischen frei angenommen"]]}

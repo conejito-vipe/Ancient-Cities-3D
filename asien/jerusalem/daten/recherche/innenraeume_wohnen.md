@@ -19,7 +19,7 @@ Höhe (Q05 4.6): Sockel 6, Raum 40, Decke zusammen 5, Obergeschoss 40, Decke 5, 
 | Vorhof | Altar mit Südrampe, 24 Ringe, Marmortische, acht kurze Pfeiler mit Zedernblöcken und Eisenhaken, Becken südlich zwischen Altar und Vorhalle | Q05 3.1 bis 3.6 |
 | Kammern am Hof | sechs: Salz, Parva, Spülen im Norden; Holz, Brunnen mit Rad, Quaderkammer im Süden | Q05 5.3 f. |
 
-Der Hof ist gestuft: Tempelplatz, sechs Ellen hinauf zum Chel, 7,5 zum Hof der Israeliten, 2,5 zum Priesterhof, 6 zur Vorhalle. Das sind 22 Ellen, also rund 10,7 m. Die Jewish Encyclopedia rechnet 20,5 Ellen (Q13).
+Der Hof ist gestuft: Tempelplatz, sechs Ellen hinauf zum Chel, 7,5 zum Hof der Israeliten, 2,5 zum Priesterhof, 6 zur Vorhalle. Das sind 22 Ellen, also 11,6 m bei 52,5 cm je Elle. Die Jewish Encyclopedia rechnet 20,5 Ellen (Q13).
 
 ## Weitere Innenräume
 
@@ -28,7 +28,10 @@ Der Hof ist gestuft: Tempelplatz, sechs Ellen hinauf zum Chel, 7,5 zum Hof der I
 | Tunnel des Doppeltors | zwei Schiffe, je 5,5 m breit, 57,9 m lang bis zum alten Ausgang, Rampe | Q01 S. 166 f. | A |
 | Tunnel des Dreifachtors | zweischiffig, 58,5 m lang, Rampe 1 : 12, Halbsäulen am Tor | Q01 S. 164 f. | A |
 | Pfeiler des Robinson-Bogens | vier kleine Räume, wohl Läden; Pfeiler 15,7 × 3,7 m, Lücken 1,98 m breit | Q01 S. 176; Q07 | A |
-| Königliche Halle | drei Schiffe 9,9 / 14,8 / 9,9 m, Mittelschiff doppelt so hoch, Fenster oben | Q22 | C |
+| Königliche Halle | drei Schiffe 9,9 / 14,8 / 9,9 m, Mittelschiff doppelt so hoch, Fenster oben; drei Reihen freier Säulen und Wandsäulen im Süden | Q22, Q74 | B |
+| Pfeiler des Wilson-Bogens | zwei Räume je 2,4 × 1,5 m mit Sturz auf Türpfosten, weitere 1,4 × 2,7 und 2,3 × 2,1 m | Q61 | A |
+| Ritualbäder vor dem Dreifachtor | zwei Felskammern, zusammen 14,3 × 4,8 m, 5,2 m hoch, fünf Stufen | Q72 | A |
+| Reinigungsbau am Ophel | 280 m², Becken 12 × 9,5 m mit Stufen an vier Seiten, drei große Ritualbäder, Gewölbe 4,2 m hoch | Q71 | A |
 | Palast des Herodes | zwei Flügel mit Festsälen, Bädern, Gästezimmern „für hundert Gäste“; Hallenhöfe, Wäldchen, Kanäle, Bronzefiguren, Taubenhäuser | Q04 5.4.4 | B |
 | Antonia nach Netzer | zwei Höfe je 18 × 42 m mit zweigeschossigen Hallen, Speisesaal über volle Höhe | Q27 | C |
 | Turm Phasael | massiv 40 Ellen, Umgang 10 Ellen, darüber Wohnturm mit Bad | Q04 5.4.3 | B |
@@ -41,16 +44,25 @@ Herodianisches Viertel: Reste von sechs bis sieben Häusern auf 2.700 m² (Q10).
 
 **Palasthaus (Palatial Mansion)**, Q10 und Q21:
 
-- 600 m² auf drei Terrassen, zwei Geschosse nachgewiesen, vielleicht drei.
-- Mittelhof 8 × 8 m, mit quadratischen Platten belegt.
-- Mauern aus gut behauenem Kalkstein, 2 bis 3 m hoch erhalten.
+- 600 m² auf Terrassen; nach Ritmeyer zwei Ebenen mit je zwei Geschossen (Q58), nach Q10 und Q57 zwei ausgegrabene Geschosse.
+- Mittelhof 8 × 8 m mit quadratischen Platten, Öffnung zur Zisterne im Fels. Nördlich lief eine schmale Straße (Q58).
+- **Empfangssaal 11 × 6,5 m**, Wände bis 3 m hoch erhalten, weißer Stuck in Quaderform, Decke mit geometrischem Stuck (Q57, Q58).
+- Westlich des Saals drei Räume, teils in den Fels geschnitten, mit Fresken: farbige Felder, Marmornachahmung, Architekturmotive, Blumen.
 - Vorraum mit Mosaik: Rosette in farbigem Feld, Granatäpfel in den Ecken.
-- Nebenraum mit Wandmalerei: farbige Felder, Marmornachahmung, Architekturmotive, Blumen.
-- Empfangsraum mit Stuck an Wänden und Decke; keine Menschen- oder Tierbilder.
-- Bad mit einfachem Mosaik, vier Ritualbäder, in den Fels gehauene verputzte Zisterne.
-- Verkohlte Dachbalken auf dem Mosaik, also Holzbalkendecken.
+- Östlich des Hofs ein kleiner Raum mit Bank und Mosaik, daneben ein kleines Ritualbad.
+- Untergeschoss mit Vorratsräumen, einem Raum mit Schachbrettmosaik und einem überwölbten Ritualbad mit Doppeltür.
+- Sieben Räume mit Mosaik; vier (Q21) oder acht Ritualbäder (Q58).
+- Verkohlte Dachbalken auf dem Mosaik, also Holzbalkendecken. Keine Menschen- oder Tierbilder.
+- Möbel: rechteckige Steintische rund 85 × 45 cm auf einem Mittelfuß, 70 bis 80 cm hoch; runde Tischchen rund 50 cm auf hölzernem Dreifuß (Q57).
 
-Raummaße außer dem Hof: Lücke. Sie stehen im Grabungsbericht (siehe `offene_downloads.md`).
+**Verbranntes Haus**, Q57, Q59 und Q60:
+
+- Freigelegt sind rund 55 m² Untergeschoss eines größeren Hauses, das nach Norden und Osten weitergeht.
+- Kleiner gepflasterter Hof, drei mittelgroße Räume, ein sehr kleiner Nebenraum, Küche, kleines Ritualbad mit vier Stufen.
+- Steinmauern mit dickem weißem Putz, rund 1 m hoch erhalten; Böden aus Stampflehm mit eingelassenen runden Öfen.
+- Küche mit Herd in der Ecke, Mahlsteinen aus Basalt, großer Steinplatte und Steinkrügen. Das Obergeschoss stürzte 70 n. Chr. ein.
+
+Alle übrigen Raummaße: Lücke. Sie stehen in den Grabungsberichten (siehe `offene_downloads.md`).
 
 ## Einfache Häuser
 

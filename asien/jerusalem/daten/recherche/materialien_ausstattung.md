@@ -57,7 +57,7 @@ Eignung nur nach Namen beurteilt. Von ambientCG hat die Troja-Recherche PavingSt
 
 Menschen- und Götterstatuen sind für die Stadt in den gelesenen Quellen außer im Palast nicht belegt. Die Häuser zeigen weder Menschen noch Tiere. Öffentliche Statuen also weglassen.
 
-Pilaster an der Obermauer: 1,45 m breit, Abstand 2,67 m, Sockellage rund 46 cm vorspringend (Q01 S. 213 f., gemessen im Nordwesten; Muster wie in Hebron). Ob sie ringsum liefen, ist nach Warren nicht bewiesen.
+Pilaster der Westmauer im Obergeschoss nach Peleg-Barkat rund 1,12 m breit (Q75, Zusammenfassung). Warren im Nordwesten: 1,45 m breit, Abstand 2,67 m, Sockellage rund 46 cm vorspringend (Q01 S. 213 f., gemessen im Nordwesten; Muster wie in Hebron). Ob sie ringsum liefen, ist nach Warren nicht bewiesen.
 
 ## Pflanzen
 
@@ -87,5 +87,9 @@ Vorschlag: Morgen um die Tagundnachtgleiche (Zeit des Pessachfests). Die Tempelf
 | [Fels unter der Grabeskirche](https://doi.org/10.57899/bkf2-pv55), H. Siegel 2026 (Q40) | GLB, 493 MB | nur Nutzungsvertrag genannt | Vergleich für Golgota und Steinbruch |
 | CGTrader, Free3D: „Herods Temple“ (Q44) | 3D-Modelle Dritter | Händlerlizenzen, nicht geprüft | nicht verwenden |
 | [Herodian Temple](https://revnhill.github.io/herodian-temple/methods), N. Hill (Q45) | Lernseite mit Quellen | CC BY-NC | Quellenvergleich |
+| [Verbranntes Haus](https://www.learningsites.com/Jerusalem/BurntHouse_home.php), Learning Sites (Q60) | 3D-Rekonstruktion | geschützt | ansehen |
+| [Empfangssaal des Palasthauses](https://www.royalbagarch.com/reception-hall-palatial-mansion), Roy Albag 2017 | 3D-Animation | geschützt | ansehen |
+
+Freie Fotos bei Wikimedia Commons: nur zu Bethesda abrufbar, zum Beispiel [0Pool of Bethesda.JPG](https://commons.wikimedia.org/wiki/File:0Pool_of_Bethesda.JPG) (Krupski Oleg, CC BY-SA 3.0). Andere Abfragen hat der Dienst gedrosselt.
 
 Offene Laserdaten der Altstadt wurden nicht gefunden; gezielt gesucht wurde nur einmal.
