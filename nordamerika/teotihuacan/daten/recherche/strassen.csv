@@ -1,0 +1,9 @@
+id,name,richtung,breite_m,angabe,quelle,konfidenz
+S01,"Straße der Toten, Abschnitt Mondplatz bis Sonnenplatz","15,47° östlich von Nord",33-36,"Abstand der Plattformen links und rechts in OSM, fünf Schnitte","Q02, gemessen",B
+S02,"Straße der Toten, Abschnitt südlich des Sonnenplatzes (Viking-Gruppe)","15,47°",rund 48,Ein Schnitt in OSM,"Q02, gemessen",C
+S03,"Straße der Toten, Abschnitt Überlagerte Gebäude bis San Juan","15,47°",35-40,fünf Schnitte in OSM,"Q02, gemessen",B
+S04,"Straße der Toten, Literaturwert",,45,Länge rund 4 km,Q09 S. 103,B
+S05,"Straße der Toten, Südteil Tlajinga",wie oben,,in den Tepetate eingetieft; läuft mindestens 1 km über Tlajinga hinaus nach Süden,Q16; Q20,A
+S06,Straße zwischen Sonnenpyramide und Umfassungsplattform,,32,weiß geglätteter Boden,Q01 S. 131,A
+S07,Gassen zwischen den Wohnkomplexen,"rund 15,5° und rechtwinklig dazu",,keine Breite in den gelesenen Quellen,,D
+S08,Straßenentwässerung,,,"verdeckte Rinnen mit rechteckigem Querschnitt, Steinplatten als Deckel; senkrechte offene Fallrinnen an Hofwänden",Q01 S. 142,A
