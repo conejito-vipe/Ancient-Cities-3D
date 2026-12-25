@@ -52,7 +52,7 @@ VIEWS = {  # key: camera, target, German, English
 }
 json.dump({k: dict(p=p, t=t, de=de, en=en) for k, (p, t, de, en) in VIEWS.items()}, open(os.path.join(V, "views.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 Q = '<a href="https://github.com/conejito-vipe/Ancient-Cities-3D/tree/main/asien/babylon/daten">asien/babylon/daten/</a>'
-CFG = dict(views="views.json", start="Stadtkern", walk="Prozession", terrain="Gelaende", water=B.WATER_Z,
+CFG = dict(views="views.json", extra="extra.js", start="Stadtkern", walk="Prozession", terrain="Gelaende", water=B.WATER_Z,
     groups=[["Übersicht", "Overview", ["Gesamtstadt", "Stadtkern", "Euphrat"]],
             ["Tor und Palast", "Gate and palace", ["Ischtartor", "Loewenstrasse", "Prozession", "Suedburg", "Thronsaal", "Ninmah"]],
             ["Tempel", "Temples", ["Etemenanki", "Hochtempel", "Bezirk", "Esagila"]],

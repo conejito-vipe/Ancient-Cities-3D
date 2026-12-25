@@ -1,4 +1,4 @@
-# Babylon – Fortschritt (Stand 17.12.2026)
+# Babylon – Fortschritt (Stand 25.12.2026)
 
 Etwa 99 % des geplanten Umfangs (Innenbebauung außer den Hauptbauten nicht modelliert).
 
@@ -11,8 +11,9 @@ Etwa 99 % des geplanten Umfangs (Innenbebauung außer den Hauptbauten nicht mode
 - Stufen A, B und C nutzen dieselben Lagen (`skripte/lage.py`).
 - Löwenstraße nördlich des Tors nach Koldewey (Kap. V) mit Kalkstein- und Brekziepflaster; Etemenanki mit Stufenmaßen nach Pedersén (2024); Stadtmauer 1.700 × 2.700 m nach Pedersén (2021), Gelände vergrößert.
 
-- Stufe D (Detailgrad, in Arbeit): Lagen nach OpenStreetMap, ganze Innenstadt mit rund 2.000 Hofhäusern, Südburg-Höfe, Etemenanki-Bezirk, Esagila, Brücke, Palmen; neuer Viewer (`viewer/config.json`). Prüfung ohne Befund.
+- Stufe D (Detailgrad): Lagen nach OpenStreetMap, ganze Innenstadt mit rund 2.000 Hofhäusern, Südburg-Höfe, Etemenanki-Bezirk, Esagila, Brücke, Palmen; neuer Viewer (`viewer/config.json`). Prüfung ohne Befund.
+
+- Stufe D abgeschlossen: Figuren in neubabylonischer Tracht (`tools/figures/babylon.py`, rund 990 Stehende und 90 Gehende, Orte in `viewer/szene.json`), Detailstufen im Viewer (`viewer/extra.js`): 0,13–0,51 Mio. Dreiecke im Blick statt 2,8 Mio.
 
 ## Offen
-- Stufe D: Figuren in babylonischer Tracht; Dreiecksbudget (2,8 statt 1,5 Mio.).
 - Test auf einem echten Telefon (nur durch den Nutzer möglich).

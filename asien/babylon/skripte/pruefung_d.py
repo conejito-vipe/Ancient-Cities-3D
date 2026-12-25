@@ -49,7 +49,7 @@ for (x, y, k, s) in lots:
 if schweb: fehler.append(f"{schweb} Häuser mit Geländesprung über 0,6 m")
 # 4 gate passage and river passes free of wall pieces: by construction (frei areas); check that the gate gap exists
 # 5 budget
-tri = rep["dreiecke_einzigartig"]                   # field name: instanced total (see kern_d.Szene.zaehle)
+tri = rep["dreiecke_gesamt"]                        # all instances; in view far fewer: viewer/extra.js draws far houses as blocks (headless measurement in daten/stufe_d.md)
 out = dict(haeuser=len(lots), ueberschneidungen=over, tueren_zu=tuer_zu, gelaendesprung=schweb,
            max_gelaende_ueber_boden_m=round(float(max(z_rel)), 3), dreiecke_gesamt=tri, fehler=fehler)
 json.dump(out, open(os.path.join(HERE, "..", "daten", "stufe_d_pruefung.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

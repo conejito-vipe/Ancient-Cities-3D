@@ -1,4 +1,4 @@
-# Babylon, stage D: the city in the detail standard (in progress)
+# Babylon, stage D: the city in the detail standard
 
 Rule: `tools/DETAIL_STANDARD.md`. Time slice: Neo-Babylonian city under Nebuchadnezzar II (c. 575 BC).
 Decisions of the user (24.12.2026): ancient plain, synthetic terrain; houses over the whole inner city (Merkes type, marked as an assumption); new Babylonian dress for the figures.
@@ -47,12 +47,24 @@ Not used: the modern Shatt al-Hilla (not the ancient river), modern buildings, t
 - Houses: six lot widths 12 to 46 m and a depth of 28 m (336 to 1,288 m²), blocks of two rows, streets 8 m and every fourth 12 m; the east part three of four blocks built, the west part one of four; gardens with palms in the others.
 - Plants: date palms in groves outside the walls and in gardens, Euphrates poplars, tamarisks and reeds on the banks (kinds: typical of the region; numbers and places assumed).
 
+## People
+
+`tools/figures/babylon.py` dresses the shared MakeHuman bodies (CC0) with Blender's cloth simulation; packs `bab_walker.bin` and `bab_people.bin`.
+- Citizens: linen tunic to the feet with a fringed hem and a rosette border, belt, short white mantle, sandals, long hair with a bun and a headband, full beard in rows of curls, carved staff with a knob (Herodotus 1.195; beard, fringes and rosettes after Neo-Babylonian and Assyrian reliefs).
+- Priests in white without a mantle, shaven head (assumption). Workers and traders in short knee-length tunics, barefoot; a worker carries a storage jar; a trader sits on a stool.
+- Women in long dresses, partly with a shawl over the shoulders, hair in a bun; women grinding grain on a saddle quern in the courtyards (assumption). Children in short tunics.
+- Colours: undyed and bleached linen, wool in madder red, indigo and ochre (assumption); the viewer varies them per figure.
+- Places (`skripte/figuren_d.py` -> `viewer/szene.json`, all assumptions): 90 passers-by on the processional way, the lion street, the bridge and 30 lanes; groups and traders along the processional way and at the gate, priests and visitors in the Etemenanki precinct, workers at the bridge, people at the doors along the lanes, women and children in 160 courtyards; about 990 standing or sitting figures. Figures stand only on open ground (outside houses, buildings and water).
+- The walk-through avatar wears the citizen's long tunic.
+
 ## Check
 
-`skripte/pruefung_d.py` writes `stufe_d_pruefung.json`: overlaps of houses, doors onto free ground, floors on the terrain. Last run: 1,965 houses, no findings. Open: about 2.8 million triangles in all (instances), above the guide value of 1.5 million.
+`skripte/pruefung_d.py` writes `stufe_d_pruefung.json`: overlaps of houses, doors onto free ground, floors on the terrain. Last run: 1,965 houses, no findings. The model holds about 2.8 million triangles in all instances; the viewer (`viewer/extra.js`) draws houses in full only within 900 m (540 m on a phone), further away as plain blocks of the same size, and trees and merlons only within range and in view. Headless measurement (desktop, 25.12.2026): 0.13 to 0.51 million triangles in view (Ishtar Gate 0.13, lane 0.27, whole city 0.40, city centre 0.51), below the guide value of 1.5 million.
+
+## Textures
+
+- Textures: `daten/texturen_d/`, made by `skripte/erzeuge_texturen_d.py` (grain from the CC0-derived textures of Priene; patterns drawn by the script).
 
 ## Open
 
-- Figures in Babylonian dress (shared figure kit, tools/figures).
-- Triangle budget for phones.
-- Textures: `daten/texturen_d/`, made by `skripte/erzeuge_texturen_d.py` (grain from the CC0-derived textures of Priene; patterns drawn by the script).
+- Test on a real phone (only possible for the user).

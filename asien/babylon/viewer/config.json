@@ -1,5 +1,6 @@
 {
  "views": "views.json",
+ "extra": "extra.js",
  "start": "Stadtkern",
  "walk": "Prozession",
  "terrain": "Gelaende",

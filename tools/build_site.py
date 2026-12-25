@@ -425,9 +425,8 @@ def figures_tag(html, depth):
     src, dst = os.path.join(ROOT, "tools", "figures"), os.path.join(DOCS, "assets", "figures")
     os.makedirs(dst, exist_ok=True)
     h = hashlib.md5()
-    for f, a in (("figures.js", src), ("walker.bin", os.path.join(src, "data")), ("people.bin", os.path.join(src, "data")), ("statues.bin", os.path.join(src, "data")),
-                 ("inka_walker.bin", os.path.join(src, "data")), ("inka_people.bin", os.path.join(src, "data")),
-                 ("nabataer_walker.bin", os.path.join(src, "data")), ("nabataer_people.bin", os.path.join(src, "data"))):
+    data = os.path.join(src, "data")                       # shared packs and the city dress packs (inka_*, bab_* …)
+    for f, a in [("figures.js", src)] + [(b, data) for b in sorted(os.listdir(data)) if b.endswith(".bin")]:
         b = open(os.path.join(a, f), "rb").read(); h.update(b); open(os.path.join(dst, f), "wb").write(b)
     html = re.sub(r"<!-- figures -->.*?\n", "", html)
     i = html.rfind("</body>"); i = i if i >= 0 else len(html)

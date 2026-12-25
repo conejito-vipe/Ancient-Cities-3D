@@ -597,7 +597,7 @@ def main():
     plants = []
     lots = haeuser(S, info, plants)
     pflanzen(S, info, plants, lots)
-    tri_u, tri_all, nodes = S.zaehle()
+    tri_all, tri_u, nodes = S.zaehle()                 # instanced total, unique, nodes
     size = S.schreibe(OUT)
     info.update(dreiecke_einzigartig=tri_u, dreiecke_gesamt=tri_all, knoten=nodes, glb_bytes=size)
     rep = {k: v for k, v in info.items() if k not in ("tuerme",)}

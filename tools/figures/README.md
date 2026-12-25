@@ -7,6 +7,7 @@ Shared by all cities (rule: `tools/DETAIL_STANDARD.md`). The browser files are i
 | `walker.bin` | walking man in a tunic: avatar and passer-by |
 | `people.bin` | walking woman and man, nine standing or seated people, one cheering man, one child |
 | `inka_walker.bin`, `inka_people.bin` | Machu Picchu: people in Inca dress (uncu, yacolla, anaku, lliclla), avatar in everyday uncu, llamas (`inka.py`) |
+| `bab_walker.bin`, `bab_people.bin` | Babylon: people in Neo-Babylonian dress (long fringed linen tunic, short white mantle, staff, beard and headband after Herodotus 1.195; short work tunics; long dresses with a shawl), avatar in the citizen's tunic (`babylon.py`) |
 | `statues.bin` | togatus, commander in muscle cuirass, draped woman, rider, four-horse chariot |
 
 ## How they are made
