@@ -1,1 +1,85 @@
 zug,abschnitt,punkt,lat,lon,x_m,y_m,quelle,konfidenz,bemerkung
+Erste Mauer,"Westseite, heutige Stadtmauer",1,31.776395,35.227663,-770,-189,Q06; Q28,D,Annahme: herodianische Linie unter der osmanischen Mauer
+Erste Mauer,"Westseite, heutige Stadtmauer",2,31.775628,35.227621,-774,-274,Q06; Q28,D,Annahme: herodianische Linie unter der osmanischen Mauer
+Erste Mauer,"Westseite, heutige Stadtmauer",3,31.774717,35.227769,-760,-375,Q06; Q28,D,Annahme: herodianische Linie unter der osmanischen Mauer
+Erste Mauer,"Westseite, heutige Stadtmauer",4,31.774402,35.227663,-770,-410,Q06; Q28,D,Annahme: herodianische Linie unter der osmanischen Mauer
+Erste Mauer,"Westseite, heutige Stadtmauer",5,31.7735,35.227822,-755,-510,Q06; Q28,D,Annahme: herodianische Linie unter der osmanischen Mauer
+Erste Mauer,"Westseite, heutige Stadtmauer",6,31.772913,35.227737,-763,-575,Q06; Q28,D,Annahme: herodianische Linie unter der osmanischen Mauer
+Erste Mauer,"Zionsberg West, Felskante",1,31.772909,35.227747,-762,-575,Q03 Plan I,A,"Felskante und Tuerme gegraben, dazwischen ergaenzt"
+Erste Mauer,"Zionsberg West, Felskante",2,31.771632,35.227523,-783,-717,Q03 Plan I,A,"Felskante und Tuerme gegraben, dazwischen ergaenzt"
+Erste Mauer,"Zionsberg West, Felskante",3,31.771278,35.227483,-787,-756,Q03 Plan I,A,"Felskante und Tuerme gegraben, dazwischen ergaenzt"
+Erste Mauer,"Zionsberg West, Felskante",4,31.771276,35.227234,-811,-756,Q03 Plan I,A,"Felskante und Tuerme gegraben, dazwischen ergaenzt"
+Erste Mauer,"Zionsberg West, Felskante",5,31.771031,35.227289,-805,-784,Q03 Plan I,A,"Felskante und Tuerme gegraben, dazwischen ergaenzt"
+Erste Mauer,"Zionsberg West, Felskante",6,31.771063,35.227504,-785,-780,Q03 Plan I,A,"Felskante und Tuerme gegraben, dazwischen ergaenzt"
+Erste Mauer,"Zionsberg West, Felskante",7,31.77082,35.227807,-756,-807,Q03 Plan I,A,"Felskante und Tuerme gegraben, dazwischen ergaenzt"
+Erste Mauer,"Zionsberg West, Felskante",8,31.770486,35.228281,-711,-844,Q03 Plan I,A,"Felskante und Tuerme gegraben, dazwischen ergaenzt"
+Erste Mauer,"Zionsberg West, Felskante",9,31.770302,35.228252,-714,-865,Q03 Plan I,A,"Felskante und Tuerme gegraben, dazwischen ergaenzt"
+Erste Mauer,"Zionsberg Sued, untere Mauer",1,31.770302,35.228252,-714,-865,Q03 Plan I,A,"gegraben mit Luecken; zwei Bauzeiten, die obere juenger"
+Erste Mauer,"Zionsberg Sued, untere Mauer",2,31.770043,35.228536,-687,-893,Q03 Plan I,A,"gegraben mit Luecken; zwei Bauzeiten, die obere juenger"
+Erste Mauer,"Zionsberg Sued, untere Mauer",3,31.769927,35.228653,-676,-906,Q03 Plan I,A,"gegraben mit Luecken; zwei Bauzeiten, die obere juenger"
+Erste Mauer,"Zionsberg Sued, untere Mauer",4,31.769931,35.229131,-631,-906,Q03 Plan I,A,"gegraben mit Luecken; zwei Bauzeiten, die obere juenger"
+Erste Mauer,"Zionsberg Sued, untere Mauer",5,31.76996,35.229558,-591,-902,Q03 Plan I,A,"gegraben mit Luecken; zwei Bauzeiten, die obere juenger"
+Erste Mauer,"Zionsberg Sued, untere Mauer",6,31.770008,35.229774,-570,-897,Q03 Plan I,A,"gegraben mit Luecken; zwei Bauzeiten, die obere juenger"
+Erste Mauer,"Zionsberg Sued, untere Mauer",7,31.770027,35.230235,-527,-895,Q03 Plan I,A,"gegraben mit Luecken; zwei Bauzeiten, die obere juenger"
+Erste Mauer,"Zionsberg Sued, untere Mauer",8,31.769998,35.230481,-503,-898,Q03 Plan I,A,"gegraben mit Luecken; zwei Bauzeiten, die obere juenger"
+Erste Mauer,"Zionsberg Sued, untere Mauer",9,31.769963,35.230674,-485,-902,Q03 Plan I,A,"gegraben mit Luecken; zwei Bauzeiten, die obere juenger"
+Erste Mauer,"Zionsberg Sued, untere Mauer",10,31.769905,35.231014,-453,-909,Q03 Plan I,A,"gegraben mit Luecken; zwei Bauzeiten, die obere juenger"
+Erste Mauer,"Zionsberg Sued, untere Mauer",11,31.769815,35.231319,-424,-918,Q03 Plan I,A,"gegraben mit Luecken; zwei Bauzeiten, die obere juenger"
+Erste Mauer,"Zionsberg Sued, untere Mauer",12,31.769579,35.232491,-313,-945,Q03 Plan I,A,"gegraben mit Luecken; zwei Bauzeiten, die obere juenger"
+Erste Mauer,"Zionsberg Sued, untere Mauer",13,31.769558,35.232844,-280,-947,Q03 Plan I,A,"gegraben mit Luecken; zwei Bauzeiten, die obere juenger"
+Erste Mauer,"Siloah, Sperrmauer im Tal",1,31.769582,35.233187,-247,-944,Q03 Plan II,A,"Mauer im Tal gegraben, Westanschluss ergaenzt"
+Erste Mauer,"Siloah, Sperrmauer im Tal",2,31.769535,35.234185,-153,-950,Q03 Plan II,A,"Mauer im Tal gegraben, Westanschluss ergaenzt"
+Erste Mauer,"Siloah, Sperrmauer im Tal",3,31.769427,35.23457,-116,-961,Q03 Plan II,A,"Mauer im Tal gegraben, Westanschluss ergaenzt"
+Erste Mauer,"Siloah, Sperrmauer im Tal",4,31.769341,35.234787,-96,-971,Q03 Plan II,A,"Mauer im Tal gegraben, Westanschluss ergaenzt"
+Erste Mauer,"Siloah, Sperrmauer im Tal",5,31.769341,35.234907,-85,-971,Q03 Plan II,A,"Mauer im Tal gegraben, Westanschluss ergaenzt"
+Erste Mauer,"Siloah, Sperrmauer im Tal",6,31.769678,35.235118,-65,-934,Q03 Plan II,A,"Mauer im Tal gegraben, Westanschluss ergaenzt"
+Erste Mauer,"Siloah, Sperrmauer im Tal",7,31.77033,35.235564,-22,-861,Q03 Plan II,A,"Mauer im Tal gegraben, Westanschluss ergaenzt"
+Erste Mauer,"Siloah, Sperrmauer im Tal",8,31.770407,35.235443,-34,-853,Q03 Plan II,A,"Mauer im Tal gegraben, Westanschluss ergaenzt"
+Erste Mauer,Davidsstadt Ost,1,31.770407,35.235443,-34,-853,Q03 Plan II,C,ueberwiegend ergaenzt (inferred line)
+Erste Mauer,Davidsstadt Ost,2,31.770534,35.235465,-32,-839,Q03 Plan II,C,ueberwiegend ergaenzt (inferred line)
+Erste Mauer,Davidsstadt Ost,3,31.771175,35.235623,-17,-768,Q03 Plan II,C,ueberwiegend ergaenzt (inferred line)
+Erste Mauer,Davidsstadt Ost,4,31.77145,35.235547,-24,-737,Q03 Plan II,C,ueberwiegend ergaenzt (inferred line)
+Erste Mauer,Davidsstadt Ost,5,31.772907,35.23567,-12,-576,Q03 Plan II,C,ueberwiegend ergaenzt (inferred line)
+Erste Mauer,Davidsstadt Ost,6,31.7739,35.235688,-11,-466,Q03 Plan II,C,ueberwiegend ergaenzt (inferred line)
+Erste Mauer,"Ophel, Warrens Mauer",1,31.7739,35.235688,-11,-466,Q03 Plan II; Q01,A,Mauer von Warren gegraben; Entstehungszeit in Q01 aelter als der Anschluss an den Tempelberg
+Erste Mauer,"Ophel, Warrens Mauer",2,31.774308,35.236056,24,-420,Q03 Plan II; Q01,A,Mauer von Warren gegraben; Entstehungszeit in Q01 aelter als der Anschluss an den Tempelberg
+Erste Mauer,"Ophel, Warrens Mauer",3,31.774804,35.2366,76,-365,Q03 Plan II; Q01,A,Mauer von Warren gegraben; Entstehungszeit in Q01 aelter als der Anschluss an den Tempelberg
+Erste Mauer,"Ophel, Warrens Mauer",4,31.775098,35.236884,103,-333,Q03 Plan II; Q01,A,Mauer von Warren gegraben; Entstehungszeit in Q01 aelter als der Anschluss an den Tempelberg
+Erste Mauer,"Ophel, Warrens Mauer",5,31.775792,35.237521,163,-256,Q03 Plan II; Q01,A,Mauer von Warren gegraben; Entstehungszeit in Q01 aelter als der Anschluss an den Tempelberg
+Erste Mauer,"Ophel, Warrens Mauer",6,31.776071,35.237517,162,-225,Q03 Plan II; Q01,A,Mauer von Warren gegraben; Entstehungszeit in Q01 aelter als der Anschluss an den Tempelberg
+Erste Mauer,"Nordseite, Mauerrest am Quertal",1,31.776454,35.229656,-581,-182,Q02 Tafel III,A,als Old City Wall eingetragen; Ostende Old Gateway (Gennath?)
+Erste Mauer,"Nordseite, Mauerrest am Quertal",2,31.776488,35.230614,-491,-179,Q02 Tafel III,A,als Old City Wall eingetragen; Ostende Old Gateway (Gennath?)
+Erste Mauer,"Nordseite, Mauerrest am Quertal",3,31.77652,35.230859,-468,-175,Q02 Tafel III,A,als Old City Wall eingetragen; Ostende Old Gateway (Gennath?)
+Erste Mauer,"Nordseite, ergaenzt bis zum Tempelberg",1,31.776494,35.230759,-477,-178,Q04 5.4.2,D,Verlauf Annahme; nur Endpunkte bei Josephus
+Erste Mauer,"Nordseite, ergaenzt bis zum Tempelberg",2,31.776386,35.231679,-390,-190,Q04 5.4.2,D,Verlauf Annahme; nur Endpunkte bei Josephus
+Erste Mauer,"Nordseite, ergaenzt bis zum Tempelberg",3,31.776747,35.23263,-300,-150,Q04 5.4.2,D,Verlauf Annahme; nur Endpunkte bei Josephus
+Erste Mauer,"Nordseite, ergaenzt bis zum Tempelberg",4,31.776927,35.233528,-215,-130,Q04 5.4.2,D,Verlauf Annahme; nur Endpunkte bei Josephus
+Erste Mauer,"Nordseite, ergaenzt bis zum Tempelberg",5,31.777036,35.23431,-141,-118,Q04 5.4.2,D,Verlauf Annahme; nur Endpunkte bei Josephus
+Dritte Mauer,"Variante A, heutige Nordmauer",1,31.776657,35.227579,-778,-160,Q06; Q04 5.4.2,D,Variante A der Forschung
+Dritte Mauer,"Variante A, heutige Nordmauer",2,31.778064,35.225888,-938,-4,Q06; Q04 5.4.2,D,Variante A der Forschung
+Dritte Mauer,"Variante A, heutige Nordmauer",3,31.779219,35.225856,-941,124,Q06; Q04 5.4.2,D,Variante A der Forschung
+Dritte Mauer,"Variante A, heutige Nordmauer",4,31.779967,35.227462,-789,207,Q06; Q04 5.4.2,D,Variante A der Forschung
+Dritte Mauer,"Variante A, heutige Nordmauer",5,31.781023,35.22947,-599,324,Q06; Q04 5.4.2,D,Variante A der Forschung
+Dritte Mauer,"Variante A, heutige Nordmauer",6,31.781654,35.230379,-513,394,Q06; Q04 5.4.2,D,Variante A der Forschung
+Dritte Mauer,"Variante A, heutige Nordmauer",7,31.782583,35.231584,-399,497,Q06; Q04 5.4.2,D,Variante A der Forschung
+Dritte Mauer,"Variante A, heutige Nordmauer",8,31.782538,35.232471,-315,492,Q06; Q04 5.4.2,D,Variante A der Forschung
+Dritte Mauer,"Variante A, heutige Nordmauer",9,31.783395,35.235018,-74,587,Q06; Q04 5.4.2,D,Variante A der Forschung
+Dritte Mauer,"Variante A, heutige Nordmauer",10,31.783648,35.236772,92,615,Q06; Q04 5.4.2,D,Variante A der Forschung
+Dritte Mauer,"Variante A, heutige Nordmauer",11,31.780301,35.237057,119,244,Q06; Q04 5.4.2,D,Variante A der Forschung
+Stufenstrasse,Kanal und Strasse Tempelberg bis Siloah,1,31.77568,35.234742,-100,-268,Q03 Plan II,A,"Strasse gegraben zwischen den letzten vier Punkten; noerdlich Kanal, oberer Teil gestrichelt"
+Stufenstrasse,Kanal und Strasse Tempelberg bis Siloah,2,31.773745,35.234641,-110,-483,Q03 Plan II,A,"Strasse gegraben zwischen den letzten vier Punkten; noerdlich Kanal, oberer Teil gestrichelt"
+Stufenstrasse,Kanal und Strasse Tempelberg bis Siloah,3,31.772407,35.234392,-133,-631,Q03 Plan II,A,"Strasse gegraben zwischen den letzten vier Punkten; noerdlich Kanal, oberer Teil gestrichelt"
+Stufenstrasse,Kanal und Strasse Tempelberg bis Siloah,4,31.771985,35.23435,-137,-678,Q03 Plan II,A,"Strasse gegraben zwischen den letzten vier Punkten; noerdlich Kanal, oberer Teil gestrichelt"
+Stufenstrasse,Kanal und Strasse Tempelberg bis Siloah,5,31.771647,35.234336,-139,-715,Q03 Plan II,A,"Strasse gegraben zwischen den letzten vier Punkten; noerdlich Kanal, oberer Teil gestrichelt"
+Stufenstrasse,Kanal und Strasse Tempelberg bis Siloah,6,31.771267,35.234275,-144,-758,Q03 Plan II,A,"Strasse gegraben zwischen den letzten vier Punkten; noerdlich Kanal, oberer Teil gestrichelt"
+Stufenstrasse,Zweig zum Teich,1,31.771267,35.234275,-144,-758,Q03 Plan II,A,Treppenweg
+Stufenstrasse,Zweig zum Teich,2,31.771097,35.234344,-138,-776,Q03 Plan II,A,Treppenweg
+Stufenstrasse,Zweig zum Teich,3,31.770674,35.234504,-123,-823,Q03 Plan II,A,Treppenweg
+Strasse Zionsberg Ost,Nord-Sued,1,31.77231,35.231225,-433,-642,Q03 Plan I,B,"gepflastert, 3,7 bis 5,5 m breit; Zeitstellung in Q03 nicht gesichert"
+Strasse Zionsberg Ost,Nord-Sued,2,31.771756,35.231108,-444,-703,Q03 Plan I,B,"gepflastert, 3,7 bis 5,5 m breit; Zeitstellung in Q03 nicht gesichert"
+Strasse Zionsberg Ost,Nord-Sued,3,31.771386,35.231031,-451,-744,Q03 Plan I,B,"gepflastert, 3,7 bis 5,5 m breit; Zeitstellung in Q03 nicht gesichert"
+Strasse Zionsberg Ost,Nord-Sued,4,31.770632,35.230883,-465,-828,Q03 Plan I,B,"gepflastert, 3,7 bis 5,5 m breit; Zeitstellung in Q03 nicht gesichert"
+Strasse Zionsberg Sued,vom Suedwesttor nach Nordosten,1,31.770037,35.228543,-687,-894,Q03 Plan I,B,"gepflastert; Tor mehrfach erneuert, letztes Stueck Annahme"
+Strasse Zionsberg Sued,vom Suedwesttor nach Nordosten,2,31.770246,35.228921,-651,-871,Q03 Plan I,B,"gepflastert; Tor mehrfach erneuert, letztes Stueck Annahme"
+Strasse Zionsberg Sued,vom Suedwesttor nach Nordosten,3,31.770714,35.229695,-578,-819,Q03 Plan I,B,"gepflastert; Tor mehrfach erneuert, letztes Stueck Annahme"
+Strasse Zionsberg Sued,vom Suedwesttor nach Nordosten,4,31.770949,35.230259,-524,-793,Q03 Plan I,B,"gepflastert; Tor mehrfach erneuert, letztes Stueck Annahme"
