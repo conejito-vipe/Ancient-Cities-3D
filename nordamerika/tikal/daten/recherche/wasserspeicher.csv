@@ -1,0 +1,14 @@
+name,lat,lon,x_m,y_m,volumen_heute_m3,grund_kartenhoehe_m,antik,quelle,konfidenz
+Palace Reservoir,17.220266,-89.622508,116,-181,38680,230,"74.631 m³ mit Damm (Q13); Damm 80 × 60 m Fuß, 10 m hoch",Q01 S. 24,A
+Temple Reservoir,17.221641,-89.624949,-143,-29,27140,238.6,27.140 m³ (Q13),Q01 S. 24,A
+Causeway Reservoir,17.224718,-89.623493,11,312,14270,224.3,,Q01 S. 24,A
+Hidden Reservoir,17.220313,-89.620935,283,-175,2620,225,Grund rund 2 m verlandet,Q01 S. 24,A
+Inscriptions Reservoir,17.213999,-89.616713,732,-874,15310,208.4,,Q01 S. 24,A
+Tikal Reservoir,17.224177,-89.613157,1110,252,21060,,heutige Aguada am Camp,Q01 S. 24,A
+Corriental Reservoir,17.210555,-89.619944,389,-1254,17380,,57.559 m³ mit wiederhergestelltem Damm (Q13); Damm 4 bis 7 m hoch,Q01 S. 24,A
+Bejucal Reservoir,17.23178,-89.625915,-246,1092,7380,,,Q01 S. 24,A
+Madeira Reservoir,17.217635,-89.626611,-320,-472,6340,,,Q01 S. 24,A
+Perdido Reservoir,17.216763,-89.631845,-877,-568,3070,,hufeisenförmiger Damm,Q01 S. 24,A
+Subin (Aguada) Reservoir,17.225086,-89.635397,-1254,352,400,,,Q01 S. 24,A
+Las Chamacas (Aguada) Reservoir,17.232729,-89.620556,324,1197,350,,,Q01 S. 24,A
+Pital (Aguada) Reservoir,17.21522,-89.634899,-1201,-739,310,,,Q01 S. 24,A

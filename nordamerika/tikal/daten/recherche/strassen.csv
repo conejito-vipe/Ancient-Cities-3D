@@ -1,0 +1,7 @@
+id,name,verlauf,laenge_m,breite_m,angabe,quelle,konfidenz
+S1,Tozzer-Damm,"Tempel IV bis Westplaza, an Tempel III vorbei",rund 500,65-76,Abstand der Ränder am Blatt Temple IV und im Übersichtsblatt,"Q01, gemessen",B
+S2,Maudslay-Damm,Tempel IV nach Nordosten bis Gruppe H (Nordbezirk),rund 880,rund 59,"außen, mit Brüstungsmauern auf beiden Seiten; Umbau um 740 (Q06)","Q01, gemessen",B
+S3,Maler-Damm,Gruppe H nach Süden bis Ostplaza,rund 700,27-33,außen; innen rund 17 m; Steilstück am Nordende (Höhe 246 auf 222 m),"Q01, gemessen",B
+S4,Méndez-Damm,Ostplaza nach Südosten bis Tempel VI,920-965,60-69,62 m gemessen; Coe nennt im Mittel 225 Fuß (69 m) und 3/5 Meile (965 m),"Q01, gemessen; Q06",B
+S5,Morley-Damm,kurzer Damm nördlich der Gruppe 6B-23,rund 130,rund 30,endet blind,"Q01, gemessen",C
+S6,übrige Wege,zwischen Hausgruppen,,,Außer den Dämmen gibt es kein erkennbares Straßennetz,Q01 S. 8,A
