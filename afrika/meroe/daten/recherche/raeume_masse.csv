@@ -1,0 +1,48 @@
+bau_id,raum,mass_1_m,mass_2_m,stuetzen,quelle,art,konfidenz,bemerkung
+B02,M 271 Peristylhof,58.5,23.8,10 × 4 Säulen (Q08); Plan Q01 zeigt weniger und eine andere Verteilung,Q09 Taf. VIII,gemessen,B,"Text Q08: 64 × 20 m, am Westende 25 m breit; Säulen 1,05 m dick, bis 3 m hoch erhalten; Ziegeltreppen zum Pylon in beiden Ostecken"
+B02,M 271 Südtor,3.95,1.52,,Q01,Text,A,"verengt sich auf 1,86 m; Nordwand 1,93 m dick"
+B02,M 270 Vorhof,17.0,13.0,8 quadratische Ziegelpfeiler auf Sandsteinbasen,Q09 Taf. VIII; Q01,gemessen,B,"Mitte offen, seitlich Säulenhallen; Libationsbecken 0,80 × 0,80 m auf Plattform 1,10 × 1,08 m zwischen dem dritten Pfeilerpaar"
+B02,M 273 Hypostyl,11.6,8.5,"6 Ziegelpfeiler innen, 6 Steinbasen 0,87 × 0,87 m außen",Q09 Taf. VIII; Q01,gemessen,B,
+B02,M 272 Nebenraum Nord,8.5,3.2,0,Q09 Taf. VIII,gemessen,B,Fundort der Stele des Amanakhabale
+B02,M 269 Opfertischsaal,10.7,6.5,"4 Steinsäulen auf Basen 0,87 × 0,87 m",Q09 Taf. VIII; Q01,gemessen,B,zwei Altäre aus dunklem Sandstein im Süden
+B02,M 261 Sanktuar,11.0,3.0,0,Q08 S. 13,Text,A,"Altar 1,15 × 1,15 m, 1,05 m hoch, in der Mitte"
+B02,M 265 Nordkapelle,8.0,7.7,2,Q09 Taf. VIII,gemessen,B,
+B02,M 266 Thronsaal,12.0,5.0,"6 Säulen (Q01), Garstang zeichnet 8",Q08 S. 14; Q01,Text,A,"Thronbasis 1,93 × 1,80 m im Westen, Stufen mit Gefangenen; Ostteil offen; Ziegelplattform 1,5 × 1,5 m; Säulen weiß verputzt, blau bemalt, Lotuskapitelle"
+B02,M 274 Umgang Süd,49,2.3,0,Q01,Text,A,
+B02,M 276 Gegentempel,13.0,2.2,0,Q09 Taf. VIII,gemessen,B,"an der Stadtmauer, Treppen von beiden Seiten, Wandmalerei"
+B02,"Pylon 1 / 2 / 3, Dicke",5.7,4.2,,Q09 Taf. VIII,gemessen,B,"Pylon 3: 3,4 m"
+B02,Außenmauern Kerntempel,2.0,2.3,,Q01,Text,A,Dicke; Lehmziegelkern mit gebrannten Ziegeln verkleidet
+B07,Wasserbecken,7.25,7.15,0,Q02 S. 173,Text,A,"2,34-2,40 m tief; Treppe an der Ostseite; Kalkputz in mindestens vier Lagen, weiß bis rosa; Ablauf 10 cm in der Südwestecke"
+B07,Umgang um das Becken,2.0,,,Q02 S. 176,Text,A,"Breite; Boden Kalkputz mit Streifen gelb-blau-gelb, Fläche blau, gelb, rot"
+B07,Westliche Säulenreihe,2.4,0.6,3,Q02 S. 176,Text,A,Achsabstand und Durchmesser
+B07,Schauwand im Süden,5.3,0.5,2,Q02 S. 178,Text,A,"Länge und Vorsprung; Sockel 0,60 m; sechs Wasserzuläufe; Halbsäulen im Abstand 2,65 m"
+B07,"Hof um das Becken, außen",13.0,11.4,,Q10 Taf. VII,gemessen,B,
+B07,Exedra,4,,,Q02 S. 183,Text,A,"vier Sitze im Viertelkreis (Q10 nennt drei); Armlehnen als Greifen, ocker mit roter Zeichnung"
+B07,Räume C (vier) südlich des Beckens,4.0,3.3,0,Q10 Taf. VII,gemessen,B,
+B07,Räume D (zwei) im Südosten,5.1,2.5,0,Q10 Taf. VII,gemessen,B,
+B10,M 292 Innenraum,8.0,8.0,4,Q05; Q09,gerechnet,C,Außenmaß minus zweimal 3 m Mauer
+B14,"Südbau, Lichthof",9.4,9.35,0,Q09 Taf. X,gemessen,B,"darin Mauerkern 5,5 × 6,6 m"
+B14,"Südbau, Eckräume",4.2,4.9,0,Q09 Taf. X,gemessen,B,Raster 6 × 5 Felder; nur Fundamentkammern
+B14,"Südbau, lange Räume West und Ost",4.9,9.5,0,Q09 Taf. X,gemessen,B,je zwei nebeneinander
+B14,Mittelhof,24.5,14.3,0,Q09 Taf. X,gemessen,B,Zugang von Osten
+B14,"Nordbau, Seitenräume (zehn)",6.4,4.5,0,Q09 Taf. X,gemessen,B,Maße im Mittel; Mittelteil mit vier Kammern und Umgang
+B21,M 6 Vorderraum,5.7,5.2,2,Q08 Taf. XX,gemessen,A,
+B21,M 6 Hinterraum,5.7,5.4,2,Q08 Taf. XX,gemessen,A,
+B22,M 70 Halle,6.05,3.8,0,Q09 Taf. XI,gemessen,A,
+B22,M 70 Sanktuar,2.9,3.8,0,Q09 Taf. XI,gemessen,A,"Altar rund 1,4 × 1,8 m"
+B23,Umgang der Terrasse,,,"17 Säulen je Langseite, 11 im Westen, 8 im Osten, 2 zusätzlich",Q08 Taf. XXVIII,gemessen,A,"Achsabstand rund 1,7 m"
+B23,Innerer Bau mit Pylon,17.1,12.5,0,Q08 Taf. XXVIII,gemessen,A,"Pylon 1,8 m dick; Treppe neun Stufen aus dunklem Sandstein, 2,0 m breit, 3,6 m lang"
+B23,Sanktuar innen,8.7,4.0,0,Q08 Taf. XXVIII,gemessen,A,"außen 10,7 × 6,2 m"
+B23,Tore der Umfassung,2.5,5.2,0,Q08 Taf. XXVIII,gemessen,A,"Osttor: Breite und Tiefe; Westtor 2,7 m; Nord- und Südtor je 1,9 m"
+B25,Atrium,9.6,9.4,8,Q08 Taf. XXIX,gemessen,A,"Säulenabstand 1,75 m"
+B25,Raum Nordost,6.3,3.0,0,Q08 Taf. XXIX,gemessen,B,
+B25,Doppelraum Nord,7.3,3.0,0,Q08 Taf. XXIX,gemessen,B,
+B28,Halle 1 (oberer Bau),11.5,9.2,8,Q08 Taf. XIV,gemessen,A,
+B28,Halle 2 (oberer Bau),5.3,9.2,4,Q08 Taf. XIV,gemessen,A,
+B28,Sanktuar,2.8,3.6,0,Q08 Taf. XIV,gemessen,A,glasierte Fliesen blau und schwarz
+B32,Bau südwestlich von M 750 (Magnetik),55,35,,Q17,Text,A,kleine Räume von 5 × 5 m
+Hamadab,Stadtmauer Oberstadt,105,105,,Q19; Q20,Text,A,"2,8 bis rund 3 m dick; Westtor 1,6 bis knapp 2 m breit"
+Hamadab,Wohnblock H 1200,30,15,,Q02 S. 200,Text,A,"rund 40 Räume, selten über 10-12 m²"
+Hamadab,Haushalt im Block,32-66 m²,,,Q19,Text,A,zwei bis acht Räume; sechs bis acht Haushalte je Block
+Hamadab,Palastbau H 3000,20.7,20.7,,Q06,Text,A,"Mauern 1,8-2 m; Räume 3005: 7,35 × 2,80 m; 3004: 11,5 m²; Treppe 1,02 m breit (Q32)"
+Hamadab,Tempel H 1000,24,8,,Q02 S. 205,Text,A,"Sanktuar 4,60 × 3,60 m; Pronaos 2,80 × 4,20 und 10,30 × 4,20 m; Vorplatz 13 m"
