@@ -1,0 +1,28 @@
+id,name_de,lat,lon,x_m,y_m,lage_quelle,lage_konfidenz,gesamtlaenge_m,hoehe_ueber_boden_m,fuss_im_boden_m,breite_unten_m,tiefe_unten_m,masse_t,stockwerke,schmuck,erhaltung,datierung,zustand_um_540,quelle,bemerkung
+S1,Riesenstele,14.13181,38.71894,-957,1217,"Fußende, Satellitenbild und Q04",A,33.3,29.8,2.8,3.84,2.35,517,13,"vier Seiten, zwei Scheintüren","liegt, in sechs Hauptstücke zerbrochen, Spitze an B17",Mitte 4. Jh.,liegend,Q01 S. 24-27; Q04 S. 157-163,"Länge nach Q04 nur 32,6 m; stürzte wohl beim Aufrichten. Fallrichtung im Satellitenbild rund 151°"
+S2,Zweitgrößte Stele,14.13188,38.71922,-926,1225,Satellitenbild und Q04,A,24.6,21.7,2.9,2.32,1.26,170,11,"vier Seiten, zwei Scheintüren mit Türring",2008 wieder aufgestellt,spätes 3. bis Mitte 4. Jh.,stehend,Q04 S. 139; Q01 S. 22 f.; Q18,"Q01 gibt rund 24 m an und 3,90 m Fuß; Q04 nennt 2,9 m Fuß. 26 m von Stele 3, 31,5 m von Stele 1"
+S3,Große stehende Stele,14.13200,38.71944,-903,1238,Satellitenbild und Q04,A,24,20.57,3,2.665,1.18,160,10,"drei Seiten, Rückseite glatt mit Schild","steht, neigt sich 1°13′ nach Nord und 2°06′ nach Ost (Grabungsnord)",spätes 3. bis Mitte 4. Jh.,stehend,Q04 S. 133-137; Q01 S. 20-22,"Q03 S. 477 nennt 23 m; gemessen sind 20,57 m ab Unterkante der Scheintür. Fuß 3 m ist Annahme von Krencker. Altar 4,18 m breit, 2,46 m vorspringend, Weinranke"
+S4,Stele vor Enda Jesus,14.13274,38.72002,-840,1320,Q06 Taf. 27 eingepasst,B,19,,,1.53,0.76,,6,vorn und hinten,liegt in Stücken,3. bis 4. Jh.,unbekannt,Q01 S. 13-16,"Altar 2,73 m breit mit Opferschalen (rund 40 cm)"
+S5,Stele am Bach,14.13337,38.72079,-757,1390,Q06 Taf. 27 eingepasst,C,15.8,,,,,,,vorn,"liegt in drei Stücken, Standort unsicher",3. bis 4. Jh.,unbekannt,Q01 S. 16-20,"aus einem über 23 m langen Entwurf umgearbeitet; sechs Fensterzonen samt Tür; Altar 4,20 m breit"
+S6,Nördlichste Stockwerkstele,14.13371,38.72040,-799,1428,Q06 Taf. 27 eingepasst,B,15.22,,2.2,1.475,0.785,,4,vorn und seitlich,"liegt, zwei Stücke",3. bis 4. Jh.,unbekannt,Q01 S. 10-13,"Scheintür 53 cm breit, 1,23 m hoch; Balkenlagen alle rund 40 cm, Schwellen 13 cm; Fuß „etwas mehr als 1/7“"
+S7,Stele mit Häuschen auf Pfeiler,14.13370,38.72033,-806,1426,Q05 Punkt 7769782887,B,9.78,,1.3,,,,0,vorn und hinten Relief,liegt mit der Front nach unten,unbekannt,unbekannt,Q01 S. 30-33,zeigt ein Haus mit Satteldach
+S8,Unfertige Stele,14.13173,38.71867,-986,1209,Q04 Abb. 20 eingepasst,A,19.6,,,2.37,1.46,,0,unfertig,liegt,Mitte 4. Jh.,liegend,Q01 S. 36; Q03 S. 479,nie aufgestellt
+S9,Stele 9,14.13179,38.71863,-990,1215,Q04 Abb. 20 eingepasst,A,13.9,,,,,,0,glatt,liegt,,,Q01 S. 36,
+S10,Stele 10,14.13195,38.71861,-992,1233,Q04 Abb. 20 eingepasst,A,,9.13,,,,,0,glatt,1906 geneigt stehend,,,Q01 S. 36,
+S11,Stele 11,14.13188,38.71885,-966,1225,Q04 Abb. 20 eingepasst,A,18.8,,,2.41,1.3,,0,glatt,liegt in einem Stück,,,Q01 S. 36,
+S12,Stele 12,14.13220,38.71898,-952,1260,Q04 Abb. 20 eingepasst,A,,4.8,,,,,0,glatt,steht,,,Q01 S. 36,laut Q08 eine der letzten schlichten Stelen
+S13,Stele 13,14.13211,38.71895,-955,1251,Q04 Abb. 20 eingepasst,A,,4.7,,,,,0,glatt,steht,,,Q01 S. 36,
+S16,Stele 16,14.13217,38.71924,-924,1257,Q04 Abb. 20 eingepasst,A,,3.2,,1.07,0.3,,0,"glatt, Kopf halbrund",steht,,,Q01 S. 36,
+S17,Stele 17,14.13224,38.71943,-904,1265,Q04 Abb. 20 eingepasst,A,,,,,,,,unförmig,steht,,,Q01 S. 36,
+S18,Stele 18,14.13228,38.71945,-901,1269,Q04 Abb. 20 eingepasst,A,,1.65,,1.25,,,,roh,steht,,,Q01 S. 39,
+S19,Stele 19,14.13207,38.71932,-915,1246,Q04 Abb. 20 eingepasst,A,,10.2,,,,,0,"glatt, zugespitzt",steht,,,Q01 S. 39,
+S20,Stele 20,14.13217,38.71950,-896,1257,Q04 Abb. 20 eingepasst,A,,9,,1.53,0.57,,0,"glatt, mit Altarplatten",steht,,,Q01 S. 39,"Zuordnung der Längen 9 m und 7,40 m zu 20 und 21 nach der Reihenfolge im Text"
+S21,Stele 21,14.13205,38.71957,-888,1244,Q04 Abb. 20 eingepasst,A,,7.4,,2.38,0.39,,0,"glatt, mit Altarplatte",steht,,,Q01 S. 39,
+S22,Stele 22,14.13232,38.71957,-889,1274,Q04 Abb. 20 eingepasst,A,,,,,,,,"roh, breit",steht,,,Q01 S. 39,
+S23,Stele 23,14.13232,38.71958,-887,1274,Q04 Abb. 20 eingepasst,A,,8,,,,,0,teils geglättet,steht,,,Q01 S. 39,rund 8 m
+S24,Stele 24,14.13214,38.71967,-878,1254,Q04 Abb. 20 eingepasst,A,,9.95,,,,,0,glatt,schräg,,,Q01 S. 39,steht nahe über B19
+S25,Stele 25,14.13215,38.71978,-866,1255,Q04 Abb. 20 eingepasst,A,4.14,,,,,,0,Bruchstück,liegt,,,Q01 S. 39,unteres Ende
+S27,Stele 27,14.13248,38.71980,-864,1291,Q04 Abb. 20 eingepasst,A,,6,,,,,0,"glatt, Kopf ab",schräg,,,Q01 S. 39,
+S31,Stele 31,,,,,nur in Q01 Abb. 8,,12.45,,,2.57,0.47,,0,glatt,liegt in vier Stücken,,,Q01 S. 39,"Altar 3,42 m breit"
+S102,Stele 102,14.13186,38.71844,-1010,1223,Q04 Abb. 20 eingepasst,A,,,,,,,,,,,,Q04 Abb. 20,im Plan rund 12 m lang
+S107,Stele 107,14.13182,38.71914,-935,1218,Q04 Abb. 20 eingepasst,A,,,,,,,,,,,,Q04 Abb. 20,

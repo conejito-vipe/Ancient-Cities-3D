@@ -1,0 +1,57 @@
+bau_id,raum,mass_1_m,mass_2_m,stuetzen,quelle,art,konfidenz,bemerkung
+B04,Nordwestraum,6.0,5.9,9,Q01 Abb. 247,gemessen im Plan,B,3 × 3 Stützen
+B04,Nordhalle,9.3,5.4,8,Q01 Abb. 247,gemessen im Plan,B,2 × 4; Eingang im Norden
+B04,Nordost-Treppenhaus,6.4,6.0,0,Q01 Abb. 247,gemessen im Plan,B,"Mauerkern rund 3 m, Gang 1,50 m (Text S. 110)"
+B04,Westraum,4.3,9.8,8,Q01 Abb. 247,gemessen im Plan,B,2 × 4
+B04,Mittelraum Nord,9.3,4.4,8,Q01 Abb. 247,gemessen im Plan,B,2 × 4
+B04,Mittelraum Süd,9.3,3.1,4,Q01 Abb. 247,gemessen im Plan,B,1 × 4
+B04,Ostraum,4.6,9.9,8,Q01 Abb. 247,gemessen im Plan,B,2 × 4
+B04,Südwest-Treppenhaus,6.0,5.9,0,Q01 Abb. 247,gemessen im Plan,B,wie Nordost
+B04,Südhalle,9.3,4.4,8,Q01 Abb. 247,gemessen im Plan,B,2 × 4; Haupteingang zur Straße
+B04,Südostraum,6.4,5.9,9,Q01 Abb. 247,gemessen im Plan,B,3 × 3
+B05,A Südhalle,6.5,3.4,2,Q01 Abb. 248,gemessen im Plan,B,"Eingang, teilweise ergraben"
+B05,B Mittelraum,6.5,15.5,18,Q01 Abb. 248,gemessen im Plan,B,"Kalkestrich, zwei Abflusskanäle"
+B05,C Nordhalle,6.5,4.1,2,Q01 Abb. 248,gemessen im Plan,B,teilweise ergraben
+B05,D Ostsaal,10.9,19.3,28,Q01 Abb. 248,gemessen im Plan,B,"4 × 7, ergraben"
+B05,Westsaal,10.8,19.3,28,Q01 Abb. 248,gemessen im Plan,D,Annahme: spiegelbildlich zu D
+B05,E Korridor,10.8,0.8,0,Q01 Abb. 248,gemessen im Plan,B,
+B05,F Südost-Treppe,5.2,3.4,0,Q01 Abb. 248,gemessen im Plan,B,Mauerkern gesehen
+B05,G Südostraum,4.6,3.4,2,Q01 Abb. 248,gemessen im Plan,B,
+B05,Südwestsaal,10.8,4.8,10,Q01 Abb. 248,gemessen im Plan,D,Annahme
+B05,Nordostsaal,11.5,4.7,10,Q01 Abb. 248,gemessen im Plan,D,Annahme
+B05,Nordwest-Treppe,5.1,3.3,0,Q01 Abb. 248,gemessen im Plan,D,Annahme
+B05,Nordwestraum,4.4,3.2,2,Q01 Abb. 248,gemessen im Plan,D,Annahme
+B03,A Nordhalle,7.5,4.0,2,Q01 Abb. 253,gemessen im Plan,B,Boden mit Plattenmuster
+B03,B Mittelraum,7.5,5.3,4,Q01 Abb. 253,gemessen im Plan,B,schlichter Plattenboden
+B03,C Südhalle,7.5,6.5,4,Q01 Abb. 253,gemessen im Plan,B,Boden mit Plattenmuster
+B03,D Nordost-Treppenhaus,5.5,6.5,0,Q01 Abb. 253,gemessen im Plan,B,NW-Hälfte ergraben
+B03,E Ostraum,4.0,7.6,3,Q01 Abb. 253,gemessen im Plan,B,Stützenfüße gefunden
+B03,F Südostraum,5.7,5.5,4,Q01 Abb. 253,gemessen im Plan,B,
+B03,G Nordwestraum,5.6,6.4,4,Q01 Abb. 253,gemessen im Plan,D,Annahme
+B03,H Westraum,4.0,7.5,3,Q01 Abb. 253,gemessen im Plan,D,Annahme
+B03,I Südwest-Treppenhaus,5.6,5.4,0,Q01 Abb. 253,gemessen im Plan,D,Annahme
+B13,Vorhalle,6.6,3.5,0,Q01 Abb. 278,gemessen im Plan,B,Eingang im Westen
+B13,Treppenturm,3.6,3.5,0,Q01 Abb. 278,gemessen im Plan,B,
+B13,Pfeilersaal,8.8,11.6,8,Q01 Abb. 278,gemessen im Plan,B,2 × 4; Ostseite ergänzt
+B13,Halle zum Hof,2.9,7.1,1,Q01 Abb. 278,gemessen im Plan,B,"Mittelsäule, zwei Winkelpfeiler"
+B14,Vorhalle,7.0,3.4,0,Q01 Abb. 278,gemessen im Plan,B,
+B14,Pfeilersaal,10.1,13.0,8,Q01 Abb. 278,gemessen im Plan,B,"2 × 4; Standspuren eines Baldachins 2,5 m vor der Apsis"
+B14,Halle zum Hof,3.1,7.1,1,Q01 Abb. 278,gemessen im Plan,B,achteckige Säule
+B14,Hofterrasse,7.4,8.2,0,Q01 Abb. 278,gemessen im Plan,B,"zwischen K und G; Treppe mit sieben Stufen (Text), sechs (Q03)"
+B01,Vorhalle (Narthex),8.5,34.5,4,Q01 Abb. 294,gemessen im Ergänzungsplan,D,ganz ergänzt nach Asmara
+B01,"Kirchenraum, fünf Schiffe",37.9,27.0,58,Q01 Abb. 294,gemessen im Ergänzungsplan,D,"2 × 13 runde und 2 × 16 eckige Stützen; mit den vier der Vorhalle 62, wie in der Chronik"
+B02,Nordhof,43,27.5,8,Q01 S. 112,Textangabe,A,"zwei Portiken mit je vier Säulen, 7,20 × 2,16 m"
+B02,Vorhof,73.5,10.5,0,Q01 S. 112,Textangabe,A,Umgang auf zwei Stufen an drei Seiten
+B02,Südflügel,86,21,,Q01 S. 117,Textangabe,A,"fünf Raumgruppen: vier Viernischenräume, in der Mitte ein Peristyl"
+B02,"Viernischenraum A, B, D, E: Nischenbreite",5.75,,je 2 freie Pfeiler und Wandpfeiler vor einzelnen Nischen,Q01 S. 118 f.,"Textangabe 5,50-6 m, Mittel",A,"Pfeiler und Lücken je 1,18 m; Nische 16 cm höher"
+B02,"Peristyl C, Hallentiefe",2,,1 achteckige Säule zwischen 2 Eckpilastern (Nordseite),Q01 S. 118,Textangabe,A,"Stylobat 73 cm breit, 30 cm hoch"
+B02,Westtreppe zum Vorhof,20.6,,,Q01 S. 117,Textangabe,A,"unterste Stufe 20,60 m breit"
+B02,"Seitenflügel, Breite",7.5,,,Q01 Abb. 250,gemessen im Plan,B,"7,1-8 m"
+B02,"Mittelflügel, Tiefe",7.8,,,Q01 Abb. 250,gemessen im Plan,B,
+B02,"Nordflügel, Tiefe",8.7,,,Q01 Abb. 250,gemessen im Plan,B,
+B02,Eckbauten Nordwest und Nordost,21.5,43,,Q01 Abb. 250,gemessen im Plan,C,Südabschluss unbekannt
+B15,Mittelgang,16.7,1.9,,Q04 S. 170,Textangabe,A,"2,3 m hoch, 17 Deckplatten"
+B15,"Seitenkammer, zehnmal",6.45,1.8,,Q04 S. 170,"Textangabe 6,3-6,6 × 1,7-1,9 m, Mittel",A,"1,85-1,95 m hoch; Ziegelbogen am Eingang 1,0-1,1 m breit"
+B15,Ostportal,0.94,1.79,,Q04 S. 170,Textangabe Breite × Höhe,A,"Platte 1,93 × 2,55 m"
+B19,Vorraum A,2.5,2.5,,Q04 S. 37,Textangabe,A,"Höhe ursprünglich rund 1,5 m"
+B17,Deckplatte,17.3,6.7,,Q01 S. 94,Textangabe,A,"1,12 m dick; Q16 nennt 17,3 × 6,4 × 1,2 m"
